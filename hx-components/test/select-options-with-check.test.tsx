@@ -12,10 +12,12 @@ import {queryByDataAttr, renderWithProvider} from './test-utils';
 
 const OptionsProbe = (props: { $model: HxObject<{ value?: unknown }> }) => {
 	const optionsRef = useSelectOptions({$model: props.$model, $field: 'value'});
+	// eslint-disable-next-line react-hooks/refs
 	if (!optionsRef.current.loaded) {
 		return <span data-testid="options">loading</span>;
 	}
 	return <span data-testid="options">
+		{/* eslint-disable-next-line react-hooks/refs */}
 		{optionsRef.current.options.map(option => `${option.value}:${option.label}`).join(',')}
 	</span>;
 };

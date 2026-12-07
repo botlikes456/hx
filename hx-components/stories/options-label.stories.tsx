@@ -50,7 +50,6 @@ const options = [
 ];
 
 export const SingleValue: Story = {
-	name: 'Single Value',
 	render: () => {
 		const $model = ERO.reactive<{ value?: unknown }>({value: 1});
 		return <HxPanel title="Bound value: 1">
@@ -60,7 +59,6 @@ export const SingleValue: Story = {
 };
 
 export const MultipleValues: Story = {
-	name: 'Multiple Values',
 	render: () => {
 		const $model = ERO.reactive<{ value?: unknown }>({value: ['design', 'marketing']});
 		return <HxPanel title="Bound value: ['design', 'marketing']">
@@ -70,7 +68,6 @@ export const MultipleValues: Story = {
 };
 
 export const ValueStates: Story = {
-	name: 'Value States',
 	render: () => {
 		const $found = ERO.reactive<{ value?: unknown }>({value: 'engineering'});
 		const $someMissing = ERO.reactive<{ value?: unknown }>({value: ['design', 'unknown']});
@@ -94,7 +91,6 @@ export const ValueStates: Story = {
 };
 
 export const EmptyAndLoading: Story = {
-	name: 'Empty and Loading',
 	render: () => {
 		const $noOptions = ERO.reactive<{ value?: unknown }>({value: 1});
 		const $loading = ERO.reactive<{ value?: unknown }>({value: 1});
@@ -114,7 +110,6 @@ export const EmptyAndLoading: Story = {
 };
 
 export const CustomStateText: Story = {
-	name: 'Custom State Text',
 	render: () => {
 		const $model = ERO.reactive<{ value?: unknown }>({value: 'hr'});
 		return <HxFlex direction="dir-y" gapY="sm">

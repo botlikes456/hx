@@ -70,6 +70,7 @@ describe('HxPagination', () => {
 
 	it('calls the change callbacks and onPageChanged', async () => {
 		const model = reactive<PaginationModel>({pageNumber: 1, pageSize: 20, totalPages: 5});
+		// eslint-disable-next-line @typescript-eslint/no-unused-vars
 		const onPageNumberChange = vi.fn(async (_model: unknown, _data: { pageNumber: number }) => (void 0));
 		const onPageChanged = vi.fn(async () => (void 0));
 		const {container} = renderPagination(model, {onPageNumberChange, onPageChanged});
