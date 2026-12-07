@@ -15,3 +15,14 @@
 pnpm install
 pnpm run build:all
 ```
+
+## 许可证
+
+非商业使用按 MIT 条款授权。商业使用需要免费登记并取得认证，每个商业项目都需要单独备案。详见 [LICENSE](https://github.com/botlikes456/hx/blob/main/LICENSE)。
+
+登记方式二选一：
+
+- **微信（更快）**：搜索账号 `bradwoo8621`，好友请求注明 "request for HXBL"。
+- **GitHub issue**：在 <https://github.com/botlikes456/hx/issues> 提交 issue。issue 只会不定时查看，通常微信更快。
+
+商用授权联系人：[bradwoo8621](https://github.com/bradwoo8621)。

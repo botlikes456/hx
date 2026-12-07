@@ -30,5 +30,16 @@ The documentation lives in `wiki/`, in English and Chinese, and is published to 
 
 ## License
 
-Non-commercial use is licensed under MIT terms. Commercial use requires a
-separate written license. See [LICENSE](./LICENSE).
+Non-commercial use is licensed under MIT terms. Commercial use requires free
+registration and certification. Each commercial project must be registered
+separately. See [LICENSE](./LICENSE).
+
+To register, either:
+
+- **WeChat (faster)**: search for the account `bradwoo8621` and put
+  "request for HXBL" in the friend request.
+- **GitHub issue**: open an issue at
+  <https://github.com/botlikes456/hx/issues>. Issues are checked from time to
+  time, so the WeChat route is usually quicker.
+
+Commercial licensing contact: [bradwoo8621](https://github.com/bradwoo8621).
