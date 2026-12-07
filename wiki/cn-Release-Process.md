@@ -8,9 +8,9 @@
 2. 修改根目录、`@hxbl/data` 和 `@hxbl/components` 的版本号，推送分支。
 3. 执行 `pnpm install --frozen-lockfile`、`build:all` 和 `test:all`。
 4. 发布两个包到 npm。
-5. 把 tag 移动到版本号提交上。
-6. 创建以版本号命名的 GitHub Release。
-7. 从 `prerelease-X.Y.Z` 向 tag 所在分支创建 pull request。
+5. 删除触发用的 tag，并在版本号提交上创建以版本号命名的 tag。
+6. 在版本 tag 上创建 GitHub Release。
+7. 从 `prerelease-X.Y.Z` 向 tag 所在分支创建 pull request，并立即尝试合并。合并失败只会产生警告，不会让发布失败。
 
 如果 manifest 版本已经等于 tag 版本，不会生成版本号提交，因此没有内容需要合并回去，也不会创建 pull request。
 
@@ -21,6 +21,6 @@
 ## 约束
 
 - tag 必须位于某个远程分支包含的 commit 上。如果 commit 同时属于多个分支，优先选择 `main`。
-- workflow 会强制更新 tag，因此 tag 保护规则必须允许 Actions 更新 tag。
+- workflow 会删除触发 tag 并创建版本 tag，因此 tag 保护规则必须允许 Actions 创建和删除 tag。
 - workflow 用 pull request 而不是直接推送源分支，因此分支保护不会阻塞它。
 - workflow 文件名保持为 `release.yml`，trusted publisher 的配置会精确匹配这个文件名。

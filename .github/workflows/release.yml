@@ -124,34 +124,51 @@ jobs:
           set -euo pipefail
           if [ -n "${BOOTSTRAP_NPM_TOKEN:-}" ]; then
             echo "Publishing with NPM_TOKEN (bootstrap mode)"
-            export NODE_AUTH_TOKEN="$BOOTSTRAP_NPM_TOKEN"
+            # pnpm tries the OIDC exchange whenever the runner exposes an
+            # id-token endpoint. A failed exchange only warns and then the
+            # publish goes out unauthenticated, which npm answers with 404.
+            # Remove the endpoint and give pnpm a token through .npmrc.
+            unset ACTIONS_ID_TOKEN_REQUEST_URL ACTIONS_ID_TOKEN_REQUEST_TOKEN
+            printf '//registry.npmjs.org/:_authToken=%s\n' "$BOOTSTRAP_NPM_TOKEN" > "$HOME/.npmrc"
             pnpm -r publish --access public --no-git-checks
+            rm -f "$HOME/.npmrc"
           else
             echo "Publishing with OIDC trusted publishing"
+            for package in @hxbl/data @hxbl/components; do
+              if ! npm view "$package" version >/dev/null 2>&1; then
+                echo "::error::$package does not exist on npm yet. Trusted publishing needs an existing package; set NPM_TOKEN for the bootstrap release."
+                exit 1
+              fi
+            done
             pnpm -r publish --access public --provenance --no-git-checks
           fi
 
       # Pushes made with GITHUB_TOKEN do not trigger new workflow runs,
-      # so moving the tag does not start a second release.
-      - name: Point tag at the release commit
+      # so deleting the trigger tag does not start a second release.
+      - name: Replace the trigger tag with the version tag
         run: |
           set -euo pipefail
           TARGET=$(git rev-parse "$PRERELEASE_BRANCH")
-          git tag -f "$GITHUB_REF_NAME" "$TARGET"
-          git push origin "refs/tags/$GITHUB_REF_NAME" --force
-          echo "Moved $GITHUB_REF_NAME to $TARGET"
+          git tag -f "$VERSION" "$TARGET"
+          git push origin "refs/tags/$VERSION" --force
+          git tag -d "$GITHUB_REF_NAME" >/dev/null 2>&1 || true
+          if ! git push origin --delete "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "::warning::Could not delete the trigger tag $GITHUB_REF_NAME"
+          fi
+          echo "Tagged $VERSION at $TARGET"
 
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            echo "Release $GITHUB_REF_NAME already exists"
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "Release $VERSION already exists"
           else
-            gh release create "$GITHUB_REF_NAME" --title "$VERSION" --generate-notes --verify-tag
+            gh release create "$VERSION" --title "$VERSION" --generate-notes --verify-tag
           fi
 
-      - name: Open pull request into source branch
+      - name: Open and merge the release pull request
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -163,13 +180,21 @@ jobs:
           REPO_OWNER="${GITHUB_REPOSITORY%%/*}"
           TITLE="chore(release): merge ${VERSION} into ${SOURCE_BRANCH}"
           BODY=$(printf 'Bring the %s version bump from %s back into %s.\n\nReleased: https://github.com/%s/releases/tag/%s\n' \
-            "$VERSION" "$PRERELEASE_BRANCH" "$SOURCE_BRANCH" "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME")
-          if [ "$(gh pr list --base "$SOURCE_BRANCH" --head "${REPO_OWNER}:${PRERELEASE_BRANCH}" --state open --json number --jq 'length')" -gt 0 ]; then
-            echo "An open pull request from ${PRERELEASE_BRANCH} to ${SOURCE_BRANCH} already exists"
-            exit 0
+            "$VERSION" "$PRERELEASE_BRANCH" "$SOURCE_BRANCH" "$GITHUB_REPOSITORY" "$VERSION")
+          PR_NUMBER=$(gh pr list --base "$SOURCE_BRANCH" --head "${REPO_OWNER}:${PRERELEASE_BRANCH}" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$PR_NUMBER" ]; then
+            PR_URL=$(gh pr create \
+              --base "$SOURCE_BRANCH" \
+              --head "$PRERELEASE_BRANCH" \
+              --title "$TITLE" \
+              --body "$BODY")
+            PR_NUMBER=${PR_URL##*/}
+            echo "Created pull request #${PR_NUMBER}"
+          else
+            echo "Reusing pull request #${PR_NUMBER}"
           fi
-          gh pr create \
-            --base "$SOURCE_BRANCH" \
-            --head "$PRERELEASE_BRANCH" \
-            --title "$TITLE" \
-            --body "$BODY"
+          if gh pr merge "$PR_NUMBER" --merge --delete-branch; then
+            echo "Merged pull request #${PR_NUMBER}"
+          else
+            echo "::warning::Could not merge pull request #${PR_NUMBER} automatically; merge it manually"
+          fi

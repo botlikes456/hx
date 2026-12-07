@@ -8,9 +8,9 @@ Releases are driven by tags. Push a tag named `r-X.Y.Z` on any branch, and `.git
 2. Set the version in the root, `@hxbl/data` and `@hxbl/components` manifests, then push the branch.
 3. Run `pnpm install --frozen-lockfile`, `build:all` and `test:all`.
 4. Publish both packages to npm.
-5. Move the tag to the version-bump commit.
-6. Create a GitHub Release named after the version.
-7. Open a pull request from `prerelease-X.Y.Z` back to the branch that contains the tag.
+5. Delete the trigger tag and create a tag named after the version on the release commit.
+6. Create a GitHub Release on the version tag.
+7. Open a pull request from `prerelease-X.Y.Z` back to the branch that contains the tag and try to merge it immediately. A failed merge only raises a warning; it does not fail the release.
 
 When the manifest versions already match the tag, no version-bump commit is created, so there is nothing to merge back and no pull request is opened.
 
@@ -21,6 +21,6 @@ The first release of a new package cannot use trusted publishing because npm req
 ## Constraints
 
 - The tag must be on a commit contained by a remote branch. `main` is preferred when the commit belongs to several branches.
-- The workflow force-updates the tag, so tag protection rules must allow Actions to update tags.
+- The workflow deletes the trigger tag and creates the version tag, so tag protection rules must allow Actions to create and delete tags.
 - The workflow opens a pull request instead of pushing to the source branch, so branch protection does not block it.
 - Keep the workflow file name `release.yml`; the trusted publisher configuration matches it exactly.
