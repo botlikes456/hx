@@ -9,7 +9,7 @@ catalog:
   '@storybook/addon-a11y': ^10.2.17
   '@storybook/addon-docs': ^10.2.17
   '@storybook/addon-onboarding': ^10.2.17
-  '@storybook/addon-vitest': ^10.2.17
+  '@storybook/addon-vitest': ^10.6.2
   '@storybook/react-vite': ^10.2.17
   '@types/node': ^25.9.3
   '@types/react': ^18.3.28
@@ -23,19 +23,19 @@ catalog:
   eslint: ^10.5.0
   eslint-plugin-react-hooks: ^7.0.1
   eslint-plugin-react-refresh: ^0.4.24
-  eslint-plugin-storybook: ^10.2.17
+  eslint-plugin-storybook: ^10.6.2
   globals: ^17.6.0
-  happy-dom: 20.8.9
-  nanoid: ^5.1.11
+  happy-dom: 21.0.4
+  nanoid: ^5.1.16
   playwright: ^1.58.2
   react: ^18.3.1
   react-dom: ^18.3.1
-  storybook: ^10.2.17
+  storybook: ^10.6.2
   typescript: ~6.0.3
   typescript-eslint: ^8.61.1
   vite: npm:@voidzero-dev/vite-plus-core@0.1.24
-  vite-plus: 0.1.24
-  vitest: 4.1.9
+  vite-plus: 1.5.1
+  vitest: 4.1.11
 overrides:
   vite: 'catalog:'
   vitest: 'catalog:'
