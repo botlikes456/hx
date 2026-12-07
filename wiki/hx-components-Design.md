@@ -1,6 +1,6 @@
 # Component Design
 
-This page is about how `@hx/components` is **engineered as code** — the recurring patterns behind every component — and the advantages those patterns buy. It is not about visual design (see [Common Concepts](./hx-components-Common) for styling tokens and the [Data-Attributes](./hx-components-Data-Attributes) reference). Once you see the nine ideas below, the ~35 components feel like one system instead of a pile of widgets.
+This page is about how `@hxbl/components` is **engineered as code** — the recurring patterns behind every component — and the advantages those patterns buy. It is not about visual design (see [Common Concepts](./hx-components-Common) for styling tokens and the [Data-Attributes](./hx-components-Data-Attributes) reference). Once you see the nine ideas below, the ~35 components feel like one system instead of a pile of widgets.
 
 ---
 

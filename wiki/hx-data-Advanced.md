@@ -38,7 +38,7 @@ console.log(fullName); // 'Jane Doe'
 
 ## Form Binding Pattern
 
-`@hx/data` is designed for form state management. The `$model` propagation pattern:
+`@hxbl/data` is designed for form state management. The `$model` propagation pattern:
 
 ```ts
 const form = reactive({
@@ -166,7 +166,7 @@ state.mode = 'view';   // listener removed
 state.data = 'final';  // does NOT fire
 ```
 
-`OnChangeEventHandle` is exported from `@hx/data`. The initial `mode` must differ from the target value: assigning the same value fires no event.
+`OnChangeEventHandle` is exported from `@hxbl/data`. The initial `mode` must differ from the target value: assigning the same value fires no event.
 
 ## React Integration (Escaping Proxy)
 
@@ -217,7 +217,7 @@ queue.dequeue();
 ## Type-Safe Path Utilities in Practice
 
 ```ts
-import type { ModelPath, PathValue } from '@hx/data';
+import type { ModelPath, PathValue } from '@hxbl/data';
 
 interface AppState {
   user: {

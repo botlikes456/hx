@@ -6,10 +6,10 @@
 
 ```tsx
 // 具名导入
-import { Calendar, Check, MagnifyingGlass, Trash } from '@hx/components';
+import { Calendar, Check, MagnifyingGlass, Trash } from '@hxbl/components';
 
 // 命名空间导入（不存在导出的 `Icons` 对象）
-import * as Icons from '@hx/components';
+import * as Icons from '@hxbl/components';
 // <Icons.Calendar />  <Icons.Check />
 ```
 

@@ -1,4 +1,4 @@
-import {ERO, type ModelPath} from '@hx/data';
+import {ERO, type ModelPath} from '@hxbl/data';
 import {type MutableRefObject, useEffect} from 'react';
 import type {HxContext} from '../../contexts';
 import {useDelayedFunc} from '../../hooks';

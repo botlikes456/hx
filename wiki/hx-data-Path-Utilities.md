@@ -1,13 +1,13 @@
 # Path Utilities
 
-`@hx/data` provides standalone path functions (`get`, `set`, `parsePath`) and powerful TypeScript type-level utilities for type-safe deep object access.
+`@hxbl/data` provides standalone path functions (`get`, `set`, `parsePath`) and powerful TypeScript type-level utilities for type-safe deep object access.
 
 ## `parsePath(path)`
 
 Split a dot-delimited path string into segments.
 
 ```ts
-import { parsePath } from '@hx/data';
+import { parsePath } from '@hxbl/data';
 
 parsePath('user.name');              // ['user', 'name']
 parsePath('user.addresses.[0].city'); // ['user', 'addresses', '[0]', 'city']
@@ -18,7 +18,7 @@ parsePath('user.addresses.[0].city'); // ['user', 'addresses', '[0]', 'city']
 Deeply read a value. Returns `undefined` if any segment doesn't exist.
 
 ```ts
-import { get } from '@hx/data';
+import { get } from '@hxbl/data';
 
 const obj = { user: { name: 'John', tags: ['a', 'b'] } };
 
@@ -40,7 +40,7 @@ const age = get(obj, 'user.age');   // type: number | undefined
 Deeply write a value. Creates intermediate objects/arrays automatically. Mutates in-place.
 
 ```ts
-import { set } from '@hx/data';
+import { set } from '@hxbl/data';
 
 const obj = { user: {} };
 
@@ -69,7 +69,7 @@ Null semantics:
 Union of all valid path strings for type `T`. Handles nested objects and arrays.
 
 ```ts
-import type { ModelPath } from '@hx/data';
+import type { ModelPath } from '@hxbl/data';
 
 interface User {
   name: string;
@@ -95,7 +95,7 @@ type TagPaths = ModelPath<string[]>;
 Get the value type at a specific path. Returns `never` for invalid paths.
 
 ```ts
-import type { PathValue } from '@hx/data';
+import type { PathValue } from '@hxbl/data';
 
 interface State {
   count: number;

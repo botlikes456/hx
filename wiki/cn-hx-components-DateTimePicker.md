@@ -296,7 +296,7 @@ DateJapaneseUtils.enable();
 ## 全局配置
 
 ```ts
-import { configHxDateTimePicker } from '@hx/components';
+import { configHxDateTimePicker } from '@hxbl/components';
 configHxDateTimePicker({
   clearable: true,
   firstDayOfWeek: 'mon',

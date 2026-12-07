@@ -65,6 +65,6 @@
 ## 全局配置
 
 ```ts
-import { configHxPanel } from '@hx/components';
+import { configHxPanel } from '@hxbl/components';
 configHxPanel({ border: true, borderRadius: 'md', bodyColumns: 12, restoreScroll: true });
 ```

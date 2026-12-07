@@ -32,7 +32,7 @@ const model = reactive({ user: { name: '张三', role: 'admin' } });
 
 ### 字段路径写法
 
-`$field` 使用与 `@hx/data` 相同的路径写法，并相对组件的 `$model` 解析：
+`$field` 使用与 `@hxbl/data` 相同的路径写法，并相对组件的 `$model` 解析：
 
 | 写法 | 示例 | 含义 |
 |------|------|------|
@@ -123,7 +123,7 @@ import {
   configHxButtonBar,
   configHxTooltip,
   configHxWithPopup,
-} from '@hx/components';
+} from '@hxbl/components';
 ```
 
 需要单一入口时，`HxSettings.setup(settings)` 接受一个按组名（`root`、`overlay`、`tooltip`、`withCheck`、`withCheckContext`、`withPopup` 等）组织的对象，并调用对应的 `configHx*` 函数。

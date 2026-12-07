@@ -39,6 +39,6 @@
 ## 全局配置
 
 ```ts
-import { configHxCallout } from '@hx/components';
+import { configHxCallout } from '@hxbl/components';
 configHxCallout({border: false, borderRadius: 'lg', paddingX: 'xl', paddingT: 'xl', paddingB: 'xl'});
 ```

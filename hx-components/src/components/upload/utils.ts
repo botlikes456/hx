@@ -1,4 +1,4 @@
-import {ERO} from '@hx/data';
+import {ERO} from '@hxbl/data';
 import {HxConsole} from '../../utils';
 import {HxUploadDefaults} from './defaults';
 import type {HxUploadFile, HxUploadImageType} from './types';

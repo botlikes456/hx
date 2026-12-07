@@ -43,7 +43,7 @@ A matched option renders `option.selectedLabel ?? option.label`. Value matching 
 ## Global Config
 
 ```ts
-import { configHxOptionsLabel } from '@hx/components';
+import { configHxOptionsLabel } from '@hxbl/components';
 
 configHxOptionsLabel({
   optionsOnLoadKey: '~MyApp.Loading',    // default: '~HxCommon.SelectOptionsOnLoad'

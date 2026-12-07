@@ -76,6 +76,6 @@
 ## 全局配置
 
 ```ts
-import { configHxInput } from '@hx/components';
+import { configHxInput } from '@hxbl/components';
 configHxInput({ selectAll: true, emitChangeDelay: 150 });
 ```

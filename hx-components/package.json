@@ -1,6 +1,19 @@
 {
-	"name": "@hx/components",
+	"name": "@hxbl/components",
 	"version": "0.1.0",
+	"description": "Lightweight design-system driven React component library for enterprise applications",
+	"keywords": [
+		"react",
+		"components",
+		"component-library",
+		"ui",
+		"design-system",
+		"typescript",
+		"table",
+		"date-time-picker",
+		"form",
+		"reactive"
+	],
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/botlikes456/hx.git",
@@ -23,12 +36,14 @@
 	},
 	"sideEffects": ["**/*.css"],
 	"files": [
-		"dist"
+		"dist",
+		"src"
 	],
 	"scripts": {
 		"dts": "tsgo -p tsconfig.json --declaration --emitDeclarationOnly --noEmit false --rootDir src --outDir dist/esm",
 		"build": "vp build",
 		"lint": "eslint .",
+		"prepublishOnly": "pnpm build",
 		"test": "vp test --run",
 		"test:storybook": "vp test --run --config vitest.storybook.config.ts",
 		"test:watch": "vp test",
@@ -36,7 +51,7 @@
 		"build-storybook": "storybook build"
 	},
 	"dependencies": {
-		"@hx/data": "workspace:*",
+		"@hxbl/data": "workspace:*",
 		"dayjs": "catalog:",
 		"nanoid": "catalog:"
 	},
@@ -73,13 +88,11 @@
 		"vite-plus": "catalog:",
 		"vitest": "catalog:"
 	},
-	"packageManager": "pnpm@11.5.2",
-	"engines": {
-		"pnpm": "11.5.2",
-		"node": ">=22.18.0"
+	"publishConfig": {
+		"access": "public"
 	},
 	"peerDependencies": {
-		"react": "^18.3.1",
-		"react-dom": "^18.3.1"
+		"react": "^18.3.1 || ^19.0.0",
+		"react-dom": "^18.3.1 || ^19.0.0"
 	}
 }

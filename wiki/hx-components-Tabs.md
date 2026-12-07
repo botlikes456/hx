@@ -79,6 +79,6 @@ All events forwarded. In practice, tab switching is handled internally via heade
 ## Global Config
 
 ```ts
-import { configHxTabs } from '@hx/components';
+import { configHxTabs } from '@hxbl/components';
 configHxTabs({ restoreScroll: true, containerType: 'grid' });
 ```

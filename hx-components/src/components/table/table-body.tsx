@@ -1,4 +1,4 @@
-import {ERO, type ModelPath} from '@hx/data';
+import {ERO, type ModelPath} from '@hxbl/data';
 // @ts-expect-error import React
 import React, {type MouseEvent, useEffect, useRef, useState} from 'react';
 import {useHxContext, useHxHierarchyBound} from '../../contexts';

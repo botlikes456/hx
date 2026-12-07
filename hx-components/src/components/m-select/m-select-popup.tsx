@@ -1,4 +1,4 @@
-import {ERO, type ValueChangedEvent} from '@hx/data';
+import {ERO, type ValueChangedEvent} from '@hxbl/data';
 // @ts-expect-error import React
 import React, {Fragment, type KeyboardEventHandler, type MouseEventHandler, useEffect, useRef} from 'react';
 import {useHxContext} from '../../contexts';

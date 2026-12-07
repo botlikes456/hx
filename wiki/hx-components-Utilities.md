@@ -1,6 +1,6 @@
 # Utilities
 
-Utility functions and context providers exported by `@hx/components`.
+Utility functions and context providers exported by `@hxbl/components`.
 
 ---
 
@@ -9,7 +9,7 @@ Utility functions and context providers exported by `@hx/components`.
 Constructs action menu content from action/group definitions.
 
 ```ts
-import { buildContent } from '@hx/components';
+import { buildContent } from '@hxbl/components';
 
 const menu = buildContent([
   { label: 'Edit', onClick: handleEdit },
@@ -41,7 +41,7 @@ import {
   createHxInputCompositionStartHandler,
   createHxInputCompositionEndHandler,
   createHxInputBlurHandler,
-} from '@hx/components';
+} from '@hxbl/components';
 ```
 
 ---
@@ -53,7 +53,7 @@ handler is still running. The default configuration guards `click` on `button`,
 which covers patterns such as submitting a form twice.
 
 ```ts
-import { DOMUtils } from '@hx/components';
+import { DOMUtils } from '@hxbl/components';
 
 DOMUtils.getAvoidEventsMultipleTrigger(); // { button: ['click'] }
 DOMUtils.setAvoidEventsMultipleTrigger({ button: ['click'], form: ['submit'] });
@@ -85,7 +85,7 @@ returned guard attribute when the handler finishes.
 Reads and normalizes pagination data from a model (or from the `$model` root when `$field` is omitted). `writePaginationData` is the write-back counterpart used by `HxTable`. The lower-level `computePaginationData` is module-private.
 
 ```ts
-import { readPaginationData } from '@hx/components';
+import { readPaginationData } from '@hxbl/components';
 
 const data = readPaginationData(
   {$model: form, $field: 'pagination', allowedPageSizes: [20]},
@@ -107,7 +107,7 @@ import {
   isImage,         // (bytes?: Uint8Array | null) => 'JPEG' | 'PNG' | 'GIF' | 'WEBP' | 'BMP' | 'APNG' | 'AVIF' | false
   toImageSrc,      // (bytes: Uint8Array, type: Lowercase<HxUploadImageType>) => data URL
   releaseImage,    // (url: string) => void — releases the object/data URL
-} from '@hx/components';
+} from '@hxbl/components';
 ```
 
 `isImage` detects the format from magic bytes. Gallery uploads accept JPEG, PNG, GIF, WEBP, BMP, APNG, and AVIF.
@@ -119,7 +119,7 @@ import {
 Normalizes an accept string or array into a comma-joined `accept` attribute value. It returns `undefined` for an empty result — it is not a validation function.
 
 ```ts
-import { computeAccept } from '@hx/components';
+import { computeAccept } from '@hxbl/components';
 
 computeAccept(['.pdf', 'image/*']); // '.pdf,image/*'
 computeAccept('  ');                // undefined
@@ -132,7 +132,7 @@ File-type validation itself is done by the upload component against the browser 
 ## SVG Icon Defaults
 
 ```ts
-import { computeSvgIconDefaults } from '@hx/components';
+import { computeSvgIconDefaults } from '@hxbl/components';
 // Fixed defaults — not settings-driven:
 // width/height 15, viewBox "0 0 15 15", fill "none"
 // maps marginT/R/B/L to data-hx-margin-t/r/b/l
@@ -181,7 +181,7 @@ import {
   HxFormatInputIntegerPatternKit,
   HxFormatInputDateTimePatternKit,
   HxFormatInputPatternKitsInner,  // registry: @n → number, @i → integer, @d → datetime
-} from '@hx/components';
+} from '@hxbl/components';
 ```
 
 The abstract base class (`AbstractHxFormatInputPatternKit`) is **not** exported from the package barrel, so external kits cannot currently be authored by extending it. Register through `HxFormatInputPatternKitsInner.register(builder)`; an unrecognized pattern silently downgrades to a plain `HxInput` and logs a console error.
@@ -193,7 +193,7 @@ The abstract base class (`AbstractHxFormatInputPatternKit`) is **not** exported 
 `DateLocaleFormatUtils` provides locale-aware formatting for individual date/time parts using `Intl.DateTimeFormat.formatToParts()`. All formatting is **UTC-based** — dates are passed as `UTCDate` (a timezone-free wrapper over the JS `Date`), so the host timezone never affects the output.
 
 ```ts
-import { DateLocaleFormatUtils, UTCDate } from '@hx/components';
+import { DateLocaleFormatUtils, UTCDate } from '@hxbl/components';
 
 const date = UTCDate.of(2025, 6, 6); // 2025-07-06
 
@@ -218,7 +218,7 @@ import {
   DateHebrewUtils, DateIndianUtils, DateIslamicUtils, DateIslamicCivilUtils,
   DateIslamicUmalquraUtils, DateJapaneseUtils, DateKoreanUtils, DateMinguoUtils,
   DatePersianUtils
-} from '@hx/components';
+} from '@hxbl/components';
 
 DateCopticUtils.enable();           // ar-EG → coptic (Anno Martyrum)
 DateEthiopicUtils.enable();         // am-ET / ti-ET → ethiopic (Incarnation Era)
@@ -278,8 +278,8 @@ type HxDateTimeFormatCalendar =
 Implement the `DateLocaleNotGregorianProvider` interface to add custom calendar support:
 
 ```ts
-import type { DateLocaleNotGregorianProvider } from '@hx/components';
-import { DateLocaleFormatUtils } from '@hx/components';
+import type { DateLocaleNotGregorianProvider } from '@hxbl/components';
+import { DateLocaleFormatUtils } from '@hxbl/components';
 
 const myPlugin: DateLocaleNotGregorianProvider = {
   accept(lang) { return lang === 'my-LOCALE'; },
@@ -299,7 +299,7 @@ DateLocaleFormatUtils.disableNotGregorianLocaleProvider(myPlugin);
 For calendar navigation, additionally register a move provider implementing `DateMoveNotGregorianProvider`:
 
 ```ts
-import { DateMoveUtils, type DateMoveNotGregorianProvider } from '@hx/components';
+import { DateMoveUtils, type DateMoveNotGregorianProvider } from '@hxbl/components';
 
 const myMovePlugin: DateMoveNotGregorianProvider = {
   accept(lang) { return lang === 'my-LOCALE'; },

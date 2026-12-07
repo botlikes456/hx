@@ -1,18 +1,18 @@
-# @hx/components
+# @hxbl/components
 
-基于设计系统的 React 组件库，底层由 `@hx/data` (ERO) 提供响应式数据管理。
+基于设计系统的 React 组件库，底层由 `@hxbl/data` (ERO) 提供响应式数据管理。
 
 ## 快速上手
 
 ```bash
-pnpm add @hx/components
+pnpm add @hxbl/components
 ```
 
 ```tsx
 // 样式表需最先引入，便于业务样式覆盖
-import '@hx/components/hx-components.css';
-import { HxButton, HxInput, HxFlex } from '@hx/components';
-import { reactive } from '@hx/data';
+import '@hxbl/components/hx-components.css';
+import { HxButton, HxInput, HxFlex } from '@hxbl/components';
+import { reactive } from '@hxbl/data';
 
 const form = reactive({ username: '', password: '' });
 

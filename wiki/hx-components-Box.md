@@ -36,6 +36,6 @@ In practice, layout containers rarely need DOM event listeners.
 ## Global Config
 
 ```ts
-import { configHxBox } from '@hx/components';
+import { configHxBox } from '@hxbl/components';
 configHxBox({ border: false });
 ```

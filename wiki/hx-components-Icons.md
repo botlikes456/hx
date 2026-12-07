@@ -6,10 +6,10 @@
 
 ```tsx
 // Named import
-import { Calendar, Check, MagnifyingGlass, Trash } from '@hx/components';
+import { Calendar, Check, MagnifyingGlass, Trash } from '@hxbl/components';
 
 // Namespace import (there is no exported `Icons` object)
-import * as Icons from '@hx/components';
+import * as Icons from '@hxbl/components';
 // <Icons.Calendar />  <Icons.Check />
 ```
 

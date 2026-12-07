@@ -1,4 +1,4 @@
-import type {ModelPath} from '@hx/data';
+import type {ModelPath} from '@hxbl/data';
 import {type HTMLAttributes, type ReactNode} from 'react';
 import {type HxContext} from '../../contexts';
 import type {

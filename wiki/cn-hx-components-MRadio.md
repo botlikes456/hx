@@ -55,7 +55,7 @@ const sizes = [
 ## 全局配置
 
 ```ts
-import { configHxMRadio } from '@hx/components';
+import { configHxMRadio } from '@hxbl/components';
 configHxMRadio({ direction: 'dir-y' });
 ```
 

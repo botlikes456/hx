@@ -1,6 +1,6 @@
 # 工具函数
 
-`@hx/components` 导出的工具函数、上下文 Provider 和模式工具包。
+`@hxbl/components` 导出的工具函数、上下文 Provider 和模式工具包。
 
 ---
 
@@ -9,7 +9,7 @@
 从操作/分组定义构建操作菜单内容。
 
 ```ts
-import { buildContent } from '@hx/components';
+import { buildContent } from '@hxbl/components';
 
 const menu = buildContent([
   { label: '编辑', onClick: handleEdit },
@@ -41,7 +41,7 @@ import {
   createHxInputCompositionStartHandler,
   createHxInputCompositionEndHandler,
   createHxInputBlurHandler,
-} from '@hx/components';
+} from '@hxbl/components';
 ```
 
 ---
@@ -51,7 +51,7 @@ import {
 `DOMUtils` 会在配置的 tag/事件对上丢弃重复触发：只要上一次处理器仍在运行，后续同类事件不会再次调用处理器。默认配置守卫 `button` 的 `click`，覆盖"表单被提交两次"这类问题。
 
 ```ts
-import { DOMUtils } from '@hx/components';
+import { DOMUtils } from '@hxbl/components';
 
 DOMUtils.getAvoidEventsMultipleTrigger(); // { button: ['click'] }
 DOMUtils.setAvoidEventsMultipleTrigger({ button: ['click'], form: ['submit'] });
@@ -73,7 +73,7 @@ DOMUtils.setAvoidEventsMultipleTrigger({ button: ['click'], form: ['submit'] });
 从模型（省略 `$field` 时从 `$model` 根）读取并归一化分页数据。`writePaginationData` 是与之对应的写回函数，供 `HxTable` 使用。底层 `computePaginationData` 是模块私有的。
 
 ```ts
-import { readPaginationData } from '@hx/components';
+import { readPaginationData } from '@hxbl/components';
 
 const data = readPaginationData(
   {$model: form, $field: 'pagination', allowedPageSizes: [20]},
@@ -95,7 +95,7 @@ import {
   isImage,         // (bytes?: Uint8Array | null) => 'JPEG' | 'PNG' | 'GIF' | 'WEBP' | 'BMP' | 'APNG' | 'AVIF' | false
   toImageSrc,      // (bytes: Uint8Array, type: Lowercase<HxUploadImageType>) => data URL
   releaseImage,    // (url: string) => void —— 释放 object/data URL
-} from '@hx/components';
+} from '@hxbl/components';
 ```
 
 `isImage` 通过魔数检测格式。gallery 上传支持 JPEG、PNG、GIF、WEBP、BMP、APNG、AVIF。
@@ -107,7 +107,7 @@ import {
 把 accept 字符串或数组归一化为逗号拼接的 `accept` 属性值。空结果返回 `undefined`——它不是校验函数。
 
 ```ts
-import { computeAccept } from '@hx/components';
+import { computeAccept } from '@hxbl/components';
 
 computeAccept(['.pdf', 'image/*']); // '.pdf,image/*'
 computeAccept('  ');                // undefined
@@ -120,7 +120,7 @@ computeAccept('  ');                // undefined
 ## SVG 图标默认值
 
 ```ts
-import { computeSvgIconDefaults } from '@hx/components';
+import { computeSvgIconDefaults } from '@hxbl/components';
 // 固定默认值——不读取设置：
 // 宽高 15，viewBox "0 0 15 15"，fill "none"
 // marginT/R/B/L 映射为 data-hx-margin-t/r/b/l
@@ -169,7 +169,7 @@ import {
   HxFormatInputIntegerPatternKit,
   HxFormatInputDateTimePatternKit,
   HxFormatInputPatternKitsInner,  // 注册表：@n → number，@i → integer，@d → datetime
-} from '@hx/components';
+} from '@hxbl/components';
 ```
 
 抽象基类（`AbstractHxFormatInputPatternKit`）**没有**从包入口导出，因此目前无法通过继承它来编写外部工具包。通过 `HxFormatInputPatternKitsInner.register(builder)` 注册；无法识别的模式会静默降级为普通 `HxInput` 并打印控制台错误。
@@ -181,7 +181,7 @@ import {
 `DateLocaleFormatUtils` 使用 `Intl.DateTimeFormat.formatToParts()` 提供各日期/时间部分的本地化格式化。所有格式化均为 **UTC 语义**——日期以 `UTCDate`（基于 JS `Date` 的无时区包装）传入，宿主时区不会影响输出。
 
 ```ts
-import { DateLocaleFormatUtils, UTCDate } from '@hx/components';
+import { DateLocaleFormatUtils, UTCDate } from '@hxbl/components';
 
 const date = UTCDate.of(2025, 6, 6); // 2025-07-06
 
@@ -206,7 +206,7 @@ import {
   DateHebrewUtils, DateIndianUtils, DateIslamicUtils, DateIslamicCivilUtils,
   DateIslamicUmalquraUtils, DateJapaneseUtils, DateKoreanUtils, DateMinguoUtils,
   DatePersianUtils
-} from '@hx/components';
+} from '@hxbl/components';
 
 DateCopticUtils.enable();           // ar-EG → coptic（科普特殉教纪年）
 DateEthiopicUtils.enable();         // am-ET / ti-ET → ethiopic（道成肉身纪元）
@@ -262,8 +262,8 @@ type HxDateTimeFormatCalendar =
 实现 `DateLocaleNotGregorianProvider` 接口添加自定义历法支持：
 
 ```ts
-import type { DateLocaleNotGregorianProvider } from '@hx/components';
-import { DateLocaleFormatUtils } from '@hx/components';
+import type { DateLocaleNotGregorianProvider } from '@hxbl/components';
+import { DateLocaleFormatUtils } from '@hxbl/components';
 
 const myPlugin: DateLocaleNotGregorianProvider = {
   accept(lang) { return lang === 'my-LOCALE'; },
@@ -283,7 +283,7 @@ DateLocaleFormatUtils.disableNotGregorianLocaleProvider(myPlugin);
 历法导航还需注册实现 `DateMoveNotGregorianProvider` 的移动插件：
 
 ```ts
-import { DateMoveUtils, type DateMoveNotGregorianProvider } from '@hx/components';
+import { DateMoveUtils, type DateMoveNotGregorianProvider } from '@hxbl/components';
 
 const myMovePlugin: DateMoveNotGregorianProvider = {
   accept(lang) { return lang === 'my-LOCALE'; },

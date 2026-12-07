@@ -1,4 +1,4 @@
-# @hx/data
+# @hxbl/data
 
 Proxy-based reactive data management for TypeScript. Zero dependencies, tree-shakeable, full type safety.
 
@@ -14,13 +14,13 @@ Proxy-based reactive data management for TypeScript. Zero dependencies, tree-sha
 ## Installation
 
 ```bash
-pnpm add @hx/data
+pnpm add @hxbl/data
 ```
 
 ## Quick Example
 
 ```ts
-import { reactive, ERO } from '@hx/data';
+import { reactive, ERO } from '@hxbl/data';
 
 // Create a reactive root
 const state = reactive({

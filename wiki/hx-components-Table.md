@@ -266,7 +266,7 @@ A declaration-props change (`type: 'props-change'`) is deliberately not blocked 
 
 ### The rejection overlay
 
-Every rejected change shows the overlay `HxTableCriteriaChangeRequestRejected`, exported from `@hx/components`. Showing an overlay whose id has no template is a silent no-op, so this costs nothing until the application opts in:
+Every rejected change shows the overlay `HxTableCriteriaChangeRequestRejected`, exported from `@hxbl/components`. Showing an overlay whose id has no template is a silent no-op, so this costs nothing until the application opts in:
 
 ```tsx
 <HxRoot>
@@ -437,6 +437,6 @@ All standard `<div>` events forwarded via `HxHtmlElementProps`.
 ## Global Config
 
 ```ts
-import { configHxTable } from '@hx/components';
+import { configHxTable } from '@hxbl/components';
 configHxTable({ rowIndex: true, rowIndexMinWidth: 48, nestedRowOperatorWidth: 32, borderRadius: 'sm', footerLayout: 'page-end' });
 ```

@@ -266,7 +266,7 @@ const onCriteriaChanged: HxTableOnCriteriaChanged<Model> = async (_, data) => {
 
 ### 被拒绝时的提示浮层
 
-每次被拒绝的变更都会显示 id 为 `HxTableCriteriaChangeRequestRejected` 的浮层,该常量从 `@hx/components` 导出。显示一个没有对应模板的浮层是静默的空操作,所以应用不接入它就没有任何成本:
+每次被拒绝的变更都会显示 id 为 `HxTableCriteriaChangeRequestRejected` 的浮层,该常量从 `@hxbl/components` 导出。显示一个没有对应模板的浮层是静默的空操作,所以应用不接入它就没有任何成本:
 
 ```tsx
 <HxRoot>
@@ -437,6 +437,6 @@ const model = ERO.reactive({
 ## 全局配置
 
 ```ts
-import { configHxTable } from '@hx/components';
+import { configHxTable } from '@hxbl/components';
 configHxTable({ rowIndex: true, rowIndexMinWidth: 48, nestedRowOperatorWidth: 32, borderRadius: 'sm', footerLayout: 'page-end' });
 ```

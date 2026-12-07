@@ -6,13 +6,13 @@ Lightweight, design-system driven React component library for enterprise applica
 
 | Package | Description |
 |---|---|
-| [@hx/data](./hx-data) | Proxy-based reactive data model with path-addressed change events and no runtime dependencies |
-| [@hx/components](./hx-components) | React component library: form controls, layout, overlays, table, tabs, upload, and a multi-calendar date-time picker |
+| [@hxbl/data](./hx-data) | Proxy-based reactive data model with path-addressed change events and no runtime dependencies |
+| [@hxbl/components](./hx-components) | React component library: form controls, layout, overlays, table, tabs, upload, and a multi-calendar date-time picker |
 
 ## Requirements
 
 - Node 22.18 or later, pnpm 11.5
-- React 18.3 or later for consumers of `@hx/components`
+- React 18.3 or later for consumers of `@hxbl/components`
 
 ## Development
 

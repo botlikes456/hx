@@ -1,4 +1,4 @@
-import {reactive, type ValueChangedEvent} from '@hx/data';
+import {reactive, type ValueChangedEvent} from '@hxbl/data';
 import {act, waitFor} from '@testing-library/react';
 import {type ReactNode, useEffect} from 'react';
 import {afterEach, describe, expect, it, type Mock, vi} from 'vitest';

@@ -57,6 +57,6 @@ Button 最常用的事件是 `onClick`。其余标准 `<button>` 事件虽可透
 ## 全局配置
 
 ```ts
-import { configHxButton } from '@hx/components';
+import { configHxButton } from '@hxbl/components';
 configHxButton({ color: 'primary', variant: 'solid', uppercase: true });
 ```

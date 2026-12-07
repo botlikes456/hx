@@ -74,7 +74,7 @@
 ## 工具函数
 
 ```ts
-import { readPaginationData } from '@hx/components';
+import { readPaginationData } from '@hxbl/components';
 
 // 读取 $model.$field（可选 `read` 映射）并归一化
 readPaginationData({ $model, $field: 'pagination', allowedPageSizes: [20] }, context);
@@ -84,6 +84,6 @@ readPaginationData({ $model, $field: 'pagination', allowedPageSizes: [20] }, con
 ## 全局配置
 
 ```ts
-import { configHxPagination } from '@hx/components';
+import { configHxPagination } from '@hxbl/components';
 configHxPagination({ allowedPageSizes: [20], showPageSize: false, gapX: 'xs' });
 ```

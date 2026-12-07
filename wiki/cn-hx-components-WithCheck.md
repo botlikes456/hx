@@ -9,7 +9,7 @@
 将任意响应式组件包装为带验证的版本。内部通过 `ERO.on()` 订阅字段变更，当被监听的字段变化时调用 `handle` 函数，将结果作为错误/警告消息显示在被包装组件的下方。
 
 ```tsx
-import { HxWithCheck } from '@hx/components';
+import { HxWithCheck } from '@hxbl/components';
 
 // 包装组件；$supplyOn 为省略 on 的规则提供监听路径
 const ValidatedInput = HxWithCheck(HxInput, {
@@ -224,7 +224,7 @@ $check={{ scopes: ['save'], handle: (event, model) => model.agreed ? undefined :
 ## 创建自定义验证组件
 
 ```tsx
-import { HxWithCheck } from '@hx/components';
+import { HxWithCheck } from '@hxbl/components';
 
 // 可选：提供 $supplyOn 告诉 HOC 默认监听哪些字段
 const ValidatedCustom = HxWithCheck(MyComponent, {
@@ -237,7 +237,7 @@ const ValidatedCustom = HxWithCheck(MyComponent, {
 ## 全局配置
 
 ```ts
-import { configHxWithCheck, configHxWithCheckContext } from '@hx/components';
+import { configHxWithCheck, configHxWithCheckContext } from '@hxbl/components';
 configHxWithCheck({ alwaysKeepMessageDOM: false });
 // 手动派发使用的默认值
 configHxWithCheckContext({ autoFocusFirst: true, ignoreWarn: false, invokeTimeout: 100 });

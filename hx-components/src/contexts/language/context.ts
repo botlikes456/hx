@@ -1,4 +1,4 @@
-import {ERO} from '@hx/data';
+import {ERO} from '@hxbl/data';
 import {type ReactNode} from 'react';
 import {HxLanguageKey} from '../consts';
 import {HxRootDefaults} from '../defaults';

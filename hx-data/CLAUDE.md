@@ -21,7 +21,7 @@ pnpm vitest run test/<test-filename>.test.ts
 ```
 
 ## High-Level Architecture
-`@hx/data` is a lightweight, proxy-based reactive data management library for TypeScript applications, enabling fine-grained change tracking and observable data objects.
+`@hxbl/data` is a lightweight, proxy-based reactive data management library for TypeScript applications, enabling fine-grained change tracking and observable data objects.
 
 ### Core Modules
 1. **`src/reactive.ts`** - Core reactive system

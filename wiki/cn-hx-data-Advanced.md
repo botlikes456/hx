@@ -38,7 +38,7 @@ console.log(fullName); // '李三'
 
 ## 表单绑定模式
 
-`@hx/data` 专为表单状态管理设计。`$model` 传播模式：
+`@hxbl/data` 专为表单状态管理设计。`$model` 传播模式：
 
 ```ts
 const form = reactive({
@@ -166,7 +166,7 @@ state.mode = 'view';   // 监听器移除
 state.data = '最终';    // 不触发
 ```
 
-`OnChangeEventHandle` 由 `@hx/data` 导出。初始 `mode` 必须与目标值不同：赋相同值不会触发事件。
+`OnChangeEventHandle` 由 `@hxbl/data` 导出。初始 `mode` 必须与目标值不同：赋相同值不会触发事件。
 
 ## React 集成（剥离代理）
 
@@ -217,7 +217,7 @@ queue.dequeue();
 ## 类型安全路径工具实战
 
 ```ts
-import type { ModelPath, PathValue } from '@hx/data';
+import type { ModelPath, PathValue } from '@hxbl/data';
 
 interface AppState {
   user: {

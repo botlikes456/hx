@@ -9,7 +9,7 @@ Validation HOC and standalone message component. Validates model data through cu
 Wraps any reactive component with validation. Internally subscribes to field changes via `ERO.on()`, calls the `handle` function when monitored fields change, and displays the result as an error/warning message below the wrapped component.
 
 ```tsx
-import { HxWithCheck } from '@hx/components';
+import { HxWithCheck } from '@hxbl/components';
 
 // Wrap a component; $supplyOn supplies the monitor path for rules that omit `on`
 const ValidatedInput = HxWithCheck(HxInput, {
@@ -224,7 +224,7 @@ Each created via `HxWithCheck(BaseComponent, HxWithCheckWithSingleFieldOptions)`
 ## Creating a Custom Validated Component
 
 ```tsx
-import { HxWithCheck } from '@hx/components';
+import { HxWithCheck } from '@hxbl/components';
 
 // Optionally provide $supplyOn to tell the HOC which field(s) to monitor
 const ValidatedCustom = HxWithCheck(MyComponent, {
@@ -237,7 +237,7 @@ When `$supplyOn` is provided, any `DynamicCheck` that omits `on` will use this a
 ## Global Config
 
 ```ts
-import { configHxWithCheck, configHxWithCheckContext } from '@hx/components';
+import { configHxWithCheck, configHxWithCheckContext } from '@hxbl/components';
 configHxWithCheck({ alwaysKeepMessageDOM: false });
 // defaults used by the manual dispatch
 configHxWithCheckContext({ autoFocusFirst: true, ignoreWarn: false, invokeTimeout: 100 });

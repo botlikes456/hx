@@ -1,4 +1,4 @@
-import {ERO} from '@hx/data';
+import {ERO} from '@hxbl/data';
 import {useRef} from 'react';
 import {type HxLanguageCode, useHxContext} from '../../contexts';
 import type {HxDateTimeValue} from '../../types';

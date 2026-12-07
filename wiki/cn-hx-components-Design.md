@@ -1,6 +1,6 @@
 # 组件设计（代码层面）
 
-本页介绍 `@hx/components` 作为**代码**是如何工程化的——每个组件背后反复出现的模式,以及这些模式带来的好处。它不讨论视觉设计(样式令牌见[公共概念](./cn-hx-components-Common),`data-hx-*` 清单见 [Data Attributes 参考](./cn-hx-components-Data-Attributes))。一旦看懂下面九条理念,那约 35 个组件就不再是一堆零散控件,而是一套系统。
+本页介绍 `@hxbl/components` 作为**代码**是如何工程化的——每个组件背后反复出现的模式,以及这些模式带来的好处。它不讨论视觉设计(样式令牌见[公共概念](./cn-hx-components-Common),`data-hx-*` 清单见 [Data Attributes 参考](./cn-hx-components-Data-Attributes))。一旦看懂下面九条理念,那约 35 个组件就不再是一堆零散控件,而是一套系统。
 
 ---
 

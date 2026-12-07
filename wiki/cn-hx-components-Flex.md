@@ -57,6 +57,6 @@
 ## 全局配置
 
 ```ts
-import { configHxFlex } from '@hx/components';
+import { configHxFlex } from '@hxbl/components';
 configHxFlex({ direction: 'dir-x', wrap: true, alignItems: 'center' });
 ```

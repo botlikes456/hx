@@ -1,4 +1,4 @@
-import type {ValueChangedEvent} from '@hx/data';
+import type {ValueChangedEvent} from '@hxbl/data';
 import type {HxContext} from '../contexts';
 import type {HxObject} from './data';
 

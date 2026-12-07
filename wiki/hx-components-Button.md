@@ -57,6 +57,6 @@ All other standard `<button>` attributes (including `autoFocus`, `form`, `name`)
 ## Global Config
 
 ```ts
-import { configHxButton } from '@hx/components';
+import { configHxButton } from '@hxbl/components';
 configHxButton({ color: 'primary', variant: 'solid', uppercase: true });
 ```

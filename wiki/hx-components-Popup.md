@@ -96,6 +96,6 @@ See [Hooks](./hx-components-Hooks#usepopupvisibleref).
 | `closeAnimationTime` | `number` | `50` | Fallback wait in ms when closing |
 
 ```ts
-import { configHxWithPopup } from '@hx/components';
+import { configHxWithPopup } from '@hxbl/components';
 configHxWithPopup({zIndex: 2000, gapToEdge: 5, showAnimationTime: 200, closeAnimationTime: 50});
 ```

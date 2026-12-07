@@ -1,18 +1,19 @@
 {
-	"name": "@hx/monorepo",
+	"name": "@hxbl/monorepo",
 	"version": "0.1.0",
+	"private": true,
 	"packageManager": "pnpm@11.5.2",
 	"engines": {
 		"pnpm": "11.5.2",
 		"node": ">=22.18.0"
 	},
 	"scripts": {
-		"build:data": "vp run --filter @hx/data build",
-		"test:data": "vp run --filter @hx/data test",
-		"build:components": "vp run --filter @hx/components build",
-		"storybook:components": "vp run --filter @hx/components storybook",
-		"test:components": "vp run --filter @hx/components test",
-		"test:components:heavy": "HX_RUN_HEAVY=true vp run --filter @hx/components test",
+		"build:data": "vp run --filter @hxbl/data build",
+		"test:data": "vp run --filter @hxbl/data test",
+		"build:components": "vp run --filter @hxbl/components build",
+		"storybook:components": "vp run --filter @hxbl/components storybook",
+		"test:components": "vp run --filter @hxbl/components test",
+		"test:components:heavy": "HX_RUN_HEAVY=true vp run --filter @hxbl/components test",
 		"build:all": "vp run build:data && vp run build:components",
 		"test:all": "vp run test:data && vp run test:components"
 	},

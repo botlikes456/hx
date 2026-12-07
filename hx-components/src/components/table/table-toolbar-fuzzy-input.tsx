@@ -1,4 +1,4 @@
-import {ERO, type ValueChangedEvent} from '@hx/data';
+import {ERO, type ValueChangedEvent} from '@hxbl/data';
 // @ts-expect-error import React
 import React, {type FocusEvent, type KeyboardEvent, useEffect, useRef} from 'react';
 import {useDelayedFunc, useFuncResultRef} from '../../hooks';

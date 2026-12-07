@@ -42,6 +42,6 @@ All standard `<div>` events are forwarded — commonly used: `onKeyDown`, `onKey
 ## Global Config
 
 ```ts
-import { configHxCheckbox } from '@hx/components';
+import { configHxCheckbox } from '@hxbl/components';
 configHxCheckbox({ spaceToSwitchValue: true });
 ```

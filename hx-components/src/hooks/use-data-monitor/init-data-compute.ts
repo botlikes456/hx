@@ -1,4 +1,4 @@
-import {ERO} from '@hx/data';
+import {ERO} from '@hxbl/data';
 import type {DefaultBoolFunc, DisabledPropValue, HxObject, ReadonlyPropValue, VisiblePropValue} from '../../types';
 import {HxConsole} from '../../utils';
 import type {DataMonitorState} from './types';

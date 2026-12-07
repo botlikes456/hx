@@ -64,7 +64,7 @@ Each option renders an ARIA `<span role="checkbox">`, not a native input. Indivi
 ## Global Config
 
 ```ts
-import { configHxMCheckbox } from '@hx/components';
+import { configHxMCheckbox } from '@hxbl/components';
 configHxMCheckbox({ direction: 'dir-y' });
 ```
 

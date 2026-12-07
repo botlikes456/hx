@@ -11,7 +11,7 @@ Hx 组件内置 i18n 系统，基于单例 `HxLanguageContext` 和 `~` 前缀约
 在渲染前使用 `StdHxLanguages` 安装翻译数据。注册表初始为空：组件库**不会**自动安装任何语言包，因此在安装前内置标签会直接显示键名。需要内置英文文案时安装 `HxI18NDefaults`：
 
 ```ts
-import { StdHxLanguages, HxI18NDefaults } from '@hx/components';
+import { StdHxLanguages, HxI18NDefaults } from '@hxbl/components';
 
 StdHxLanguages.install('en', HxI18NDefaults);
 ```
@@ -19,7 +19,7 @@ StdHxLanguages.install('en', HxI18NDefaults);
 `StdHxLanguages.create(...)` 可一次安装多个语言包。这些方法返回 `void`，**不支持链式调用**：
 
 ```ts
-import { StdHxLanguages, HxLanguageProvider } from '@hx/components';
+import { StdHxLanguages, HxLanguageProvider } from '@hxbl/components';
 
 StdHxLanguages.create({
   en: {
@@ -50,7 +50,7 @@ StdHxLanguages.create({
 ### 用 Provider 包裹应用
 
 ```tsx
-import { HxLanguageProvider } from '@hx/components';
+import { HxLanguageProvider } from '@hxbl/components';
 
 <HxLanguageProvider>
   <App />
@@ -64,7 +64,7 @@ Provider 会自动从 `localStorage`（键名 `HX-LANGUAGE`）读取语言设置
 ## 全局配置
 
 ```ts
-import { configHxRoot } from '@hx/components';
+import { configHxRoot } from '@hxbl/components';
 
 configHxRoot({
   languageCode: 'zh-CN',  // 默认语言，无已保存偏好时使用
@@ -92,7 +92,7 @@ configHxRoot({
 ### `I18NUtils`
 
 ```ts
-import { I18NUtils } from '@hx/components';
+import { I18NUtils } from '@hxbl/components';
 
 I18NUtils.isI18NKey('~Common.Save');  // [true, 'Common.Save']
 I18NUtils.isI18NKey('\\~text');       // [false, '~text']
@@ -273,7 +273,7 @@ StdHxLanguages.install('zh-CN', {
 ### 编程式切换
 
 ```ts
-import { HxLanguageContext } from '@hx/components';
+import { HxLanguageContext } from '@hxbl/components';
 
 HxLanguageContext.switchTo('zh-CN');
 ```
@@ -283,7 +283,7 @@ HxLanguageContext.switchTo('zh-CN');
 ### 使用 Hook
 
 ```tsx
-import { useHxLanguage } from '@hx/components';
+import { useHxLanguage } from '@hxbl/components';
 
 function LanguageSwitcher() {
   const lang = useHxLanguage();
@@ -314,7 +314,7 @@ function LanguageSwitcher() {
 ### 监听语言变更
 
 ```ts
-import { HxLanguageContext } from '@hx/components';
+import { HxLanguageContext } from '@hxbl/components';
 
 const listener = (languageCode, type) => {
   console.log(`语言切换为 ${languageCode}（${type}）`);

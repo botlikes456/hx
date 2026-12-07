@@ -1,4 +1,4 @@
-import {ERO, type ValueChangedEvent} from '@hx/data';
+import {ERO, type ValueChangedEvent} from '@hxbl/data';
 import type {Meta, StoryObj} from '@storybook/react-vite';
 // @ts-expect-error import React
 import React, {useEffect, useRef, useState} from 'react';

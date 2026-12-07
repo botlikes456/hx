@@ -5,7 +5,7 @@
 **响应式对象**是包装在 `Proxy` 中的 JavaScript 对象，任何属性的读写都会被拦截和追踪，从而启用自动变更检测。
 
 ```ts
-import { reactive } from '@hx/data';
+import { reactive } from '@hxbl/data';
 
 const root = reactive({
   profile: {

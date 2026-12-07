@@ -38,6 +38,6 @@ The control renders an ARIA `<span role="radio">`, not a native `<input>`. Toggl
 ## Global Config
 
 ```ts
-import { configHxRadio } from '@hx/components';
+import { configHxRadio } from '@hxbl/components';
 configHxRadio({ spaceToSwitchValue: true, allowUnchecked: false });
 ```

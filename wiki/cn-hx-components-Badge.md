@@ -37,7 +37,7 @@
 设置所有 `HxBadge` 的默认值。默认值在渲染时读取，因此配置全局立即生效；徽章上显式传入的 prop 优先级更高。
 
 ```ts
-import { configHxBadge } from '@hx/components';
+import { configHxBadge } from '@hxbl/components';
 
 configHxBadge({
   color: 'primary',       // 默认：primary

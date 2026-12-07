@@ -101,7 +101,7 @@ The backdrop and content components accept only data-attribute props, not standa
 ## Global Config
 
 ```ts
-import { configHxOverlay } from '@hx/components';
+import { configHxOverlay } from '@hxbl/components';
 configHxOverlay({
   zIndex: 1000,               // min 10
   hideOnClickBackdrop: false,

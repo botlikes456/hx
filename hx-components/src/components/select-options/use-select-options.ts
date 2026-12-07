@@ -1,4 +1,4 @@
-import {ERO, type ModelPath} from '@hx/data';
+import {ERO, type ModelPath} from '@hxbl/data';
 import {useEffect, useRef} from 'react';
 import {useHxContext} from '../../contexts';
 import type {HxDataPath, HxObject} from '../../types';

@@ -1,4 +1,4 @@
-import {ERO, type ModelPath} from '@hx/data';
+import {ERO, type ModelPath} from '@hxbl/data';
 import {
 	type CompositionEvent,
 	type CompositionEventHandler,

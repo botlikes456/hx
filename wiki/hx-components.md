@@ -1,18 +1,18 @@
-# @hx/components
+# @hxbl/components
 
-Design-system driven React component library. All components are built on the reactive model system powered by `@hx/data` (ERO).
+Design-system driven React component library. All components are built on the reactive model system powered by `@hxbl/data` (ERO).
 
 ## Quick Start
 
 ```bash
-pnpm add @hx/components
+pnpm add @hxbl/components
 ```
 
 ```tsx
 // Import the stylesheet first, so application styles can override it.
-import '@hx/components/hx-components.css';
-import { HxButton, HxInput, HxFlex } from '@hx/components';
-import { reactive } from '@hx/data';
+import '@hxbl/components/hx-components.css';
+import { HxButton, HxInput, HxFlex } from '@hxbl/components';
+import { reactive } from '@hxbl/data';
 
 const form = reactive({ username: '', password: '' });
 

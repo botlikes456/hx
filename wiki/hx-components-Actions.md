@@ -60,6 +60,6 @@ All events on the trigger button and popup content are forwarded. In practice, i
 ## Global Config
 
 ```ts
-import { configHxActions } from '@hx/components';
+import { configHxActions } from '@hxbl/components';
 configHxActions({ color: 'primary', variant: 'solid' });
 ```

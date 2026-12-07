@@ -101,7 +101,7 @@ overlay.show('confirm', model, handle => {
 ## 全局配置
 
 ```ts
-import { configHxOverlay } from '@hx/components';
+import { configHxOverlay } from '@hxbl/components';
 configHxOverlay({
   zIndex: 1000,               // 最低 10
   hideOnClickBackdrop: false,

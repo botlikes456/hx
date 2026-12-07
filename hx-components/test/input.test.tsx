@@ -1,4 +1,4 @@
-import {ERO, reactive} from '@hx/data';
+import {ERO, reactive} from '@hxbl/data';
 import {act, fireEvent, screen} from '@testing-library/react';
 import {describe, expect, it, vi} from 'vitest';
 import {HxInput, HxLabel} from '../src';

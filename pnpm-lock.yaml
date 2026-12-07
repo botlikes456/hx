@@ -111,7 +111,7 @@ importers:
 
   hx-components:
     dependencies:
-      '@hx/data':
+      '@hxbl/data':
         specifier: workspace:*
         version: link:../hx-data
       dayjs:

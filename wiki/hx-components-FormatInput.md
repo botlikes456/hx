@@ -156,7 +156,7 @@ With `emitChangeOnBlur: false` and a positive `emitChangeDelay` (default 150 ms)
 ## Global Config
 
 ```ts
-import { configHxFormatInput } from '@hx/components';
+import { configHxFormatInput } from '@hxbl/components';
 configHxFormatInput({
   forceUseEnFormat: false,
   datetimeValueFormat: 'y/m/dTh:n:s',

@@ -73,7 +73,7 @@ Mirrors the select's `EventEmitter` under `EvtHxMSelect_*` names:
 ## Global Config
 
 ```ts
-import { configHxMSelect } from '@hx/components';
+import { configHxMSelect } from '@hxbl/components';
 configHxMSelect({
   clearable: false, // default: true
   filterWhenOptionExceed: 8,

@@ -6,31 +6,31 @@ HuangXie, 黄歇, 春申, 上海.
 
 ## Requirements
 
-- React 18.3 or later (peer dependency)
+- React 18.3 or 19 (peer dependency)
 - An ESM bundler (Vite, webpack, Rollup, ...)
 
 ## Installation
 
 ```bash
-npm install @hx/components
+npm install @hxbl/components
 # or
-pnpm add @hx/components
+pnpm add @hxbl/components
 ```
 
-`@hx/data` is pulled in automatically as a runtime dependency.
+`@hxbl/data` is pulled in automatically as a runtime dependency.
 
 ## Quick Start
 
-Wrap your application in `HxContextProvider`, and import the stylesheet once before your own styles:
+Wrap your application in `HxRoot`, and import the stylesheet once before your own styles:
 
 ```tsx
-import '@hx/components/hx-components.css';
-import { HxButton, HxContextProvider } from '@hx/components';
+import '@hxbl/components/hx-components.css';
+import { HxButton, HxRoot } from '@hxbl/components';
 
 export const App = () => (
-  <HxContextProvider>
+  <HxRoot>
     <HxButton text="Hello" />
-  </HxContextProvider>
+  </HxRoot>
 );
 ```
 

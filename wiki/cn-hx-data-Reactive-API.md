@@ -29,7 +29,7 @@ const state = reactive({ count: 0, items: ['a', 'b'] });
 `ERO` 是提供公共 API 的单例静态类。所有方法都是静态的。
 
 ```ts
-import { ERO } from '@hx/data';
+import { ERO } from '@hxbl/data';
 ```
 
 ---

@@ -57,6 +57,6 @@
 ## 全局配置
 
 ```ts
-import { configHxButtonBar } from '@hx/components';
+import { configHxButtonBar } from '@hxbl/components';
 configHxButtonBar({ gap: 'xs', paddingX: 'lg', paddingY: 'md' }); // 配置键仍为 gap/paddingY
 ```

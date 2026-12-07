@@ -1,6 +1,6 @@
-# @hx/data - Reactive Data Library
+# @hxbl/data - Reactive Data Library
 
-Lightweight, proxy-based reactive data management library for TypeScript applications, designed for seamless integration with the @hx/components UI component library.
+Lightweight, proxy-based reactive data management library for TypeScript applications, designed for seamless integration with the @hxbl/components UI component library.
 
 ## Key Features
 
@@ -9,22 +9,22 @@ Lightweight, proxy-based reactive data management library for TypeScript applica
 - **ERO Utility API**: Comprehensive set of reactive data manipulation methods with type safety
 - **Flexible Update Modes**: Control event emission with `setValueSilent` modes (loud, mute-all, mute-leaf) for optimal performance
 - **Zero Runtime Dependencies**: Pure TypeScript implementation with no external dependencies
-- **Framework Agnostic**: Works with any UI framework, built specifically for React and @hx/components
+- **Framework Agnostic**: Works with any UI framework, built specifically for React and @hxbl/components
 - **Type-safe paths**: `get()` / `set()` infer the value type from the model type; the `ERO` facade stays loosely typed so dynamic path strings keep working
 - **Hierarchical Navigation**: Traverse reactive object hierarchies with `rootOf()` and `pathOf()` utilities
 
 ## Installation
 
 ```bash
-pnpm add @hx/data
+pnpm add @hxbl/data
 # or
-npm install @hx/data
+npm install @hxbl/data
 ```
 
 ## Quick Start
 
 ```typescript
-import { reactive, ERO } from '@hx/data';
+import { reactive, ERO } from '@hxbl/data';
 
 // Create a reactive object
 const user = reactive({
@@ -97,7 +97,7 @@ Gets a value from an object using dot-notation path. Works with both reactive an
 const name = ERO.getValue(user, 'name');
 
 // Type inferred from the model
-import { get } from '@hx/data';
+import { get } from '@hxbl/data';
 const city = get(user, 'address.city'); // string | undefined
 ```
 
@@ -168,13 +168,13 @@ Checks if a value is a reactive object.
 ### `revoke<T extends object>(model: T): T`
 Returns the underlying plain object behind a reactive proxy. Mutating the returned object does not emit events, but the original proxy stays reactive and keeps emitting if it is still used.
 
-## Integration with @hx/components
+## Integration with @hxbl/components
 
-@hx/data is designed to work seamlessly with @hx/components reactive UI components:
+@hxbl/data is designed to work seamlessly with @hxbl/components reactive UI components:
 
 ```tsx
-import { reactive } from '@hx/data';
-import { HxInput, HxButton, HxFlex } from '@hx/components';
+import { reactive } from '@hxbl/data';
+import { HxInput, HxButton, HxFlex } from '@hxbl/components';
 
 function MyForm() {
   const formModel = reactive({
@@ -200,10 +200,10 @@ All components with `$model` and `$field` props automatically establish two-way 
 
 ## TypeScript Support
 
-@hx/data is written in TypeScript. Path access through `get()` / `set()` is fully typed against the model; the `ERO` facade accepts dynamic path strings and is therefore loosely typed:
+@hxbl/data is written in TypeScript. Path access through `get()` / `set()` is fully typed against the model; the `ERO` facade accepts dynamic path strings and is therefore loosely typed:
 
 ```typescript
-import { reactive, get, set } from '@hx/data';
+import { reactive, get, set } from '@hxbl/data';
 
 interface User {
   name: string;

@@ -1,4 +1,4 @@
-import {reactive} from '@hx/data';
+import {reactive} from '@hxbl/data';
 import {fireEvent, screen, waitFor} from '@testing-library/react';
 import {describe, expect, it} from 'vitest';
 import {HxMSelect, type HxMSelectProps, type HxObject} from '../src';

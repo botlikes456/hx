@@ -1,4 +1,4 @@
-import {ERO, type ValueChangedEvent} from '@hx/data';
+import {ERO, type ValueChangedEvent} from '@hxbl/data';
 import {useEffect, useRef} from 'react';
 import {type HxWCCCheckInvokeCallbackFunc, useHxContext} from '../../contexts';
 import {

@@ -44,7 +44,7 @@ All `<span>` events forwarded. Useful when `clickable` or `hoverable` is enabled
 Sets the defaults for every `HxLabel`. Defaults are read at render time, so configuration applies globally and immediately; a prop passed to a label always wins.
 
 ```ts
-import { configHxLabel } from '@hx/components';
+import { configHxLabel } from '@hxbl/components';
 
 configHxLabel({
   valueUseI18N: true,       // default: false

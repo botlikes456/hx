@@ -1,6 +1,6 @@
 # Hooks
 
-React hooks exported by `@hx/components`.
+React hooks exported by `@hxbl/components`.
 
 ---
 
@@ -9,7 +9,7 @@ React hooks exported by `@hx/components`.
 Wraps IME composition events for an input, buffering text while a CJK composition is active so the model is not updated mid-composition.
 
 ```ts
-import { useHxInputCompositionHandlers } from '@hx/components';
+import { useHxInputCompositionHandlers } from '@hxbl/components';
 
 const { onCompositionStart, onCompositionEnd } = useHxInputCompositionHandlers({
   $model,
@@ -27,11 +27,11 @@ While `compositionRef.current.enabled` is `true`, text changes are buffered in `
 
 ## useHxInputValueChangeAndCommit
 
-Wires an input's display text to an `@hx/data` model, with two update strategies: debounced (default) and blur-only. It is the shared core of `HxInput`, `HxTextarea` and `HxFormatInput`; use those components unless you are building a custom input.
+Wires an input's display text to an `@hxbl/data` model, with two update strategies: debounced (default) and blur-only. It is the shared core of `HxInput`, `HxTextarea` and `HxFormatInput`; use those components unless you are building a custom input.
 
 ```ts
-import { ERO } from '@hx/data';
-import { useFuncResultRef, useHxInputValueChangeAndCommit } from '@hx/components';
+import { ERO } from '@hxbl/data';
+import { useFuncResultRef, useHxInputValueChangeAndCommit } from '@hxbl/components';
 
 const context = useHxContext();
 const valueBeforeEmitRef = useFuncResultRef(() => ({
@@ -68,7 +68,7 @@ const { onTextValueChange, commitCurrentValue } = useHxInputValueChangeAndCommit
 Loads the option list for a select-like component and keeps it in a ref.
 
 ```ts
-import { useSelectOptions } from '@hx/components';
+import { useSelectOptions } from '@hxbl/components';
 
 const optionsRef = useSelectOptions({
   $model,                       // required
@@ -89,7 +89,7 @@ The hook also subscribes to option load/change events and writes the new value b
 Accesses the popup context provided by `HxPopupProvider`. Use it inside popup content to control the popup.
 
 ```ts
-import { useHxPopup } from '@hx/components';
+import { useHxPopup } from '@hxbl/components';
 
 function PopupContent() {
   const { hide, relayout, on, off, emit } = useHxPopup();
@@ -110,7 +110,7 @@ Trigger-side visibility manager for `HxPopup`, designed to be used together with
 - the popup context itself — returned as `context`, so the trigger does not have to call `useHxPopup` separately.
 
 ```ts
-import { usePopupVisibleRef } from '@hx/components';
+import { usePopupVisibleRef } from '@hxbl/components';
 
 const triggerRef = useRef<HTMLDivElement>(null);
 const { context, visibleRef } = usePopupVisibleRef({
@@ -184,7 +184,7 @@ Each method has `on…` / `off…` listener counterparts. See `HxTabsContext` fo
 Reads the hierarchy context of the nearest `HxHierarchyProvider`. Component contexts (tabs, tab body, tab header, panel, overlay instance, table, table body, table row, table cell) are wrapped into a chain mirroring the React tree, so any component can reach an ancestor context by name. Portal content resolves to its declaration-site ancestors.
 
 ```ts
-import { useHxContext, useHxHierarchy } from '@hx/components';
+import { useHxContext, useHxHierarchy } from '@hxbl/components';
 
 const hierarchy = useHxHierarchy();                    // or useHxContext().hierarchy
 hierarchy?.closest('HxPanelContext');                 // nearest ancestor by registered name
@@ -194,7 +194,7 @@ hierarchy?.ancestors();                               // all React-tree ancestor
 `useHxHierarchyBound(ref)` binds the nearest hierarchy context to a DOM element for the element's lifetime; the element carries `data-hx-hierarchy-context` with the registered name and a symbol-keyed handle. From plain DOM code the same information is reachable without React:
 
 ```ts
-import { closestComponentContextOf, componentContexts, componentContextsAndNames } from '@hx/components';
+import { closestComponentContextOf, componentContexts, componentContextsAndNames } from '@hxbl/components';
 
 // cast to the structural context type you expect
 const panel = closestComponentContextOf(el, 'HxPanelContext') as PanelContextLike | undefined;
@@ -243,7 +243,7 @@ The signature is `useAcceptCheck(variant: HxUploadVariant, accept?: string | str
 Creates a ref whose `current` value is the result of `func`, evaluated once on mount.
 
 ```ts
-import { useFuncResultRef } from '@hx/components';
+import { useFuncResultRef } from '@hxbl/components';
 
 const optionsRef = useFuncResultRef(() => createExpensiveOptions());
 const options = optionsRef.current;

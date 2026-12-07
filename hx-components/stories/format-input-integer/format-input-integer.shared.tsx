@@ -1,4 +1,4 @@
-import {ERO} from '@hx/data';
+import {ERO} from '@hxbl/data';
 // @ts-expect-error import React
 import React, {useRef, useState} from 'react';
 import {HxFormatInput, type HxFormatInputIntegerPattern, HxLabel} from '../../src';

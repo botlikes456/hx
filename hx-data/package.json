@@ -1,6 +1,16 @@
 {
-	"name": "@hx/data",
+	"name": "@hxbl/data",
 	"version": "0.1.0",
+	"description": "Lightweight proxy-based reactive data model with path-addressed change events and no runtime dependencies",
+	"keywords": [
+		"reactive",
+		"proxy",
+		"observable",
+		"state-management",
+		"path-events",
+		"typescript",
+		"zero-dependency"
+	],
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/botlikes456/hx.git",
@@ -14,22 +24,24 @@
 	"type": "module",
 	"exports": {
 		".": {
-			"import": "./dist/hx-data.esm.js",
-			"types": "./dist/esm/index.d.ts"
+			"types": "./dist/esm/index.d.ts",
+			"import": "./dist/hx-data.esm.js"
 		},
 		"./*": {
-			"import": "./dist/esm/*.js",
-			"types": "./dist/esm/*.d.ts"
+			"types": "./dist/esm/*.d.ts",
+			"import": "./dist/esm/*.js"
 		}
 	},
 	"files": [
-		"dist"
+		"dist",
+		"src"
 	],
 	"sideEffects": false,
 	"scripts": {
 		"dts": "tsgo -p tsconfig.json --declaration --emitDeclarationOnly --noEmit false --rootDir src --outDir dist/esm",
 		"build": "vp build",
 		"lint": "eslint .",
+		"prepublishOnly": "pnpm build",
 		"test": "vp test --run",
 		"test:watch": "vp test"
 	},
@@ -45,9 +57,7 @@
 		"vite-plus": "catalog:",
 		"vitest": "catalog:"
 	},
-	"packageManager": "pnpm@11.5.2",
-	"engines": {
-		"pnpm": "11.5.2",
-		"node": ">=22.18.0"
+	"publishConfig": {
+		"access": "public"
 	}
 }

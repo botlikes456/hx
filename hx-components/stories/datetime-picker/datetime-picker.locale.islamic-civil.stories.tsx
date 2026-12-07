@@ -1,4 +1,4 @@
-import {ERO} from '@hx/data';
+import {ERO} from '@hxbl/data';
 import React from 'react';
 import {HxGrid, HxSeparator} from '../../src';
 import {baseMeta, LocaleStoryForDateOnly, type Story} from './datetime-picker.locale.helpers';

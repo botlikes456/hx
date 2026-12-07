@@ -76,6 +76,6 @@ All other standard `<input>` attributes (including `autoComplete`, `autoFocus`, 
 ## Global Config
 
 ```ts
-import { configHxInput } from '@hx/components';
+import { configHxInput } from '@hxbl/components';
 configHxInput({ selectAll: true, emitChangeDelay: 150 });
 ```

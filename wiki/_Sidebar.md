@@ -1,6 +1,6 @@
 ### English Docs
 
-#### @hx/data
+#### @hxbl/data
 
 - [Overview](./hx-data)
 - [Core Concepts](./hx-data-Core-Concepts)
@@ -9,7 +9,7 @@
 - [EventEmitter](./hx-data-Event-Emitter)
 - [Advanced Patterns](./hx-data-Advanced)
 
-#### @hx/components
+#### @hxbl/components
 
 - [Overview](./hx-components)
 - [Common Concepts](./hx-components-Common)
@@ -61,7 +61,7 @@
 
 ### 中文文档
 
-#### @hx/data
+#### @hxbl/data
 
 - [总览](./cn-hx-data)
 - [核心概念](./cn-hx-data-Core-Concepts)
@@ -70,7 +70,7 @@
 - [EventEmitter](./cn-hx-data-Event-Emitter)
 - [高级模式](./cn-hx-data-Advanced)
 
-#### @hx/components
+#### @hxbl/components
 
 - [总览](./cn-hx-components)
 - [公共概念](./cn-hx-components-Common)

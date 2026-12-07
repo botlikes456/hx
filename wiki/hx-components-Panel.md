@@ -65,6 +65,6 @@ The collapse button forwards button events; the body forwards `<div>` events. Co
 ## Global Config
 
 ```ts
-import { configHxPanel } from '@hx/components';
+import { configHxPanel } from '@hxbl/components';
 configHxPanel({ border: true, borderRadius: 'md', bodyColumns: 12, restoreScroll: true });
 ```

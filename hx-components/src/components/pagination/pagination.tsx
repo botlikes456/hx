@@ -1,4 +1,4 @@
-import {ERO, type ReactiveRoot, type ValueChangedEvent} from '@hx/data';
+import {ERO, type ReactiveRoot, type ValueChangedEvent} from '@hxbl/data';
 // @ts-expect-error import React
 import React, {
 	type ForwardedRef,

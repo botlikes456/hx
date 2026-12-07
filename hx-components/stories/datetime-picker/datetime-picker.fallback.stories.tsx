@@ -1,4 +1,4 @@
-import {ERO} from '@hx/data';
+import {ERO} from '@hxbl/data';
 import type {Meta, StoryObj} from '@storybook/react-vite';
 import {HxDateTimePicker} from '../../src';
 

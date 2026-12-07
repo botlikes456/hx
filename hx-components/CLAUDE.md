@@ -14,7 +14,7 @@ HX is a lightweight, design-system driven React component library built for ente
 - **TypeScript**: Type safety
 - **CSS3**: Native CSS with custom properties (no CSS-in-JS)
 - **Storybook**: Component documentation and testing
-- **ERO**: Reactive data model for form binding (`@hx/data`)
+- **ERO**: Reactive data model for form binding (`@hxbl/data`)
 
 ## Component Structure
 Each component follows this standard structure:

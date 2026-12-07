@@ -1,4 +1,4 @@
-import {ERO} from '@hx/data';
+import {ERO} from '@hxbl/data';
 
 export class StringUtils {
 	static isEmpty(value?: string): boolean {

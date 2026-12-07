@@ -29,7 +29,7 @@ The root must be an object. Passing an array throws `Error('Root cannot be an ar
 `ERO` is the singleton static class providing the public API. All methods are static.
 
 ```
-import { ERO } from '@hx/data';
+import { ERO } from '@hxbl/data';
 ```
 
 ---

@@ -110,7 +110,7 @@ The trigger input and popup forward all standard DOM events, but in practice you
 ## Global Config
 
 ```ts
-import { configHxSelect } from '@hx/components';
+import { configHxSelect } from '@hxbl/components';
 configHxSelect({
   filterWhenOptionExceed: 8,
   maxPopupHeight: 258,

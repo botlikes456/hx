@@ -3,7 +3,7 @@
 轻量级 TypeScript 发布/订阅事件发射器。响应式系统内部使用，也作为独立工具导出。
 
 ```ts
-import { EventEmitter } from '@hx/data';
+import { EventEmitter } from '@hxbl/data';
 ```
 
 ## API

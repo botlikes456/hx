@@ -173,7 +173,7 @@ upload={async (files) => files.map(raw => {
 ## 全局配置
 
 ```ts
-import { configHxUpload } from '@hx/components';
+import { configHxUpload } from '@hxbl/components';
 configHxUpload({
   color: 'primary',
   variant: 'solid',

@@ -54,6 +54,6 @@ All other standard `<textarea>` attributes (including `autoFocus`, `spellCheck`)
 ## Global Config
 
 ```ts
-import { configHxTextarea } from '@hx/components';
+import { configHxTextarea } from '@hxbl/components';
 configHxTextarea({ rows: 5, resize: 'none', selectAll: true });
 ```

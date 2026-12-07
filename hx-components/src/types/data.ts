@@ -1,4 +1,4 @@
-import type {ModelPath, ReactiveObject} from '@hx/data';
+import type {ModelPath, ReactiveObject} from '@hxbl/data';
 
 export type HxObjectCannotBeArray<O> = O extends ReadonlyArray<unknown>
 	? { readonly $HxObjectCannotBeArray: never } : O;

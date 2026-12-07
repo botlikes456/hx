@@ -64,7 +64,7 @@ const options = [
 ## 全局配置
 
 ```ts
-import { configHxMCheckbox } from '@hx/components';
+import { configHxMCheckbox } from '@hxbl/components';
 configHxMCheckbox({ direction: 'dir-y' });
 ```
 

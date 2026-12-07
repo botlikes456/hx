@@ -57,6 +57,6 @@ All standard `<div>` events forwarded. As a layout container, DOM event listener
 ## Global Config
 
 ```ts
-import { configHxFlex } from '@hx/components';
+import { configHxFlex } from '@hxbl/components';
 configHxFlex({ direction: 'dir-x', wrap: true, alignItems: 'center' });
 ```

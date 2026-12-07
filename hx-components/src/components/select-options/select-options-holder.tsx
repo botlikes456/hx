@@ -1,4 +1,4 @@
-import {ERO, type OnChangeEventHandle} from '@hx/data';
+import {ERO, type OnChangeEventHandle} from '@hxbl/data';
 // @ts-expect-error import React
 import React, {Fragment, useEffect} from 'react';
 import {type HxContext, useHxContext} from '../../contexts';

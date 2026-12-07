@@ -156,7 +156,7 @@ interface HxFormatInputDateTimeOptions {
 ## 全局配置
 
 ```ts
-import { configHxFormatInput } from '@hx/components';
+import { configHxFormatInput } from '@hxbl/components';
 configHxFormatInput({
   forceUseEnFormat: false,
   datetimeValueFormat: 'y/m/dTh:n:s',

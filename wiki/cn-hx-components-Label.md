@@ -44,7 +44,7 @@
 设置所有 `HxLabel` 的默认值。默认值在渲染时读取，因此配置全局立即生效；label 上显式传入的 prop 优先级更高。
 
 ```ts
-import { configHxLabel } from '@hx/components';
+import { configHxLabel } from '@hxbl/components';
 
 configHxLabel({
   valueUseI18N: true,       // 默认：false

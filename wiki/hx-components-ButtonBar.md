@@ -57,6 +57,6 @@ Same as `HxFlex`: all `<div>` events forwarded, rarely needed for a layout conta
 ## Global Config
 
 ```ts
-import { configHxButtonBar } from '@hx/components';
+import { configHxButtonBar } from '@hxbl/components';
 configHxButtonBar({ gap: 'xs', paddingX: 'lg', paddingY: 'md' }); // config keys still use gap/paddingY
 ```

@@ -1,5 +1,5 @@
-import type {ValueChangedEvent} from '@hx/data';
-import {ERO} from '@hx/data';
+import type {ValueChangedEvent} from '@hxbl/data';
+import {ERO} from '@hxbl/data';
 // @ts-expect-error import React
 import React, {Fragment, isValidElement, type ReactNode, useEffect, useRef} from 'react';
 import type {HxComponentMightHaveDataProps, HxObject} from '../../types';

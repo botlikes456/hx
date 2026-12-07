@@ -39,6 +39,6 @@ All standard `<div>` events forwarded. Callout is a display-only element — rar
 ## Global Config
 
 ```ts
-import { configHxCallout } from '@hx/components';
+import { configHxCallout } from '@hxbl/components';
 configHxCallout({border: false, borderRadius: 'lg', paddingX: 'xl', paddingT: 'xl', paddingB: 'xl'});
 ```

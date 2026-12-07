@@ -110,7 +110,7 @@ Select 使用 `EventEmitter` 进行触发器与弹出层通信：
 ## 全局配置
 
 ```ts
-import { configHxSelect } from '@hx/components';
+import { configHxSelect } from '@hxbl/components';
 configHxSelect({
   filterWhenOptionExceed: 8,
   maxPopupHeight: 258,

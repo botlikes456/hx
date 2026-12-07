@@ -1,4 +1,4 @@
-import {reactive} from '@hx/data';
+import {reactive} from '@hxbl/data';
 import {fireEvent} from '@testing-library/react';
 import {describe, expect, it} from 'vitest';
 import {HxLabel, HxTabs, type HxTabsChildren} from '../src';

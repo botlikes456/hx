@@ -1,4 +1,4 @@
-import {reactive} from '@hx/data';
+import {reactive} from '@hxbl/data';
 import {describe, expect, it} from 'vitest';
 import {
 	HxArticle,

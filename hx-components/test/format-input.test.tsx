@@ -1,4 +1,4 @@
-import {reactive} from '@hx/data';
+import {reactive} from '@hxbl/data';
 import {fireEvent} from '@testing-library/react';
 import {createElement, type ComponentType} from 'react';
 import {describe, expect, it} from 'vitest';

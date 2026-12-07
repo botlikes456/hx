@@ -1,4 +1,4 @@
-import {reactive} from '@hx/data';
+import {reactive} from '@hxbl/data';
 import {act} from 'react';
 import {screen} from '@testing-library/react';
 import {beforeEach, describe, expect, it} from 'vitest';

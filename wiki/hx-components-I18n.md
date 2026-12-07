@@ -11,7 +11,7 @@ Hx components have a built-in i18n system based on a singleton `HxLanguageContex
 Use `StdHxLanguages` to install translation data before rendering. The registry starts empty: the library does **not** install any language pack automatically, so built-in labels render their key until you install a pack. To get the bundled English labels, install `HxI18NDefaults`:
 
 ```ts
-import { StdHxLanguages, HxI18NDefaults } from '@hx/components';
+import { StdHxLanguages, HxI18NDefaults } from '@hxbl/components';
 
 StdHxLanguages.install('en', HxI18NDefaults);
 ```
@@ -19,7 +19,7 @@ StdHxLanguages.install('en', HxI18NDefaults);
 `StdHxLanguages.create(...)` installs several packs at once. These mutators return `void` — they cannot be chained:
 
 ```ts
-import { StdHxLanguages, HxLanguageProvider } from '@hx/components';
+import { StdHxLanguages, HxLanguageProvider } from '@hxbl/components';
 
 StdHxLanguages.create({
   en: {
@@ -50,7 +50,7 @@ StdHxLanguages.create({
 ### Wrap App with Provider
 
 ```tsx
-import { HxLanguageProvider } from '@hx/components';
+import { HxLanguageProvider } from '@hxbl/components';
 
 <HxLanguageProvider>
   <App />
@@ -64,7 +64,7 @@ The provider automatically initializes the language from `localStorage` (key `HX
 ## Global Config
 
 ```ts
-import { configHxRoot } from '@hx/components';
+import { configHxRoot } from '@hxbl/components';
 
 configHxRoot({
   languageCode: 'zh-CN',  // default language, used when no saved preference
@@ -92,7 +92,7 @@ To display a literal `~` character, escape it with `\`:
 ### `I18NUtils`
 
 ```ts
-import { I18NUtils } from '@hx/components';
+import { I18NUtils } from '@hxbl/components';
 
 I18NUtils.isI18NKey('~Common.Save');  // [true, 'Common.Save']
 I18NUtils.isI18NKey('\\~text');       // [false, '~text']
@@ -273,7 +273,7 @@ Alternatively, pass a custom string directly to the component prop:
 ### Programmatic Switch
 
 ```ts
-import { HxLanguageContext } from '@hx/components';
+import { HxLanguageContext } from '@hxbl/components';
 
 HxLanguageContext.switchTo('zh-CN');
 ```
@@ -283,7 +283,7 @@ All components re-render with the new language. The preference is persisted to `
 ### Using the Hook
 
 ```tsx
-import { useHxLanguage } from '@hx/components';
+import { useHxLanguage } from '@hxbl/components';
 
 function LanguageSwitcher() {
   const lang = useHxLanguage();
@@ -314,7 +314,7 @@ function LanguageSwitcher() {
 ### Listening for Language Changes
 
 ```ts
-import { HxLanguageContext } from '@hx/components';
+import { HxLanguageContext } from '@hxbl/components';
 
 const listener = (languageCode: string, type: string) => {
   console.log(`Language changed to ${languageCode} (${type})`);

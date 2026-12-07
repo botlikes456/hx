@@ -1,4 +1,4 @@
-import {ERO} from '@hx/data';
+import {ERO} from '@hxbl/data';
 // @ts-expect-error import React
 import React, {Fragment, useEffect, useRef} from 'react';
 import {type HxContext, useHxContext} from '../../contexts';

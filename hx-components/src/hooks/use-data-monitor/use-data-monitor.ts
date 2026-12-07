@@ -1,4 +1,4 @@
-import {ERO, type OnChangeEventHandle, type ValueChangedEvent} from '@hx/data';
+import {ERO, type OnChangeEventHandle, type ValueChangedEvent} from '@hxbl/data';
 import {useEffect} from 'react';
 import {useHxContext} from '../../contexts';
 import type {

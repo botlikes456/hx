@@ -342,7 +342,7 @@ The popup is fully keyboard operable. While it is open, the real focus moves to 
 ## Global Config
 
 ```ts
-import { configHxDateTimePicker } from '@hx/components';
+import { configHxDateTimePicker } from '@hxbl/components';
 configHxDateTimePicker({
   clearable: true,
   firstDayOfWeek: 'mon',

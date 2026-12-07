@@ -2,7 +2,7 @@
  * Storybook documentation and examples for the HxMSelect component
  * Demonstrates all available features and usage patterns
  */
-import {ERO} from '@hx/data';
+import {ERO} from '@hxbl/data';
 import type {Meta, StoryObj} from '@storybook/react-vite';
 // @ts-expect-error import React
 import React, {useState} from 'react';

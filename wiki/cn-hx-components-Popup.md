@@ -96,6 +96,6 @@ visibleRef.current.hide();
 | `closeAnimationTime` | `number` | `50` | 关闭时的兜底等待时间（ms） |
 
 ```ts
-import { configHxWithPopup } from '@hx/components';
+import { configHxWithPopup } from '@hxbl/components';
 configHxWithPopup({zIndex: 2000, gapToEdge: 5, showAnimationTime: 200, closeAnimationTime: 50});
 ```

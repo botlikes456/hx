@@ -32,6 +32,6 @@ All standard `<div>` events forwarded. As a visual divider, DOM event listeners 
 ## Global Config
 
 ```ts
-import { configHxSeparator } from '@hx/components';
+import { configHxSeparator } from '@hxbl/components';
 configHxSeparator({ color: 'waive' });
 ```

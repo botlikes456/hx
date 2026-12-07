@@ -60,6 +60,6 @@
 ## 全局配置
 
 ```ts
-import { configHxActions } from '@hx/components';
+import { configHxActions } from '@hxbl/components';
 configHxActions({ color: 'primary', variant: 'solid' });
 ```

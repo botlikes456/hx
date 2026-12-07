@@ -3,7 +3,7 @@
 A lightweight, TypeScript-typed pub/sub event emitter. Used internally by the reactive system, but also exported as a standalone utility.
 
 ```ts
-import { EventEmitter } from '@hx/data';
+import { EventEmitter } from '@hxbl/data';
 ```
 
 ## API

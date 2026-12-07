@@ -1,6 +1,6 @@
 # Hooks
 
-`@hx/components` 导出的 React Hooks。
+`@hxbl/components` 导出的 React Hooks。
 
 ---
 
@@ -9,7 +9,7 @@
 为输入框封装 IME 组合事件：CJK 输入法组合期间先把文本缓冲起来，避免在组合过程中更新模型。
 
 ```ts
-import { useHxInputCompositionHandlers } from '@hx/components';
+import { useHxInputCompositionHandlers } from '@hxbl/components';
 
 const { onCompositionStart, onCompositionEnd } = useHxInputCompositionHandlers({
   $model,
@@ -27,11 +27,11 @@ const { onCompositionStart, onCompositionEnd } = useHxInputCompositionHandlers({
 
 ## useHxInputValueChangeAndCommit
 
-把输入框的显示文本绑定到 `@hx/data` 模型，支持两种更新策略：防抖（默认）和失焦提交。它是 `HxInput`、`HxTextarea` 和 `HxFormatInput` 共用的核心逻辑；除非在实现自定义输入，否则直接使用这些组件。
+把输入框的显示文本绑定到 `@hxbl/data` 模型，支持两种更新策略：防抖（默认）和失焦提交。它是 `HxInput`、`HxTextarea` 和 `HxFormatInput` 共用的核心逻辑；除非在实现自定义输入，否则直接使用这些组件。
 
 ```ts
-import { ERO } from '@hx/data';
-import { useFuncResultRef, useHxInputValueChangeAndCommit } from '@hx/components';
+import { ERO } from '@hxbl/data';
+import { useFuncResultRef, useHxInputValueChangeAndCommit } from '@hxbl/components';
 
 const context = useHxContext();
 const valueBeforeEmitRef = useFuncResultRef(() => ({
@@ -68,7 +68,7 @@ const { onTextValueChange, commitCurrentValue } = useHxInputValueChangeAndCommit
 为 select 类组件加载选项列表，并把结果保存在 ref 中。
 
 ```ts
-import { useSelectOptions } from '@hx/components';
+import { useSelectOptions } from '@hxbl/components';
 
 const optionsRef = useSelectOptions({
   $model,                       // 必填
@@ -89,7 +89,7 @@ optionsRef.current; // { options: Array<HxSelectOption>, loaded: boolean }
 访问由 `HxPopupProvider` 提供的弹出层上下文。在弹出层内容中使用它来控制弹出层。
 
 ```ts
-import { useHxPopup } from '@hx/components';
+import { useHxPopup } from '@hxbl/components';
 
 function PopupContent() {
   const { hide, relayout, on, off, emit } = useHxPopup();
@@ -110,7 +110,7 @@ function PopupContent() {
 - 弹出层上下文本身——通过 `context` 返回，触发组件无需再单独调用 `useHxPopup`。
 
 ```ts
-import { usePopupVisibleRef } from '@hx/components';
+import { usePopupVisibleRef } from '@hxbl/components';
 
 const triggerRef = useRef<HTMLDivElement>(null);
 const { context, visibleRef } = usePopupVisibleRef({
@@ -164,7 +164,7 @@ tabHeader.offActive(listener);
 读取最近的 `HxHierarchyProvider` 的 hierarchy 上下文。组件上下文(tabs、tab body、tab header、panel、overlay instance、table、table body、table row、table cell)被包装成镜像 React 树的链,任意组件都能按名取到祖先上下文。portal 内容解析到其声明处的祖先。
 
 ```ts
-import { useHxContext, useHxHierarchy } from '@hx/components';
+import { useHxContext, useHxHierarchy } from '@hxbl/components';
 
 const hierarchy = useHxHierarchy();                    // 或 useHxContext().hierarchy
 hierarchy?.closest('HxPanelContext');                 // 按注册名取最近祖先
@@ -174,7 +174,7 @@ hierarchy?.ancestors();                               // 全部 React 树祖先,
 `useHxHierarchyBound(ref)` 把最近的 hierarchy 上下文绑定到 DOM 元素上,随元素生命周期存续;元素携带 `data-hx-hierarchy-context`(值为注册名)和一个 Symbol 键的句柄。纯 DOM 代码也能拿到同样的信息:
 
 ```ts
-import { closestComponentContextOf, componentContexts, componentContextsAndNames } from '@hx/components';
+import { closestComponentContextOf, componentContexts, componentContextsAndNames } from '@hxbl/components';
 
 // 转型为你期望的结构化上下文类型
 const panel = closestComponentContextOf(el, 'HxPanelContext') as PanelContextLike | undefined;
@@ -243,7 +243,7 @@ useAcceptCheck('gallery', ['image/jpeg', 'image/png']);
 创建一个 ref,其 `current` 为 `func` 的结果,只在挂载时求值一次。
 
 ```ts
-import { useFuncResultRef } from '@hx/components';
+import { useFuncResultRef } from '@hxbl/components';
 
 const optionsRef = useFuncResultRef(() => createExpensiveOptions());
 const options = optionsRef.current;

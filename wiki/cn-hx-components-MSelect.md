@@ -73,7 +73,7 @@ compact 模式下选中项单行展示，超出的选项折叠为 `+N` badge；�
 ## 全局配置
 
 ```ts
-import { configHxMSelect } from '@hx/components';
+import { configHxMSelect } from '@hxbl/components';
 configHxMSelect({
   clearable: false, // 默认：true
   filterWhenOptionExceed: 8,

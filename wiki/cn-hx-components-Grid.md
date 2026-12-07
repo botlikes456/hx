@@ -48,6 +48,6 @@ CSS Grid 容器。渲染 `<div>`。子元素通过 `gCols`（跨度）、`gCol`�
 ## 全局配置
 
 ```ts
-import { configHxGrid } from '@hx/components';
+import { configHxGrid } from '@hxbl/components';
 configHxGrid({ columns: 12, gapX: 'md', borderRadius: 'md' });
 ```

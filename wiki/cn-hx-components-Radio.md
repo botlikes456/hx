@@ -38,6 +38,6 @@
 ## 全局配置
 
 ```ts
-import { configHxRadio } from '@hx/components';
+import { configHxRadio } from '@hxbl/components';
 configHxRadio({ spaceToSwitchValue: true, allowUnchecked: false });
 ```

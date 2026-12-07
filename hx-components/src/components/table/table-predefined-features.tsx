@@ -1,4 +1,4 @@
-import {ERO, type ReactiveRoot} from '@hx/data';
+import {ERO, type ReactiveRoot} from '@hxbl/data';
 // @ts-expect-error import React
 import React, {type MutableRefObject, useEffect, useState} from 'react';
 import {useHxContext} from '../../contexts';

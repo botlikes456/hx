@@ -37,7 +37,7 @@ export default defineConfig({
 				// dependencies; leave them to the consumer's resolver instead of
 				// inlining a private copy into the preserved module tree.
 				/^dayjs(\/|$)/, 'nanoid',
-				'@hx/data'
+				'@hxbl/data'
 			],
 			output: [
 				{

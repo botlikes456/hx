@@ -55,7 +55,7 @@ Each option renders an ARIA `<span role="radio">`, not a native input. Individua
 ## Global Config
 
 ```ts
-import { configHxMRadio } from '@hx/components';
+import { configHxMRadio } from '@hxbl/components';
 configHxMRadio({ direction: 'dir-y' });
 ```
 

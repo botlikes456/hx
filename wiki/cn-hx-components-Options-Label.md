@@ -43,7 +43,7 @@
 ## 全局配置
 
 ```ts
-import { configHxOptionsLabel } from '@hx/components';
+import { configHxOptionsLabel } from '@hxbl/components';
 
 configHxOptionsLabel({
   optionsOnLoadKey: '~MyApp.Loading',    // 默认: '~HxCommon.SelectOptionsOnLoad'

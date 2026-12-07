@@ -1,4 +1,4 @@
-import {ERO} from '@hx/data';
+import {ERO} from '@hxbl/data';
 // @ts-expect-error import React
 import React, {type MutableRefObject, type RefObject, useEffect, useRef} from 'react';
 import {createPortal} from 'react-dom';

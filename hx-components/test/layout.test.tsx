@@ -1,4 +1,4 @@
-import {reactive} from '@hx/data';
+import {reactive} from '@hxbl/data';
 import {describe, expect, it} from 'vitest';
 import {HxBox, HxFlex, HxGrid, HxLabel} from '../src';
 import {queryByDataAttr, renderWithProvider} from './test-utils';

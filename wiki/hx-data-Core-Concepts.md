@@ -5,7 +5,7 @@
 A **reactive object** is a JavaScript object wrapped in a `Proxy`. Any property read/write is intercepted and tracked, enabling automatic change detection.
 
 ```ts
-import { reactive } from '@hx/data';
+import { reactive } from '@hxbl/data';
 
 const root = reactive({
   profile: {

@@ -1,0 +1,171 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'r-*'
+
+permissions:
+  contents: write
+  id-token: write
+  pull-requests: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Validate tag
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          if [[ ! "$TAG" =~ ^r-(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Tag must match r-X.Y.Z, got $TAG"
+            exit 1
+          fi
+          echo "VERSION=${TAG#r-}" >> "$GITHUB_ENV"
+          echo "PRERELEASE_BRANCH=prerelease-${TAG#r-}" >> "$GITHUB_ENV"
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Create or reuse prerelease branch
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin "$PRERELEASE_BRANCH" >/dev/null 2>&1; then
+            git fetch origin "refs/heads/$PRERELEASE_BRANCH:refs/remotes/origin/$PRERELEASE_BRANCH"
+            git checkout -B "$PRERELEASE_BRANCH" "origin/$PRERELEASE_BRANCH"
+            CURRENT=$(node -p "require('./hx-data/package.json').version")
+            if [ "$CURRENT" != "$VERSION" ]; then
+              echo "::error::$PRERELEASE_BRANCH exists with version $CURRENT, expected $VERSION"
+              exit 1
+            fi
+            echo "Reusing existing branch $PRERELEASE_BRANCH"
+          else
+            git checkout -b "$PRERELEASE_BRANCH" "$GITHUB_SHA"
+            node -e '
+              const fs = require("fs");
+              const version = process.env.VERSION;
+              for (const file of ["package.json", "hx-data/package.json", "hx-components/package.json"]) {
+                const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
+                manifest.version = version;
+                fs.writeFileSync(file, JSON.stringify(manifest, null, "\t") + "\n");
+              }
+            '
+            git add package.json hx-data/package.json hx-components/package.json
+            if git diff --cached --quiet; then
+              echo "Versions are already ${VERSION}; no bump commit needed"
+            else
+              git commit -m "chore(release): ${VERSION}" \
+                -m "- Bump the monorepo, @hxbl/data and @hxbl/components versions to ${VERSION}"
+            fi
+            git push origin "$PRERELEASE_BRANCH"
+          fi
+
+      - name: Resolve source branch
+        run: |
+          set -euo pipefail
+          git fetch origin '+refs/heads/*:refs/remotes/origin/*'
+          if [ "$(git log -1 --format=%s "$PRERELEASE_BRANCH")" = "chore(release): ${VERSION}" ]; then
+            BASE_SHA=$(git rev-parse "$PRERELEASE_BRANCH^")
+          else
+            BASE_SHA=$(git rev-parse "$PRERELEASE_BRANCH")
+          fi
+          CANDIDATES=$(git for-each-ref --contains "$BASE_SHA" --format='%(refname)' refs/remotes/origin \
+            | sed 's#^refs/remotes/origin/##' \
+            | grep -v '^HEAD$' \
+            | grep -v '^prerelease-' || true)
+          if echo "$CANDIDATES" | grep -qx 'main'; then
+            SOURCE_BRANCH=main
+          elif [ "$(printf '%s\n' "$CANDIDATES" | grep -c .)" -eq 1 ]; then
+            SOURCE_BRANCH=$(printf '%s\n' "$CANDIDATES" | head -n 1)
+          else
+            echo "::error::Cannot resolve the source branch for tag ${GITHUB_REF_NAME}"
+            printf 'Candidates:\n%s\n' "$CANDIDATES"
+            exit 1
+          fi
+          echo "SOURCE_BRANCH=$SOURCE_BRANCH" >> "$GITHUB_ENV"
+          echo "Source branch: $SOURCE_BRANCH"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.5.2
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm run build:all
+
+      - name: Test
+        run: pnpm run test:all
+
+      - name: Publish to npm
+        env:
+          BOOTSTRAP_NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -n "${BOOTSTRAP_NPM_TOKEN:-}" ]; then
+            echo "Publishing with NPM_TOKEN (bootstrap mode)"
+            export NODE_AUTH_TOKEN="$BOOTSTRAP_NPM_TOKEN"
+            pnpm -r publish --access public --no-git-checks
+          else
+            echo "Publishing with OIDC trusted publishing"
+            pnpm -r publish --access public --provenance --no-git-checks
+          fi
+
+      # Pushes made with GITHUB_TOKEN do not trigger new workflow runs,
+      # so moving the tag does not start a second release.
+      - name: Point tag at the release commit
+        run: |
+          set -euo pipefail
+          TARGET=$(git rev-parse "$PRERELEASE_BRANCH")
+          git tag -f "$GITHUB_REF_NAME" "$TARGET"
+          git push origin "refs/tags/$GITHUB_REF_NAME" --force
+          echo "Moved $GITHUB_REF_NAME to $TARGET"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists"
+          else
+            gh release create "$GITHUB_REF_NAME" --title "$VERSION" --generate-notes --verify-tag
+          fi
+
+      - name: Open pull request into source branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          REPO_OWNER="${GITHUB_REPOSITORY%%/*}"
+          TITLE="chore(release): merge ${VERSION} into ${SOURCE_BRANCH}"
+          BODY=$(printf 'Bring the %s version bump from %s back into %s.\n\nReleased: https://github.com/%s/releases/tag/%s\n' \
+            "$VERSION" "$PRERELEASE_BRANCH" "$SOURCE_BRANCH" "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME")
+          if [ "$(gh pr list --base "$SOURCE_BRANCH" --head "${REPO_OWNER}:${PRERELEASE_BRANCH}" --state open --json number --jq 'length')" -gt 0 ]; then
+            echo "An open pull request from ${PRERELEASE_BRANCH} to ${SOURCE_BRANCH} already exists"
+            exit 0
+          fi
+          gh pr create \
+            --base "$SOURCE_BRANCH" \
+            --head "$PRERELEASE_BRANCH" \
+            --title "$TITLE" \
+            --body "$BODY"

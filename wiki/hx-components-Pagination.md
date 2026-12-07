@@ -74,7 +74,7 @@ While a callback is in flight the control blocks further interactions with a ful
 ## Utility
 
 ```ts
-import { readPaginationData } from '@hx/components';
+import { readPaginationData } from '@hxbl/components';
 
 // Reads $model.$field (with the optional `read` mapper) and normalizes it
 readPaginationData({ $model, $field: 'pagination', allowedPageSizes: [20] }, context);
@@ -84,6 +84,6 @@ readPaginationData({ $model, $field: 'pagination', allowedPageSizes: [20] }, con
 ## Global Config
 
 ```ts
-import { configHxPagination } from '@hx/components';
+import { configHxPagination } from '@hxbl/components';
 configHxPagination({ allowedPageSizes: [20], showPageSize: false, gapX: 'xs' });
 ```

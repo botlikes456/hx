@@ -36,6 +36,6 @@
 ## 全局配置
 
 ```ts
-import { configHxBox } from '@hx/components';
+import { configHxBox } from '@hxbl/components';
 configHxBox({ border: false });
 ```

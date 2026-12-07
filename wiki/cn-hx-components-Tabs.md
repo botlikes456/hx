@@ -79,6 +79,6 @@
 ## 全局配置
 
 ```ts
-import { configHxTabs } from '@hx/components';
+import { configHxTabs } from '@hxbl/components';
 configHxTabs({ restoreScroll: true, containerType: 'grid' });
 ```

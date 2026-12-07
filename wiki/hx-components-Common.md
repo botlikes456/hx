@@ -32,7 +32,7 @@ If the top-level container itself has no `$model`, nothing is propagated: bound 
 
 ### Field Path Forms
 
-`$field` uses the same notation as `@hx/data` and is resolved against the component's `$model`:
+`$field` uses the same notation as `@hxbl/data` and is resolved against the component's `$model`:
 
 | Form | Example | Meaning |
 |------|---------|---------|
@@ -123,7 +123,7 @@ import {
   configHxButtonBar,
   configHxTooltip,
   configHxWithPopup,
-} from '@hx/components';
+} from '@hxbl/components';
 ```
 
 For a single entry point, `HxSettings.setup(settings)` accepts an object keyed by group name (`root`, `overlay`, `tooltip`, `withCheck`, `withCheckContext`, `withPopup`, …) and calls the matching `configHx*` functions.

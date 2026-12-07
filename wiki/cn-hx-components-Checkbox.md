@@ -42,6 +42,6 @@
 ## 全局配置
 
 ```ts
-import { configHxCheckbox } from '@hx/components';
+import { configHxCheckbox } from '@hxbl/components';
 configHxCheckbox({ spaceToSwitchValue: true });
 ```

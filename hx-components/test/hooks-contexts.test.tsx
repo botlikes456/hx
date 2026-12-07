@@ -1,4 +1,4 @@
-import {reactive} from '@hx/data';
+import {reactive} from '@hxbl/data';
 import {act, fireEvent, render, screen, waitFor} from '@testing-library/react';
 import {StrictMode, useEffect, useLayoutEffect, type ReactNode} from 'react';
 import {afterEach, describe, expect, it, vi} from 'vitest';

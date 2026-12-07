@@ -1,4 +1,4 @@
-# @hx/data
+# @hxbl/data
 
 基于 Proxy 的响应式数据管理，零依赖、支持 Tree-shaking、完整类型安全。
 
@@ -14,13 +14,13 @@
 ## 安装
 
 ```bash
-pnpm add @hx/data
+pnpm add @hxbl/data
 ```
 
 ## 快速示例
 
 ```ts
-import { reactive, ERO } from '@hx/data';
+import { reactive, ERO } from '@hxbl/data';
 
 // 创建响应式根对象
 const state = reactive({

@@ -37,7 +37,7 @@ All standard `<span>` events forwarded: `onClick`, `onMouseDown`, `onMouseUp`, `
 Sets the defaults for every `HxBadge`. Defaults are read at render time, so configuration applies globally and immediately; a prop passed to a badge always wins.
 
 ```ts
-import { configHxBadge } from '@hx/components';
+import { configHxBadge } from '@hxbl/components';
 
 configHxBadge({
   color: 'primary',       // default: primary

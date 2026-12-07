@@ -1,13 +1,13 @@
 # 路径工具
 
-`@hx/data` 提供独立的路径函数（`get`、`set`、`parsePath`）和强大的 TypeScript 类型级别工具，用于类型安全的深层对象访问。
+`@hxbl/data` 提供独立的路径函数（`get`、`set`、`parsePath`）和强大的 TypeScript 类型级别工具，用于类型安全的深层对象访问。
 
 ## `parsePath(path)`
 
 将点号分隔的路径字符串拆分为片段数组。
 
 ```ts
-import { parsePath } from '@hx/data';
+import { parsePath } from '@hxbl/data';
 
 parsePath('user.name');              // ['user', 'name']
 parsePath('user.addresses.[0].city'); // ['user', 'addresses', '[0]', 'city']
@@ -18,7 +18,7 @@ parsePath('user.addresses.[0].city'); // ['user', 'addresses', '[0]', 'city']
 深层读取值。如果路径上任意段不存在则返回 `undefined`。
 
 ```ts
-import { get } from '@hx/data';
+import { get } from '@hxbl/data';
 
 const obj = { user: { name: '张三', tags: ['a', 'b'] } };
 
@@ -40,7 +40,7 @@ const age = get(obj, 'user.age');   // 类型: number | undefined
 深层写入值。自动创建中间对象/数组。原地修改。
 
 ```ts
-import { set } from '@hx/data';
+import { set } from '@hxbl/data';
 
 const obj = { user: {} };
 
@@ -69,7 +69,7 @@ null 语义：
 类型 `T` 的所有合法路径字符串的联合类型。处理嵌套对象和数组。
 
 ```ts
-import type { ModelPath } from '@hx/data';
+import type { ModelPath } from '@hxbl/data';
 
 interface User {
   name: string;
@@ -95,7 +95,7 @@ type TagPaths = ModelPath<string[]>;
 获取特定路径的值类型。对非法路径返回 `never`。
 
 ```ts
-import type { PathValue } from '@hx/data';
+import type { PathValue } from '@hxbl/data';
 
 interface State {
   count: number;

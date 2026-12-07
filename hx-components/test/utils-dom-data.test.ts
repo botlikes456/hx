@@ -1,4 +1,4 @@
-import {reactive} from '@hx/data';
+import {reactive} from '@hxbl/data';
 import {createElement, isValidElement, type ReactElement} from 'react';
 import {describe, expect, it} from 'vitest';
 import {DOMUtils, HxDataUtils} from '../src';

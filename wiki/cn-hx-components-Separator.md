@@ -32,6 +32,6 @@
 ## 全局配置
 
 ```ts
-import { configHxSeparator } from '@hx/components';
+import { configHxSeparator } from '@hxbl/components';
 configHxSeparator({ color: 'waive' });
 ```

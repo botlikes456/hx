@@ -173,7 +173,7 @@ File input, drop zone, and gallery elements forward standard DOM events, but the
 ## Global Config
 
 ```ts
-import { configHxUpload } from '@hx/components';
+import { configHxUpload } from '@hxbl/components';
 configHxUpload({
   color: 'primary',
   variant: 'solid',

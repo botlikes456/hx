@@ -1,4 +1,4 @@
-import {EventEmitter} from '@hx/data';
+import {EventEmitter} from '@hxbl/data';
 import {createContext} from 'react';
 
 export interface HxReactContext {

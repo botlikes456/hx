@@ -48,6 +48,6 @@ All standard `<div>` events forwarded. As a layout container, DOM event listener
 ## Global Config
 
 ```ts
-import { configHxGrid } from '@hx/components';
+import { configHxGrid } from '@hxbl/components';
 configHxGrid({ columns: 12, gapX: 'md', borderRadius: 'md' });
 ```
