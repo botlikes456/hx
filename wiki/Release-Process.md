@@ -12,6 +12,8 @@ Releases are driven by tags. Push a tag named `r-X.Y.Z` on any branch, and `.git
 6. Create a GitHub Release named after the version.
 7. Open a pull request from `prerelease-X.Y.Z` back to the branch that contains the tag.
 
+When the manifest versions already match the tag, no version-bump commit is created, so there is nothing to merge back and no pull request is opened.
+
 ## npm authentication
 
 The first release of a new package cannot use trusted publishing because npm requires the package to exist already. For that bootstrap release, set a granular npm token as the `NPM_TOKEN` repository secret. After both packages exist, configure GitHub Actions trusted publishing for each package on npmjs.com, then delete the secret. Later releases use OIDC and need no token.

@@ -156,6 +156,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          if [ "$(git rev-list --count "origin/${SOURCE_BRANCH}..${PRERELEASE_BRANCH}")" -eq 0 ]; then
+            echo "No commits to merge from ${PRERELEASE_BRANCH} into ${SOURCE_BRANCH}"
+            exit 0
+          fi
           REPO_OWNER="${GITHUB_REPOSITORY%%/*}"
           TITLE="chore(release): merge ${VERSION} into ${SOURCE_BRANCH}"
           BODY=$(printf 'Bring the %s version bump from %s back into %s.\n\nReleased: https://github.com/%s/releases/tag/%s\n' \

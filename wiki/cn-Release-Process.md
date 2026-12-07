@@ -12,6 +12,8 @@
 6. 创建以版本号命名的 GitHub Release。
 7. 从 `prerelease-X.Y.Z` 向 tag 所在分支创建 pull request。
 
+如果 manifest 版本已经等于 tag 版本，不会生成版本号提交，因此没有内容需要合并回去，也不会创建 pull request。
+
 ## npm 认证
 
 新包的首次发布不能用 trusted publishing，因为 npm 要求包已经存在才能配置。首次发布时，把一个 granular npm token 设为仓库 secret `NPM_TOKEN`。两个包都发布成功后，在 npmjs.com 上为每个包配置 GitHub Actions trusted publishing，然后删除这个 secret。之后的发布走 OIDC，不再需要 token。
