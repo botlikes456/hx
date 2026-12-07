@@ -1,6 +1,6 @@
 {
 	"name": "@hxbl/components",
-	"version": "0.1.0",
+	"version": "0.0.1",
 	"description": "Lightweight design-system driven React component library for enterprise applications",
 	"keywords": [
 		"react",
@@ -34,7 +34,9 @@
 		"./hx-components.css": "./dist/hx-components.css",
 		"./package.json": "./package.json"
 	},
-	"sideEffects": ["**/*.css"],
+	"sideEffects": [
+		"**/*.css"
+	],
 	"files": [
 		"dist",
 		"src"
