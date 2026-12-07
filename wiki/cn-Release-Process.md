@@ -12,7 +12,7 @@
 6. 在版本 tag 上创建 GitHub Release。
 7. 从 `prerelease-X.Y.Z` 向 tag 所在分支创建 pull request，并立即尝试合并。合并失败只会产生警告，不会让发布失败。
 
-如果 manifest 版本已经等于 tag 版本，不会生成版本号提交，因此没有内容需要合并回去，也不会创建 pull request。
+如果 manifest 版本已经等于 tag 版本，不会生成版本号提交，因此没有内容需要合并回去，也不会创建 pull request，并会删除 prerelease 分支。已存在的版本 tag 不会被移动。
 
 ## npm 认证
 

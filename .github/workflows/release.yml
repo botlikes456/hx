@@ -98,12 +98,12 @@ jobs:
           echo "Source branch: $SOURCE_BRANCH"
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: 11.5.2
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: pnpm
@@ -149,13 +149,17 @@ jobs:
         run: |
           set -euo pipefail
           TARGET=$(git rev-parse "$PRERELEASE_BRANCH")
-          git tag -f "$VERSION" "$TARGET"
-          git push origin "refs/tags/$VERSION" --force
+          if git ls-remote --exit-code --tags origin "refs/tags/$VERSION" >/dev/null 2>&1; then
+            echo "Tag $VERSION already exists; leaving it untouched"
+          else
+            git tag "$VERSION" "$TARGET"
+            git push origin "refs/tags/$VERSION"
+            echo "Tagged $VERSION at $TARGET"
+          fi
           git tag -d "$GITHUB_REF_NAME" >/dev/null 2>&1 || true
           if ! git push origin --delete "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             echo "::warning::Could not delete the trigger tag $GITHUB_REF_NAME"
           fi
-          echo "Tagged $VERSION at $TARGET"
 
       - name: Create GitHub release
         env:
@@ -175,6 +179,7 @@ jobs:
           set -euo pipefail
           if [ "$(git rev-list --count "origin/${SOURCE_BRANCH}..${PRERELEASE_BRANCH}")" -eq 0 ]; then
             echo "No commits to merge from ${PRERELEASE_BRANCH} into ${SOURCE_BRANCH}"
+            git push origin --delete "$PRERELEASE_BRANCH" >/dev/null 2>&1 || true
             exit 0
           fi
           REPO_OWNER="${GITHUB_REPOSITORY%%/*}"

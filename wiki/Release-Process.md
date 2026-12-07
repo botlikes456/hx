@@ -12,7 +12,7 @@ Releases are driven by tags. Push a tag named `r-X.Y.Z` on any branch, and `.git
 6. Create a GitHub Release on the version tag.
 7. Open a pull request from `prerelease-X.Y.Z` back to the branch that contains the tag and try to merge it immediately. A failed merge only raises a warning; it does not fail the release.
 
-When the manifest versions already match the tag, no version-bump commit is created, so there is nothing to merge back and no pull request is opened.
+When the manifest versions already match the tag, no version-bump commit is created, so there is nothing to merge back: no pull request is opened and the prerelease branch is removed. An existing version tag is left untouched.
 
 ## npm authentication
 
