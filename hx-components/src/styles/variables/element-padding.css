@@ -1,0 +1,64 @@
+div[data-hx-root],
+div[data-hx-portal-root] {
+    /* Generic horizontal padding for containers */
+    --hx-padding-x-0: 0;
+    --hx-padding-x-2: 2px;
+    --hx-padding-x-4: 4px;
+    --hx-padding-x-6: 6px;
+    --hx-padding-x-8: 8px;
+    --hx-padding-x-10: 10px;
+    --hx-padding-x-12: 12px;
+    --hx-padding-x-14: 14px;
+    --hx-padding-x-16: 16px;
+    --hx-padding-x-20: 20px;
+    --hx-padding-x-24: 24px;
+    --hx-padding-x-28: 28px;
+    --hx-padding-x-32: 32px;
+    --hx-padding-x-36: 36px;
+    --hx-padding-x-40: 40px;
+
+    /* Generic vertical padding for containers */
+    --hx-padding-y-0: 0;
+    --hx-padding-y-2: 2px;
+    --hx-padding-y-4: 4px;
+    --hx-padding-y-6: 6px;
+    --hx-padding-y-8: 8px;
+    --hx-padding-y-10: 10px;
+    --hx-padding-y-12: 12px;
+    --hx-padding-y-14: 14px;
+    --hx-padding-y-16: 16px;
+    --hx-padding-y-20: 20px;
+    --hx-padding-y-24: 24px;
+    --hx-padding-y-28: 28px;
+    --hx-padding-y-32: 32px;
+    --hx-padding-y-36: 36px;
+    --hx-padding-y-40: 40px;
+
+    --hx-padding-x-none: var(--hx-padding-x-0);
+    --hx-padding-x-xs: var(--hx-padding-x-4);
+    --hx-padding-x-sm: var(--hx-padding-x-8);
+    --hx-padding-x-md: var(--hx-padding-x-12);
+    --hx-padding-x-lg: var(--hx-padding-x-16);
+    --hx-padding-x-xl: var(--hx-padding-x-20);
+
+    --hx-padding-y-none: var(--hx-padding-y-0);
+    --hx-padding-y-xs: var(--hx-padding-y-4);
+    --hx-padding-y-sm: var(--hx-padding-y-8);
+    --hx-padding-y-md: var(--hx-padding-y-12);
+    --hx-padding-y-lg: var(--hx-padding-y-16);
+    --hx-padding-y-xl: var(--hx-padding-y-20);
+
+    --hx-padding-t-none: var(--hx-padding-y-0);
+    --hx-padding-t-xs: var(--hx-padding-y-4);
+    --hx-padding-t-sm: var(--hx-padding-y-8);
+    --hx-padding-t-md: var(--hx-padding-y-12);
+    --hx-padding-t-lg: var(--hx-padding-y-16);
+    --hx-padding-t-xl: var(--hx-padding-y-20);
+
+    --hx-padding-b-none: var(--hx-padding-y-0);
+    --hx-padding-b-xs: var(--hx-padding-y-4);
+    --hx-padding-b-sm: var(--hx-padding-y-8);
+    --hx-padding-b-md: var(--hx-padding-y-12);
+    --hx-padding-b-lg: var(--hx-padding-y-16);
+    --hx-padding-b-xl: var(--hx-padding-y-20);
+}

@@ -1,0 +1,59 @@
+div[data-hx-root] div[data-hx-table],
+div[data-hx-portal-root] div[data-hx-table] {
+    > div[data-hx-table-content] {
+        > div[data-hx-table-header-cell],
+        > div[data-hx-table-body-cell] {
+            /** add inline-end border when cell is not at inline end and column grid line is allowed */
+
+            &[data-hx-table-cell-column-grid-line] {
+                &:not([data-hx-table-cell-inline-end]) {
+                    border-inline-end-width: var(--hx-border-width-1);
+                    border-inline-end-color: var(--hx-border-color-container);
+                    border-inline-end-style: solid;
+                }
+
+                &[data-hx-table-cell-last-sticky-left] {
+                    border-inline-end-color: var(--hx-border-color-fix);
+                }
+
+                &[data-hx-table-cell-first-sticky-right] {
+                    box-shadow: calc(-1 * var(--hx-border-width-1)) 0 0 0 var(--hx-border-color-fix);
+
+                    &:dir(rtl) {
+                        box-shadow: var(--hx-border-width-1) 0 0 0 var(--hx-border-color-fix);
+                    }
+                }
+            }
+        }
+
+        > div[data-hx-table-header-cell] {
+            /** always render block-end for header cell */
+            border-block-end-width: var(--hx-border-width-1);
+            border-block-end-color: var(--hx-border-color-container);
+            border-block-end-style: solid;
+        }
+
+        > div[data-hx-table-body-cell] {
+            /**
+             * add block-end border when cell is
+             * - not at block end
+             * - or cell is at block end, not block end of last row and row grid line is allowed
+             * - or cell is last row, and there is group cells following.
+             */
+
+            &:not([data-hx-table-cell-block-end]),
+            &[data-hx-table-cell-row-grid-line]:not([data-hx-table-cell-last-row]),
+            &[data-hx-table-cell-row-grid-line][data-hx-table-cell-last-row]:not([data-hx-table-body-group-cell]):has(~ div[data-hx-table-body-group-cell]) {
+                border-block-end-width: var(--hx-border-width-1);
+                border-block-end-color: var(--hx-border-color-container);
+                border-block-end-style: solid;
+            }
+
+            &[data-hx-table-cell-block-end][data-hx-table-body-nested-row-expanded]:not([data-hx-table-body-nested-cell]) {
+                border-block-end-width: var(--hx-border-width-1);
+                border-block-end-color: var(--hx-border-color-container);
+                border-block-end-style: solid;
+            }
+        }
+    }
+}

@@ -1,0 +1,14 @@
+div[data-hx-portal-root] div[data-hx-popup] {
+    &[data-hx-popup-state=hide] {
+        --hx-height-this-default: 0;
+        --hx-transition-this-default: var(--hx-popup-close-transition);
+
+        pointer-events: none;
+        overflow: hidden;
+
+        &[data-hx-popup-avoid-transition] {
+            --hx-border-color-this-default: transparent;
+            --hx-transition-this-default: none;
+        }
+    }
+}

@@ -1,0 +1,38 @@
+div[data-hx-root] div[data-hx-m-select],
+div[data-hx-portal-root] div[data-hx-m-select] {
+    &:disabled,
+    &[data-hx-disabled],
+    &[data-hx-disabled]:disabled {
+        --hx-bg-color-disabled-this-default: var(--hx-bg-color-disabled);
+        --hx-color-disabled-this-default: var(--hx-text-color-disabled);
+        --hx-border-color-this-default: var(--hx-border-color-disabled);
+
+        cursor: not-allowed;
+
+        &:hover {
+            --hx-border-color-this-default: var(--hx-border-color-disabled);
+        }
+
+        * {
+            cursor: inherit;
+        }
+
+        > span[data-hx-m-select-input-label] {
+            --hx-bg-color-this-default: var(--hx-bg-color-disabled);
+            --hx-color-this-default: var(--hx-text-color-disabled);
+        }
+
+        > div[data-hx-m-select-input-options][data-hx-m-select-input-options-compact],
+        > div[data-hx-m-select-input-options]:not([data-hx-m-select-input-options-compact]) {
+            > span[data-hx-m-select-input-label] {
+                --hx-bg-color-this-default: var(--hx-bg-color-disabled);
+                --hx-color-this-default: var(--hx-text-color-disabled);
+                --hx-border-color-this-default: var(--hx-border-color-disabled);
+            }
+        }
+
+        > button[data-hx-button-input-embed][data-hx-m-select-icon=caret-down] {
+            --hx-color-disabled-this-default: var(--hx-border-color-disabled);
+        }
+    }
+}

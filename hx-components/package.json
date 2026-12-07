@@ -1,0 +1,85 @@
+{
+	"name": "@hx/components",
+	"version": "0.1.0",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/botlikes456/hx.git",
+		"directory": "hx-components"
+	},
+	"license": "SEE LICENSE IN LICENSE",
+	"bugs": {
+		"url": "https://github.com/botlikes456/hx/issues"
+	},
+	"homepage": "https://github.com/botlikes456/hx/tree/main/hx-components",
+	"type": "module",
+	"style": "dist/hx-components.css",
+	"exports": {
+		".": {
+			"types": "./dist/esm/index.d.ts",
+			"import": "./dist/hx-components.esm.js"
+		},
+		"./hx-components.css": "./dist/hx-components.css",
+		"./package.json": "./package.json"
+	},
+	"sideEffects": ["**/*.css"],
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"dts": "tsgo -p tsconfig.json --declaration --emitDeclarationOnly --noEmit false --rootDir src --outDir dist/esm",
+		"build": "vp build",
+		"lint": "eslint .",
+		"test": "vp test --run",
+		"test:storybook": "vp test --run --config vitest.storybook.config.ts",
+		"test:watch": "vp test",
+		"storybook": "storybook dev -p 6006",
+		"build-storybook": "storybook build"
+	},
+	"dependencies": {
+		"@hx/data": "workspace:*",
+		"dayjs": "catalog:",
+		"nanoid": "catalog:"
+	},
+	"devDependencies": {
+		"@chromatic-com/storybook": "catalog:",
+		"@eslint/js": "catalog:",
+		"@storybook/addon-a11y": "catalog:",
+		"@storybook/addon-docs": "catalog:",
+		"@storybook/addon-onboarding": "catalog:",
+		"@storybook/addon-vitest": "catalog:",
+		"@storybook/react-vite": "catalog:",
+		"@testing-library/react": "^16.3.3",
+		"@types/node": "catalog:",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"@typescript/native-preview": "catalog:",
+		"@vitejs/plugin-react": "catalog:",
+		"@vitest/browser-playwright": "catalog:",
+		"@vitest/coverage-v8": "catalog:",
+		"@vitest/ui": "catalog:",
+		"eslint": "catalog:",
+		"eslint-plugin-react-hooks": "catalog:",
+		"eslint-plugin-react-refresh": "catalog:",
+		"eslint-plugin-storybook": "catalog:",
+		"globals": "catalog:",
+		"happy-dom": "catalog:",
+		"playwright": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"storybook": "catalog:",
+		"typescript": "catalog:",
+		"typescript-eslint": "catalog:",
+		"vite": "catalog:",
+		"vite-plus": "catalog:",
+		"vitest": "catalog:"
+	},
+	"packageManager": "pnpm@11.5.2",
+	"engines": {
+		"pnpm": "11.5.2",
+		"node": ">=22.18.0"
+	},
+	"peerDependencies": {
+		"react": "^18.3.1",
+		"react-dom": "^18.3.1"
+	}
+}
