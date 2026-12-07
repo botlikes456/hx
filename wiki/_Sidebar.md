@@ -59,6 +59,10 @@
 - [Utilities](./hx-components-Utilities)
 - [Tooltip](./hx-tooltip)
 
+### Development
+
+- [Release Process](./Release-Process)
+
 ### 中文文档
 
 #### @hxbl/data
@@ -119,3 +123,7 @@
 - [Hooks](./cn-hx-components-Hooks)
 - [工具函数](./cn-hx-components-Utilities)
 - [Tooltip](./cn-hx-tooltip)
+
+### 开发
+
+- [发布流程](./cn-Release-Process)
