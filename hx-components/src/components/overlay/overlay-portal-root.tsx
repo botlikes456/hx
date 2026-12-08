@@ -1,4 +1,5 @@
-import {useEffect, useRef} from 'react';
+// @ts-expect-error import React
+import React, {useEffect, useRef} from 'react';
 import {useHxContext, useHxHierarchyBound} from '../../contexts';
 import {AnyUtils, DOMUtils} from '../../utils';
 import {HxOverlayDefaults} from './defaults';

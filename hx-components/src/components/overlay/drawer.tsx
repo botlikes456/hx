@@ -1,3 +1,5 @@
+// @ts-expect-error import React
+import React from 'react';
 import {HxOverlayDefaults} from './defaults';
 import {HxOverlay} from './overlay';
 import type {HxDrawerRole, HxOverlayProps} from './types';

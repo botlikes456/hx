@@ -1,4 +1,5 @@
-import {type HTMLAttributes, useRef} from 'react';
+// @ts-expect-error import React
+import React, {type HTMLAttributes, useRef} from 'react';
 import {useHxHierarchyBound} from '../../contexts';
 import {DOMUtils} from '../../utils';
 import {useHxTableBody} from './table-body-provider';
