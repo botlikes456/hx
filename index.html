@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>hx documentation</title>
+        <meta name="robots" content="noindex" />
+    </head>
+    <body>
+        <p>Redirecting to the latest documentation… <a href="r/0.1.1/">r/0.1.1/</a></p>
+        <script>
+            fetch('versions.json')
+                .then(response => response.json())
+                .then(versions => location.replace(versions[0]?.path ?? './r/'))
+                .catch(() => location.replace('./r/'));
+        </script>
+    </body>
+</html>
