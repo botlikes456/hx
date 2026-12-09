@@ -21,12 +21,13 @@ vp install
 vp run build:all
 vp run test:all
 vp run storybook:components
+vp run docs
 ```
 
 ## Documentation
 
-The documentation lives in `wiki/`, in English and Chinese, and is published to the
-[project wiki](https://github.com/botlikes456/hx/wiki).
+The documentation lives in `hx-docs/content/` (one directory per page, MDX sections
+plus live demos) and is built as a static site by the `hx-docs` sub-project.
 
 ## License
 
