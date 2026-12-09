@@ -15,6 +15,7 @@
 - [Common Concepts](./hx-components-Common)
 - [Component Design](./hx-components-Design)
 - [I18n](./hx-components-I18n)
+- [Theming](./hx-components-Theming)
 - [Data Attributes](./hx-components-Data-Attributes)
 - **Form Components**
   - [Button](./hx-components-Button)
@@ -80,6 +81,7 @@
 - [公共概念](./cn-hx-components-Common)
 - [组件设计](./cn-hx-components-Design)
 - [国际化](./cn-hx-components-I18n)
+- [主题](./cn-hx-components-Theming)
 - [Data Attributes](./cn-hx-components-Data-Attributes)
 - **表单组件**
   - [Button](./cn-hx-components-Button)

@@ -24,7 +24,8 @@ div[data-hx-portal-root] {
     --hx-border-color-container: var(--hx-border-color-light);
     --hx-border-color-hover: var(--hx-border-color-hover-primary);
     --hx-border-color-focus: var(--hx-border-color-focus-primary);
-    --hx-border-color-disabled: color-mix(in srgb, var(--hx-border-color) 30%, darkgray);
-    --hx-border-color-readonly: color-mix(in srgb, var(--hx-border-color) 10%, darkgray);
-    --hx-border-color-fix: #c5c5c5;
+    /* Disabled/readonly mix against a token instead of the hardcoded `darkgray` keyword, so themes retint it */
+    --hx-border-color-disabled: color-mix(in srgb, var(--hx-border-color) 30%, var(--hx-text-color-disabled));
+    --hx-border-color-readonly: color-mix(in srgb, var(--hx-border-color) 10%, var(--hx-text-color-disabled));
+    --hx-border-color-fix: #bfc6cd;
 }

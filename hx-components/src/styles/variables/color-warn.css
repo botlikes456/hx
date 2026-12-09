@@ -4,8 +4,8 @@ div[data-hx-portal-root] {
     --hx-color-warn: #f59e0b;
     --hx-color-hover-warn: #fbbf24;
     --hx-color-focus-warn: #d97706;
-    --hx-color-contrast-warn: #ffffff;
+    --hx-color-contrast-warn: #451a03; /* Dark ink on amber - white fails contrast even in the base state (~2.2:1) */
     --hx-border-color-warn: #f59e0b80;
-    --hx-border-color-hover-warn: #fbbf245e;
+    --hx-border-color-hover-warn: #fbbf2480;
     --hx-border-color-focus-warn: #d97706b0;
 }

@@ -100,7 +100,7 @@ div[data-hx-portal-root] div[data-hx-overlay] {
                         transparent 5px,
                         var(--hx-toast-dismiss-bar-color-this) 20px
                 ),
-                linear-gradient(45deg, #ffffff, #f0f0f0);
+                linear-gradient(45deg, var(--hx-bg-color-toast-dismiss-bar-from), var(--hx-bg-color-toast-dismiss-bar-to));
 
                 transition-property: width;
                 transition-timing-function: linear;

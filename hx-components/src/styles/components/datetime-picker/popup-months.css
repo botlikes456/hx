@@ -48,7 +48,7 @@ div[data-hx-portal-root] div[data-hx-popup][data-hx-popup-for-dtp] > div[data-hx
                 &:not([data-hx-dtp-panel-month-bc]):not([data-hx-dtp-panel-month-y10k]) {
                     &[data-hx-dtp-panel-state-month] {
                         --hx-color-this-default: var(--hx-text-color);
-                        --hx-bg-color-this-default: color-mix(in srgb, var(--hx-color-hover-primary) 20%, white);
+                        --hx-bg-color-this-default: color-mix(in srgb, var(--hx-color-hover-primary) 20%, var(--hx-bg-color));
                     }
 
                     &[data-hx-dtp-panel-model-month] {

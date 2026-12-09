@@ -21,7 +21,7 @@ div[data-hx-portal-root] div[data-hx-table] > div[data-hx-table-content] {
         grid-row: var(--hx-table-cell-row-this);
 
         &[data-hx-table-cell-stripe-row][data-hx-table-cell-even-row] {
-            --hx-bg-color-this-default: color-mix(in srgb, var(--hx-bg-color) 90%, lightgray);
+            --hx-bg-color-this-default: color-mix(in srgb, var(--hx-bg-color) 90%, var(--hx-bg-color-shade));
         }
 
         &[data-hx-table-row-index] {

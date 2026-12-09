@@ -39,7 +39,7 @@ div[data-hx-portal-root] div[data-hx-upload][data-hx-upload-variant=gallery] {
                         inset-inline-start: calc(var(--hx-padding-x-8) * -1);
                         width: calc(100% + var(--hx-padding-x-8) * 2);
                         height: calc(100% + var(--hx-padding-x-8) * 2);
-                        background-color: color-mix(in srgb, var(--hx-text-color-disabled) 50%, white);
+                        background-color: color-mix(in srgb, var(--hx-text-color-disabled) 50%, var(--hx-bg-color));
                         opacity: 0.7;
                     }
                 }
@@ -130,7 +130,7 @@ div[data-hx-portal-root] div[data-hx-upload][data-hx-upload-variant=gallery] {
                 > svg {
                     --hx-width-this-default: 100%;
                     --hx-height-this-default: 100%;
-                    --hx-color-this-default: color-mix(in srgb, var(--hx-color-primary) 20%, white);
+                    --hx-color-this-default: color-mix(in srgb, var(--hx-color-primary) 20%, var(--hx-bg-color));
                 }
             }
 

@@ -1,0 +1,6 @@
+/* Paint the root canvas with the theme surface color, so a theme switch is visible
+ * on the root itself (dark would otherwise show the host page through).
+ * Portal roots stay transparent - they are fixed full-screen containers. */
+div[data-hx-root] {
+    background-color: var(--hx-bg-color);
+}

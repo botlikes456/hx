@@ -1,0 +1,97 @@
+/* Dark theme ("Graphite") - 400-weight accents on graphite surfaces.
+ * Activates when the root carries data-hx-theme="dark".
+ * Portal roots do not inherit the attribute - set it there too (or wire it up in HxContextProvider).
+ * Only tokens that differ from the base palette are overridden; derived tokens
+ * (atomic/container/disabled/readonly borders, --hx-box-shadow) follow automatically.
+ * Accent fills are bright 400-level shades, so contrast tokens switch to dark ink
+ * (white would sit at ~2.3:1 on them). */
+div[data-hx-root][data-hx-theme="dark"],
+div[data-hx-portal-root][data-hx-theme="dark"] {
+    /* Primary */
+    --hx-color-primary: #60a5fa;
+    --hx-color-hover-primary: #93c5fd;
+    --hx-color-focus-primary: #3b82f6;
+    --hx-color-contrast-primary: #141821;
+    --hx-border-color-primary: #60a5fa80;
+    --hx-border-color-hover-primary: #93c5fd80;
+    --hx-border-color-focus-primary: #3b82f6b0;
+
+    /* Success */
+    --hx-color-success: #34d399;
+    --hx-color-hover-success: #6ee7b7;
+    --hx-color-focus-success: #10b981;
+    --hx-color-contrast-success: #141821;
+    --hx-border-color-success: #34d39980;
+    --hx-border-color-hover-success: #6ee7b780;
+    --hx-border-color-focus-success: #10b981b0;
+
+    /* Danger */
+    --hx-color-danger: #f87171;
+    --hx-color-hover-danger: #fca5a5;
+    --hx-color-focus-danger: #ef4444;
+    --hx-color-contrast-danger: #141821;
+    --hx-border-color-danger: #f8717180;
+    --hx-border-color-hover-danger: #fca5a580;
+    --hx-border-color-focus-danger: #ef4444b0;
+
+    /* Warn */
+    --hx-color-warn: #fbbf24;
+    --hx-color-hover-warn: #fcd34d;
+    --hx-color-focus-warn: #f59e0b;
+    --hx-color-contrast-warn: #141821;
+    --hx-border-color-warn: #fbbf2480;
+    --hx-border-color-hover-warn: #fcd34d80;
+    --hx-border-color-focus-warn: #f59e0bb0;
+
+    /* Info */
+    --hx-color-info: #22d3ee;
+    --hx-color-hover-info: #67e8f9;
+    --hx-color-focus-info: #06b6d4;
+    --hx-color-contrast-info: #141821;
+    --hx-border-color-info: #22d3ee80;
+    --hx-border-color-hover-info: #67e8f980;
+    --hx-border-color-focus-info: #06b6d4b0;
+
+    /* Waive */
+    --hx-color-waive: #9ca3af;
+    --hx-color-hover-waive: #c3cad2;
+    --hx-color-focus-waive: #6b7280;
+    --hx-color-contrast-waive: #141821;
+    --hx-border-color-waive: #9ca3af80;
+    --hx-border-color-hover-waive: #c3cad280;
+    --hx-border-color-focus-waive: #6b7280b0;
+
+    /* Text - light ramp */
+    --hx-text-color-strong: #e9edf2;
+    --hx-text-color: #d3d7dd;
+    --hx-text-color-placeholder: #5f6670;
+    --hx-text-color-assistant: #8f96a1;
+    --hx-text-color-disabled: #6f7680;
+    --hx-text-color-readonly: #7e858f;
+    --hx-text-color-weekend: #f08c8c;
+
+    /* Surfaces - graphite ramp */
+    --hx-bg-color: #1d2127;
+    --hx-bg-color-hover: #262b32;
+    --hx-bg-color-active: #333a44;
+    --hx-bg-color-disabled: #26292f;
+    --hx-bg-color-readonly: #23262c;
+    --hx-bg-color-empty-table-cell: #252930;
+    --hx-bg-color-shade: #13171d;
+    --hx-bg-color-toast-dismiss-bar-from: #333a44;
+    --hx-bg-color-toast-dismiss-bar-to: #262b32;
+
+    /* Borders - white at low alpha */
+    --hx-border-color: #ffffff2e;
+    --hx-border-color-light: #ffffff1c;
+    --hx-border-color-fix: #4d545c;
+
+    /* Rest-dimmed affordances need a higher floor, opacity blends toward the dark surface */
+    --hx-opacity-muted: 0.75;
+
+    /* Backdrop - deeper than light theme */
+    --hx-bg-color-backdrop: #00000066;
+
+    /* Box shadow - heavier for dark surfaces */
+    --hx-color-box-shadow: rgba(0, 0, 0, 0.45);
+}

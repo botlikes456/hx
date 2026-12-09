@@ -11,7 +11,7 @@ div[data-hx-portal-root] div[data-hx-select] {
             --hx-margin-b-this-default: 0;
             --hx-margin-l-this-default: 4px;
 
-            opacity: 0.5;
+            opacity: var(--hx-opacity-muted, 0.5);
 
             > svg {
                 --hx-width-this-default: var(--hx-size-013);

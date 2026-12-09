@@ -49,16 +49,16 @@ div[data-hx-portal-root] div[data-hx-popup][data-hx-popup-for-dtp] > div[data-hx
                     }
 
                     &:not([data-hx-dtp-panel-this-month]) {
-                        --hx-color-this-default: color-mix(in srgb, var(--hx-text-color) 50%, white);
+                        --hx-color-this-default: color-mix(in srgb, var(--hx-text-color) 50%, var(--hx-bg-color));
 
                         &[data-hx-dtp-panel-weekend] {
-                            --hx-color-this-default: color-mix(in srgb, var(--hx-text-color-weekend) 50%, white);
+                            --hx-color-this-default: color-mix(in srgb, var(--hx-text-color-weekend) 50%, var(--hx-bg-color));
                         }
                     }
 
                     &[data-hx-dtp-panel-state-day] {
                         --hx-color-this-default: var(--hx-text-color);
-                        --hx-bg-color-this-default: color-mix(in srgb, var(--hx-color-hover-primary) 20%, white);
+                        --hx-bg-color-this-default: color-mix(in srgb, var(--hx-color-hover-primary) 20%, var(--hx-bg-color));
                     }
 
                     &[data-hx-dtp-panel-model-day] {

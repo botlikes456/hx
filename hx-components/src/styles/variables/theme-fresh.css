@@ -1,0 +1,84 @@
+/* Fresh theme ("Mint") - teal accents, green-gray neutrals.
+ * Activates when the root carries data-hx-theme="fresh".
+ * Portal roots do not inherit the attribute - set it there too (or wire it up in HxContextProvider).
+ * Only tokens that differ from the base palette are overridden; derived tokens
+ * (atomic/container/disabled/readonly borders, --hx-box-shadow) follow automatically. */
+div[data-hx-root][data-hx-theme="fresh"],
+div[data-hx-portal-root][data-hx-theme="fresh"] {
+    /* Primary - teal */
+    --hx-color-primary: #14b8a6;
+    --hx-color-hover-primary: #2dd4bf;
+    --hx-color-focus-primary: #0d9488;
+    --hx-color-contrast-primary: #ffffff;
+    --hx-border-color-primary: #14b8a680;
+    --hx-border-color-hover-primary: #2dd4bf80;
+    --hx-border-color-focus-primary: #0d9488b0;
+
+    /* Success - grassy green, kept distinct from the teal primary */
+    --hx-color-success: #22c55e;
+    --hx-color-hover-success: #4ade80;
+    --hx-color-focus-success: #16a34a;
+    --hx-color-contrast-success: #ffffff;
+    --hx-border-color-success: #22c55e80;
+    --hx-border-color-hover-success: #4ade8080;
+    --hx-border-color-focus-success: #16a34ab0;
+
+    /* Danger - rose */
+    --hx-color-danger: #f43f5e;
+    --hx-color-hover-danger: #fb7185;
+    --hx-color-focus-danger: #e11d48;
+    --hx-color-contrast-danger: #ffffff;
+    --hx-border-color-danger: #f43f5e80;
+    --hx-border-color-hover-danger: #fb718580;
+    --hx-border-color-focus-danger: #e11d48b0;
+
+    /* Warn is identical to the base palette - no overrides needed */
+
+    /* Info - sky */
+    --hx-color-info: #0ea5e9;
+    --hx-color-hover-info: #38bdf8;
+    --hx-color-focus-info: #0284c7;
+    --hx-color-contrast-info: #ffffff;
+    --hx-border-color-info: #0ea5e980;
+    --hx-border-color-hover-info: #38bdf880;
+    --hx-border-color-focus-info: #0284c7b0;
+
+    /* Waive - slate */
+    --hx-color-waive: #64748b;
+    --hx-color-hover-waive: #94a3b8;
+    --hx-color-focus-waive: #475569;
+    --hx-color-contrast-waive: #ffffff;
+    --hx-border-color-waive: #64748b80;
+    --hx-border-color-hover-waive: #94a3b880;
+    --hx-border-color-focus-waive: #475569b0;
+
+    /* Text - green-gray ramp */
+    --hx-text-color-strong: #384944;
+    --hx-text-color: #5b6d69;
+    --hx-text-color-placeholder: #b0c2be;
+    --hx-text-color-assistant: #90a29e;
+    --hx-text-color-disabled: #a4b2af;
+    --hx-text-color-readonly: #96a6a3;
+    --hx-text-color-weekend: #e8808a; /* rose, echoes the danger hue */
+
+    /* Surfaces - near-white with a whisper of mint */
+    --hx-bg-color: #fcfdfd;
+    --hx-bg-color-hover: #f1f7f5;
+    --hx-bg-color-active: #e2efeb;
+    --hx-bg-color-disabled: #e9efed;
+    --hx-bg-color-readonly: #f1f5f4;
+    --hx-bg-color-empty-table-cell: #f2f6f5;
+    --hx-bg-color-shade: #dae4e1;
+    --hx-bg-color-toast-dismiss-bar-to: #f1f5f4;
+
+    /* Borders - teal ink */
+    --hx-border-color: #1f3d3630;
+    --hx-border-color-light: #1f3d361e;
+    --hx-border-color-fix: #bcccc8;
+
+    /* Backdrop - teal-tinted dark */
+    --hx-bg-color-backdrop: #0a26204d;
+
+    /* Box shadow - teal-tinted */
+    --hx-color-box-shadow: rgba(15, 58, 49, 0.10);
+}

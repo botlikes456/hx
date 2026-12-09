@@ -13,7 +13,7 @@ div[data-hx-portal-root] div[data-hx-table] > div[data-hx-table-content] {
 
         --hx-font-weight-this-default: var(--hx-font-weight-semi-bold);
         --hx-color-this-default: var(--hx-text-color);
-        --hx-bg-color-this-default: color-mix(in srgb, var(--hx-bg-color) 80%, lightgray);
+        --hx-bg-color-this-default: color-mix(in srgb, var(--hx-bg-color) 80%, var(--hx-bg-color-shade));
 
         --hx-min-height-this-default: var(--hx-height-100);
         --hx-line-height-this-default: var(--hx-line-height-100);

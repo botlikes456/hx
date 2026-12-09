@@ -2,7 +2,7 @@ import type {Preview} from '@storybook/react-vite';
 import '../src/styles/index.css';
 // @ts-expect-error import react
 import React, {useEffect} from 'react';
-import {HxConsole, HxRoot, HxI18NDefaults, StdHxLanguages} from '../src';
+import {HxConsole, HxRoot, HxI18NDefaults, HxThemeContext, StdHxLanguages} from '../src';
 
 StdHxLanguages.install('en', HxI18NDefaults);
 
@@ -18,10 +18,23 @@ const preview: Preview = {
 				],
 				dynamicTitle: true
 			}
+		},
+		theme: {
+			description: 'Color theme of the story canvas',
+			toolbar: {
+				title: 'Theme',
+				items: [
+					{value: 'light', title: 'Light'},
+					{value: 'fresh', title: 'Fresh'},
+					{value: 'dark', title: 'Dark'}
+				],
+				dynamicTitle: true
+			}
 		}
 	},
 	initialGlobals: {
-		direction: 'ltr'
+		direction: 'ltr',
+		theme: 'light'
 	},
 	parameters: {
 		controls: {
@@ -43,6 +56,11 @@ const preview: Preview = {
 			useEffect(() => {
 				document.documentElement.dir = context.globals.direction;
 			}, [context.globals.direction]);
+
+			useEffect(() => {
+				// Sets data-hx-theme on every div[data-hx-root] / div[data-hx-portal-root] in the canvas
+				HxThemeContext.switchTo(context.globals.theme);
+			}, [context.globals.theme]);
 
 			HxConsole.debugEnabled = true;
 			HxConsole.logEnabled = true;

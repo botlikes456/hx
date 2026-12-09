@@ -1,9 +1,11 @@
 div[data-hx-root],
 div[data-hx-portal-root] {
-    --hx-text-color: #666666; /* Default body text color */
-    --hx-text-color-placeholder: #c2c2c2;
-    --hx-text-color-assistant: #a1a1a1;
-    --hx-text-color-disabled: #aaaaaa; /* Text color for disabled elements */
-    --hx-text-color-readonly: #9a9a9a; /* Text color for readonly elements */
+    /* Text neutrals share the blue-gray hue (~210) of the surface ramp; no pure grays */
+    --hx-text-color-strong: #37474f; /* Emphasis / heading text - darkest tier of the ramp */
+    --hx-text-color: #5f6b76; /* Default body text color */
+    --hx-text-color-placeholder: #c3cbd3;
+    --hx-text-color-assistant: #8f99a2; /* Darkened from #a1a1a1 - 2.5:1 was too low for secondary info */
+    --hx-text-color-disabled: #a8b0b8; /* Text color for disabled elements */
+    --hx-text-color-readonly: #969ea6; /* Text color for readonly elements */
     --hx-text-color-weekend: #e06e6e; /* Text color for weekend elements */
 }

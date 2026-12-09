@@ -1,9 +1,13 @@
 div[data-hx-root],
 div[data-hx-portal-root] {
+    /* Surface neutrals share the blue-gray hue (~210) of hover/active; no pure grays */
     --hx-bg-color: #fdfdfd; /* Default background color for components */
     --hx-bg-color-hover: #f0f4f8; /* Default background color for hover */
     --hx-bg-color-active: #e0e4e8; /* Default background color for active */
-    --hx-bg-color-disabled: #e5e5e5; /* Background color for disabled elements */
-    --hx-bg-color-readonly: #eeeeee; /* Background color for readonly elements */
-    --hx-bg-color-empty-table-cell: #f0f0f0; /* Background color for empty table cells (cells not declared) */
+    --hx-bg-color-disabled: #e1e5ea; /* Background color for disabled elements */
+    --hx-bg-color-readonly: #eceff3; /* Background color for readonly elements */
+    --hx-bg-color-empty-table-cell: #eff2f6; /* Background color for empty table cells (cells not declared) */
+    --hx-bg-color-shade: #d2dae0; /* Mix target for shaded surfaces (table header / stripe cells) */
+    --hx-bg-color-toast-dismiss-bar-from: #ffffff; /* Toast dismiss bar track gradient start */
+    --hx-bg-color-toast-dismiss-bar-to: #f0f0f0; /* Toast dismiss bar track gradient end */
 }

@@ -19,9 +19,14 @@
 @import "element-width.css";
 @import "element-height.css";
 @import "element-transition.css";
+@import "element-opacity.css";
 @import "element-animation.css";
 
 @import "text-height.css";
 @import "text-padding.css";
 
 @import "color-backdrop.css";
+
+/* Attribute-gated theme overrides - imported last, higher specificity than the base tokens */
+@import "theme-fresh.css";
+@import "theme-dark.css";

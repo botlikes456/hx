@@ -1,0 +1,7 @@
+div[data-hx-root],
+div[data-hx-portal-root] {
+    /* Opacity for interactive affordances dimmed at rest (select/m-select/datetime-picker clear icons).
+     * Plain `opacity: 0.5` blends toward whatever surface is behind, which turns illegible on dark;
+     * dark themes lift this value. Decorative dims (background washes, loading states) keep literals. */
+    --hx-opacity-muted: 0.5;
+}
