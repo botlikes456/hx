@@ -14,6 +14,8 @@
 		"storybook:components": "vp run --filter @hxbl/components storybook",
 		"test:components": "vp run --filter @hxbl/components test",
 		"test:components:heavy": "HX_RUN_HEAVY=true vp run --filter @hxbl/components test",
+		"docs": "vp run --filter @hxbl/docs dev",
+		"build:docs": "vp run --filter @hxbl/docs build",
 		"build:all": "vp run build:data && vp run build:components",
 		"test:all": "vp run test:data && vp run test:components"
 	},

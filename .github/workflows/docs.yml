@@ -1,0 +1,84 @@
+name: Docs
+
+# Every release tag freezes its own copy of the documentation under /r/<version>/.
+# Nothing is ever rebuilt for an old version: the gh-pages branch is append-only for
+# released version directories, and the site root only redirects to the newest one.
+#
+# Trigger note: `d-*` is the temporary test trigger. Release tags are `r-*`; switch the
+# pattern back once the publishing pipeline has been verified end to end.
+on:
+  push:
+    tags:
+      - 'd-*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v5
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 11.5.2
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # hx-docs consumes the built workspace packages
+      - name: Build libraries
+        run: pnpm run build:all
+
+      - name: Build docs for this version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          REPOSITORY_NAME: ${{ github.event.repository.name }}
+        run: |
+          version="${RELEASE_TAG#[rd]-}"
+          case "$REPOSITORY_NAME" in
+            *.github.io) prefix="/" ;;
+            *) prefix="/${REPOSITORY_NAME}/" ;;
+          esac
+          export DOCS_BASE="${prefix}r/${version}/"
+          pnpm run build:docs
+
+      - name: Checkout gh-pages
+        uses: actions/checkout@v5
+        with:
+          ref: gh-pages
+          path: site
+
+      - name: Freeze this version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          version="${RELEASE_TAG#[rd]-}"
+          rm -rf "site/r/${version}"
+          mkdir -p "site/r"
+          cp -R hx-docs/dist "site/r/${version}"
+          node hx-docs/scripts/versions-merge.mjs site "$version"
+
+      - name: Publish
+        working-directory: site
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "docs: freeze ${RELEASE_TAG}"
+          git push

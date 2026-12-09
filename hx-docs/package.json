@@ -1,0 +1,32 @@
+{
+	"name": "@hxbl/docs",
+	"version": "0.1.1",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vp dev",
+		"build": "vp build && node scripts/build-ai.mjs",
+		"preview": "vp preview"
+	},
+	"dependencies": {
+		"@hxbl/components": "workspace:*",
+		"@hxbl/data": "workspace:*",
+		"minisearch": "^7.2.0",
+		"react": "^18.3.1",
+		"react-dom": "^18.3.1",
+		"react-router": "^7.18.7"
+	},
+	"devDependencies": {
+		"@mdx-js/rollup": "^3.1.1",
+		"@shikijs/rehype": "^1.0.0",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"@vitejs/plugin-react": "catalog:",
+		"rehype-slug": "^6.0.0",
+		"remark-frontmatter": "^5.0.0",
+		"remark-gfm": "^4.0.0",
+		"remark-mdx-frontmatter": "^6.0.0",
+		"vite-plus": "catalog:",
+		"vite": "catalog:"
+	}
+}
