@@ -4,7 +4,7 @@ import {HxI18NDefaults, HxLanguageContext, StdHxLanguages} from '@hxbl/component
 import '@hxbl/components/hx-components.css';
 import './styles/site.css';
 import {HxFrDefaults} from './lib/hx-fr';
-import {languageOfPath} from './lib/languages';
+import {detectLanguage, languageFromPath} from './lib/languages';
 import {applyTheme, getStoredTheme} from './lib/theme';
 import {router} from './router';
 
@@ -17,7 +17,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
 const initialPath = window.location.pathname.startsWith(basePath)
 	? window.location.pathname.slice(basePath.length)
 	: window.location.pathname;
-HxLanguageContext.switchTo(languageOfPath(initialPath || '/'));
+HxLanguageContext.switchTo(languageFromPath(initialPath || '/') ?? detectLanguage());
 
 // apply the saved theme before the first render so the chrome never flashes light
 applyTheme(getStoredTheme());

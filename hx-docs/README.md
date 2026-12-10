@@ -38,6 +38,8 @@ To add a live example: drop a component into `demos/` (default export, no props)
 
 The routing (`/<lang>/<area>/<slug>`), language selector, per-language search index and per-language changelog are all driven by that registry.
 
+When the site is opened without a language prefix, it uses the language stored by the header selector first, then the browser's `navigator.languages` (matching `fr-FR` to `fr`), then English. An explicit `/en/...` or `/fr/...` URL always wins.
+
 Component and API names stay in English in translated trees (`Button`, `Table`, `HxTable`, props, identifiers); prose and descriptive page titles are translated.
 
 `node scripts/check-translations.mjs` compares each translated tree against English and reports missing files or accidentally changed code blocks, demo ids, link targets and heading counts.

@@ -3,7 +3,7 @@ import {HxButton, useHxOverlay} from '@hxbl/components';
 import {useEffect, useState} from 'react';
 import {getNavAreas} from '../nav';
 import {resolvePage} from '../lib/content';
-import {DOCS_LANGUAGES, contentPathOfPath, languageOfPath} from '../lib/languages';
+import {DOCS_LANGUAGES, contentPathOfPath, languageOfPath, storeLanguage} from '../lib/languages';
 import {getDocsStrings, type DocsStrings} from '../lib/i18n';
 import {applyTheme, getStoredTheme, type DocsTheme} from '../lib/theme';
 import {SearchDialog} from './SearchDialog';
@@ -66,6 +66,7 @@ const LanguageSelect = ({lang}: {lang: string}) => {
 			value={lang}
 			onChange={event => {
 				const target = event.target.value;
+				storeLanguage(target);
 				const next = `/${target}/${contentPath}`;
 				void navigate(resolvePage(`${target}/${contentPath}`) == null ? `/${target}/components/overview` : next);
 			}}

@@ -1,14 +1,15 @@
-import {createBrowserRouter, Navigate, redirect} from 'react-router';
+import {createBrowserRouter, redirect} from 'react-router';
 import {App} from './App';
 import {PageView} from './components/PageView';
 import {resolvePage} from './lib/content';
-import {DEFAULT_LANGUAGE, isDocsLanguage} from './lib/languages';
+import {detectLanguage, isDocsLanguage} from './lib/languages';
 
 // Versioned builds deploy under /r/<version>/: every route, link and navigate() is
 // resolved against the Vite base so the same bundle works at the site root and under a tag.
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined;
 
-const defaultPage = `/${DEFAULT_LANGUAGE}/components/overview`;
+// Unprefixed entry points use the visitor's stored choice or browser language.
+const defaultPage = () => `/${detectLanguage()}/components/overview`;
 
 // guide/ was folded into concepts, data and components; keep old bookmarks working.
 const legacyGuideTargets: Record<string, string> = {
@@ -29,27 +30,27 @@ export const router = createBrowserRouter([
 		path: '/',
 		element: <App/>,
 		children: [
-			{index: true, element: <Navigate to={defaultPage} replace/>},
+			{index: true, loader: () => redirect(defaultPage())},
 			{
 				path: ':lang',
 				loader: ({params}) => redirect(isDocsLanguage(params.lang)
 					? `/${params.lang}/components/overview`
-					: defaultPage)
+					: defaultPage())
 			},
 			{
 				path: 'guide/:page',
-				loader: ({params}) => redirect(`/${DEFAULT_LANGUAGE}${legacyGuideTargets[params.page ?? ''] ?? '/components/overview'}`)
+				loader: ({params}) => redirect(`/${detectLanguage()}${legacyGuideTargets[params.page ?? ''] ?? '/components/overview'}`)
 			},
 			{
-				// Legacy unprefixed URLs: /components/table -> /en/components/table
+				// Legacy unprefixed URLs: /components/table -> /<browser-language>/components/table
 				path: ':area/:page',
-				loader: ({params}) => redirect(`/${DEFAULT_LANGUAGE}/${params.area}/${params.page}`)
+				loader: ({params}) => redirect(`/${detectLanguage()}/${params.area}/${params.page}`)
 			},
 			{
 				path: ':lang/:area/:page',
 				loader: ({params}) => {
 					if (!isDocsLanguage(params.lang)) {
-						return redirect(defaultPage);
+						return redirect(defaultPage());
 					}
 					const entry = resolvePage(`${params.lang}/${params.area}/${params.page}`);
 					if (entry == null) {
@@ -60,7 +61,7 @@ export const router = createBrowserRouter([
 				element: <PageView/>,
 				shouldRevalidate: ({currentUrl, nextUrl}) => currentUrl.pathname !== nextUrl.pathname
 			},
-			{path: '*', element: <Navigate to={defaultPage} replace/>}
+			{path: '*', loader: () => redirect(defaultPage())}
 		]
 	}
 ], {basename});
