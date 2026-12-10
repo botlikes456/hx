@@ -1,8 +1,10 @@
-# HxActions
+# Actions
+
+## Basic Usage
 
 Dropdown action menu — combines a trigger button with a popup containing action items.
 
-`tailing` accepts only `HxButton` elements, flat or nested in arrays. A flat array is one group; nested arrays are groups separated by a divider. Any other element is logged and dropped. `leading` additionally accepts an `HxLabel` (rendered as the trigger label) or a group of buttons, in which case a "More" (ellipsis) icon button is appended to open the popup.
+`tailing` accepts only `HxButton` elements, flat or nested in arrays. A flat array is one group; nested arrays are groups separated by a divider. Any other element is logged and dropped. `leading` additionally accepts an `HxLabel` (rendered as the trigger label) or a group of buttons (an array of `HxButton`, not a fragment), in which case a "More" (ellipsis) icon button is appended to open the popup.
 
 ```tsx
 <HxActions
@@ -62,4 +64,59 @@ All events on the trigger button and popup content are forwarded. In practice, i
 ```ts
 import { configHxActions } from '@hxbl/components';
 configHxActions({ color: 'primary', variant: 'solid' });
+```
+
+## Grouped Actions
+
+`leading` accepts a group of buttons; a More (ellipsis) trigger is appended to open the popup.
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxActions, HxButton} from '@hxbl/components';
+
+const model = ERO.reactive({});
+
+export default () => (
+	<HxActions
+		$model={model}
+		leading={[
+			<HxButton text="Save"/>,
+			<HxButton text="Cancel" variant="outline"/>
+		]}
+		tailing={[
+			<HxButton text="Edit"/>,
+			<HxButton text="Duplicate"/>,
+			[<HxButton text="Archive"/>],
+			[<HxButton text="Delete" color="danger"/>]
+		]}
+		color="primary"
+		variant="outline"
+	/>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxActions, HxButton} from '@hxbl/components';
+
+const model = ERO.reactive({});
+
+export default () => (
+	<HxActions
+		$model={model}
+		leading={<HxButton text="Actions"/>}
+		tailing={[
+			<HxButton text="Edit"/>,
+			<HxButton text="Duplicate"/>,
+			[<HxButton text="Delete" color="danger"/>]
+		]}
+		color="primary"
+		variant="outline"
+	/>
+);
 ```

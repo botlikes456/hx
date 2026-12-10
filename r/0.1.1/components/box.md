@@ -1,4 +1,6 @@
-# HxBox
+# Box
+
+## Basic Usage
 
 The simplest layout container — a `<div>` with configurable border, padding, and border radius.
 
@@ -25,6 +27,8 @@ The simplest layout container — a `<div>` with configurable border, padding, a
 | `paddingT` | `HxPadding` | — | Top padding |
 | `paddingB` | `HxPadding` | — | Bottom padding |
 
+Box declares its own top/bottom padding defaults, so `paddingY` is shadowed by them — use `paddingT` and `paddingB` together instead.
+
 All `HxCommonProps` are accepted as well: width/height constraints, margins, flex/grid cell props, `color`, and the `data-hx-*` pass-through.
 
 ## Native DOM Events
@@ -38,4 +42,35 @@ In practice, layout containers rarely need DOM event listeners.
 ```ts
 import { configHxBox } from '@hxbl/components';
 configHxBox({ border: false });
+```
+
+## Card Layout
+
+#### Demo: advanced
+
+```tsx
+import {HxBox, HxButton, HxFlex, HxLabel} from '@hxbl/components';
+
+export default () => (
+	<HxBox border borderRadius="md" paddingX="md" paddingT="md" paddingB="md" style={{width: 260}}>
+		<HxFlex direction="dir-y" gapY="sm" alignItems="start">
+			<HxLabel text="Project settings"/>
+			<HxLabel text="Manage members and permissions."/>
+			<HxButton text="Open"/>
+		</HxFlex>
+	</HxBox>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {HxBox, HxLabel} from '@hxbl/components';
+
+export default () => (
+	<HxBox border borderRadius="md" paddingX="md" paddingT="md" paddingB="md" style={{width: 240}}>
+		<HxLabel text="Boxed content"/>
+	</HxBox>
+);
 ```

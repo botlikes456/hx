@@ -1,8 +1,10 @@
-# HxTextarea / HxWithCheckTextarea
+# Textarea
+
+## Basic Usage
 
 Multi-line text input. Renders `<textarea>`.
 
-`HxWithCheckTextarea` adds validation (see [WithCheck](./hx-components-WithCheck)).
+`HxWithCheckTextarea` adds validation (see [WithCheck](/components/with-check)).
 
 ```tsx
 // Fixed rows
@@ -56,4 +58,63 @@ All other standard `<textarea>` attributes (including `autoFocus`, `spellCheck`)
 ```ts
 import { configHxTextarea } from '@hxbl/components';
 configHxTextarea({ rows: 5, resize: 'none', selectAll: true });
+```
+
+## Auto Grow
+
+## With Validation
+
+Validation runs on change. Delete enough text to fall below 10 characters.
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxTextarea} from '@hxbl/components';
+
+const model = ERO.reactive({notes: ''});
+
+export default () => (
+	<div style={{width: 300}}>
+		<HxTextarea $model={model} $field="notes" autoRows={10} charLimit={500} placeholder="Type more…"/>
+	</div>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxTextarea} from '@hxbl/components';
+
+const model = ERO.reactive({desc: '', bio: ''});
+
+export default () => (
+	<div style={{display: 'flex', flexDirection: 'column', gap: 10, width: 300}}>
+		<HxTextarea $model={model} $field="desc" rows={4} placeholder="Enter description"/>
+		<HxTextarea $model={model} $field="bio" charLimit={200} autoRows={6}/>
+	</div>
+);
+```
+
+
+#### Demo: with-check
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxWithCheckTextarea} from '@hxbl/components';
+
+const model = ERO.reactive({bio: 'Hello there'});
+
+export default () => (
+	<div style={{width: 280}}>
+		<HxWithCheckTextarea
+			$model={model}
+			$field="bio"
+			rows={3} placeholder="Tell us about yourself"
+			$check={{handle: (_event, m) => ((m as {bio?: string}).bio?.length ?? 0) >= 10 ? void 0 : 'Write at least 10 characters'}}
+		/>
+	</div>
+);
 ```

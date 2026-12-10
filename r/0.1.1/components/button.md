@@ -1,4 +1,6 @@
-# HxButton
+# Button
+
+## Basic Usage
 
 Renders `<button type="button">`. The primary action trigger in forms and dialogs.
 
@@ -59,4 +61,67 @@ All other standard `<button>` attributes (including `autoFocus`, `form`, `name`)
 ```ts
 import { configHxButton } from '@hxbl/components';
 configHxButton({ color: 'primary', variant: 'solid', uppercase: true });
+```
+
+## Reactive State
+
+## All Styles
+
+Every `color` × `variant` combination. Buttons are uppercase by default (`uppercase` prop); `link` ignores the fill and behaves like inline text.
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxButton, HxFlex} from '@hxbl/components';
+
+const model = ERO.reactive({locked: true});
+
+export default () => (
+	<HxFlex direction="dir-x" gapX="sm">
+		<HxButton $model={model} text="Save" $disabled={{on: 'locked', handle: (_event, m) => Boolean((m as {locked?: boolean}).locked), default: (m) => Boolean((m as {locked?: boolean}).locked)}}/>
+		<HxButton text="Force save" variant="outline"/>
+	</HxFlex>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {HxButton} from '@hxbl/components';
+
+export default () => (
+	<div style={{display: 'flex', flexWrap: 'wrap', gap: 8}}>
+		<HxButton text="Primary"/>
+		<HxButton text="Danger" color="danger" variant="outline"/>
+		<HxButton text="Ghost" variant="ghost"/>
+		<HxButton text="Link" variant="link"/>
+		<HxButton text="Disabled" $disabled/>
+	</div>
+);
+```
+
+
+#### Demo: styles
+
+```tsx
+import {Fragment} from 'react';
+import {HxButton, HxLabel} from '@hxbl/components';
+
+const colors = ['primary', 'success', 'danger', 'warn', 'info', 'waive'] as const;
+const variants = ['solid', 'outline', 'ghost', 'link'] as const;
+
+export default () => (
+	<div style={{display: 'grid', gridTemplateColumns: '80px repeat(4, auto)', gap: 8, alignItems: 'center'}}>
+		<span/>
+		{variants.map(variant => <HxLabel key={variant} text={variant}/>)}
+		{colors.map(color => { return <Fragment key={color}>
+			<HxLabel text={color}/>
+			{variants.map(variant => (
+				<HxButton key={variant} text={color} color={color} variant={variant}/>
+			))}
+		</Fragment>; })}
+	</div>
+);
 ```

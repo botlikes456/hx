@@ -1,12 +1,14 @@
-# HxUpload / HxWithCheckUpload
+# Upload
+
+## Basic Usage
 
 File upload with multiple display variants, progress tracking, and image preview.
 
 In RTL direction, the gallery full-screen preview mirrors: the backdrop-to-thumbnail transition and the bottom action bar centering follow the inline-start edge of the trigger thumbnail.
 
-`HxWithCheckUpload` adds validation (see [WithCheck](./hx-components-WithCheck)).
+`HxWithCheckUpload` adds validation (see [WithCheck](/components/with-check)).
 
-## Basic Usage
+## Upload Contract
 
 `upload` receives the browser `File` objects and must resolve to one `HxUploadingFile` per file. It does not upload anything itself; the component calls each returned `upload` callback.
 
@@ -185,4 +187,96 @@ configHxUpload({
   fileReadErrorKey: '~HxCommon.UploadReadFileError',
   fileUploadErrorKey: '~HxCommon.UploadError'
 });
+```
+
+## Drag and Drop
+
+## With Validation
+
+Validation runs on change. Upload a file, then remove it.
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxUpload} from '@hxbl/components';
+
+const upload = async (files: Array<File>) => files.map(file => ({
+	details: {name: file.name, size: file.size},
+	percentageSupport: true,
+	upload: async (onProgress: (percent: number) => void) => {
+		for (let percent = 0; percent <= 100; percent += 20) {
+			await new Promise(resolve => setTimeout(resolve, 80));
+			onProgress(percent);
+		}
+		return {name: file.name, size: file.size};
+	}
+}));
+const download = async () => void 0;
+const model = ERO.reactive({files: []});
+
+export default () => (
+	<HxUpload $model={model} $field="files" variant="dnd" upload={upload} download={download}/>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxUpload} from '@hxbl/components';
+
+const upload = async (files: Array<File>) => files.map(file => ({
+	details: {name: file.name, size: file.size},
+	percentageSupport: true,
+	upload: async (onProgress: (percent: number) => void) => {
+		for (let percent = 0; percent <= 100; percent += 20) {
+			await new Promise(resolve => setTimeout(resolve, 80));
+			onProgress(percent);
+		}
+		return {name: file.name, size: file.size};
+	}
+}));
+
+const download = async () => void 0;
+const model = ERO.reactive({files: []});
+
+export default () => (
+	<HxUpload $model={model} $field="files" upload={upload} download={download}/>
+);
+```
+
+
+#### Demo: with-check
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxWithCheckUpload} from '@hxbl/components';
+
+const upload = async (files: Array<File>) => files.map(file => ({
+	details: {name: file.name, size: file.size},
+	percentageSupport: true,
+	upload: async (onProgress: (percent: number) => void) => {
+		for (let percent = 0; percent <= 100; percent += 20) {
+			await new Promise(resolve => setTimeout(resolve, 80));
+			onProgress(percent);
+		}
+		return {name: file.name, size: file.size};
+	}
+}));
+const download = async () => void 0;
+const model = ERO.reactive({files: []});
+
+export default () => (
+	<div style={{width: 280}}>
+		<HxWithCheckUpload
+			$model={model}
+			$field="files"
+			upload={upload}
+			download={download}
+			$check={{handle: (_event, m) => ((m as {files?: unknown[]}).files?.length ?? 0) > 0 ? void 0 : 'Upload at least one file'}}
+		/>
+	</div>
+);
 ```

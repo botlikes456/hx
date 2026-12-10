@@ -1,4 +1,6 @@
-# HxPanel
+# Panel
+
+## Basic Usage
 
 Collapsible panel with header title and body content area.
 
@@ -67,4 +69,42 @@ The collapse button forwards button events; the body forwards `<div>` events. Co
 ```ts
 import { configHxPanel } from '@hxbl/components';
 configHxPanel({ border: true, borderRadius: 'md', bodyColumns: 12, restoreScroll: true });
+```
+
+## Collapsible Panel
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxInput, HxPanel} from '@hxbl/components';
+
+const model = ERO.reactive({name: ''});
+
+export default () => (
+	<div style={{width: 320}}>
+		<HxPanel title="Advanced Settings" collapsible defaultCollapsed border borderRadius="md" bodyPaddingX="md" bodyPaddingT="md" bodyPaddingB="md">
+			<HxInput $model={model} $field="name" placeholder="Name" gCols={12}/>
+		</HxPanel>
+	</div>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxInput, HxPanel} from '@hxbl/components';
+
+const model = ERO.reactive({name: '', email: ''});
+
+export default () => (
+	<div style={{width: 320}}>
+		<HxPanel title="User Information" border borderRadius="md" bodyGapY="sm" bodyPaddingX="md" bodyPaddingT="md" bodyPaddingB="md">
+			<HxInput $model={model} $field="name" placeholder="Name" gCols={12}/>
+			<HxInput $model={model} $field="email" placeholder="Email" gCols={12}/>
+		</HxPanel>
+	</div>
+);
 ```

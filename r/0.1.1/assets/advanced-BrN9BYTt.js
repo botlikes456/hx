@@ -1,0 +1,1 @@
+import{E as e,b as t,dt as n,t as r}from"./index-By9PgWKm.js";var i=r(),a=n.reactive({price:1234.5}),o=()=>(0,i.jsxs)(t,{direction:`dir-y`,gapY:`xs`,alignItems:`start`,children:[(0,i.jsx)(e,{$model:a,$field:`price`,format:`nf2`}),(0,i.jsx)(e,{text:`Clickable`,clickable:!0}),(0,i.jsx)(e,{text:`Selected`,active:!0})]});export{o as default};

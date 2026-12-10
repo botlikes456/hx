@@ -1,4 +1,6 @@
-# HxCallout
+# Callout
+
+## Basic Usage
 
 Inline alert message with icon and text.
 
@@ -41,4 +43,34 @@ All standard `<div>` events forwarded. Callout is a display-only element — rar
 ```ts
 import { configHxCallout } from '@hxbl/components';
 configHxCallout({border: false, borderRadius: 'lg', paddingX: 'xl', paddingT: 'xl', paddingB: 'xl'});
+```
+
+## Question Kind
+
+#### Demo: advanced
+
+```tsx
+import {HxCallout} from '@hxbl/components';
+
+export default () => (
+	<div style={{width: 360}}>
+		<HxCallout kind="question" message="Proceed with deletion?"/>
+	</div>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {HxCallout} from '@hxbl/components';
+
+export default () => (
+	<div style={{display: 'flex', flexDirection: 'column', gap: 8, width: 360}}>
+		<HxCallout kind="info" message="Changes saved."/>
+		<HxCallout kind="success" message="Operation completed."/>
+		<HxCallout kind="warn" message="Subscription expires in 3 days."/>
+		<HxCallout kind="error" message="Payment failed."/>
+	</div>
+);
 ```

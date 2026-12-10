@@ -1,8 +1,10 @@
-# HxDateTimePicker / HxWithCheckDateTimePicker
+# DateTimePicker
+
+## Basic Usage
 
 Date and time picker with calendar-based popup. Supports multiple calendar systems (Gregorian, Japanese, Minguo, Buddhist, etc.), i18n, and keyboard navigation.
 
-`HxWithCheckDateTimePicker` adds validation (see [WithCheck](./hx-components-WithCheck)).
+`HxWithCheckDateTimePicker` adds validation (see [WithCheck](/components/with-check)).
 
 ```tsx
 // Date-only picker
@@ -149,7 +151,7 @@ The datetime picker supports multiple calendar systems through the `calendarLoca
 - **Persian** — `calendarLocale="fa-IR"` (Iran; months and years panels show Persian months with BC/10k boundary markers)
 - **Indian (Saka)** — `calendarLocale="hi-IN"` (India; months and years panels show Saka months with BC/10k boundary markers)
 
-See [Date Localization utilities](./hx-components-Utilities#date-localization) for the complete calendar mapping.
+See [Date Localization utilities](/components/utilities#date-localization) for the complete calendar mapping.
 
 ### Gregorian Locale Habits
 
@@ -400,3 +402,155 @@ A hardcoded override handles the `至徳`/`嘉慶` transition in August 1387 (Ju
 ## Native DOM Events
 
 The trigger input and popup forward most standard DOM events. Commonly used: `onFocus`, `onBlur`. Value changes are handled automatically via `$model`/`$field` binding.
+
+## Disabled State
+
+## With Validation
+
+Validation runs on change. Pick a date, then clear it with the × button.
+
+## Multiple Calendar Systems
+
+The popup follows `calendarLocale`; each non-Gregorian calendar's provider must be enabled first (`Date*Utils.enable()`). Open any picker to see the calendar-specific header, month names and era handling. The numeric input keeps the Gregorian `y/m/d` unless `displayFormat` is a function.
+
+## Date and Time
+
+Time parts are detected from `displayFormat`. The popups below add hour / minute / second columns and the Start / Noon / End shortcuts; the second picker stops at minutes.
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxDateTimePicker} from '@hxbl/components';
+
+const model = ERO.reactive({date: '2026-12-09'});
+
+export default () => (
+	<div style={{display: 'flex', flexDirection: 'column', gap: 10, width: 240}}>
+		<HxDateTimePicker $model={model} $field="date" displayFormat="@d/ymd" valueFormat="y/m/d" $disabled/>
+		<HxDateTimePicker $model={model} $field="date" displayFormat="@d/ymd" valueFormat="y/m/d"/>
+	</div>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxDateTimePicker} from '@hxbl/components';
+
+const model = ERO.reactive({date: '2026-12-09', datetime: '2026-12-09 10:30:00'});
+
+export default () => (
+	<div style={{display: 'flex', flexWrap: 'wrap', gap: 12}}>
+		<HxDateTimePicker $model={model} $field="date" displayFormat="@d/ymd" valueFormat="y/m/d"/>
+		<HxDateTimePicker $model={model} $field="datetime" displayFormat="@d/ymd :hns" valueFormat="y/m/dTh:n:s"/>
+	</div>
+);
+```
+
+
+#### Demo: calendars
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {Fragment} from 'react';
+import {
+	DateBuddhistUtils,
+	DateChineseUtils,
+	DateHebrewUtils,
+	DateIslamicUmalquraUtils,
+	DateJapaneseUtils,
+	DateMinguoUtils,
+	DatePersianUtils,
+	HxDateTimePicker,
+	HxLabel
+} from '@hxbl/components';
+
+DateJapaneseUtils.enable();
+DateMinguoUtils.enable();
+DateBuddhistUtils.enable();
+DateChineseUtils.enable();
+DateHebrewUtils.enable();
+DateIslamicUmalquraUtils.enable();
+DatePersianUtils.enable();
+
+const model = ERO.reactive({
+	ja: '2026-12-09',
+	tw: '2026-12-09',
+	th: '2026-12-09',
+	zh: '2026-12-09',
+	he: '2026-12-09',
+	sa: '2026-12-09',
+	fa: '2026-12-09'
+});
+
+const rows = [
+	{label: 'Japanese', locale: 'ja-JP', field: 'ja'},
+	{label: 'Minguo', locale: 'zh-TW', field: 'tw'},
+	{label: 'Buddhist', locale: 'th', field: 'th'},
+	{label: 'Chinese', locale: 'zh-CN', field: 'zh'},
+	{label: 'Hebrew', locale: 'he-IL', field: 'he'},
+	{label: 'Islamic (Umalqura)', locale: 'ar-SA', field: 'sa'},
+	{label: 'Persian', locale: 'fa-IR', field: 'fa'}
+];
+
+export default () => (
+	<div style={{display: 'grid', gridTemplateColumns: '130px 220px', rowGap: 10, alignItems: 'center'}}>
+		{rows.map(row => { return <Fragment key={row.field}>
+			<HxLabel text={row.label}/>
+			<HxDateTimePicker
+				$model={model}
+				$field={row.field}
+				calendarLocale={row.locale}
+				displayFormat="@d/ymd"
+				valueFormat="y/m/d"
+			/>
+		</Fragment>; })}
+	</div>
+);
+```
+
+
+#### Demo: time
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxDateTimePicker, HxFlex, HxLabel} from '@hxbl/components';
+
+const model = ERO.reactive({
+	withSeconds: '2026-12-09 10:30:45',
+	minutesOnly: '2026-12-09 10:30'
+});
+
+export default () => (
+	<HxFlex direction="dir-y" gapY="sm" alignItems="start" style={{width: 280}}>
+		<HxLabel text="Hour / minute / second"/>
+		<HxDateTimePicker $model={model} $field="withSeconds" displayFormat="@d/ymd :hns" valueFormat="y/m/dTh:n:s"/>
+		<HxLabel text="Hour / minute"/>
+		<HxDateTimePicker $model={model} $field="minutesOnly" displayFormat="@d/ymd :hn" valueFormat="y/m/dTh:n"/>
+	</HxFlex>
+);
+```
+
+
+#### Demo: with-check
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxWithCheckDateTimePicker} from '@hxbl/components';
+
+const model = ERO.reactive({date: '2026-12-09'});
+
+export default () => (
+	<div style={{width: 280}}>
+		<HxWithCheckDateTimePicker
+			$model={model}
+			$field="date"
+			displayFormat="@d/ymd" valueFormat="y/m/d" clearable
+			$check={{handle: (_event, m) => (m as {date?: string}).date ? void 0 : 'Date is required'}}
+		/>
+	</div>
+);
+```

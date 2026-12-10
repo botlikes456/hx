@@ -1,6 +1,13 @@
 # @hxbl/components
 
-Design-system driven React component library. All components are built on the reactive model system powered by `@hxbl/data` (ERO).
+HX is a lightweight, design-system driven React component library for enterprise applications, together with the reactive data layer it is built on. This area documents `@hxbl/components`; the data layer lives under [`@hxbl/data`](/data/overview).
+
+## Packages
+
+| Package | Description |
+|---|---|
+| [`@hxbl/data`](/data/overview) | Proxy-based reactive data model with path-addressed change events and no runtime dependencies |
+| [`@hxbl/components`](/components/overview) | React component library: form controls, layout, overlays, table, tabs, upload, and a multi-calendar date-time picker |
 
 ## Quick Start
 
@@ -23,58 +30,61 @@ const form = reactive({ username: '', password: '' });
 </HxFlex>
 ```
 
-Built-in labels (dialog buttons, upload messages, placeholders) are i18n keys. The library does not install a default language pack: install one before rendering, e.g. `StdHxLanguages.install('en', HxI18NDefaults)`. See [I18n](./hx-components-I18n).
+Built-in labels (dialog buttons, upload messages, placeholders) are i18n keys. The library does not install a default language pack: install one before rendering, e.g. `StdHxLanguages.install('en', HxI18NDefaults)`. See [I18n](/components/i18n).
 
 ## Component Index
 
 | Component | Page | Description |
 |-----------|------|-------------|
 | **Form** | | |
-| Button | [→](./hx-components-Button) | Action trigger with color/variant system |
-| Input | [→](./hx-components-Input) | Text/password input with prefix/suffix |
-| FormatInput | [→](./hx-components-FormatInput) | Formatted number/date/time input |
-| Textarea | [→](./hx-components-Textarea) | Multi-line text with auto-grow |
-| Checkbox | [→](./hx-components-Checkbox) | Single checkbox with value pair |
-| Radio | [→](./hx-components-Radio) | Single radio with deselect support |
-| MCheckbox | [→](./hx-components-MCheckbox) | Multi-checkbox group |
-| MRadio | [→](./hx-components-MRadio) | Radio button group |
-| Select | [→](./hx-components-Select) | Dropdown with filter/sort/clear |
-| MSelect | [→](./hx-components-MSelect) | Multi-select dropdown with removable badges |
-| DateTimePicker | [→](./hx-components-DateTimePicker) | Date/time picker with calendar popup and multi-calendar support |
-| Upload | [→](./hx-components-Upload) | File upload with progress tracking |
+| Button | [→](/components/button) | Action trigger with color/variant system |
+| Input | [→](/components/input) | Text/password input with prefix/suffix |
+| FormatInput | [→](/components/format-input) | Formatted number/date/time input |
+| Textarea | [→](/components/textarea) | Multi-line text with auto-grow |
+| Checkbox | [→](/components/checkbox) | Single checkbox with value pair |
+| Radio | [→](/components/radio) | Single radio with deselect support |
+| MCheckbox | [→](/components/mcheckbox) | Multi-checkbox group |
+| MRadio | [→](/components/mradio) | Radio button group |
+| Select | [→](/components/select) | Dropdown with filter/sort/clear |
+| MSelect | [→](/components/mselect) | Multi-select dropdown with removable badges |
+| DateTimePicker | [→](/components/date-time-picker) | Date/time picker with calendar popup and multi-calendar support |
+| Upload | [→](/components/upload) | File upload with progress tracking |
+| Table | [→](/components/table) | Data grid with sorting, filtering, selection |
 | **Layout** | | |
-| Box | [→](./hx-components-Box) | Container with border/padding |
-| Flex | [→](./hx-components-Flex) | Flexbox with direction/alignment/gap |
-| Grid | [→](./hx-components-Grid) | CSS Grid with 12/15/16 columns |
-| Separator | [→](./hx-components-Separator) | Horizontal/vertical divider |
-| PenetrableBasic | [→](./hx-components-PenetrableBasic) | Semantic HTML wrappers (HxDiv, HxH1, ...) |
+| Box | [→](/components/box) | Container with border/padding |
+| Flex | [→](/components/flex) | Flexbox with direction/alignment/gap |
+| Grid | [→](/components/grid) | CSS Grid with 12/15/16 columns |
+| Separator | [→](/components/separator) | Horizontal/vertical divider |
+| PenetrableBasic | [→](/components/penetrable-basic) | Semantic HTML wrappers (HxDiv, HxH1, ...) |
 | **Display** | | |
-| Badge | [→](./hx-components-Badge) | Status pill/tag |
-| Label | [→](./hx-components-Label) | Styled text with hover/active states |
-| Options Label | [→](./hx-components-Options-Label) | Resolve bound values into option labels |
-| Callout | [→](./hx-components-Callout) | Inline alert message |
-| Icons | [→](./hx-components-Icons) | 61 SVG icon components |
+| Badge | [→](/components/badge) | Status pill/tag |
+| Label | [→](/components/label) | Styled text with hover/active states |
+| Options Label | [→](/components/options-label) | Resolve bound values into option labels |
+| Callout | [→](/components/callout) | Inline alert message |
+| Icons | [→](/components/icons) | 61 SVG icon components |
 | **Overlay** | | |
-| Overlay | [→](./hx-components-Overlay) | Portal-based modal/drawer/toast system |
-| Alert | [→](./hx-components-Alert) | Modal alert dialog |
-| Toast | [→](./hx-components-Toast) | Non-blocking notification |
-| Popup | [→](./hx-components-Popup) | Anchored popup overlay |
-| Actions | [→](./hx-components-Actions) | Dropdown action menu |
+| Overlay | [→](/components/overlay) | Portal-based modal/drawer/toast system |
+| Alert | [→](/components/alert) | Modal alert dialog |
+| Toast | [→](/components/toast) | Non-blocking notification |
+| Popup | [→](/components/popup) | Anchored popup overlay |
+| Actions | [→](/components/actions) | Dropdown action menu |
 | **Structure** | | |
-| Tabs | [→](./hx-components-Tabs) | Tabbed content with header navigation |
-| Panel | [→](./hx-components-Panel) | Collapsible panel with header |
-| Pagination | [→](./hx-components-Pagination) | Page navigation with size selector |
-| ButtonBar | [→](./hx-components-ButtonBar) | Horizontal button grouping |
+| Tabs | [→](/components/tabs) | Tabbed content with header navigation |
+| Panel | [→](/components/panel) | Collapsible panel with header |
+| Pagination | [→](/components/pagination) | Page navigation with size selector |
+| ButtonBar | [→](/components/button-bar) | Horizontal button grouping |
 | **Validation** | | |
-| WithCheck | [→](./hx-components-WithCheck) | Validation HOC + pre-built variants |
+| WithCheck | [→](/components/with-check) | Validation HOC + pre-built variants |
 | **Shared** | | |
-| Common | [→](./hx-components-Common) | $model/$field pattern, global config, styling |
-| Design | [→](./hx-components-Design) | Component code-design philosophy and its advantages |
-| I18n | [→](./hx-components-I18n) | Internationalization system & built-in keys |
-| Data Attributes | [→](./hx-components-Data-Attributes) | All `data-hx-*` attributes per component |
-| Hooks | [→](./hx-components-Hooks) | useHxPopup, usePopupVisibleRef, shared internal hooks |
-| Utilities | [→](./hx-components-Utilities) | readPaginationData, parseFileName, date localization, ... |
-| Tooltip | [→](./hx-tooltip) | The shared `tooltip` prop and tooltip context |
+| Common | [→](/components/common) | Global config, styling convention, event forwarding |
+| Design | [→](/components/design) | Component code-design philosophy and its advantages |
+| Styling | [→](/components/styling) | Tokens, slots and data-attribute driven CSS |
+| Theming | [→](/components/theming) | Theme switching and custom palettes |
+| I18n | [→](/components/i18n) | Internationalization system & built-in keys |
+| Data Attributes | [→](/components/data-attributes) | All `data-hx-*` attributes per component |
+| Hooks | [→](/components/hooks) | useHxPopup, usePopupVisibleRef, shared internal hooks |
+| Utilities | [→](/components/utilities) | readPaginationData, parseFileName, date localization, ... |
+| Tooltip | [→](/components/tooltip) | The shared `tooltip` prop and tooltip context |
 
 ## Architecture
 
@@ -82,3 +92,14 @@ Built-in labels (dialog buttons, upload messages, placeholders) are i18n keys. T
 - **Design tokens** — Styling via `data-*` attributes (`data-hx-button`, `data-hx-color`). No CSS-in-JS.
 - **Global config** — Each component group exposes `configHx*()` for defaults, read at render time.
 - **Event-based** — Popups, overlays, tabs, uploads use internal `EventEmitter` for cross-component communication.
+
+## License
+
+Non-commercial use is licensed under MIT terms. Commercial use requires free registration and certification. Each commercial project must be registered separately. See [LICENSE](https://github.com/botlikes456/hx/blob/main/LICENSE).
+
+To register, either:
+
+- **WeChat (faster)**: search for the account `bradwoo8621` and put "request for HXBL" in the friend request.
+- **GitHub issue**: open an issue at [https://github.com/botlikes456/hx/issues](https://github.com/botlikes456/hx/issues). Issues are checked from time to time, so the WeChat route is usually quicker.
+
+Commercial licensing contact: [bradwoo8621](https://github.com/bradwoo8621).

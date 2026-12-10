@@ -1,8 +1,10 @@
-# HxSelect / HxWithCheckSelect
+# Select
+
+## Basic Usage
 
 Dropdown select with optional filtering, sorting, and clearing. Uses `HxPopup` internally for positioning.
 
-`HxWithCheckSelect` adds validation (see [WithCheck](./hx-components-WithCheck)).
+`HxWithCheckSelect` adds validation (see [WithCheck](/components/with-check)).
 
 Long selected labels truncate with an ellipsis (single line).
 
@@ -51,7 +53,7 @@ Long selected labels truncate with an ellipsis (single line).
 |------|------|---------|-------------|
 | `$model` | `HxObject<T>` | — | Reactive model |
 | `$field` | `ModelPath<T> \| HxDataPath` | — | Model field path |
-| `options` | `HxSelectOptions<T>` | — | Options source ([see Common](/guide/common#select-options)) |
+| `options` | `HxSelectOptions<T>` | — | Options source ([see Common](/components/common#select-options)) |
 | `optionsDependsOn` | `HxDataPath \| HxDataPath[]` | — | Reload options when the given path(s) change |
 | `onOptionsChange` | `'none' \| 'clear' \| (options) => HxSelectOption \| undefined` | `'clear'` | What to do with the current value when options change |
 | `clearable` | `boolean` | — | Show a clear/X button to reset the value; also enables Delete (and Backspace on Mac) |
@@ -116,4 +118,71 @@ configHxSelect({
   maxPopupHeight: 258,
   showSelectedOnPopupOpen: true,
 });
+```
+
+## Async Options
+
+## With Validation
+
+Validation runs on change. Pick a country, then clear it with the × button.
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxSelect} from '@hxbl/components';
+
+const model = ERO.reactive({country: ''});
+const options = async () => {
+	await new Promise(resolve => setTimeout(resolve, 400));
+	return [
+		{value: 'cn', label: 'China'},
+		{value: 'us', label: 'United States'},
+		{value: 'jp', label: 'Japan'}
+	];
+};
+
+export default () => (
+	<HxSelect $model={model} $field="country" options={options} clearable filter/>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxSelect} from '@hxbl/components';
+
+const options = [
+	{value: 'cn', label: 'China'},
+	{value: 'us', label: 'United States'},
+	{value: 'jp', label: 'Japan'}
+];
+const model = ERO.reactive({country: 'cn'});
+
+export default () => (
+	<HxSelect $model={model} $field="country" options={options} clearable/>
+);
+```
+
+
+#### Demo: with-check
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxWithCheckSelect} from '@hxbl/components';
+
+const model = ERO.reactive({country: 'cn'});
+
+export default () => (
+	<div style={{width: 280}}>
+		<HxWithCheckSelect
+			$model={model}
+			$field="country"
+			clearable options={[{value: 'cn', label: 'China'}, {value: 'us', label: 'United States'}]}
+			$check={{handle: (_event, m) => (m as {country?: string}).country ? void 0 : 'Country is required'}}
+		/>
+	</div>
+);
 ```

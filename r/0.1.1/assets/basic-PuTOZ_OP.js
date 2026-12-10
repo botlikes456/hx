@@ -1,0 +1,1 @@
+import{A as e,C as t,L as n,M as r,dt as i,t as a,w as o}from"./index-By9PgWKm.js";var s=a(),c=i.reactive({}),l=()=>(0,s.jsxs)(e,{$model:c,style:{width:360},children:[(0,s.jsx)(o,{children:(0,s.jsx)(t,{children:`Dashboard`})}),(0,s.jsx)(n,{style:{paddingInline:16},children:(0,s.jsx)(r,{children:`Welcome back.`})})]});export{l as default};

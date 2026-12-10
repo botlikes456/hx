@@ -1,15 +1,29 @@
-# HxPopup / HxPopupProvider
+# Popup
+
+## Basic Usage
 
 Anchored popup overlay positioned relative to a trigger element. The public entry point is `HxPopupProvider`: it takes the trigger through the `trigger` prop and the popup body as `children`. `HxPopup` itself is not exported from the package barrel, so do not render it directly.
 
 Auto-detects viewport boundaries — prefers below, falls back to above. Pass `position` / `alignTo` to force placement. In RTL the inline alignment mirrors.
 
 ```tsx
+// The provider renders the trigger but does not wire it: the trigger opens the popup
+// through usePopupVisibleRef (outside-click / scroll handling included).
+const MenuTrigger = () => {
+  const triggerRef = useRef<HTMLDivElement>(null);
+  const {visibleRef} = usePopupVisibleRef({elementRef: triggerRef});
+  return (
+    <div ref={triggerRef} style={{display: 'inline-flex'}}>
+      <HxButton text="Open Menu" onClick={() => visibleRef.current.show(false, {position: 'bottom'})} />
+    </div>
+  );
+};
+
 <HxPopupProvider
   zIndex={2000}
   gapToEdge={5}
   sameWidthAtMinimum
-  trigger={<HxButton text="Open Menu" />}
+  trigger={<MenuTrigger />}
 >
   <HxFlex direction="dir-y">
     <HxButton text="Edit" variant="ghost" onClick={edit} />
@@ -80,7 +94,7 @@ visibleRef.current.show(disabled, {position: 'bottom'});
 visibleRef.current.hide();
 ```
 
-See [Hooks](./hx-components-Hooks#usepopupvisibleref).
+See [Hooks](/components/hooks#usepopupvisibleref).
 
 ## Native DOM Events
 
@@ -98,4 +112,60 @@ See [Hooks](./hx-components-Hooks#usepopupvisibleref).
 ```ts
 import { configHxWithPopup } from '@hxbl/components';
 configHxWithPopup({zIndex: 2000, gapToEdge: 5, showAnimationTime: 200, closeAnimationTime: 50});
+```
+
+## Custom Trigger
+
+#### Demo: advanced
+
+```tsx
+import {useRef} from 'react';
+import {HxButton, HxFlex, HxPopupProvider, usePopupVisibleRef} from '@hxbl/components';
+
+const ActionTrigger = () => {
+	const triggerRef = useRef<HTMLDivElement>(null);
+	const {visibleRef} = usePopupVisibleRef({elementRef: triggerRef});
+	return (
+		<div ref={triggerRef} style={{display: 'inline-flex'}}>
+			<HxButton text="Select action" color="primary" onClick={() => visibleRef.current.show(false, {position: 'bottom'})}/>
+		</div>
+	);
+};
+
+export default () => (
+	<HxPopupProvider sameWidthAtMinimum trigger={<ActionTrigger/>}>
+		<HxFlex direction="dir-y" gapY="xs">
+			<HxButton text="Open" variant="ghost"/>
+			<HxButton text="Rename" variant="ghost"/>
+			<HxButton text="Delete" variant="ghost" color="danger"/>
+		</HxFlex>
+	</HxPopupProvider>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {useRef} from 'react';
+import {HxButton, HxFlex, HxPopupProvider, usePopupVisibleRef} from '@hxbl/components';
+
+const MenuTrigger = () => {
+	const triggerRef = useRef<HTMLDivElement>(null);
+	const {visibleRef} = usePopupVisibleRef({elementRef: triggerRef});
+	return (
+		<div ref={triggerRef} style={{display: 'inline-flex'}}>
+			<HxButton text="Open menu" onClick={() => visibleRef.current.show(false, {position: 'bottom'})}/>
+		</div>
+	);
+};
+
+export default () => (
+	<HxPopupProvider sameWidthAtMinimum trigger={<MenuTrigger/>}>
+		<HxFlex direction="dir-y" gapY="xs">
+			<HxButton text="Edit" variant="ghost"/>
+			<HxButton text="Delete" variant="ghost" color="danger"/>
+		</HxFlex>
+	</HxPopupProvider>
+);
 ```

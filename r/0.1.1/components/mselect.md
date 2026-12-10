@@ -1,8 +1,10 @@
-# HxMSelect / HxWithCheckMSelect
+# MSelect
+
+## Basic Usage
 
 Multiple select dropdown based on the single [Select](/components/select) — same popup, filter and keyboard behavior, with multiple-selection semantics: the model value is an array of selected option values, selections toggle in the popup, and selected options render as removable badges in the input.
 
-`HxWithCheckMSelect` adds validation (see [WithCheck](./hx-components-WithCheck)).
+`HxWithCheckMSelect` adds validation (see [WithCheck](/components/with-check)).
 
 The model value can be any shape via `toModel`/`fromModel` converters; without them the field holds the plain selection array. An empty selection writes `(void 0)` to the model.
 
@@ -83,3 +85,70 @@ configHxMSelect({
 ```
 
 Also available via the chained settings API: `HxSettings.mSelect({...})`.
+
+## Async Options
+
+## With Validation
+
+Validation runs on change. Clear the selection with the × button.
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxMSelect} from '@hxbl/components';
+
+const model = ERO.reactive({country: []});
+const options = async () => {
+	await new Promise(resolve => setTimeout(resolve, 400));
+	return [
+		{value: 'cn', label: 'China'},
+		{value: 'us', label: 'United States'},
+		{value: 'jp', label: 'Japan'}
+	];
+};
+
+export default () => (
+	<HxMSelect $model={model} $field="country" options={options} clearable/>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxMSelect} from '@hxbl/components';
+
+const options = [
+	{value: 'cn', label: 'China'},
+	{value: 'us', label: 'United States'},
+	{value: 'jp', label: 'Japan'}
+];
+const model = ERO.reactive({country: ['cn']});
+
+export default () => (
+	<HxMSelect $model={model} $field="country" options={options} clearable/>
+);
+```
+
+
+#### Demo: with-check
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxWithCheckMSelect} from '@hxbl/components';
+
+const model = ERO.reactive({countries: ['cn']});
+
+export default () => (
+	<div style={{width: 280}}>
+		<HxWithCheckMSelect
+			$model={model}
+			$field="countries"
+			clearable options={[{value: 'cn', label: 'China'}, {value: 'us', label: 'United States'}]}
+			$check={{handle: (_event, m) => ((m as {countries?: string[]}).countries?.length ?? 0) > 0 ? void 0 : 'Pick at least one country'}}
+		/>
+	</div>
+);
+```

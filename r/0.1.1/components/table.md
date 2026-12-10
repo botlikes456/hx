@@ -1,4 +1,6 @@
-# HxTable
+# Table
+
+## Basic Usage
 
 Data table with multi-row header support, cell merging, nested rows, group rows, and an optional row index column. Renders `<div>` with a CSS grid layout.
 
@@ -178,6 +180,10 @@ const columns: HxTableColumnCellsFunc = ($model, array, row, rowIndex) => {
 ## Vertical Scroll
 
 Setting `scrollHeight` caps the height of the table content (header and body) in px; when the content exceeds it, a vertical scrollbar appears. The header stays visible while scrolling: header cells stick to the top of the scroll container (each header row's cells keep their own sticky offset, supporting multi-row headers). Columns can also overflow horizontally when their total width exceeds the table width; the header scrolls along horizontally. When `rowIndex` is on, the row index column sticks to the inline-start edge while scrolling horizontally (its header cell overlaps the other sticky-top header cells, which stack above normal body cells). `fixedStartColumns` / `fixedEndColumns` keep the first/last N columns pinned at the inline-start / inline-end edges the same way (measured per grid column, so they work with multi-row headers and merged cells); the boundary of the last fixed column is drawn with the stronger `--hx-border-color-fix` border color to stand out from normal grid lines. The no-data row spans all columns and also sticks to the inline-start edge, keeping its hover area intact while scrolling.
+
+### Fixed Columns
+
+`fixedStartColumns` and `fixedEndColumns` count grid columns, including the row index column. The example pins the row index and ID columns to the start and Score to the end; scroll the table sideways to see them stay in place.
 
 ## Grid Lines
 
@@ -370,7 +376,7 @@ The sort popup edits an ordered column list: per-column asc/desc toggle, move up
 
 `footerLayout` places the pagination bar and the action buttons on opposite sides of the footer: `'page-end'` (default) puts pagination at the end and buttons at the start, `'page-start'` swaps them. The footer renders only after the table layout is initialized, together with the header and body; when there is neither pagination nor any footer button, the footer is hidden.
 
-The pagination props are forwarded to `HxPagination` ([see HxPagination](./hx-components-Pagination)), except `onPageNumberChange` / `onPageSizeChange` / `onPageChanged` — they are not accepted here and are routed through `onCriteriaChanged` instead. `keepPageNumberWhenSizeChange` (default `true`) controls the automatic page-number adjustment on a client-side page size change — `true` keeps the current page (clamped to the last page when it goes out of range), `false` always returns to page 1; the adjustment applies while `totalItems` still equals the whole data-set length (see the caveat under `renderPrepare`). In client-side mode the row index column continues across pages; in server-side mode it restarts at `1` per page. In client-side mode, `totalPages` / `totalItems` must be present in the pagination model before rendering.
+The pagination props are forwarded to `HxPagination` ([see HxPagination](/components/pagination)), except `onPageNumberChange` / `onPageSizeChange` / `onPageChanged` — they are not accepted here and are routed through `onCriteriaChanged` instead. `keepPageNumberWhenSizeChange` (default `true`) controls the automatic page-number adjustment on a client-side page size change — `true` keeps the current page (clamped to the last page when it goes out of range), `false` always returns to page 1; the adjustment applies while `totalItems` still equals the whole data-set length (see the caveat under `renderPrepare`). In client-side mode the row index column continues across pages; in server-side mode it restarts at `1` per page. In client-side mode, `totalPages` / `totalItems` must be present in the pagination model before rendering.
 
 `buttons` opts into the built-in actions; each one renders only when enabled (and any two or more are grouped in a button bar):
 
@@ -418,7 +424,7 @@ When nested or group cells exist, the row splits into three hover zones, each hi
 
 ## Table Contexts
 
-The table takes part in the hierarchy context chain (see [Hooks](./hx-components-Hooks)): `HxTableProvider`, `HxTableBodyProvider`, and the per-row / per-cell `HxTableBodyRowProvider` / `HxTableBodyCellProvider` register `HxTableContext`, `HxTableBodyContext`, `HxTableBodyRowContext`, and `HxTableBodyCellContext`. The table root, the body start marker, and every body cell bind their DOM elements, so DOM-side lookups from inside a cell resolve the cell and table contexts; the row and body levels are reachable through the React chain only (neither a row nor the body has a DOM node of its own).
+The table takes part in the hierarchy context chain (see [Hooks](/components/hooks)): `HxTableProvider`, `HxTableBodyProvider`, and the per-row / per-cell `HxTableBodyRowProvider` / `HxTableBodyCellProvider` register `HxTableContext`, `HxTableBodyContext`, `HxTableBodyRowContext`, and `HxTableBodyCellContext`. The table root, the body start marker, and every body cell bind their DOM elements, so DOM-side lookups from inside a cell resolve the cell and table contexts; the row and body levels are reachable through the React chain only (neither a row nor the body has a DOM node of its own).
 
 `HxTableBodyContext` owns the nested row expansion state, keyed by the `ERO.revoke`d raw row object — proxied and raw row data of the same row share one entry. `useHxTableBody` exposes `isNestedRowExpanded` / `setNestedRowExpansionState` / `clearNestedRowExpansionState`; the row and cell contexts expose `hasNestedRow` / `isNestedRowExpanded` / `collapseNestedRow` / `expandNestedRow` for content rendered inside a cell to query and toggle its row — the expand/collapse operators in the row index column delegate to the same methods. `findClosestHxTableBodyRow` / `findClosestHxTableBodyCell` resolve the contexts from an `HxContext`.
 
@@ -439,4 +445,663 @@ All standard `<div>` events forwarded via `HxHtmlElementProps`.
 ```ts
 import { configHxTable } from '@hxbl/components';
 configHxTable({ rowIndex: true, rowIndexMinWidth: 48, nestedRowOperatorWidth: 32, borderRadius: 'sm', footerLayout: 'page-end' });
+```
+
+## Column Widths
+
+Every column declares a `width` and the table declares none: the table is exactly the sum of the column widths (48 + 90 + 140 + 160 + 80 = 518) and does not stretch to the container.
+
+## Fixed Table Width
+
+The same columns, but the table itself declares `width: 700px`. The declared widths become minimums: the remaining 180px is split equally across the four data columns (each +45), while the row-index column stays capped at 48.
+
+## Multi-Row Headers
+
+Headers merge across `rows` / `cols`; cells in later header rows declare their starting `row`. The grid merges them into grouped column titles.
+
+## Nested Rows
+
+Appending a `{nested: true}` cell turns each data row into an expandable row. With `rowIndex` on, the +/− operator shares the row index column.
+
+## Group Rows
+
+A `columns` function can append group cells under specific rows: standard cells follow the column grid, `fullLine` cells grab the whole width.
+
+## Pagination
+
+`pagination` wires a footer pager into the table. Slicing happens in the table body; `renderPrepare` returns the full (filtered) rows and fixes the totals on the criteria object in place.
+
+## Built-in Footer Buttons
+
+`buttons` opts into the predefined footer actions — they render as a button bar and act on the bound model directly: `addInlineRow` (appends a row, optionally from a factory), `removeSelectedRows` (the remove queue filled by the row checkboxes), `removeRenderedRows` (the current page) and `removeAllRows`. `custom` slots extra content next to them.
+
+## Horizontal Scroll
+
+With fixed leading columns, the grid scrolls horizontally while the first columns stay pinned. A full-line group cell takes the scrollport width and stays pinned to the inline-start edge, so the label remains visible while the content scrolls under it.
+
+#### Demo: add-remove
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {
+	HxButton,
+	HxLabel,
+	HxTable,
+	HxTableHeaderSelectToRemoveQueue,
+	HxTableRowSelectToRemoveQueue
+} from '@hxbl/components';
+
+let sequence = 3;
+
+const model = ERO.reactive({
+	employees: [
+		{id: 'A001', name: 'Alice', department: 'Engineering'},
+		{id: 'A002', name: 'Bob', department: 'Marketing'}
+	]
+});
+
+export default () => (
+	<HxTable
+		$model={model}
+		$field="employees"
+		rowIndex
+		headers={[
+			{title: <HxTableHeaderSelectToRemoveQueue/>, width: 40},
+			{title: 'ID', width: 80},
+			{title: 'Name'},
+			{title: 'Department'}
+		]}
+		columns={[
+			{content: <HxTableRowSelectToRemoveQueue/>},
+			{content: <HxLabel $field="id"/>},
+			{content: <HxLabel $field="name"/>},
+			{content: <HxLabel $field="department"/>}
+		]}
+		buttons={{
+			addInlineRow: () => {
+				const current = sequence++;
+				return {id: `A${String(current).padStart(3, '0')}`, name: `Employee ${current}`, department: 'Engineering'};
+			},
+			removeSelectedRows: true,
+			removeRenderedRows: true,
+			removeAllRows: true,
+			custom: <HxButton text="Export" variant="ghost"/>
+		}}
+	/>
+);
+```
+
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxLabel, HxTable} from '@hxbl/components';
+
+const model = ERO.reactive({
+	employees: [
+		{id: 'A001', name: 'Alice', department: 'Engineering', score: 92},
+		{id: 'A002', name: 'Bob', department: 'Marketing', score: 78},
+		{id: 'A003', name: 'Carol', department: 'Finance', score: 85}
+	]
+});
+
+export default () => (
+	<HxTable
+		$model={model}
+		$field="employees"
+		rowIndex
+		headers={[
+			{title: 'ID', width: 90},
+			{title: 'Name', width: 140},
+			{title: 'Department', width: 160},
+			{title: 'Score', width: 80}
+		]}
+		columns={[
+			{content: <HxLabel $field="id"/>},
+			{content: <HxLabel $field="name"/>},
+			{content: <HxLabel $field="department"/>},
+			{content: <HxLabel $field="score"/>}
+		]}
+	/>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxLabel, HxTable} from '@hxbl/components';
+
+const model = ERO.reactive({
+	employees: [
+		{id: 'A001', name: 'Alice', department: 'Engineering'},
+		{id: 'A002', name: 'Bob', department: 'Marketing'}
+	]
+});
+
+export default () => (
+	<HxTable
+		$model={model}
+		$field="employees"
+		headers={[
+			{title: 'ID', width: 64},
+			{title: 'Name'},
+			{title: 'Department'}
+		]}
+		columns={[
+			{content: <HxLabel $field="id"/>},
+			{content: <HxLabel $field="name"/>},
+			{content: <HxLabel $field="department"/>}
+		]}
+	/>
+);
+```
+
+
+#### Demo: fixed-columns
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxLabel, HxTable} from '@hxbl/components';
+
+const model = ERO.reactive({
+	employees: [
+		{id: 'A001', name: 'Alice', department: 'Engineering', location: 'Shanghai', score: 92},
+		{id: 'A002', name: 'Bob', department: 'Marketing', location: 'Beijing', score: 78},
+		{id: 'A003', name: 'Carol', department: 'Finance', location: 'Shenzhen', score: 85}
+	]
+});
+
+export default () => (
+	<div style={{width: 520}}>
+		<HxTable
+			$model={model}
+			$field="employees"
+			rowIndex
+			fixedStartColumns={2}
+			fixedEndColumns={1}
+			headers={[
+				{title: 'ID', width: 120},
+				{title: 'Name', width: 160},
+				{title: 'Department', width: 200},
+				{title: 'Location', width: 180},
+				{title: 'Score', width: 90}
+			]}
+			columns={[
+				{content: <HxLabel $field="id"/>},
+				{content: <HxLabel $field="name"/>},
+				{content: <HxLabel $field="department"/>},
+				{content: <HxLabel $field="location"/>},
+				{content: <HxLabel $field="score"/>}
+			]}
+		/>
+	</div>
+);
+```
+
+
+#### Demo: fixed-table-width
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxLabel, HxTable} from '@hxbl/components';
+
+const model = ERO.reactive({
+	employees: [
+		{id: 'A001', name: 'Alice', department: 'Engineering', score: 92},
+		{id: 'A002', name: 'Bob', department: 'Marketing', score: 78},
+		{id: 'A003', name: 'Carol', department: 'Finance', score: 85}
+	]
+});
+
+export default () => (
+	<HxTable
+		$model={model}
+		$field="employees"
+		rowIndex
+		style={{width: 700}}
+		headers={[
+			{title: 'ID', width: 90},
+			{title: 'Name', width: 140},
+			{title: 'Department', width: 160},
+			{title: 'Score', width: 80}
+		]}
+		columns={[
+			{content: <HxLabel $field="id"/>},
+			{content: <HxLabel $field="name"/>},
+			{content: <HxLabel $field="department"/>},
+			{content: <HxLabel $field="score"/>}
+		]}
+	/>
+);
+```
+
+
+#### Demo: grid-lines
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxLabel, HxTable} from '@hxbl/components';
+
+const model = ERO.reactive({
+	employees: [
+		{id: 'A001', name: 'Alice', department: 'Engineering', score: 92},
+		{id: 'A002', name: 'Bob', department: 'Marketing', score: 78},
+		{id: 'A003', name: 'Carol', department: 'Finance', score: 85},
+		{id: 'A004', name: 'David', department: 'Engineering', score: 64}
+	]
+});
+
+export default () => (
+	<HxTable
+		$model={model}
+		$field="employees"
+		style={{width: 640}}
+		columnGridLines
+		rowGridLines
+		stripeRow={false}
+		headers={[
+			{title: 'ID', width: 80},
+			{title: 'Name'},
+			{title: 'Department'},
+			{title: 'Score', width: 90}
+		]}
+		columns={[
+			{content: <HxLabel $field="id"/>},
+			{content: <HxLabel $field="name"/>},
+			{content: <HxLabel $field="department"/>},
+			{content: <HxLabel $field="score"/>}
+		]}
+	/>
+);
+```
+
+
+#### Demo: groups
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxLabel, HxTable} from '@hxbl/components';
+import type {HxTableRtColumnCells} from '@hxbl/components';
+
+const model = ERO.reactive({
+	employees: [
+		{id: 'A001', name: 'Alice', score: 95, detail: 'Lead · On-site'},
+		{id: 'A002', name: 'Bob', score: 76, detail: 'Contractor · Remote'},
+		{id: 'A003', name: 'Carol', score: 85, detail: 'Full-time · Hybrid'}
+	]
+});
+
+export default () => (
+	<HxTable
+		$model={model}
+		$field="employees"
+		rowIndex
+		headers={[
+			{title: 'ID', width: 80},
+			{title: 'Name'},
+			{title: 'Score', width: 100}
+		]}
+		columns={(_model, _rows, row) => {
+			const std = [
+				{content: <HxLabel $field="id"/>},
+				{content: <HxLabel $field="name"/>},
+				{content: <HxLabel $field="score"/>},
+				{nested: true, content: <HxLabel $field="detail"/>}
+			];
+			const score = (row as {score?: number}).score ?? 0;
+			if (score < 80) {
+				return [...std, [{fullLine: true, content: `Low score (${score}) — attention required`}]] as unknown as HxTableRtColumnCells;
+			}
+			if (score >= 90) {
+				return [...std, [{fullLine: true, content: `Excellent score (${score})`}]] as unknown as HxTableRtColumnCells;
+			}
+			return std as unknown as HxTableRtColumnCells;
+		}}
+	/>
+);
+```
+
+
+#### Demo: horizontal-scroll
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxLabel, HxTable} from '@hxbl/components';
+import type {HxTableRtColumnCells} from '@hxbl/components';
+
+const model = ERO.reactive({
+	employees: [
+		{id: 'A001', name: 'Alice', department: 'Engineering', score: 95, detail: 'Lead · On-site'},
+		{id: 'A002', name: 'Bob', department: 'Marketing', score: 76, detail: 'Contractor · Remote'},
+		{id: 'A003', name: 'Carol', department: 'Finance', score: 85, detail: 'Full-time · Hybrid'}
+	]
+});
+
+export default () => (
+	<div style={{width: 520}}>
+		<HxTable
+			$model={model}
+			$field="employees"
+			rowIndex
+			fixedStartColumns={2}
+			headers={[
+				{title: 'ID', width: 180},
+				{title: 'Name', width: 260},
+				{title: 'Department', width: 260},
+				{title: 'Score', width: 140}
+			]}
+			columns={(_model, _rows, row) => {
+				const std = [
+					{content: <HxLabel $field="id"/>},
+					{content: <HxLabel $field="name"/>},
+					{content: <HxLabel $field="department"/>},
+					{content: <HxLabel $field="score"/>},
+					{nested: true, content: <HxLabel $field="detail"/>}
+				];
+				const score = (row as {score?: number}).score ?? 0;
+				if (score < 80) {
+					return [...std, [{fullLine: true, content: `Low score (${score}) — attention required`}]] as unknown as HxTableRtColumnCells;
+				}
+				return std as unknown as HxTableRtColumnCells;
+			}}
+		/>
+	</div>
+);
+```
+
+
+#### Demo: multiheader
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxLabel, HxTable} from '@hxbl/components';
+
+const model = ERO.reactive({
+	employees: [
+		{id: 'A001', name: 'Alice', age: 32, department: 'Engineering', score: 92},
+		{id: 'A002', name: 'Bob', age: 41, department: 'Marketing', score: 78}
+	]
+});
+
+export default () => (
+	<HxTable
+		$model={model}
+		$field="employees"
+		headers={[
+			{title: 'ID', rows: 2, width: 64},
+			{title: 'Person', cols: 3},
+			{title: 'Score', rows: 2, width: 100},
+			{title: 'Name', row: 2},
+			{title: 'Age', row: 2},
+			{title: 'Department', row: 2}
+		]}
+		columns={[
+			{content: <HxLabel $field="id"/>},
+			{content: <HxLabel $field="name"/>},
+			{content: <HxLabel $field="age"/>},
+			{content: <HxLabel $field="department"/>},
+			{content: <HxLabel $field="score"/>}
+		]}
+	/>
+);
+```
+
+
+#### Demo: nested
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxLabel, HxTable} from '@hxbl/components';
+
+const model = ERO.reactive({
+	employees: [
+		{id: 'A001', name: 'Alice', department: 'Engineering', detail: 'Joined 2019 · Team lead · On-site'},
+		{id: 'A002', name: 'Bob', department: 'Marketing', detail: 'Joined 2021 · Remote · Part-time'}
+	]
+});
+
+export default () => (
+	<HxTable
+		$model={model}
+		$field="employees"
+		rowIndex
+		headers={[
+			{title: 'ID', width: 64},
+			{title: 'Name'},
+			{title: 'Department'}
+		]}
+		columns={[
+			{content: <HxLabel $field="id"/>},
+			{content: <HxLabel $field="name"/>},
+			{content: <HxLabel $field="department"/>},
+			{nested: true, content: <HxLabel $field="detail"/>}
+		]}
+	/>
+);
+```
+
+
+#### Demo: pagination
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxLabel, HxTable} from '@hxbl/components';
+
+const employees = Array.from({length: 23}, (_, index) => ({
+	id: `A${String(index + 1).padStart(3, '0')}`,
+	name: `Employee ${index + 1}`,
+	department: index % 2 === 0 ? 'Engineering' : 'Marketing'
+}));
+
+const model = ERO.reactive({
+	employees,
+	pagination: {pageNumber: 1, pageSize: 5, totalPages: 5, totalItems: employees.length}
+});
+
+export default () => (
+	<HxTable
+		$model={model}
+		$field="employees"
+		headers={[
+			{title: 'ID', width: 80},
+			{title: 'Name'},
+			{title: 'Department'}
+		]}
+		columns={[
+			{content: <HxLabel $field="id"/>},
+			{content: <HxLabel $field="name"/>},
+			{content: <HxLabel $field="department"/>}
+		]}
+		rowIndex
+		pagination={{$model: model, $field: 'pagination', allowedPageSizes: [5, 10]}}
+		onCriteriaChanged={async () => void 0}
+	/>
+);
+```
+
+
+#### Demo: select-category
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxLabel, HxTable, HxTableHeaderSelectToCategory, HxTableRowSelectToCategory} from '@hxbl/components';
+
+const model = ERO.reactive({
+	employees: [
+		{id: 'A001', name: 'Alice', department: 'Engineering'},
+		{id: 'A002', name: 'Bob', department: 'Marketing'},
+		{id: 'A003', name: 'Carol', department: 'Finance'}
+	]
+});
+
+export default () => (
+	<HxTable
+		$model={model}
+		$field="employees"
+		rowIndex
+		headers={[
+			{title: <HxTableHeaderSelectToCategory name="approve"/>, width: 40},
+			{title: <HxTableHeaderSelectToCategory name="archive"/>, width: 40},
+			{title: 'ID', width: 80},
+			{title: 'Name'},
+			{title: 'Department'}
+		]}
+		columns={[
+			{content: <HxTableRowSelectToCategory name="approve"/>},
+			{content: <HxTableRowSelectToCategory name="archive"/>},
+			{content: <HxLabel $field="id"/>},
+			{content: <HxLabel $field="name"/>},
+			{content: <HxLabel $field="department"/>}
+		]}
+	/>
+);
+```
+
+
+#### Demo: select-remove
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxLabel, HxTable, HxTableHeaderSelectToRemoveQueue, HxTableRowSelectToRemoveQueue} from '@hxbl/components';
+
+const model = ERO.reactive({
+	employees: [
+		{id: 'A001', name: 'Alice', department: 'Engineering'},
+		{id: 'A002', name: 'Bob', department: 'Marketing'},
+		{id: 'A003', name: 'Carol', department: 'Finance'}
+	]
+});
+
+export default () => (
+	<HxTable
+		$model={model}
+		$field="employees"
+		rowIndex
+		headers={[
+			{title: <HxTableHeaderSelectToRemoveQueue/>, width: 40},
+			{title: 'ID', width: 80},
+			{title: 'Name'},
+			{title: 'Department'}
+		]}
+		columns={[
+			{content: <HxTableRowSelectToRemoveQueue/>},
+			{content: <HxLabel $field="id"/>},
+			{content: <HxLabel $field="name"/>},
+			{content: <HxLabel $field="department"/>}
+		]}
+	/>
+);
+```
+
+
+#### Demo: sort-filter
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxLabel, HxTable} from '@hxbl/components';
+
+interface Person {
+	id: string;
+	name: string;
+	department: string;
+	score: number;
+}
+
+const model = ERO.reactive({
+	employees: [
+		{id: 'A001', name: 'Alice', department: 'Engineering', score: 92},
+		{id: 'A002', name: 'Bob', department: 'Marketing', score: 78},
+		{id: 'A003', name: 'Carol', department: 'Engineering', score: 85},
+		{id: 'A004', name: 'David', department: 'Finance', score: 64},
+		{id: 'A005', name: 'Eve', department: 'Marketing', score: 96}
+	]
+});
+
+const cellText = (row: Person, key: string) => String((row as unknown as Record<string, unknown>)[key] ?? '').toLowerCase();
+const matchesFuzzy = (row: Person, fuzzy: unknown) => {
+	const contains = (term: unknown) => cellText(row, 'name').includes(String(term).toLowerCase())
+		|| cellText(row, 'department').includes(String(term).toLowerCase())
+		|| cellText(row, 'id').includes(String(term).toLowerCase());
+	const groups = Array.isArray(fuzzy) ? fuzzy : [fuzzy];
+	return groups.some(group => Array.isArray(group) ? group.every(contains) : contains(group));
+};
+const matchesFilter = (row: Person, filter: {key: string; method?: string; value?: unknown}) => {
+	const method = filter.method ?? 'match';
+	const value = filter.value;
+	if (method === 'between' || method === 'not-between') {
+		const [low, high] = (Array.isArray(value) ? value : []) as Array<string | undefined>;
+		const number = Number((row as unknown as Record<string, unknown>)[filter.key]);
+		const inRange = (low == null || low === '' || number >= Number(low)) && (high == null || high === '' || number <= Number(high));
+		return method === 'between' ? inRange : !inRange;
+	}
+	const terms = (Array.isArray(value) ? value.flat() : [value]).filter(term => term != null && String(term).trim() !== '');
+	if (terms.length === 0) {
+		return true;
+	}
+	const hit = terms.some(term => cellText(row, filter.key).includes(String(term).toLowerCase()));
+	return method === 'match' ? hit : !hit;
+};
+
+export default () => (
+	<HxTable
+		$model={model}
+		$field="employees"
+		rowIndex
+		headers={[
+			{title: 'ID', width: 80},
+			{title: 'Name'},
+			{title: 'Department'},
+			{title: 'Score', width: 90}
+		]}
+		columns={[
+			{content: <HxLabel $field="id"/>},
+			{content: <HxLabel $field="name"/>},
+			{content: <HxLabel $field="department"/>},
+			{content: <HxLabel $field="score"/>}
+		]}
+		sortColumns={[
+			{key: 'name', text: 'Name'},
+			{key: 'score', text: 'Score', defaultMethod: 'desc'}
+		]}
+		filterColumns={[
+			{
+				key: 'department', text: 'Department', type: 'select',
+				options: [
+					{value: 'Engineering', label: 'Engineering'},
+					{value: 'Marketing', label: 'Marketing'},
+					{value: 'Finance', label: 'Finance'}
+				]
+			},
+			{key: 'score', text: 'Score', type: 'range'}
+		]}
+		fuzzyFilter="enter+blur"
+		onCriteriaChanged={async () => void 0}
+		renderPrepare={(tableModel, criteria) => {
+			let rows = [...tableModel.employees] as unknown as Array<Person>;
+			const sort = criteria.sort?.[0];
+			if (sort != null) {
+				const direction = sort.method === 'desc' ? -1 : 1;
+				rows.sort((left, right) => {
+					const a = (left as unknown as Record<string, unknown>)[sort.key];
+					const b = (right as unknown as Record<string, unknown>)[sort.key];
+					if (typeof a === 'number' && typeof b === 'number') {
+						return (a - b) * direction;
+					}
+					return String(a).localeCompare(String(b)) * direction;
+				});
+			}
+			if (criteria.fuzzy != null) {
+				rows = rows.filter(row => matchesFuzzy(row, criteria.fuzzy));
+			}
+			for (const filter of criteria.filter ?? []) {
+				rows = rows.filter(row => matchesFilter(row, filter));
+			}
+			// the preparer's row type is generic; the demo rows are structurally compatible
+			return rows as never[];
+		}}
+	/>
+);
 ```

@@ -1,4 +1,6 @@
-# HxOverlay
+# Overlay
+
+## Basic Usage
 
 Base overlay component — portal-based modal/drawer/toast system. Content renders into `document.body` via a portal root. Usually consumed through the higher-level components (`HxAlert`, `HxToast`, `HxDialog`, `HxDrawer`).
 
@@ -110,4 +112,70 @@ configHxOverlay({
   toastPosition: 'top-right',
   drawerPosition: 'right'
 });
+```
+
+## Custom Content
+
+#### Demo: advanced
+
+```tsx
+import {useRef} from 'react';
+import {ERO} from '@hxbl/data';
+import {HxButton, HxDialog, HxFlex, HxInput, HxLabel, HxPanel, useHxOverlay} from '@hxbl/components';
+
+const model = ERO.reactive({name: ''});
+
+export default () => {
+	const overlay = useHxOverlay();
+	const handle = useRef<Parameters<ReturnType<typeof useHxOverlay>['hide']>[0] | null>(null);
+	const close = () => handle.current && overlay.hide(handle.current, () => void 0);
+	return <>
+		<HxButton text="Open form dialog" onClick={() => {
+			overlay.show('demo-dialog-form', model, instance => {
+				handle.current = instance;
+			});
+		}}/>
+		<HxDialog id="demo-dialog-form" width="sm">
+			<HxPanel title="Rename" bodyGapY="sm">
+				<HxLabel text="New name" gCols={12}/>
+				<HxInput $model={model} $field="name" gCols={12}/>
+				<HxFlex justifyContent="end" gapX="sm" gCols={12}>
+					<HxButton text="Cancel" variant="outline" onClick={close}/>
+					<HxButton text="Save" onClick={close}/>
+				</HxFlex>
+			</HxPanel>
+		</HxDialog>
+	</>;
+};
+```
+
+
+#### Demo: basic
+
+```tsx
+import {useRef} from 'react';
+import {ERO} from '@hxbl/data';
+import {HxButton, HxDialog, HxLabel, useHxOverlay} from '@hxbl/components';
+
+const model = ERO.reactive({});
+
+export default () => {
+	const overlay = useHxOverlay();
+	const handle = useRef<Parameters<ReturnType<typeof useHxOverlay>['hide']>[0] | null>(null);
+	return <>
+		<HxButton text="Open dialog" onClick={() => {
+			overlay.show('demo-dialog', model, instance => {
+				handle.current = instance;
+			});
+		}}/>
+		<HxDialog id="demo-dialog" width="sm" hideOnClickBackdrop hideOnEscape>
+			<div style={{display: 'flex', flexDirection: 'column', gap: 12, padding: 20}}>
+				<HxLabel text="Dialog content"/>
+				<HxButton text="Close" onClick={() => {
+					handle.current && overlay.hide(handle.current, () => void 0);
+				}}/>
+			</div>
+		</HxDialog>
+	</>;
+};
 ```

@@ -1,4 +1,6 @@
-# HxToast
+# Toast
+
+## Basic Usage
 
 Non-blocking notification with optional auto-dismiss. Built on `HxOverlay` with toast-role positioning.
 
@@ -59,3 +61,44 @@ overlay.show('saved-toast', form);
 | `HxErrorToast` | No | Dismiss |
 
 The pre-built variants omit `type`, `leadingFooter`, and `tailingFooter`: their Dismiss button cannot be overridden.
+
+## Dismiss Delay
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxButton, HxToast, useHxOverlay} from '@hxbl/components';
+
+const model = ERO.reactive({});
+
+export default () => {
+	const overlay = useHxOverlay();
+	return <>
+		<HxButton text="Show 10s warning" color="warn" onClick={() => overlay.show('demo-toast-warn', model)}/>
+		<HxToast id="demo-toast-warn" type="warn" message="Session expires soon" dismissDelay={10000}/>
+	</>;
+};
+```
+
+
+#### Demo: basic
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxButton, HxFlex, HxToast, useHxOverlay} from '@hxbl/components';
+
+const model = ERO.reactive({});
+
+export default () => {
+	const overlay = useHxOverlay();
+	return <>
+		<HxFlex direction="dir-x" gapX="sm">
+			<HxButton text="Info toast" onClick={() => overlay.show('demo-toast-info', model)}/>
+			<HxButton text="Success toast" color="success" onClick={() => overlay.show('demo-toast-success', model)}/>
+		</HxFlex>
+		<HxToast id="demo-toast-info" type="info" message="Processing..." dismissDelay/>
+		<HxToast id="demo-toast-success" type="success" message="Saved!" dismissDelay/>
+	</>;
+};
+```

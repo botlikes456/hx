@@ -1,5 +1,7 @@
 # Tooltip
 
+## Basic Usage
+
 An accessory — not a standalone component — that any component accepting common props can attach via the shared `tooltip` prop. Supports 12 placement positions, viewport-aware flip and RTL mirroring. Rendered in a portal by `HxTooltipProvider`, which `HxRoot` already includes.
 
 ## Usage
@@ -74,3 +76,34 @@ The context also exposes generic `emit(type, ...args)` / `on(type, listener)` / 
 | `minTriggerSize` | `40` | px, min 0; guides shoulder-aligned arrows |
 | `animationGapSize` | `16` | px, min 0; gap in the ready/located motion |
 | `gapToEdge` | `0` | px, min 0; minimum distance to the viewport edge |
+
+## Placement
+
+#### Demo: advanced
+
+```tsx
+import {HxButton, HxFlex} from '@hxbl/components';
+
+export default () => (
+	<HxFlex direction="dir-x" gapX="sm">
+		<HxButton text="Top" tooltip={{content: 'Top side', position: 'top'}}/>
+		<HxButton text="Right" tooltip={{content: 'Right side', position: 'right'}}/>
+		<HxButton text="Bottom" tooltip={{content: 'Bottom side', position: 'bottom'}}/>
+		<HxButton text="Left" tooltip={{content: 'Left side', position: 'left'}}/>
+	</HxFlex>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {HxButton, HxFlex} from '@hxbl/components';
+
+export default () => (
+	<HxFlex direction="dir-x" gapX="sm">
+		<HxButton text="Top" tooltip="A short hint"/>
+		<HxButton text="Bottom" tooltip={{content: 'Below the button', position: 'bottom'}}/>
+	</HxFlex>
+);
+```

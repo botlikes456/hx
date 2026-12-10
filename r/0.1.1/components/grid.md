@@ -1,4 +1,6 @@
-# HxGrid
+# Grid
+
+## Basic Usage
 
 CSS Grid container. Renders `<div>`. Children set their cell placement with `gCols` (span), `gCol` (start), `gRow`, `gRows`, `gJustifySelf`, `gAlignSelf`; the equivalent `data-hx-grid-cell-*` attributes also work.
 
@@ -50,4 +52,47 @@ All standard `<div>` events forwarded. As a layout container, DOM event listener
 ```ts
 import { configHxGrid } from '@hxbl/components';
 configHxGrid({ columns: 12, gapX: 'md', borderRadius: 'md' });
+```
+
+## Centered Columns
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxGrid} from '@hxbl/components';
+
+const model = ERO.reactive({});
+const cell = {background: 'var(--hx-bg-color-hover)', padding: '8px 12px', borderRadius: 4};
+
+export default () => (
+	<HxGrid $model={model} columns={15} gapX="sm" justifyContent="center" style={{width: 420}}>
+		<div data-hx-grid-cell-cols="5" style={cell}>5 / 15</div>
+		<div data-hx-grid-cell-cols="10" style={cell}>10 / 15</div>
+	</HxGrid>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxGrid} from '@hxbl/components';
+
+const model = ERO.reactive({});
+const cell = {
+	background: 'var(--hx-bg-color-hover)',
+	padding: '8px 12px',
+	borderRadius: 4
+};
+
+export default () => (
+	<HxGrid $model={model} columns={12} gapX="sm" gapY="sm" style={{width: 420}}>
+		<div data-hx-grid-cell-cols="4" style={cell}>4 / 12</div>
+		<div data-hx-grid-cell-cols="8" style={cell}>8 / 12</div>
+		<div data-hx-grid-cell-cols="6" style={cell}>6 / 12</div>
+		<div data-hx-grid-cell-cols="6" style={cell}>6 / 12</div>
+	</HxGrid>
+);
 ```

@@ -1,4 +1,6 @@
-# HxLabel
+# Label
+
+## Basic Usage
 
 Styled text label with hover/active states and optional model binding. Renders `<span>`.
 
@@ -51,4 +53,38 @@ configHxLabel({
   paddingX: 'md',           // default: none, HxPadding only (the 'text-indent' mode is a component-prop value)
   paddingY: 'xs',           // default: none, HxPadding
 });
+```
+
+## Interactive States
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxFlex, HxLabel} from '@hxbl/components';
+
+const model = ERO.reactive({price: 1234.5});
+
+export default () => (
+	<HxFlex direction="dir-y" gapY="xs" alignItems="start">
+		<HxLabel $model={model} $field="price" format="nf2"/>
+		<HxLabel text="Clickable" clickable/>
+		<HxLabel text="Selected" active/>
+	</HxFlex>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {HxLabel} from '@hxbl/components';
+
+export default () => (
+	<div style={{display: 'flex', gap: 16, alignItems: 'center'}}>
+		<HxLabel text="Username"/>
+		<HxLabel text="Clickable" clickable/>
+		<HxLabel text="Selected" active/>
+	</div>
+);
 ```

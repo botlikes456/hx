@@ -1,4 +1,6 @@
-# HxBadge
+# Badge
+
+## Basic Usage
 
 Small tag/pill for status indication. Renders `<span>`.
 
@@ -46,4 +48,38 @@ configHxBadge({
   borderRadius: 'round',  // default: round
   paddingX: 'md',         // default: md
 });
+```
+
+## Status Variants
+
+#### Demo: advanced
+
+```tsx
+import {HxBadge, HxFlex} from '@hxbl/components';
+
+export default () => (
+	<HxFlex direction="dir-y" gapY="xs" alignItems="start">
+		<HxBadge text="Active" color="success"/>
+		<HxBadge text="Pending" color="warn" variant="outline"/>
+		<HxBadge text="Archived" color="waive" variant="dashed"/>
+		<HxBadge text="Failed" color="danger"/>
+	</HxFlex>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {HxBadge} from '@hxbl/components';
+
+export default () => (
+	<div style={{display: 'flex', flexWrap: 'wrap', gap: 8}}>
+		<HxBadge text="New" color="success"/>
+		<HxBadge text="Draft" color="warn" variant="outline"/>
+		<HxBadge text="Archived" color="waive" variant="dashed"/>
+		<HxBadge text="Primary" color="primary"/>
+		<HxBadge text="Danger" color="danger"/>
+	</div>
+);
 ```

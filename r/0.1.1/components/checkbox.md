@@ -1,8 +1,10 @@
-# HxCheckbox / HxWithCheckCheckbox
+# Checkbox
+
+## Basic Usage
 
 Single checkbox bound to a model field. Value is matched against a configurable value pair.
 
-`HxWithCheckCheckbox` adds validation (see [WithCheck](./hx-components-WithCheck)).
+`HxWithCheckCheckbox` adds validation (see [WithCheck](/components/with-check)).
 
 ```tsx
 // Boolean toggle (checked=true, unchecked=false)
@@ -44,4 +46,64 @@ All standard `<div>` events are forwarded — commonly used: `onKeyDown`, `onKey
 ```ts
 import { configHxCheckbox } from '@hxbl/components';
 configHxCheckbox({ spaceToSwitchValue: true });
+```
+
+## Custom Value Pair
+
+## With Validation
+
+Validation runs on change. Uncheck the box.
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxCheckbox} from '@hxbl/components';
+
+const model = ERO.reactive({status: 'active'});
+
+export default () => (
+	<div style={{display: 'flex', flexDirection: 'column', gap: 8}}>
+		<HxCheckbox $model={model} $field="status" values={['active', 'inactive']} text="Active"/>
+		<HxCheckbox $model={model} $field="status" values={['inactive', 'active']} text="Inactive"/>
+	</div>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxCheckbox} from '@hxbl/components';
+
+const model = ERO.reactive({agreed: true, subscribed: false});
+
+export default () => (
+	<div style={{display: 'flex', flexDirection: 'column', gap: 8}}>
+		<HxCheckbox $model={model} $field="agreed" text="I agree to the terms"/>
+		<HxCheckbox $model={model} $field="subscribed" text="Subscribe to updates"/>
+	</div>
+);
+```
+
+
+#### Demo: with-check
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxWithCheckCheckbox} from '@hxbl/components';
+
+const model = ERO.reactive({agreed: true});
+
+export default () => (
+	<div style={{width: 280}}>
+		<HxWithCheckCheckbox
+			$model={model}
+			$field="agreed"
+			text="I agree to the terms"
+			$check={{handle: (_event, m) => (m as {agreed?: boolean}).agreed ? void 0 : 'Please accept the terms'}}
+		/>
+	</div>
+);
 ```

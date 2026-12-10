@@ -1,4 +1,6 @@
-# HxPagination
+# Pagination
+
+## Basic Usage
 
 Page navigation control with optional page size selector.
 
@@ -86,4 +88,38 @@ readPaginationData({ $model, $field: 'pagination', allowedPageSizes: [20] }, con
 ```ts
 import { configHxPagination } from '@hxbl/components';
 configHxPagination({ allowedPageSizes: [20], showPageSize: false, gapX: 'xs' });
+```
+
+## Page Size Selector
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxPagination} from '@hxbl/components';
+
+const model = ERO.reactive({pageNumber: 1, pageSize: 10, totalPages: 20, totalItems: 200});
+
+export default () => (
+	<HxPagination
+		$model={model}
+		allowedPageSizes={[10, 20, 50]}
+		showPageSize
+		onPageNumberChange={async () => void 0}
+	/>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxPagination} from '@hxbl/components';
+
+const model = ERO.reactive({pageNumber: 1, pageSize: 10, totalPages: 8, totalItems: 80});
+
+export default () => (
+	<HxPagination $model={model} onPageNumberChange={async () => void 0}/>
+);
 ```

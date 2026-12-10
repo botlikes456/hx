@@ -1,8 +1,10 @@
-# HxFormatInput / HxWithCheckFormatInput
+# FormatInput
+
+## Basic Usage
 
 Formatted input for numbers, integers, dates, times, and datetimes. Created via `HxInputBox(HxFormatInputDispatcher)`. Inherits all `HxInputBox` HOC props, including `prefix` / `suffix` arrays.
 
-`HxWithCheckFormatInput` adds validation (see [WithCheck](./hx-components-WithCheck)).
+`HxWithCheckFormatInput` adds validation (see [WithCheck](/components/with-check)).
 
 ```tsx
 // Unsigned grouped integer, max 7 digits
@@ -169,3 +171,130 @@ configHxFormatInput({
 ## Pattern Kits
 
 Built-in kits: `HxFormatInputNumberPatternKit`, `HxFormatInputIntegerPatternKit`, `HxFormatInputDateTimePatternKit`, registered in `HxFormatInputPatternKitsInner`. The abstract base class is not exported from the package barrel, so custom kits cannot currently be authored by extending it; `HxFormatInputPatternKitsInner.register(builder)` accepts a builder that returns `[kit, remainingProps]` or `false`.
+
+## Fixed Fraction
+
+## With Validation
+
+Validation runs on change. Type `0` or clear the field.
+
+## Date Patterns
+
+Date patterns use the `@d` prefix and control field order and separators. While editing, `.` is accepted in place of `/`, `-`, `:` and `T` stands in for the space.
+
+Model values stay in `options.valueFormat` (default `y/m/dTh:n:s`), independent of the display pattern — the `@d-mdy` field above still reads `2026/12/09` from the model and renders it as `12-09-2026`.
+
+## Integer Kit
+
+Integer patterns use the `@i` prefix and are deliberately lighter than the number kit (`@n`): no grouping, no decimals, no sign tokens — just an optional lower/upper bound and zero padding. At least one bound (`l` or `u`) is required; a bare `@i` downgrades. Bounds compare as strings, so values beyond `Number.MAX_SAFE_INTEGER` stay exact.
+
+| Pattern | Meaning |
+|---------|---------|
+| `@iu23z` | 0–23, displayed with leading zero (`09`) |
+| `@il-100u-10` | all-negative domain, sign becomes typable |
+| `@iu-10` | unbounded below, up to -10 |
+
+Compare with the number kit below: `@nugd7` groups digits and is unsigned; `@nd5f2` allows a sign and two decimals.
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxFormatInput} from '@hxbl/components';
+
+const model = ERO.reactive({total: 98.5, price: 123.456});
+
+export default () => (
+	<div style={{display: 'flex', flexDirection: 'column', gap: 10, width: 240}}>
+		<HxFormatInput $model={model} $field="total" pattern="@nugd7f2x"/>
+		<HxFormatInput $model={model} $field="price" pattern="@nd5f2"/>
+	</div>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxFormatInput} from '@hxbl/components';
+
+const model = ERO.reactive({amount: 1234567, price: 123.45, total: 98.5});
+
+export default () => (
+	<div style={{display: 'flex', flexDirection: 'column', gap: 10, width: 260}}>
+		<HxFormatInput $model={model} $field="amount" pattern="@nugd7"/>
+		<HxFormatInput $model={model} $field="price" pattern="@nd5f2"/>
+		<HxFormatInput $model={model} $field="total" pattern="@nugd7f2x"/>
+	</div>
+);
+```
+
+
+#### Demo: date-patterns
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxFormatInput, HxFlex, HxLabel} from '@hxbl/components';
+
+const model = ERO.reactive({
+	ymd: '2026/12/09',
+	mdy: '2026/12/09',
+	datetime: '2026/12/09T10:30:45'
+});
+
+export default () => (
+	<HxFlex direction="dir-y" gapY="sm" alignItems="start" style={{width: 280}}>
+		<HxLabel text="@d/ymd"/>
+		<HxFormatInput $model={model} $field="ymd" pattern="@d/ymd"/>
+		<HxLabel text="@d-mdy"/>
+		<HxFormatInput $model={model} $field="mdy" pattern="@d-mdy"/>
+		<HxLabel text="@d/ymd :hns"/>
+		<HxFormatInput $model={model} $field="datetime" pattern="@d/ymd :hns"/>
+	</HxFlex>
+);
+```
+
+
+#### Demo: integer-kit
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxFlex, HxFormatInput, HxLabel} from '@hxbl/components';
+
+const model = ERO.reactive({hour: 9, offset: -20, amount: 1234567, price: 123.45});
+
+export default () => (
+	<HxFlex direction="dir-y" gapY="sm" alignItems="start" style={{width: 300}}>
+		<HxLabel text="@iu23z — integer, 0-23, zero padded"/>
+		<HxFormatInput $model={model} $field="hour" pattern="@iu23z"/>
+		<HxLabel text="@il-100u-10 — integer, negative domain"/>
+		<HxFormatInput $model={model} $field="offset" pattern="@il-100u-10"/>
+		<HxLabel text="@nugd7 — number, grouped digits"/>
+		<HxFormatInput $model={model} $field="amount" pattern="@nugd7"/>
+		<HxLabel text="@nd5f2 — number, sign + decimals"/>
+		<HxFormatInput $model={model} $field="price" pattern="@nd5f2"/>
+	</HxFlex>
+);
+```
+
+
+#### Demo: with-check
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxWithCheckFormatInput} from '@hxbl/components';
+
+const model = ERO.reactive({amount: 10});
+
+export default () => (
+	<div style={{width: 280}}>
+		<HxWithCheckFormatInput
+			$model={model}
+			$field="amount"
+			pattern="@nugd7"
+			$check={{handle: (_event, m) => ((m as {amount?: number}).amount ?? 0) > 0 ? void 0 : 'Amount must be greater than zero'}}
+		/>
+	</div>
+);
+```

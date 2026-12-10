@@ -1,4 +1,6 @@
-# HxFlex
+# Flex
+
+## Basic Usage
 
 Flexbox container with direction, alignment, gap, and padding controls. Renders `<div>`.
 
@@ -59,4 +61,36 @@ All standard `<div>` events forwarded. As a layout container, DOM event listener
 ```ts
 import { configHxFlex } from '@hxbl/components';
 configHxFlex({ direction: 'dir-x', wrap: true, alignItems: 'center' });
+```
+
+## Vertical Stack
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxFlex, HxInput} from '@hxbl/components';
+
+const model = ERO.reactive({name: '', email: ''});
+
+export default () => (
+	<HxFlex direction="dir-y" gapY="sm" style={{width: 240}}>
+		<HxInput $model={model} $field="name" placeholder="Name"/>
+		<HxInput $model={model} $field="email" placeholder="Email"/>
+	</HxFlex>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {HxButton, HxFlex} from '@hxbl/components';
+
+export default () => (
+	<HxFlex direction="dir-x" gapX="sm" alignItems="center">
+		<HxButton text="Cancel" variant="outline"/>
+		<HxButton text="Save"/>
+	</HxFlex>
+);
 ```

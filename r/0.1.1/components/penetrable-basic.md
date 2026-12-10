@@ -1,5 +1,7 @@
 # PenetrableBasic Components
 
+## Basic Usage
+
 Factory-generated components wrapping native HTML elements with `$model` auto-propagation. All extra attributes are spread onto the underlying DOM element.
 
 ```tsx
@@ -72,4 +74,48 @@ Propagates `$model` to children without adding a DOM wrapper. `$model` is **requ
   <HxInput $field="name" />
   <HxInput $field="email" />
 </HxFragment>
+```
+
+## Page Skeleton
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxButton, HxH1, HxHeader, HxMain, HxP, HxSection} from '@hxbl/components';
+
+const model = ERO.reactive({});
+
+export default () => (
+	<HxMain $model={model} style={{width: 360}}>
+		<HxHeader>
+			<HxH1>Dashboard</HxH1>
+		</HxHeader>
+		<HxSection style={{paddingInline: 16, display: 'flex', flexDirection: 'column', gap: 8}}>
+			<HxP>Everything below the header flows in normal document order.</HxP>
+			<HxButton text="Get started"/>
+		</HxSection>
+	</HxMain>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxH1, HxHeader, HxMain, HxP, HxSection} from '@hxbl/components';
+
+const model = ERO.reactive({});
+
+export default () => (
+	<HxMain $model={model} style={{width: 360}}>
+		<HxHeader>
+			<HxH1>Dashboard</HxH1>
+		</HxHeader>
+		<HxSection style={{paddingInline: 16}}>
+			<HxP>Welcome back.</HxP>
+		</HxSection>
+	</HxMain>
+);
 ```

@@ -1,4 +1,6 @@
-# HxAlert
+# Alert
+
+## Basic Usage
 
 Modal alert dialog with a type-specific icon, message, and footer. Built on `HxOverlay`.
 
@@ -76,3 +78,64 @@ Pre-built variants add:
 | `'warn'` | `Exclamation` | `warn` (orange) | OK on `HxWarnAlert` |
 | `'error'` | `Error` | `danger` (red) | OK on `HxErrorAlert` |
 | `'question'` | `Question` | `info` (blue) | Yes / No on `HxQuestionAlert` |
+
+## Confirmation
+
+#### Demo: advanced
+
+```tsx
+import {useRef} from 'react';
+import {ERO} from '@hxbl/data';
+import {HxAlert, HxButton, useHxOverlay} from '@hxbl/components';
+
+const model = ERO.reactive({});
+
+export default () => {
+	const overlay = useHxOverlay();
+	const handle = useRef<Parameters<ReturnType<typeof useHxOverlay>['hide']>[0] | null>(null);
+	const close = () => handle.current && overlay.hide(handle.current, () => void 0);
+	return <>
+		<HxButton text="Delete record" color="danger" onClick={() => {
+			overlay.show('demo-alert-confirm', model, instance => {
+				handle.current = instance;
+			});
+		}}/>
+		<HxAlert id="demo-alert-confirm" kind="question" message="Delete this record? This cannot be undone."
+			tailingFooter={<>
+				<HxButton text="Cancel" variant="outline" onClick={close}/>
+				<HxButton text="Delete" color="danger" onClick={close}/>
+			</>}/>
+	</>;
+};
+```
+
+
+#### Demo: basic
+
+```tsx
+import {useRef} from 'react';
+import {ERO} from '@hxbl/data';
+import {HxAlert, HxButton, useHxOverlay} from '@hxbl/components';
+
+const model = ERO.reactive({});
+
+export default () => {
+	const overlay = useHxOverlay();
+	const handle = useRef<Parameters<ReturnType<typeof useHxOverlay>['hide']>[0] | null>(null);
+	return <>
+		<HxButton text="Show alert" onClick={() => {
+			overlay.show('demo-alert', model, instance => {
+				handle.current = instance;
+			});
+		}}/>
+		<HxAlert
+			id="demo-alert"
+			kind="info"
+			message="Record saved successfully."
+			tailingFooter={<HxButton text="OK" onClick={() => {
+				handle.current && overlay.hide(handle.current, () => void 0);
+			}}/>}
+		/>
+	</>;
+};
+```

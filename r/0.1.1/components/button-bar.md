@@ -1,4 +1,6 @@
-# HxButtonBar / HxCompactButtonBar
+# ButtonBar
+
+## Basic Usage
 
 Horizontal bar grouping buttons into leading (left) and tailing (right) sections. Extends `HxFlex`.
 
@@ -59,4 +61,43 @@ Same as `HxFlex`: all `<div>` events forwarded, rarely needed for a layout conta
 ```ts
 import { configHxButtonBar } from '@hxbl/components';
 configHxButtonBar({ gap: 'xs', paddingX: 'lg', paddingY: 'md' }); // config keys still use gap/paddingY
+```
+
+## Grouped Buttons
+
+#### Demo: advanced
+
+```tsx
+import {HxButton, HxButtonBar} from '@hxbl/components';
+
+export default () => (
+	<HxButtonBar
+		leading={<>
+			<HxButton text="New"/>
+			<HxButton text="Import" variant="outline"/>
+			<HxButton text="Export" variant="outline"/>
+		</>}
+		tailing={<>
+			<HxButton text="Discard" variant="ghost"/>
+			<HxButton text="Apply"/>
+		</>}
+	/>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {HxButton, HxButtonBar} from '@hxbl/components';
+
+export default () => (
+	<HxButtonBar
+		leading={<>
+			<HxButton text="Save"/>
+			<HxButton text="Save & Close" variant="outline"/>
+		</>}
+		tailing={<HxButton text="Cancel" variant="ghost"/>}
+	/>
+);
 ```

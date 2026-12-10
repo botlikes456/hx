@@ -1,4 +1,6 @@
-# HxWithCheck / HxCheckMessage
+# WithCheck
+
+## Basic Usage
 
 Validation HOC and standalone message component. Validates model data through custom `handle` functions triggered by reactive field monitoring.
 
@@ -241,4 +243,30 @@ import { configHxWithCheck, configHxWithCheckContext } from '@hxbl/components';
 configHxWithCheck({ alwaysKeepMessageDOM: false });
 // defaults used by the manual dispatch
 configHxWithCheckContext({ autoFocusFirst: true, ignoreWarn: false, invokeTimeout: 100 });
+```
+
+
+#### Demo: basic
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxInput, HxWithCheck} from '@hxbl/components';
+
+const ValidatedInput = HxWithCheck(HxInput, {
+	$supplyOn: props => props.$field
+});
+const model = ERO.reactive({email: ''});
+
+export default () => (
+	<div style={{width: 240}}>
+		<ValidatedInput
+			$model={model}
+			$field="email"
+			placeholder="you@example.com"
+			$check={{
+				handle: (_event, m) => (m as {email?: string}).email ? void 0 : 'Email is required'
+			}}
+		/>
+	</div>
+);
 ```

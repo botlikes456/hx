@@ -1,4 +1,6 @@
-# HxTabs
+# Tabs
+
+## Basic Usage
 
 Tabbed content with header navigation and body switching. Each tab is defined as an object in the `content` array.
 
@@ -70,7 +72,7 @@ There is no group-level Arrow Left / Right navigation. Each header is its own ta
 - `useHxTabHeader()` — event-driven tab header context: `checkActive`, `active`, listener registration only
 - `useHxTabBody()` — event-driven tab body context: `checkActive`, `checkActiveable`, `active({markOrIndex, activeCheck?, activeableCheck?})` — lets a component inside a tab activate a tab itself
 
-These hooks are exported from the package barrel. From outside a tabs subtree, reach them through the hierarchy: `findClosestHxTabs(useHxContext())` / `findClosestHxTabBody(useHxContext())` (see [Hooks](./hx-components-Hooks#usehxhierarchy)).
+These hooks are exported from the package barrel. From outside a tabs subtree, reach them through the hierarchy: `findClosestHxTabs(useHxContext())` / `findClosestHxTabBody(useHxContext())` (see [Hooks](/components/hooks#usehxhierarchy)).
 
 ## Native DOM Events
 
@@ -81,4 +83,121 @@ All events forwarded. In practice, tab switching is handled internally via heade
 ```ts
 import { configHxTabs } from '@hxbl/components';
 configHxTabs({ restoreScroll: true, containerType: 'grid' });
+```
+
+## Disabled Tab
+
+## Borderless
+
+`border` is off by default: the sliding active indicator shows, and no frame is drawn around the header or body.
+
+## Overflow More Tabs
+
+When the header runs out of room, the remaining tabs collapse into a "more" dropdown pinned to the inline end (the left edge in RTL).
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxTabs} from '@hxbl/components';
+
+const model = ERO.reactive({canBill: false});
+
+export default () => (
+	<HxTabs
+		$model={model}
+		content={[
+			{mark: 'general', header: 'General', body: <div style={{padding: 12}}>General settings.</div>, defaultActive: true},
+			{
+				mark: 'billing',
+				header: 'Billing',
+				body: <div style={{padding: 12}}>Billing requires the billing role.</div>,
+				$disabled: {on: 'canBill', handle: (_event, m) => !(m as {canBill?: boolean}).canBill, default: (m) => !(m as {canBill?: boolean}).canBill}
+			}
+		]}
+		border
+		borderRadius="md"
+	/>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxTabs} from '@hxbl/components';
+
+const model = ERO.reactive({});
+
+export default () => (
+	<HxTabs
+		$model={model}
+		content={[
+			{
+				mark: 'general',
+				header: 'General',
+				body: <div style={{padding: 12}}>General settings.</div>,
+				defaultActive: true
+			},
+			{
+				mark: 'security',
+				header: 'Security',
+				body: <div style={{padding: 12}}>Security settings.</div>
+			}
+		]}
+		border
+		borderRadius="md"
+	/>
+);
+```
+
+
+#### Demo: borderless
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxTabs} from '@hxbl/components';
+
+const model = ERO.reactive({});
+
+export default () => (
+	<HxTabs
+		$model={model}
+		content={[
+			{mark: 'general', header: 'General', body: <div style={{padding: 12}}>General settings.</div>, defaultActive: true},
+			{mark: 'security', header: 'Security', body: <div style={{padding: 12}}>Security settings.</div>},
+			{mark: 'billing', header: 'Billing', body: <div style={{padding: 12}}>Billing settings.</div>}
+		]}
+	/>
+);
+```
+
+
+#### Demo: overflow
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxTabs} from '@hxbl/components';
+
+const model = ERO.reactive({});
+
+export default () => (
+	<div style={{width: 420}}>
+		<HxTabs
+			$model={model}
+			content={[
+			{mark: 'tab-0', header: 'Overview', body: <div style={{padding: 12}}>Overview content.</div>, defaultActive: true},
+			{mark: 'tab-1', header: 'Members', body: <div style={{padding: 12}}>Members content.</div>},
+			{mark: 'tab-2', header: 'Billing', body: <div style={{padding: 12}}>Billing content.</div>},
+			{mark: 'tab-3', header: 'Security', body: <div style={{padding: 12}}>Security content.</div>},
+			{mark: 'tab-4', header: 'Integrations', body: <div style={{padding: 12}}>Integrations content.</div>},
+			{mark: 'tab-5', header: 'Notifications', body: <div style={{padding: 12}}>Notifications content.</div>},
+			{mark: 'tab-6', header: 'Audit log', body: <div style={{padding: 12}}>Audit log content.</div>},
+			{mark: 'tab-7', header: 'API keys', body: <div style={{padding: 12}}>API keys content.</div>},
+			{mark: 'tab-8', header: 'Danger zone', body: <div style={{padding: 12}}>Danger zone content.</div>}
+			]}
+		/>
+	</div>
+);
 ```

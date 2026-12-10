@@ -1,4 +1,6 @@
-# HxMRadio
+# MRadio
+
+## Basic Usage
 
 Single-select radio button group. Renders a list of radio buttons from an options source.
 
@@ -29,7 +31,7 @@ const sizes = [
 |------|------|---------|-------------|
 | `$model` | `HxObject<T>` | — | Reactive model |
 | `$field` | `ModelPath<T> \| HxDataPath` | — | Model field path |
-| `options` | `HxSelectOptions<T>` | — | Options source ([see Common](/guide/common#select-options)) |
+| `options` | `HxSelectOptions<T>` | — | Options source ([see Common](/components/common#select-options)) |
 | `optionsDependsOn` | `HxDataPath \| HxDataPath[]` | — | Reload options when the given path(s) change |
 | `onOptionsChange` | `'none' \| 'clear' \| (options) => HxSelectOption \| undefined` | `'clear'` | What to do with the current value when options change |
 | `direction` | `'dir-x' \| 'dir-y'` | `'dir-y'` | Layout direction |
@@ -59,9 +61,73 @@ import { configHxMRadio } from '@hxbl/components';
 configHxMRadio({ direction: 'dir-y' });
 ```
 
-`enterToSwitchValue` / `spaceToSwitchValue` are resolved per option from the radio defaults — configure them via `configHxRadio`, not `configHxMRadio`. A pre-wrapped `HxWithCheckMRadio` variant exists (see [WithCheck](./hx-components-WithCheck)).
+`enterToSwitchValue` / `spaceToSwitchValue` are resolved per option from the radio defaults — configure them via `configHxRadio`, not `configHxMRadio`. A pre-wrapped `HxWithCheckMRadio` variant exists (see [WithCheck](/components/with-check)).
 
 ## See Also
 
 - [HxMCheckbox](/components/mcheckbox) — multi-select variant
 - [HxRadio](/components/radio) — single radio button
+
+## Vertical Layout
+
+## With Validation
+
+Validation runs on change. Choose Large.
+
+#### Demo: advanced
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxMRadio} from '@hxbl/components';
+
+const options = [
+	{value: 's', label: 'Small'},
+	{value: 'm', label: 'Medium'},
+	{value: 'l', label: 'Large'}
+];
+const model = ERO.reactive({size: 's'});
+
+export default () => (
+	<HxMRadio $model={model} $field="size" options={options}/>
+);
+```
+
+
+#### Demo: basic
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxMRadio} from '@hxbl/components';
+
+const options = [
+	{value: 's', label: 'Small'},
+	{value: 'm', label: 'Medium'},
+	{value: 'l', label: 'Large'}
+];
+const model = ERO.reactive({size: 'm'});
+
+export default () => (
+	<HxMRadio $model={model} $field="size" options={options} direction="dir-x" lanes={3}/>
+);
+```
+
+
+#### Demo: with-check
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {HxWithCheckMRadio} from '@hxbl/components';
+
+const model = ERO.reactive({size: 's'});
+
+export default () => (
+	<div style={{width: 280}}>
+		<HxWithCheckMRadio
+			$model={model}
+			$field="size"
+			options={[{value: 's', label: 'Small'}, {value: 'm', label: 'Medium'}, {value: 'l', label: 'Large'}]}
+			$check={{handle: (_event, m) => (m as {size?: string}).size === 'l' ? 'Large is out of stock' : void 0}}
+		/>
+	</div>
+);
+```
