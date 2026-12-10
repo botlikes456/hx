@@ -1,7 +1,5 @@
-// Site navigation. Mirrors the repository layout: concepts for the cross-cutting
-// reactive-data story, data/ mirrors @hxbl/data, components/ mirrors hx-components,
-// changelog/ collects release notes for both packages.
-// Labels fall back to each page's page.json title when not given here.
+// Site navigation. The structure is shared by every language; area and group
+// labels are translated, while page titles come from each language's page.json.
 export interface NavGroup {
 	label: string;
 	slugs: string[];
@@ -13,7 +11,7 @@ export interface NavArea {
 	groups: NavGroup[];
 }
 
-export const navAreas: NavArea[] = [
+const BASE_AREAS: NavArea[] = [
 	{
 		area: 'concepts', label: 'Concepts', groups: [
 			{label: 'Concepts', slugs: ['overview', 'model-binding', 'limitations', 'comparison', 'applications']}
@@ -44,3 +42,60 @@ export const navAreas: NavArea[] = [
 		]
 	}
 ];
+
+interface NavTranslations {
+	areas: Record<string, string>;
+	groups: Record<string, string>;
+}
+
+const NAV_TRANSLATIONS: Record<string, NavTranslations> = {
+	en: {
+		areas: {concepts: 'Concepts', data: '@hxbl/data', components: '@hxbl/components', changelog: 'Changelog'},
+		groups: {
+			Concepts: 'Concepts',
+			'@hxbl/data': '@hxbl/data',
+			Overview: 'Overview',
+			Patterns: 'Patterns',
+			Styling: 'Styling',
+			Form: 'Form',
+			Layout: 'Layout',
+			Display: 'Display',
+			Overlay: 'Overlay',
+			Structure: 'Structure',
+			Ecosystem: 'Ecosystem',
+			Development: 'Development',
+			Releases: 'Releases'
+		}
+	},
+	fr: {
+		areas: {concepts: 'Concepts', data: '@hxbl/data', components: '@hxbl/components', changelog: 'Journal des modifications'},
+		groups: {
+			Concepts: 'Concepts',
+			'@hxbl/data': '@hxbl/data',
+			Overview: "Vue d'ensemble",
+			Patterns: 'Patrons',
+			Styling: 'Styles',
+			Form: 'Formulaires',
+			Layout: 'Mise en page',
+			Display: 'Affichage',
+			Overlay: 'Superpositions',
+			Structure: 'Structure',
+			Ecosystem: 'Écosystème',
+			Development: 'Développement',
+			Releases: 'Versions'
+		}
+	}
+};
+
+/** Navigation for a language, falling back to the English labels for missing entries. */
+export const getNavAreas = (lang: string): NavArea[] => {
+	const translations = NAV_TRANSLATIONS[lang] ?? NAV_TRANSLATIONS.en;
+	return BASE_AREAS.map(area => ({
+		area: area.area,
+		label: translations.areas[area.area] ?? area.label,
+		groups: area.groups.map(group => ({
+			label: translations.groups[group.label] ?? group.label,
+			slugs: group.slugs
+		}))
+	}));
+};

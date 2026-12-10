@@ -32,7 +32,7 @@ const readSection = (file) => readFileSync(file, 'utf8')
 	// section files carry no frontmatter today, but strip it if one appears
 	.replace(/^---\n[\s\S]*?\n---\n/, '');
 
-const renderPage = (dir) => {
+const renderPage = (dir, fallbackDir) => {
 	const sectionsDir = join(dir, 'sections');
 	const parts = [];
 	if (existsSync(sectionsDir)) {
@@ -40,8 +40,11 @@ const renderPage = (dir) => {
 			parts.push(readSection(join(sectionsDir, name)));
 		}
 	}
-	// inline demo sources so AI consumers see the code without running anything
-	const demosDir = join(dir, 'demos');
+	// inline demo sources so AI consumers see the code without running anything;
+	// translated pages reuse the English demos instead of duplicating them
+	const demosDir = existsSync(join(dir, 'demos'))
+		? join(dir, 'demos')
+		: (fallbackDir == null ? join(dir, 'demos') : join(fallbackDir, 'demos'));
 	if (existsSync(demosDir)) {
 		for (const name of readdirSync(demosDir).filter(file => file.endsWith('.tsx')).sort()) {
 			const id = name.replace(/\.tsx$/, '');
@@ -59,7 +62,9 @@ const fullParts = [];
 
 for (const page of pages) {
 	const meta = JSON.parse(readFileSync(join(page.dir, 'page.json'), 'utf8'));
-	const markdown = renderPage(page.dir);
+	const [lang, ...contentParts] = page.id.split('/');
+	const fallbackDir = lang === 'en' ? (void 0) : join(contentDir, 'en', ...contentParts);
+	const markdown = renderPage(page.dir, fallbackDir);
 	const url = `/${page.id}`;
 	indexLines.push(`- [${meta.title}](${url}.md)${meta.description == null ? '' : `: ${meta.description}`}`);
 	fullParts.push(`---\n# ${meta.title} (${url})\n\n${markdown}`);

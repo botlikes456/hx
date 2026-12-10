@@ -1,7 +1,9 @@
 import {Link, useLoaderData} from 'react-router';
 import {useEffect, useState} from 'react';
 import {resolvePage, type PageEntry} from '../lib/content';
-import {navAreas} from '../nav';
+import {getNavAreas} from '../nav';
+import {getDocsStrings} from '../lib/i18n';
+import {DOCS_LANGUAGES} from '../lib/languages';
 import {Demo} from './Demo';
 
 interface Heading {
@@ -10,20 +12,24 @@ interface Heading {
 	level: number;
 }
 
-const flattenNavOrder = (): string[] => navAreas
-	.flatMap(area => area.groups.flatMap(group => group.slugs.map(slug => `${area.area}/${slug}`)))
+const languagePrefixes = DOCS_LANGUAGES.map(language => `/${language.code}/`);
+
+const flattenNavOrder = (lang: string): string[] => getNavAreas(lang)
+	.flatMap(area => area.groups.flatMap(group => group.slugs.map(slug => `${lang}/${area.area}/${slug}`)))
 	.filter(id => resolvePage(id) != null);
 
 export const PageView = () => {
 	const {entry} = useLoaderData() as {entry: PageEntry};
 	const [modules, setModules] = useState<Array<(props: any) => any> | null>(null);
 	const [headings, setHeadings] = useState<Heading[]>([]);
+	const lang = entry.lang;
+	const strings = getDocsStrings(lang);
 
 	useEffect(() => {
 		let alive = true;
 		setModules(null);
 		document.title = `${entry.meta.title} - hx`;
-		Promise.all(entry.sections.map(section => section.load())).then(loaded => {
+		void Promise.all(entry.sections.map(section => section.load())).then(loaded => {
 			if (alive) {
 				// section modules are namespaces {default: MDXContent, source, frontmatter}
 				setModules(loaded.map(module => module.default));
@@ -50,26 +56,32 @@ export const PageView = () => {
 		return () => window.clearTimeout(timer);
 	}, [modules, entry]);
 
-	const order = flattenNavOrder();
+	const order = flattenNavOrder(lang);
 	const index = order.indexOf(entry.id);
 	const prev = index > 0 ? resolvePage(order[index - 1]) : undefined;
 	const next = index >= 0 && index < order.length - 1 ? resolvePage(order[index + 1]) : undefined;
 
 	const mdxComponents = {
-		// internal doc links (/area/page) go through the router; anchors and external links stay native
-		a: ({href, children, ...rest}: any) => (
-			href?.startsWith('/') && !href.startsWith('/#')
-				? <Link to={href} {...rest}>{children}</Link>
-				: <a href={href} {...rest}>{children}</a>
-		),
+		// internal doc links stay language-neutral in the content; prefix the current
+		// language here. External links and anchors are untouched.
+		a: ({href, children, ...rest}: any) => {
+			const localized = href?.startsWith('/') && !href.startsWith('/#')
+				&& !languagePrefixes.some(prefix => href.startsWith(prefix))
+				? `/${lang}${href}`
+				: href;
+			return localized?.startsWith('/')
+				? <Link to={localized} {...rest}>{children}</Link>
+				: <a href={localized} {...rest}>{children}</a>;
+		},
 		Demo: (props: {id: string}) => <Demo pageId={entry.id} id={props.id}/>
 	};
 
 	return (
 		<div className="doc-layout">
 			<article className="doc-page">
+				{entry.translated === false && <div className="doc-notice">{strings.untranslated}</div>}
 				{modules == null ? (
-					<div className="doc-loading">Loading…</div>
+					<div className="doc-loading">{strings.loading}</div>
 				) : modules.map((Content, position) => (
 					<Content key={`${entry.id}-${position}`} components={mdxComponents}/>
 				))}
@@ -77,13 +89,13 @@ export const PageView = () => {
 					<footer className="doc-footer">
 						{prev != null ? (
 							<Link className="pager prev" to={`/${prev.id}`}>
-								<span className="pager-label">Previous</span>
+								<span className="pager-label">{strings.previous}</span>
 								<span className="pager-title">{prev.meta.title}</span>
 							</Link>
 						) : <span/>}
 						{next != null ? (
 							<Link className="pager next" to={`/${next.id}`}>
-								<span className="pager-label">Next</span>
+								<span className="pager-label">{strings.next}</span>
 								<span className="pager-title">{next.meta.title}</span>
 							</Link>
 						) : null}
@@ -92,7 +104,7 @@ export const PageView = () => {
 			</article>
 			{headings.length > 0 && (
 				<aside className="doc-toc">
-					<div className="toc-heading">On this page</div>
+					<div className="toc-heading">{strings.onThisPage}</div>
 					{headings.map(heading => (
 						<a key={heading.id} href={`#${heading.id}`} className={`toc-link l${heading.level}`}>{heading.text}</a>
 					))}

@@ -1,0 +1,11 @@
+## Systèmes de calendrier multiples
+
+Le popup suit `calendarLocale` ; le provider de chaque calendrier non grégorien doit d'abord être activé (`Date*Utils.enable()`). Ouvrir n'importe quel sélecteur pour voir l'en-tête, les noms de mois et la gestion des ères propres au calendrier. Le champ numérique conserve le `y/m/d` grégorien sauf si `displayFormat` est une fonction.
+
+<Demo id="calendars"/>
+
+## Date et heure
+
+Les parties temporelles sont détectées à partir de `displayFormat`. Les popups ci-dessous ajoutent des colonnes heure / minute / seconde et les raccourcis Début / Midi / Fin ; le second sélecteur s'arrête aux minutes.
+
+<Demo id="time"/>

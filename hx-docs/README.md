@@ -4,15 +4,13 @@ The hx documentation site: a client-rendered React app (React 18, no SSR) built 
 
 ## Content layout
 
-One directory per page, mirroring the repository packages:
+One directory per page, grouped by language and mirroring the repository packages:
 
 ```
 content/
-  concepts/         the reactive-data model and why HX is built around it
-  data/             mirrors @hxbl/data
-  components/       mirrors hx-components, plus shared patterns, styling and development references
-  changelog/        release notes generated from git history
-  <area>/<slug>/
+  en/               English content (source of truth)
+  fr/               French translations
+  <lang>/<area>/<slug>/
     page.json       { "title": "HxButton" } - sidebar label and page title
     sections/
       01-xxx.mdx    ordered by filename; all sections render into one page
@@ -21,21 +19,38 @@ content/
       name.tsx      imported by <Demo id="name"/> in any section
 ```
 
-Section files are `.mdx`, so raw JSX works and any hx component can be embedded. Pages get one section per topic; the file name order is the render order.
+English is served under `/en/<area>/<slug>`, French under `/fr/<area>/<slug>`. Old unprefixed URLs redirect to `/en`. A missing translation falls back to the English page and shows a notice, so a language can be added incrementally.
 
-To add a page: create `content/<area>/<slug>/page.json` and at least one section, then add the slug to the group list in `src/nav.ts`.
+Section files are `.mdx`, so raw JSX works and any hx component can be embedded. Pages get one section per topic; the file name order is the render order. Demos live in the English tree only; translated pages reuse them.
+
+To add a page: create `content/en/<area>/<slug>/page.json` and at least one section, then add the slug to the group list in `src/nav.ts`. Add the matching `content/<lang>/...` files for each translation.
 
 To add a live example: drop a component into `demos/` (default export, no props) and reference it with `<Demo id="file-name"/>`. The demo renders in a card with a source toggle and copy button.
+
+## Languages
+
+`languages.json` is the registry used by the site and the build scripts. To add a language:
+
+1. Add `{ "code", "label", "nativeLabel", "dir" }` to `languages.json`.
+2. Add its labels to `NAV_TRANSLATIONS` in `src/nav.ts`.
+3. Add its UI strings to `src/lib/i18n.ts` (missing keys fall back to English).
+4. Create `content/<code>/` with the translated `page.json` and `sections/`. Demos are not duplicated.
+
+The routing (`/<lang>/<area>/<slug>`), language selector, per-language search index and per-language changelog are all driven by that registry.
+
+Component and API names stay in English in translated trees (`Button`, `Table`, `HxTable`, props, identifiers); prose and descriptive page titles are translated.
+
+`node scripts/check-translations.mjs` compares each translated tree against English and reports missing files or accidentally changed code blocks, demo ids, link targets and heading counts.
 
 ## Changelog
 
 The accumulated changelog lives in `change-logs.txt` at the root of the `gh-pages` branch (oldest release first). Each docs build:
 
 1. checks out `gh-pages` into `site/`;
-2. runs `scripts/build-changelog.mjs`, which appends the release generated from commits since the previous tag and writes `content/changelog/overview/sections/01-changelog.mdx` (newest first);
-3. builds the site, so the frozen version under `/r/<version>/` contains the page.
+2. runs `scripts/build-changelog.mjs`, which appends the release generated from commits since the previous tag and writes one MDX page per language under `content/<lang>/changelog/overview/sections/01-changelog.mdx` (newest first, with localized headings and group labels);
+3. builds the site, so the frozen version under `/r/<version>/` contains the page in every language.
 
-The updated `site/change-logs.txt` is published together with the site; the MDX file is generated and not committed.
+The updated `site/change-logs.txt` is published together with the site; the MDX files are generated and not committed.
 
 Rebuilding the newest release replaces its existing entry instead of skipping it: `docs.yml` sets `CHANGELOG_REPLACE_LATEST=1` when the version being built is greater than or equal to the newest semver tag. Older tags stay append-only. The freeze step follows the same rule: an existing `site/r/<version>/` is replaced only for the newest release, while older version directories stay frozen. The replacement removes the directory from the working tree and copies the new build in; the previous build is still available in the gh-pages commit history.
 

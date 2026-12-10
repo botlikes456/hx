@@ -1,0 +1,7 @@
+## Motifs de date
+
+Les motifs de date utilisent le préfixe `@d` et contrôlent l’ordre des champs et les séparateurs. Pendant la saisie, `.` est accepté à la place de `/`, `-`, `:` et `T` remplace l’espace.
+
+Les valeurs du modèle restent dans `options.valueFormat` (`y/m/dTh:n:s` par défaut), indépendamment du motif d’affichage : le champ `@d-mdy` ci-dessus lit toujours `2026/12/09` depuis le modèle et l’affiche sous la forme `12-09-2026`.
+
+<Demo id="date-patterns"/>

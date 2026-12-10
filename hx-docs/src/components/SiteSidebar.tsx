@@ -1,15 +1,16 @@
 import {NavLink, useParams} from 'react-router';
-import {navAreas} from '../nav';
+import {getNavAreas} from '../nav';
 import {resolvePage} from '../lib/content';
+import {DEFAULT_LANGUAGE} from '../lib/languages';
 
 export const SiteSidebar = () => {
-	const {area} = useParams();
-	const activeArea = navAreas.find(candidate => candidate.area === area);
+	const {lang = DEFAULT_LANGUAGE, area} = useParams();
+	const activeArea = getNavAreas(lang).find(candidate => candidate.area === area);
 
 	return (
 		<aside className="site-sidebar">
 			{activeArea?.groups.map(group => {
-				const pages = group.slugs.map(slug => resolvePage(`${activeArea.area}/${slug}`)).filter(entry => entry != null);
+				const pages = group.slugs.map(slug => resolvePage(`${lang}/${activeArea.area}/${slug}`)).filter(entry => entry != null);
 				if (pages.length === 0) {
 					return null;
 				}

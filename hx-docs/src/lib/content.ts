@@ -1,4 +1,5 @@
 import MiniSearch from 'minisearch';
+import {DEFAULT_LANGUAGE} from './languages';
 
 export interface PageMeta {
 	title: string;
@@ -7,10 +8,16 @@ export interface PageMeta {
 }
 
 export interface PageEntry {
+	/** Full URL id, including the language: en/components/table. */
 	id: string;
+	lang: string;
+	/** Language-neutral content id: components/table. */
+	contentId: string;
 	area: string;
 	slug: string;
 	meta: PageMeta;
+	/** False when the requested language page is absent and English content is used. */
+	translated: boolean;
 	sections: {file: string; load: () => Promise<any>;}[];
 	demos: {id: string; load: () => Promise<any>;}[];
 }
@@ -26,13 +33,21 @@ interface DemoSource {
 
 const demoSources = import.meta.glob('/content/**/demos/*.tsx', {query: '?source', import: 'default', eager: true}) as Record<string, DemoSource>;
 
+const splitId = (id: string) => {
+	const [lang, ...rest] = id.split('/');
+	const contentId = rest.join('/');
+	const [area, ...slug] = contentId.split('/');
+	return {lang, contentId, area, slug: slug.join('/')};
+};
+
 const byPage = new Map<string, PageEntry>();
 
 for (const [file, meta] of Object.entries(metaModules)) {
 	const id = file.replace(/^\/content\//, '').replace(/\/page\.json$/, '');
-	const [area, ...rest] = id.split('/');
+	const {lang, contentId, area, slug} = splitId(id);
 	byPage.set(id, {
-		id, area, slug: rest.join('/'), meta,
+		id, lang, contentId, area, slug, meta,
+		translated: true,
 		sections: [],
 		demos: []
 	});
@@ -65,13 +80,60 @@ for (const file of Object.keys(demoLoaders)) {
 
 export const allPages = [...byPage.values()].sort((a, b) => a.id.localeCompare(b.id));
 
-export const resolvePage = (id: string): PageEntry | undefined => byPage.get(id);
+const fallbackCache = new Map<string, PageEntry>();
+
+/**
+ * Resolve a full page id (en/components/table). A missing translation falls back
+ * to the default-language page, keeping the requested language in the URL.
+ */
+export const resolvePage = (id: string): PageEntry | undefined => {
+	const direct = byPage.get(id);
+	if (direct != null) {
+		return direct;
+	}
+	const cached = fallbackCache.get(id);
+	if (cached != null) {
+		return cached;
+	}
+	const {lang, contentId, area, slug} = splitId(id);
+	if (lang === DEFAULT_LANGUAGE || contentId === '') {
+		return (void 0);
+	}
+	const source = byPage.get(`${DEFAULT_LANGUAGE}/${contentId}`);
+	if (source == null) {
+		return (void 0);
+	}
+	const fallback: PageEntry = {
+		id, lang, contentId, area, slug,
+		meta: source.meta,
+		translated: false,
+		sections: source.sections,
+		demos: source.demos
+	};
+	fallbackCache.set(id, fallback);
+	return fallback;
+};
+
+const demoKey = (pageId: string, id: string) => `/content/${pageId}/demos/${id}.tsx`;
+
+const resolveDemoFile = (pageId: string, id: string): string | undefined => {
+	const direct = demoKey(pageId, id);
+	if (demoLoaders[direct] != null) {
+		return direct;
+	}
+	const {lang, contentId} = splitId(pageId);
+	if (lang === DEFAULT_LANGUAGE) {
+		return (void 0);
+	}
+	const fallback = demoKey(`${DEFAULT_LANGUAGE}/${contentId}`, id);
+	return demoLoaders[fallback] == null ? (void 0) : fallback;
+};
 
 const demoCache = new Map<string, {load: () => Promise<any>; html: string; raw: string}>();
 
 export const getDemo = (pageId: string, id: string): {load: () => Promise<any>; html: string; raw: string} | undefined => {
-	const key = `/content/${pageId}/demos/${id}.tsx`;
-	if (demoLoaders[key] == null) {
+	const key = resolveDemoFile(pageId, id);
+	if (key == null) {
 		return (void 0);
 	}
 	// stable identity per demo: callers pass the result into effect deps
@@ -93,19 +155,23 @@ const stripMarkdown = (md: string) => md
 	.replace(/[#*`>[\]()!-]+/g, ' ')
 	.replace(/\s+/g, ' ');
 
-let indexPromise: Promise<MiniSearch> | null = null;
+const indexPromises = new Map<string, Promise<MiniSearch>>();
 
-export const getSearchIndex = (): Promise<MiniSearch> => {
-	indexPromise ??= (async () => {
-		const index = new MiniSearch({
-			fields: ['title', 'text'],
-			storeFields: ['id', 'title']
-		});
-		await Promise.all(allPages.map(async page => {
-			const texts = await Promise.all(page.sections.map(async section => String((await section.load()).source ?? '')));
-			index.add({id: page.id, title: page.meta.title, text: stripMarkdown(texts.join(' '))});
-		}));
-		return index;
-	})();
-	return indexPromise;
+export const getSearchIndex = (lang: string): Promise<MiniSearch> => {
+	let promise = indexPromises.get(lang);
+	if (promise == null) {
+		promise = (async () => {
+			const index = new MiniSearch({
+				fields: ['title', 'text'],
+				storeFields: ['id', 'title']
+			});
+			await Promise.all(allPages.filter(page => page.lang === lang).map(async page => {
+				const texts = await Promise.all(page.sections.map(async section => String((await section.load()).source ?? '')));
+				index.add({id: page.contentId, title: page.meta.title, text: stripMarkdown(texts.join(' '))});
+			}));
+			return index;
+		})();
+		indexPromises.set(lang, promise);
+	}
+	return promise;
 };

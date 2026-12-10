@@ -165,4 +165,4 @@ vite.config.ts.timestamp-*
 /.playwright-mcp/
 
 # Generated from git history at docs build time
-hx-docs/content/changelog/overview/sections/01-changelog.mdx
+hx-docs/content/*/changelog/overview/sections/01-changelog.mdx

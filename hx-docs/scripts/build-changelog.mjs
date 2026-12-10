@@ -1,8 +1,10 @@
-// Builds the changelog page from git commits and an optional persisted base file.
+// Builds the changelog pages from git commits and an optional persisted base file.
 //
 // The base file is `change-logs.txt` at the root of the gh-pages branch. It
-// stores the release sections oldest-first; each docs build appends the next
-// release and writes the MDX page (newest-first) from the accumulated text.
+// stores the release sections oldest-first (in English); each docs build appends
+// the next release and writes one MDX page per language from the accumulated
+// text. Adding a language only needs an entry in languages.json and a matching
+// content/<lang>/changelog/overview directory.
 //
 // Without CHANGELOG_BASE (local development) the script rebuilds every release
 // from scratch out of the semver tags, starting at 0.1.1. In CI the docs
@@ -17,7 +19,7 @@ import {fileURLToPath} from 'node:url';
 
 const docsRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = resolve(docsRoot, '..');
-const output = join(docsRoot, 'content/changelog/overview/sections/01-changelog.mdx');
+const languages = JSON.parse(readFileSync(join(docsRoot, 'languages.json'), 'utf8')).map(language => language.code);
 const minimumVersion = [0, 1, 1];
 
 const basePath = process.env.CHANGELOG_BASE?.trim();
@@ -26,19 +28,44 @@ const currentVersion = process.env.CHANGELOG_CURRENT_VERSION?.trim();
 const replaceLatest = process.env.CHANGELOG_REPLACE_LATEST === '1';
 
 const groups = [
-	['feat', 'Features'],
-	['fix', 'Fixes'],
-	['perf', 'Performance'],
-	['docs', 'Documentation'],
-	['refactor', 'Refactoring'],
-	['build', 'Build'],
-	['ci', 'CI'],
-	['test', 'Tests'],
-	['chore', 'Chores'],
-	['other', 'Other Changes']
+	['feat'],
+	['fix'],
+	['perf'],
+	['docs'],
+	['refactor'],
+	['build'],
+	['ci'],
+	['test'],
+	['chore'],
+	['other']
 ];
-const groupLabel = new Map(groups);
 const groupOrder = groups.map(([type]) => type);
+const groupSet = new Set(groupOrder);
+
+const strings = {
+	en: {
+		title: 'Changelog',
+		intro: 'Release notes for [`@hxbl/data`](/data/overview) and [`@hxbl/components`](/components/overview). Both packages are versioned and published together from this repository; this page is generated from the git history and accumulated per release.',
+		empty: 'Release notes are generated from the repository history and are unavailable in this checkout.',
+		noChanges: 'No changes recorded.',
+		groups: {
+			feat: 'Features', fix: 'Fixes', perf: 'Performance', docs: 'Documentation',
+			refactor: 'Refactoring', build: 'Build', ci: 'CI', test: 'Tests',
+			chore: 'Chores', other: 'Other Changes'
+		}
+	},
+	fr: {
+		title: 'Journal des modifications',
+		intro: "Notes de version pour [`@hxbl/data`](/data/overview) et [`@hxbl/components`](/components/overview). Les deux paquets sont versionnés et publiés ensemble depuis ce dépôt ; cette page est générée à partir de l'historique git et accumulée à chaque version.",
+		empty: "Les notes de version sont générées à partir de l'historique du dépôt et ne sont pas disponibles dans ce checkout.",
+		noChanges: 'Aucun changement enregistré.',
+		groups: {
+			feat: 'Nouveautés', fix: 'Corrections', perf: 'Performance', docs: 'Documentation',
+			refactor: 'Refactorisation', build: 'Build', ci: 'CI', test: 'Tests',
+			chore: 'Tâches internes', other: 'Autres changements'
+		}
+	}
+};
 
 const git = (args) => execFileSync('git', args, {cwd: repoRoot, encoding: 'utf8'}).trim();
 const tryGit = (args) => {
@@ -104,10 +131,11 @@ const renderCommit = (commit) => {
 	return `- ${scope}${escapeText(commit.text)} (${hash})`;
 };
 
-const renderRelease = (release) => {
+const renderRelease = (release, language) => {
+	const localized = strings[language] ?? strings.en;
 	const lines = [`## ${release.version} — ${release.date}`, ''];
 	if (release.groups.size === 0) {
-		lines.push('No changes recorded.', '');
+		lines.push(localized.noChanges, '');
 		return lines;
 	}
 	for (const type of groupOrder) {
@@ -115,7 +143,7 @@ const renderRelease = (release) => {
 		if (commits == null || commits.length === 0) {
 			continue;
 		}
-		lines.push(`### ${groupLabel.get(type)}`, '');
+		lines.push(`### ${localized.groups[type] ?? strings.en.groups[type]}`, '');
 		lines.push(...commits.map(renderCommit));
 		lines.push('');
 	}
@@ -134,7 +162,7 @@ const previousVersion = (version) => {
 	return lower.length === 0 ? (void 0) : lower[lower.length - 1];
 };
 
-const buildRelease = (version, ref) => {
+const collectRelease = (version, ref) => {
 	const previous = previousVersion(version);
 	const range = previous == null ? ref : `${previous}..${ref}`;
 	const date = tryGit(['log', '-1', '--format=%ad', '--date=short', ref]);
@@ -153,14 +181,22 @@ const buildRelease = (version, ref) => {
 			continue;
 		}
 		const commit = {full, short, ...parsed};
-		grouped.get(groupLabel.has(parsed.type) ? parsed.type : 'other').push(commit);
+		grouped.get(groupSet.has(parsed.type) ? parsed.type : 'other').push(commit);
 	}
-	return renderRelease({
+	return {
 		version,
 		date: date === '' ? 'unknown' : date,
 		groups: new Map([...grouped].filter(([, commits]) => commits.length !== 0))
-	}).join('\n').trim();
+	};
 };
+
+const releases = new Map();
+for (const tag of wantedTags) {
+	releases.set(tag, collectRelease(tag, tag));
+}
+if (currentVersion != null && currentVersion !== '' && isReleaseTag(currentVersion) && isWantedVersion(currentVersion) && !releases.has(currentVersion)) {
+	releases.set(currentVersion, collectRelease(currentVersion, tags.includes(currentVersion) ? currentVersion : 'HEAD'));
+}
 
 const splitSections = (text) => {
 	const headings = [...text.matchAll(/^## (\d+\.\d+\.\d+)(?: — .*)?$/gm)];
@@ -187,6 +223,11 @@ const replaceSection = (text, version, section) => {
 	return `${[prefix, ...parts].filter(part => part !== '').join('\n\n').trim()}\n`;
 };
 
+const baseSection = (version) => {
+	const release = releases.get(version);
+	return release == null ? (void 0) : renderRelease(release, 'en').join('\n').trim();
+};
+
 let base = '';
 if (basePath != null && basePath !== '' && existsSync(basePath)) {
 	base = readFileSync(basePath, 'utf8');
@@ -196,7 +237,10 @@ if (basePath != null && basePath !== '' && existsSync(basePath)) {
 if (base.trim() === '') {
 	for (const tag of wantedTags) {
 		if (!hasVersion(base, tag)) {
-			base = appendSection(base, buildRelease(tag, tag));
+			const section = baseSection(tag);
+			if (section != null) {
+				base = appendSection(base, section);
+			}
 		}
 	}
 }
@@ -204,11 +248,13 @@ if (base.trim() === '') {
 // A release being built before its tag exists on the checked-out history is
 // rendered from previousTag..HEAD.
 if (currentVersion != null && currentVersion !== '' && isReleaseTag(currentVersion) && isWantedVersion(currentVersion)) {
-	const section = buildRelease(currentVersion, tags.includes(currentVersion) ? currentVersion : 'HEAD');
-	if (!hasVersion(base, currentVersion)) {
-		base = appendSection(base, section);
-	} else if (replaceLatest) {
-		base = replaceSection(base, currentVersion, section);
+	const section = baseSection(currentVersion);
+	if (section != null) {
+		if (!hasVersion(base, currentVersion)) {
+			base = appendSection(base, section);
+		} else if (replaceLatest) {
+			base = replaceSection(base, currentVersion, section);
+		}
 	}
 }
 
@@ -217,7 +263,10 @@ if (currentVersion != null && currentVersion !== '' && isReleaseTag(currentVersi
 if (currentVersion == null || currentVersion === '') {
 	for (const tag of wantedTags) {
 		if (!hasVersion(base, tag)) {
-			base = appendSection(base, buildRelease(tag, tag));
+			const section = baseSection(tag);
+			if (section != null) {
+				base = appendSection(base, section);
+			}
 		}
 	}
 }
@@ -233,20 +282,27 @@ const visibleSections = currentVersion == null || currentVersion === ''
 	? splitSections(base)
 	: splitSections(base).filter(section => compareVersions(section.version, currentVersion) <= 0);
 const sections = visibleSections.reverse();
-const lines = [
-	'# Changelog',
-	'',
-	'Release notes for [`@hxbl/data`](/data/overview) and [`@hxbl/components`](/components/overview). Both packages are versioned and published together from this repository; this page is generated from the git history and accumulated per release.',
-	''
-];
-if (sections.length === 0) {
-	lines.push('Release notes are generated from the repository history and are unavailable in this checkout.', '');
-} else {
-	for (const section of sections) {
-		lines.push(section.text, '');
+
+const outputs = [];
+for (const language of languages) {
+	const pageDir = join(docsRoot, 'content', language, 'changelog/overview');
+	if (!existsSync(join(pageDir, 'page.json'))) {
+		continue;
 	}
+	const localized = strings[language] ?? strings.en;
+	const lines = [`# ${localized.title}`, '', localized.intro, ''];
+	if (sections.length === 0) {
+		lines.push(localized.empty, '');
+	} else {
+		for (const section of sections) {
+			const release = releases.get(section.version);
+			lines.push(release == null ? section.text : renderRelease(release, language).join('\n').trim(), '');
+		}
+	}
+	const output = join(pageDir, 'sections/01-changelog.mdx');
+	mkdirSync(dirname(output), {recursive: true});
+	writeFileSync(output, `${lines.join('\n').trimEnd()}\n`);
+	outputs.push(output);
 }
 
-mkdirSync(dirname(output), {recursive: true});
-writeFileSync(output, `${lines.join('\n').trimEnd()}\n`);
-console.log(`Changelog: ${sections.length} release(s) -> ${output}${outputPath == null || outputPath === '' ? '' : `; base -> ${outputPath}`}`);
+console.log(`Changelog: ${sections.length} release(s) -> ${outputs.join(', ')}${outputPath == null || outputPath === '' ? '' : `; base -> ${outputPath}`}`);

@@ -272,6 +272,17 @@ body {
 	color: var(--docs-faint);
 }
 
+/* shown when a language page is not translated yet and English content is used */
+.doc-notice {
+	margin-block: 0 24px;
+	padding: 10px 14px;
+	border: 1px solid var(--docs-border);
+	border-radius: 8px;
+	background: var(--docs-surface-soft);
+	color: var(--docs-muted);
+	font-size: 14px;
+}
+
 .doc-page h1 {
 	font-size: 35px;
 	line-height: 40px;

@@ -1,14 +1,23 @@
 import {createRoot} from 'react-dom/client';
-import {createBrowserRouter, RouterProvider} from 'react-router';
-import {HxI18NDefaults, StdHxLanguages} from '@hxbl/components';
+import {RouterProvider} from 'react-router';
+import {HxI18NDefaults, HxLanguageContext, StdHxLanguages} from '@hxbl/components';
 import '@hxbl/components/hx-components.css';
 import './styles/site.css';
-import {App} from './App';
+import {HxFrDefaults} from './lib/hx-fr';
+import {languageOfPath} from './lib/languages';
 import {applyTheme, getStoredTheme} from './lib/theme';
 import {router} from './router';
 
-// install the bundled English labels so component text (upload, pagination, ...) is not a raw key
+// install the built-in labels so component text (upload, pagination, ...) is not a raw key
 StdHxLanguages.install('en', HxI18NDefaults);
+StdHxLanguages.install('fr', HxFrDefaults);
+
+// pick the language from the URL before the first render, so demos do not flash English
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const initialPath = window.location.pathname.startsWith(basePath)
+	? window.location.pathname.slice(basePath.length)
+	: window.location.pathname;
+HxLanguageContext.switchTo(languageOfPath(initialPath || '/'));
 
 // apply the saved theme before the first render so the chrome never flashes light
 applyTheme(getStoredTheme());

@@ -1,0 +1,35 @@
+## En-têtes multi-lignes
+
+Les en-têtes fusionnent sur `rows` / `cols` ; les cellules des lignes d'en-tête suivantes déclarent leur `row` de départ. La grille les fusionne en titres de colonnes groupés.
+
+<Demo id="multiheader"/>
+
+## Lignes imbriquées
+
+L'ajout d'une cellule `{nested: true}` transforme chaque ligne de données en ligne dépliable. Avec `rowIndex` activé, l'opérateur +/− partage la colonne d'index de ligne.
+
+<Demo id="nested"/>
+
+## Lignes de groupe
+
+Une fonction `columns` peut ajouter des cellules de groupe sous des lignes spécifiques : les cellules standard suivent la grille des colonnes, les cellules `fullLine` occupent toute la largeur.
+
+<Demo id="groups"/>
+
+## Pagination
+
+`pagination` branche un pagineur de pied de page dans le tableau. Le découpage se fait dans le corps du tableau ; `renderPrepare` retourne les lignes complètes (filtrées) et fixe les totaux sur l'objet de critères en place.
+
+<Demo id="pagination"/>
+
+## Boutons de pied de page intégrés
+
+`buttons` active les actions prédéfinies du pied de page — elles sont rendues comme une barre de boutons et agissent directement sur le modèle lié : `addInlineRow` (ajoute une ligne, éventuellement depuis une fabrique), `removeSelectedRows` (la file de suppression remplie par les cases à cocher des lignes), `removeRenderedRows` (la page courante) et `removeAllRows`. `custom` insère du contenu supplémentaire à côté.
+
+<Demo id="add-remove"/>
+
+## Défilement horizontal
+
+Avec des colonnes de début fixes, la grille défile horizontalement tandis que les premières colonnes restent épinglées. Une cellule de groupe pleine ligne prend la largeur de la zone de défilement et reste épinglée au bord inline-start, afin que le libellé reste visible pendant que le contenu défile dessous.
+
+<Demo id="horizontal-scroll"/>

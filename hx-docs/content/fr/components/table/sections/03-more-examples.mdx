@@ -1,0 +1,11 @@
+## Largeurs de colonnes
+
+Chaque colonne déclare une `width` et le tableau n'en déclare aucune : le tableau fait exactement la somme des largeurs de colonnes (48 + 90 + 140 + 160 + 80 = 518) et ne s'étire pas jusqu'au conteneur.
+
+<Demo id="advanced"/>
+
+## Largeur fixe du tableau
+
+Mêmes colonnes, mais le tableau déclare lui-même `width: 700px`. Les largeurs déclarées deviennent des minimums : les 180px restants sont répartis également entre les quatre colonnes de données (+45 chacune), tandis que la colonne d'index de ligne reste plafonnée à 48.
+
+<Demo id="fixed-table-width"/>

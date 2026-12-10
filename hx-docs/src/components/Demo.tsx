@@ -1,8 +1,10 @@
 import {HxButton} from '@hxbl/components';
 import {useEffect, useState} from 'react';
 import {getDemo} from '../lib/content';
+import {getDocsStrings} from '../lib/i18n';
 
 export const Demo = ({pageId, id}: {pageId: string; id: string}) => {
+	const strings = getDocsStrings(pageId.split('/')[0]);
 	const demo = getDemo(pageId, id);
 	const [Comp, setComp] = useState<(() => JSX.Element) | null>(null);
 	const [showSource, setShowSource] = useState(false);
@@ -11,7 +13,7 @@ export const Demo = ({pageId, id}: {pageId: string; id: string}) => {
 	useEffect(() => {
 		let alive = true;
 		setComp(null);
-		demo?.load().then(module => {
+		void demo?.load().then(module => {
 			if (alive) {
 				setComp(() => module.default);
 			}
@@ -22,11 +24,11 @@ export const Demo = ({pageId, id}: {pageId: string; id: string}) => {
 	}, [demo]);
 
 	if (demo == null) {
-		return <div className="demo-missing">Demo "{id}" not found.</div>;
+		return <div className="demo-missing">{strings.demoMissing(id)}</div>;
 	}
 
 	const copy = () => {
-		navigator.clipboard.writeText(demo.raw).then(() => {
+		void navigator.clipboard.writeText(demo.raw).then(() => {
 			setCopied(true);
 			window.setTimeout(() => setCopied(false), 1200);
 		});
@@ -35,11 +37,11 @@ export const Demo = ({pageId, id}: {pageId: string; id: string}) => {
 	return (
 		<div className="demo-card">
 			<div className="demo-preview">
-				{Comp != null ? <Comp/> : <div className="demo-loading">Loading demo…</div>}
+				{Comp != null ? <Comp/> : <div className="demo-loading">{strings.demoLoading}</div>}
 			</div>
 			<div className="demo-bar">
-				<HxButton variant="ghost" text={showSource ? 'Hide source' : 'Source'} onClick={() => setShowSource(value => !value)}/>
-				<HxButton variant="ghost" text={copied ? 'Copied!' : 'Copy'} onClick={copy}/>
+				<HxButton variant="ghost" text={showSource ? strings.demoHideSource : strings.demoSource} onClick={() => setShowSource(value => !value)}/>
+				<HxButton variant="ghost" text={copied ? strings.demoCopied : strings.demoCopy} onClick={copy}/>
 			</div>
 			{showSource && (
 				// Trusted build-time HTML: the ?source plugin feeds repo-owned demo files

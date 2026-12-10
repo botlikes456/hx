@@ -1,7 +1,10 @@
-import {NavLink, Link} from 'react-router';
+import {NavLink, Link, useLocation, useNavigate} from 'react-router';
 import {HxButton, useHxOverlay} from '@hxbl/components';
 import {useEffect, useState} from 'react';
-import {navAreas} from '../nav';
+import {getNavAreas} from '../nav';
+import {resolvePage} from '../lib/content';
+import {DOCS_LANGUAGES, contentPathOfPath, languageOfPath} from '../lib/languages';
+import {getDocsStrings, type DocsStrings} from '../lib/i18n';
 import {applyTheme, getStoredTheme, type DocsTheme} from '../lib/theme';
 import {SearchDialog} from './SearchDialog';
 
@@ -21,7 +24,7 @@ const siteRoot = import.meta.env.BASE_URL.replace(/r\/[^/]+\/$/, '');
 // so a browser or CDN cache from an older release cannot hide a newer version.
 const versionsQuery = encodeURIComponent(import.meta.env.BASE_URL);
 
-const VersionSelect = () => {
+const VersionSelect = ({strings}: {strings: DocsStrings}) => {
 	const [versions, setVersions] = useState<DocVersion[]>([]);
 
 	useEffect(() => {
@@ -44,20 +47,38 @@ const VersionSelect = () => {
 					window.location.href = `${siteRoot}${target.path}`;
 				}
 			}}
-			aria-label="Documentation version"
+			aria-label={strings.versionLabel}
 		>
 			{versions.map(v => <option key={v.version} value={v.path}>v{v.version}</option>)}
 		</select>
 	);
 };
 
-const THEME_LABELS: Record<DocsTheme, string> = {
-	light: 'Light',
-	dark: 'Dark',
-	fresh: 'Mint'
+const LanguageSelect = ({lang}: {lang: string}) => {
+	const location = useLocation();
+	const navigate = useNavigate();
+	const strings = getDocsStrings(lang);
+	const contentPath = contentPathOfPath(location.pathname);
+
+	return (
+		<select
+			className="select-control"
+			value={lang}
+			onChange={event => {
+				const target = event.target.value;
+				const next = `/${target}/${contentPath}`;
+				void navigate(resolvePage(`${target}/${contentPath}`) == null ? `/${target}/components/overview` : next);
+			}}
+			aria-label={strings.languageLabel}
+		>
+			{DOCS_LANGUAGES.map(language => (
+				<option key={language.code} value={language.code}>{language.nativeLabel}</option>
+			))}
+		</select>
+	);
 };
 
-const ThemeSelect = () => {
+const ThemeSelect = ({strings}: {strings: DocsStrings}) => {
 	const [theme, setTheme] = useState<DocsTheme>(() => getStoredTheme());
 	return (
 		<select
@@ -68,10 +89,10 @@ const ThemeSelect = () => {
 				setTheme(next);
 				applyTheme(next);
 			}}
-			aria-label="Color theme"
+			aria-label={strings.themeLabel}
 		>
-			{(Object.keys(THEME_LABELS) as DocsTheme[]).map(code => (
-				<option key={code} value={code}>{THEME_LABELS[code]}</option>
+			{(Object.keys(strings.themeLabels) as DocsTheme[]).map(code => (
+				<option key={code} value={code}>{strings.themeLabels[code]}</option>
 			))}
 		</select>
 	);
@@ -84,6 +105,10 @@ export const SiteHeader = () => {
 	const [searchSeq, setSearchSeq] = useState(0);
 	const [searchOpen, setSearchOpen] = useState(false);
 	const overlay = useHxOverlay();
+	const location = useLocation();
+	const lang = languageOfPath(location.pathname);
+	const strings = getDocsStrings(lang);
+	const navAreas = getNavAreas(lang);
 
 	useEffect(() => {
 		const onKeyDown = (event: KeyboardEvent) => {
@@ -107,13 +132,13 @@ export const SiteHeader = () => {
 	return (
 		<header className="site-header">
 			<div className="header-inner">
-				<Link to="/" className="brand">hx<span className="brand-dot">.</span></Link>
+				<Link to={`/${lang}/components/overview`} className="brand">hx<span className="brand-dot">.</span></Link>
 				<nav className="area-nav">
 					{navAreas.map(area => (
 						<NavLink
 							key={area.area}
-							to={`/${area.area}/overview`}
-							className={({isActive}) => `area-link${isActive || window.location.pathname.startsWith(`/${area.area}/`) ? ' active' : ''}`}
+							to={`/${lang}/${area.area}/overview`}
+							className={({isActive}) => `area-link${isActive || location.pathname.startsWith(`/${lang}/${area.area}/`) ? ' active' : ''}`}
 						>
 							{area.label}
 						</NavLink>
@@ -125,16 +150,17 @@ export const SiteHeader = () => {
 						className="search-trigger"
 						onClick={openSearch}
 					>
-						Search…<kbd>⌘K</kbd>
+						{strings.searchTrigger}<kbd>⌘K</kbd>
 					</button>
-					<ThemeSelect/>
-					<VersionSelect/>
+					<LanguageSelect lang={lang}/>
+					<ThemeSelect strings={strings}/>
+					<VersionSelect strings={strings}/>
 					<HxButton text="GitHub" variant="outline" onClick={() => {
 						window.open('https://github.com/botlikes456/hx', '_blank');
 					}}/>
 				</div>
 			</div>
-			{searchOpen && <SearchDialog key={searchSeq} onClose={() => setSearchOpen(false)}/>}
+			{searchOpen && <SearchDialog key={searchSeq} lang={lang} onClose={() => setSearchOpen(false)}/>}
 		</header>
 	);
 };

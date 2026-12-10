@@ -1,0 +1,13 @@
+## Kit des entiers
+
+Les motifs entiers utilisent le préfixe `@i` et sont volontairement plus légers que le kit des nombres (`@n`) : pas de groupement, pas de décimales, pas de tokens de signe — seulement une borne inférieure ou supérieure facultative et un remplissage par zéros. Au moins une borne (`l` ou `u`) est obligatoire ; un `@i` seul rétrograde. Les bornes sont comparées comme des chaînes, donc les valeurs au-delà de `Number.MAX_SAFE_INTEGER` restent exactes.
+
+| Motif | Signification |
+|---------|---------|
+| `@iu23z` | 0–23, affiché avec un zéro initial (`09`) |
+| `@il-100u-10` | domaine entièrement négatif, le signe devient saisissable |
+| `@iu-10` | non borné en dessous, jusqu’à -10 |
+
+À comparer avec le kit des nombres ci-dessous : `@nugd7` groupe les chiffres et n’est pas signé ; `@nd5f2` autorise un signe et deux décimales.
+
+<Demo id="integer-kit"/>
