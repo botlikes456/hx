@@ -1,0 +1,1 @@
+import{dt as e,j as t,t as n}from"./index-DRm5a2n4.js";var r=n(),i=[{value:1,label:`Odd`},{value:2,label:`Even`}],a=e.reactive({value:1}),o=()=>(0,r.jsx)(t,{$model:a,$field:`value`,options:i});export{o as default};

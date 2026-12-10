@@ -1,0 +1,1 @@
+import{N as e,dt as t,t as n}from"./index-DRm5a2n4.js";var r=n(),i=t.reactive({pageNumber:1,pageSize:10,totalPages:20,totalItems:200}),a=()=>(0,r.jsx)(e,{$model:i,allowedPageSizes:[10,20,50],showPageSize:!0,onPageNumberChange:async()=>void 0});export{a as default};

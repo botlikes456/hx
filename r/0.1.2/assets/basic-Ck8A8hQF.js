@@ -1,1 +1,0 @@
-import{I as e,dt as t,t as n}from"./index-COknmAXp.js";var r=n(),i=t.reactive({gender:`male`}),a=()=>(0,r.jsxs)(`div`,{style:{display:`flex`,gap:16},children:[(0,r.jsx)(e,{$model:i,$field:`gender`,values:[`male`,void 0],text:`Male`}),(0,r.jsx)(e,{$model:i,$field:`gender`,values:[`female`,void 0],text:`Female`})]});export{a as default};

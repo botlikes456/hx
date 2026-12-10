@@ -1,1 +1,0 @@
-import{h as e,m as t,t as n}from"./index-COknmAXp.js";var r=n(),i=()=>(0,r.jsx)(e,{leading:(0,r.jsxs)(r.Fragment,{children:[(0,r.jsx)(t,{text:`Save`}),(0,r.jsx)(t,{text:`Save & Close`,variant:`outline`})]}),tailing:(0,r.jsx)(t,{text:`Cancel`,variant:`ghost`})});export{i as default};

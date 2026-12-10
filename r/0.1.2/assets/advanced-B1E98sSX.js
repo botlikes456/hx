@@ -1,1 +1,0 @@
-import{b as e,f as t,t as n}from"./index-COknmAXp.js";var r=n(),i=()=>(0,r.jsxs)(e,{direction:`dir-y`,gapY:`xs`,alignItems:`start`,children:[(0,r.jsx)(t,{text:`Active`,color:`success`}),(0,r.jsx)(t,{text:`Pending`,color:`warn`,variant:`outline`}),(0,r.jsx)(t,{text:`Archived`,color:`waive`,variant:`dashed`}),(0,r.jsx)(t,{text:`Failed`,color:`danger`})]});export{i as default};

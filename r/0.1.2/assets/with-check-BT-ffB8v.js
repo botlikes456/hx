@@ -1,1 +1,0 @@
-import{dt as e,t,tt as n}from"./index-COknmAXp.js";var r=t(),i=e.reactive({skills:[`js`]}),a=()=>(0,r.jsx)(`div`,{style:{width:280},children:(0,r.jsx)(n,{$model:i,$field:`skills`,options:[{value:`js`,label:`JavaScript`},{value:`ts`,label:`TypeScript`}],$check:{handle:(e,t)=>(t.skills?.length??0)>0?void 0:`Pick at least one skill`}})});export{a as default};

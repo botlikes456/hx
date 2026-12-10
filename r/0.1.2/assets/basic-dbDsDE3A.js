@@ -1,1 +1,0 @@
-import{T as e,X as t,dt as n,t as r}from"./index-COknmAXp.js";var i=r(),a=t(e,{$supplyOn:e=>e.$field}),o=n.reactive({email:``}),s=()=>(0,i.jsx)(`div`,{style:{width:240},children:(0,i.jsx)(a,{$model:o,$field:`email`,placeholder:`you@example.com`,$check:{handle:(e,t)=>t.email?void 0:`Email is required`}})});export{s as default};
