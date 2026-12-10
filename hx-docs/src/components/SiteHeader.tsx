@@ -8,6 +8,7 @@ import {DOCS_LANGUAGES, contentPathOfPath, languageOfPath, storeLanguage} from '
 import {getDocsStrings, type DocsStrings} from '../lib/i18n';
 import {CHU_LANGUAGE, CHU_THEME, applyTheme, getStoredTheme, isThemeAllowed, themeForLanguage, themesForLanguage, type DocsTheme} from '../lib/theme';
 import {SearchDialog} from './SearchDialog';
+import {SiteSidebar} from './SiteSidebar';
 
 interface DocVersion {
 	version: string;
@@ -158,6 +159,52 @@ const ThemeSelect = ({strings, lang}: {strings: DocsStrings; lang: string}) => {
 	);
 };
 
+const MobileNav = ({lang, strings, navAreas, onClose}: {
+	lang: string;
+	strings: DocsStrings;
+	navAreas: ReturnType<typeof getNavAreas>;
+	onClose: () => void;
+}) => {
+	const location = useLocation();
+
+	return (
+		<nav className="mobile-nav" id="docs-mobile-nav" aria-label={strings.menuLabel}>
+			<div className="mobile-nav-head">
+				<span>{strings.menuLabel}</span>
+				<button
+					type="button"
+					className="mobile-nav-close"
+					onClick={onClose}
+					aria-label={strings.closeLabel}
+				>×</button>
+			</div>
+			<div className="mobile-area-nav">
+				{navAreas.map(area => (
+					<NavLink
+						key={area.area}
+						to={`/${lang}/${area.area}/overview`}
+						onClick={onClose}
+						className={({isActive}) => `mobile-area-link${isActive || location.pathname.startsWith(`/${lang}/${area.area}/`) ? ' active' : ''}`}
+					>
+						{area.label}
+					</NavLink>
+				))}
+			</div>
+			<SiteSidebar/>
+			<div className="mobile-nav-settings">
+				<LanguageSelect lang={lang}/>
+				<ThemeSelect strings={strings} lang={lang}/>
+				<VersionSelect strings={strings}/>
+				<div className="mobile-nav-github">
+					<HxButton text="GitHub" variant="outline" onClick={() => {
+						window.open('https://github.com/botlikes456/hx', '_blank');
+					}}/>
+				</div>
+			</div>
+		</nav>
+	);
+};
+
 export const SiteHeader = () => {
 	// searchSeq forces a fresh SearchDialog mount per open: overlay hides that happen
 	// inside the library (backdrop / escape) do not reach our onClose, so a plain
@@ -169,11 +216,48 @@ export const SiteHeader = () => {
 	const lang = languageOfPath(location.pathname);
 	const strings = getDocsStrings(lang);
 	const navAreas = getNavAreas(lang);
+	const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 1240px)').matches);
+	const [mobileOpen, setMobileOpen] = useState(false);
+
+	useEffect(() => {
+		const media = window.matchMedia('(max-width: 1240px)');
+		const onChange = () => {
+			setIsMobile(media.matches);
+			if (!media.matches) {
+				setMobileOpen(false);
+			}
+		};
+		onChange();
+		media.addEventListener('change', onChange);
+		return () => media.removeEventListener('change', onChange);
+	}, []);
+
+	useEffect(() => {
+		// Keep the global theme correct even when the drawer (and its ThemeSelect)
+		// unmounts during a mobile language change.
+		applyTheme(lang === CHU_LANGUAGE ? CHU_THEME : themeForLanguage(getStoredTheme(), lang));
+	}, [lang]);
+
+	useEffect(() => {
+		setMobileOpen(false);
+	}, [location.pathname]);
+
+	useEffect(() => {
+		if (!mobileOpen) {
+			return;
+		}
+		const previous = document.body.style.overflow;
+		document.body.style.overflow = 'hidden';
+		return () => {
+			document.body.style.overflow = previous;
+		};
+	}, [mobileOpen]);
 
 	useEffect(() => {
 		const onKeyDown = (event: KeyboardEvent) => {
 			if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
 				event.preventDefault();
+				setMobileOpen(false);
 				setSearchSeq(sequence => sequence + 1);
 				setSearchOpen(true);
 			}
@@ -182,16 +266,43 @@ export const SiteHeader = () => {
 		return () => window.removeEventListener('keydown', onKeyDown);
 	}, []);
 
+	useEffect(() => {
+		if (!mobileOpen) {
+			return;
+		}
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key === 'Escape') {
+				setMobileOpen(false);
+			}
+		};
+		window.addEventListener('keydown', onKeyDown);
+		return () => window.removeEventListener('keydown', onKeyDown);
+	}, [mobileOpen]);
+
 	useEffect(() => overlay.onHide(() => setSearchOpen(false)), [overlay]);
 
 	const openSearch = () => {
+		setMobileOpen(false);
 		setSearchSeq(sequence => sequence + 1);
 		setSearchOpen(true);
 	};
 
 	return (
-		<header className="site-header">
-			<div className="header-inner">
+		<>
+			<header className="site-header">
+				<div className="header-inner">
+				{isMobile && (
+					<button
+						type="button"
+						className={`menu-trigger${mobileOpen ? ' active' : ''}`}
+						onClick={() => setMobileOpen(open => !open)}
+						aria-label={strings.menuLabel}
+						aria-expanded={mobileOpen}
+						aria-controls="docs-mobile-nav"
+					>
+						<span/><span/><span/>
+					</button>
+				)}
 				<Link to={`/${lang}/components/overview`} className="brand">hx<span className="brand-dot">.</span></Link>
 				<nav className="area-nav">
 					{navAreas.map(area => (
@@ -212,15 +323,36 @@ export const SiteHeader = () => {
 					>
 						{strings.searchTrigger}<kbd>⌘K</kbd>
 					</button>
-					<LanguageSelect lang={lang}/>
-					<ThemeSelect strings={strings} lang={lang}/>
-					<VersionSelect strings={strings}/>
-					<HxButton text="GitHub" variant="outline" onClick={() => {
-						window.open('https://github.com/botlikes456/hx', '_blank');
-					}}/>
+					{!isMobile && (
+						<>
+							<LanguageSelect lang={lang}/>
+							<ThemeSelect strings={strings} lang={lang}/>
+							<VersionSelect strings={strings}/>
+							<HxButton text="GitHub" variant="outline" onClick={() => {
+								window.open('https://github.com/botlikes456/hx', '_blank');
+							}}/>
+						</>
+					)}
 				</div>
 			</div>
 			{searchOpen && <SearchDialog key={searchSeq} lang={lang} onClose={() => setSearchOpen(false)}/>}
-		</header>
+			</header>
+			{mobileOpen && (
+				<>
+					<button
+						type="button"
+						className="mobile-nav-backdrop"
+						aria-label={strings.closeLabel}
+						onClick={() => setMobileOpen(false)}
+					/>
+					<MobileNav
+						lang={lang}
+						strings={strings}
+						navAreas={navAreas}
+						onClose={() => setMobileOpen(false)}
+					/>
+				</>
+			)}
+		</>
 	);
 };

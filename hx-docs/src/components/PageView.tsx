@@ -96,6 +96,11 @@ export const PageView = () => {
 				? <Link to={localized} {...rest}>{children}</Link>
 				: <a href={localized} {...rest}>{children}</a>;
 		},
+		table: (props: any) => (
+			<div className="table-scroll">
+				<table {...props}/>
+			</div>
+		),
 		Demo: (props: {id: string}) => <Demo pageId={entry.id} id={props.id}/>
 	};
 

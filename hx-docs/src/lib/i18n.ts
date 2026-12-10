@@ -13,6 +13,8 @@ export interface DocsStrings {
 	themeLabel: string;
 	versionLabel: string;
 	languageLabel: string;
+	menuLabel: string;
+	closeLabel: string;
 	untranslated: string;
 	demoSource: string;
 	demoHideSource: string;
@@ -40,6 +42,8 @@ const en: DocsStrings = {
 	themeLabel: 'Color theme',
 	versionLabel: 'Documentation version',
 	languageLabel: 'Documentation language',
+	menuLabel: 'Menu',
+	closeLabel: 'Close',
 	untranslated: 'This page is not translated yet; showing English.',
 	demoSource: 'Source',
 	demoHideSource: 'Hide source',
@@ -67,6 +71,8 @@ const fr: DocsStrings = {
 	themeLabel: 'Thème de couleur',
 	versionLabel: 'Version de la documentation',
 	languageLabel: 'Langue de la documentation',
+	menuLabel: 'Menu',
+	closeLabel: 'Fermer',
 	untranslated: "Cette page n'est pas encore traduite ; affichage en anglais.",
 	demoSource: 'Source',
 	demoHideSource: 'Masquer la source',
@@ -94,6 +100,8 @@ const zhCN: DocsStrings = {
 	themeLabel: '颜色主题',
 	versionLabel: '文档版本',
 	languageLabel: '文档语言',
+	menuLabel: '菜单',
+	closeLabel: '关闭',
 	untranslated: '此页面尚未翻译，当前显示英文。',
 	demoSource: '源码',
 	demoHideSource: '隐藏源码',
@@ -121,6 +129,8 @@ const lzh: DocsStrings = {
 	themeLabel: '主题',
 	versionLabel: '文书版本',
 	languageLabel: '文书语言',
+	menuLabel: '篇目',
+	closeLabel: '闭',
 	untranslated: '此页尚未译，暂示英文。',
 	demoSource: '源',
 	demoHideSource: '藏源',
