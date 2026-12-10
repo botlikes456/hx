@@ -1,0 +1,35 @@
+## 多行表头
+
+表头跨 `rows` / `cols` 合并；后续表头行中的单元格声明其起始 `row`。网格会将它们合并为分组的列标题。
+
+<Demo id="multiheader"/>
+
+## 嵌套行
+
+追加一个 `{nested: true}` 单元格可将每个数据行变为可展开行。启用 `rowIndex` 时，+/− 操作符与行号列共用。
+
+<Demo id="nested"/>
+
+## 分组行
+
+`columns` 函数可以在特定行下方追加分组单元格：标准单元格遵循列网格，`fullLine` 单元格占据整行宽度。
+
+<Demo id="groups"/>
+
+## 分页
+
+`pagination` 将底栏分页器接入表格。切片发生在表格主体中；`renderPrepare` 返回完整的（已过滤）行，并就地修正 criteria 对象上的总计。
+
+<Demo id="pagination"/>
+
+## 内置底栏按钮
+
+`buttons` 启用预定义的底栏操作——它们渲染为按钮栏并直接作用于绑定的模型：`addInlineRow`（追加一行，可选地来自工厂函数）、`removeSelectedRows`（由行复选框填充的删除队列）、`removeRenderedRows`（当前页）以及 `removeAllRows`。`custom` 可在它们旁边插入额外内容。
+
+<Demo id="add-remove"/>
+
+## 水平滚动
+
+使用固定的前导列时，网格水平滚动，而前几列保持固定。整行分组单元格占据滚动视口宽度并固定在内联起始边缘，因此内容在其下方滚动时标签仍然可见。
+
+<Demo id="horizontal-scroll"/>

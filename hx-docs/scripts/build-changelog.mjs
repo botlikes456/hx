@@ -64,6 +64,17 @@ const strings = {
 			refactor: 'Refactorisation', build: 'Build', ci: 'CI', test: 'Tests',
 			chore: 'Tâches internes', other: 'Autres changements'
 		}
+	},
+	'zh-CN': {
+		title: '更新日志',
+		intro: '`@hxbl/data` 和 `@hxbl/components` 的版本说明。两个包在同一仓库中一起版本化并发布；本页根据 git 历史生成，并按版本累积。',
+		empty: '版本说明根据仓库历史生成，当前检出中不可用。',
+		noChanges: '没有记录变更。',
+		groups: {
+			feat: '新功能', fix: '修复', perf: '性能', docs: '文档',
+			refactor: '重构', build: '构建', ci: 'CI', test: '测试',
+			chore: '杂项', other: '其他变更'
+		}
 	}
 };
 

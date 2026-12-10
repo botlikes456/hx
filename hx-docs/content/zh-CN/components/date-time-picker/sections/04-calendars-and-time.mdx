@@ -1,0 +1,11 @@
+## 多日历系统
+
+弹出层遵循 `calendarLocale`；每个非公历日历的 provider 必须先启用（`Date*Utils.enable()`）。打开任意选择器即可查看特定日历的表头、月份名称和纪元处理。除非 `displayFormat` 是函数，否则数字输入框保持公历 `y/m/d`。
+
+<Demo id="calendars"/>
+
+## 日期与时间
+
+时间部分从 `displayFormat` 中检测。下面的弹出层增加了小时 / 分钟 / 秒列以及 Start / Noon / End 快捷按钮；第二个选择器只精确到分钟。
+
+<Demo id="time"/>

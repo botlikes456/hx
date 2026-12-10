@@ -48,6 +48,13 @@ export const matchLanguage = (preferred: string[]): string => {
 		if (baseMatch != null) {
 			return baseMatch.code;
 		}
+		// Regional and script variants fall back to the available regional pack:
+		// zh, zh-TW, zh-HK and zh-Hant all resolve to zh-CN while it is the only
+		// Chinese translation. An exact zh-TW entry would take precedence above.
+		const prefixMatch = DOCS_LANGUAGES.find(language => language.code.toLowerCase().startsWith(`${base}-`));
+		if (prefixMatch != null) {
+			return prefixMatch.code;
+		}
 	}
 	return DEFAULT_LANGUAGE;
 };

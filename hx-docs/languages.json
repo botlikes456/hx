@@ -1,4 +1,5 @@
 [
 	{"code": "en", "label": "English", "nativeLabel": "English", "dir": "ltr"},
-	{"code": "fr", "label": "French", "nativeLabel": "Français", "dir": "ltr"}
+	{"code": "fr", "label": "French", "nativeLabel": "Français", "dir": "ltr"},
+	{"code": "zh-CN", "label": "Chinese (Simplified)", "nativeLabel": "简体中文", "dir": "ltr"}
 ]

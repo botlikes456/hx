@@ -10,6 +10,7 @@ One directory per page, grouped by language and mirroring the repository package
 content/
   en/               English content (source of truth)
   fr/               French translations
+  zh-CN/            Simplified Chinese translations
   <lang>/<area>/<slug>/
     page.json       { "title": "HxButton" } - sidebar label and page title
     sections/
@@ -19,7 +20,7 @@ content/
       name.tsx      imported by <Demo id="name"/> in any section
 ```
 
-English is served under `/en/<area>/<slug>`, French under `/fr/<area>/<slug>`. Old unprefixed URLs redirect to `/en`. A missing translation falls back to the English page and shows a notice, so a language can be added incrementally.
+English pages live at `#/en/<area>/<slug>`, French at `#/fr/<area>/<slug>`, Simplified Chinese at `#/zh-CN/<area>/<slug>`. The app uses hash routing, so copied and saved URLs work on GitHub Pages without server-side rewrite rules. Old unprefixed paths redirect to `#/en`. A missing translation falls back to the English page and shows a notice, so a language can be added incrementally.
 
 Section files are `.mdx`, so raw JSX works and any hx component can be embedded. Pages get one section per topic; the file name order is the render order. Demos live in the English tree only; translated pages reuse them.
 
@@ -36,9 +37,9 @@ To add a live example: drop a component into `demos/` (default export, no props)
 3. Add its UI strings to `src/lib/i18n.ts` (missing keys fall back to English).
 4. Create `content/<code>/` with the translated `page.json` and `sections/`. Demos are not duplicated.
 
-The routing (`/<lang>/<area>/<slug>`), language selector, per-language search index and per-language changelog are all driven by that registry.
+The routing (`#/<lang>/<area>/<slug>`), language selector, per-language search index and per-language changelog are all driven by that registry.
 
-When the site is opened without a language prefix, it uses the language stored by the header selector first, then the browser's `navigator.languages` (matching `fr-FR` to `fr`), then English. An explicit `/en/...` or `/fr/...` URL always wins.
+When the site is opened without a language in the hash, it uses the language stored by the header selector first, then the browser's `navigator.languages` (matching `fr-FR` to `fr`; all `zh` variants currently resolve to `zh-CN`), then English. An explicit `#/en/...`, `#/fr/...` or `#/zh-CN/...` URL always wins.
 
 Component and API names stay in English in translated trees (`Button`, `Table`, `HxTable`, props, identifiers); prose and descriptive page titles are translated.
 
@@ -72,7 +73,7 @@ The Markdown comes from the same MDX sources through a `source` export the MDX p
 
 Every release tag freezes its own build under `/r/<version>/`. Older version directories are append-only and never rebuilt; the newest release can be rebuilt when its docs workflow is rerun. The site root holds no documentation of its own — only `versions.json`, the accumulated `change-logs.txt`, and a redirect to the newest frozen version. `versions.json` lists the released versions (paths relative to the site root) and drives the switcher in the header.
 
-Releases are published by `.github/workflows/release.yml`: after the version tag is created, it dispatches `.github/workflows/docs.yml` with that tag. `docs.yml` can also be run manually on a `d-X.Y.Z` tag for testing; after a successful publish the tag is renamed to `d-X.Y.Z-YYYYMMDDHHMMSS` so it cannot be reused by accident. It builds the docs with `DOCS_BASE=/r/X.Y.Z/`, copies the output into the `gh-pages` branch under that path, and updates the manifest plus the root redirect.
+Releases are published by `.github/workflows/release.yml`: after the version tag is created, it dispatches `.github/workflows/docs.yml` with that tag. `docs.yml` can also be run manually on a `d-X.Y.Z` tag for testing; after a successful publish the tag is renamed to `d-X.Y.Z-YYYYMMDDHHMMSS` so it cannot be reused by accident. It builds the docs with `DOCS_BASE=/r/X.Y.Z/`, copies the output into the `gh-pages` branch under that path, and updates the manifest plus the root redirect. Pages are hash-routed, so a released URL looks like `/r/X.Y.Z/#/en/components/table`.
 
 Deployment prerequisites (one-time): the repository has a `gh-pages` branch and Pages is configured to serve it.
 

@@ -1,13 +1,12 @@
-import {createBrowserRouter, redirect} from 'react-router';
+import {createHashRouter, redirect} from 'react-router';
 import {App} from './App';
 import {PageView} from './components/PageView';
 import {resolvePage} from './lib/content';
 import {detectLanguage, isDocsLanguage} from './lib/languages';
 
-// Versioned builds deploy under /r/<version>/: every route, link and navigate() is
-// resolved against the Vite base so the same bundle works at the site root and under a tag.
-const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined;
-
+// Hash routing: every page lives after #, so a copied URL or a saved page works
+// on GitHub Pages without server-side rewrite rules. The document path is only
+// the versioned static root (/r/<version>/).
 // Unprefixed entry points use the visitor's stored choice or browser language.
 const defaultPage = () => `/${detectLanguage()}/components/overview`;
 
@@ -25,7 +24,7 @@ const legacyGuideTargets: Record<string, string> = {
 	'options-label': '/components/options-label'
 };
 
-export const router = createBrowserRouter([
+export const router = createHashRouter([
 	{
 		path: '/',
 		element: <App/>,
@@ -64,4 +63,4 @@ export const router = createBrowserRouter([
 			{path: '*', loader: () => redirect(defaultPage())}
 		]
 	}
-], {basename});
+]);

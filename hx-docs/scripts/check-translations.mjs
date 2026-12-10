@@ -69,6 +69,10 @@ for (const language of languages.filter(code => code !== baseLanguage)) {
 			}
 		}
 		for (const file of sectionFiles(page.dir)) {
+			// generated at build time; not present in a clean checkout
+			if (file === '01-changelog.mdx' && relativeId === 'changelog/overview') {
+				continue;
+			}
 			const englishText = readFileSync(join(page.dir, 'sections', file), 'utf8');
 			const targetPath = join(targetDir, 'sections', file);
 			if (!existsSync(targetPath)) {

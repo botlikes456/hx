@@ -66,7 +66,29 @@ const fr: DocsStrings = {
 	demoMissing: id => `Démo « ${id} » introuvable.`
 };
 
-const translations: Record<string, Partial<DocsStrings>> = {en, fr};
+const zhCN: DocsStrings = {
+	searchTrigger: '搜索…',
+	searchPlaceholder: '搜索文档…',
+	searchEmpty: '输入关键词开始搜索。',
+	searchNoResults: '没有结果。',
+	loading: '加载中…',
+	previous: '上一篇',
+	next: '下一篇',
+	onThisPage: '本页内容',
+	themeLabels: {light: '浅色', dark: '深色', fresh: '薄荷'},
+	themeLabel: '颜色主题',
+	versionLabel: '文档版本',
+	languageLabel: '文档语言',
+	untranslated: '此页面尚未翻译，当前显示英文。',
+	demoSource: '源码',
+	demoHideSource: '隐藏源码',
+	demoCopy: '复制',
+	demoCopied: '已复制！',
+	demoLoading: '示例加载中…',
+	demoMissing: id => `未找到示例 “${id}”。`
+};
+
+const translations: Record<string, Partial<DocsStrings>> = {en, fr, 'zh-CN': zhCN};
 
 /** UI strings for a language, falling back to English for missing keys. */
 export const getDocsStrings = (lang: string): DocsStrings => ({

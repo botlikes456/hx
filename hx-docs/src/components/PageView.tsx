@@ -1,4 +1,4 @@
-import {Link, useLoaderData} from 'react-router';
+import {Link, useLoaderData, useLocation} from 'react-router';
 import {useEffect, useState} from 'react';
 import {resolvePage, type PageEntry} from '../lib/content';
 import {getNavAreas} from '../nav';
@@ -20,6 +20,7 @@ const flattenNavOrder = (lang: string): string[] => getNavAreas(lang)
 
 export const PageView = () => {
 	const {entry} = useLoaderData() as {entry: PageEntry};
+	const location = useLocation();
 	const [modules, setModules] = useState<Array<(props: any) => any> | null>(null);
 	const [headings, setHeadings] = useState<Heading[]>([]);
 	const lang = entry.lang;
@@ -56,6 +57,18 @@ export const PageView = () => {
 		return () => window.clearTimeout(timer);
 	}, [modules, entry]);
 
+	// Hash routing keeps the route in the hash, so inner anchors are scrolled
+	// imperatively instead of letting the browser replace the route hash.
+	useEffect(() => {
+		if (location.hash === '') {
+			return;
+		}
+		const timer = window.setTimeout(() => {
+			document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+		}, 80);
+		return () => window.clearTimeout(timer);
+	}, [location.hash, modules]);
+
 	const order = flattenNavOrder(lang);
 	const index = order.indexOf(entry.id);
 	const prev = index > 0 ? resolvePage(order[index - 1]) : undefined;
@@ -65,6 +78,16 @@ export const PageView = () => {
 		// internal doc links stay language-neutral in the content; prefix the current
 		// language here. External links and anchors are untouched.
 		a: ({href, children, ...rest}: any) => {
+			if (href?.startsWith('#')) {
+				return <a
+					href={href}
+					onClick={event => {
+						event.preventDefault();
+						document.getElementById(decodeURIComponent(href.slice(1)))?.scrollIntoView();
+					}}
+					{...rest}
+				>{children}</a>;
+			}
 			const localized = href?.startsWith('/') && !href.startsWith('/#')
 				&& !languagePrefixes.some(prefix => href.startsWith(prefix))
 				? `/${lang}${href}`
@@ -106,7 +129,12 @@ export const PageView = () => {
 				<aside className="doc-toc">
 					<div className="toc-heading">{strings.onThisPage}</div>
 					{headings.map(heading => (
-						<a key={heading.id} href={`#${heading.id}`} className={`toc-link l${heading.level}`}>{heading.text}</a>
+						<button
+							type="button"
+							key={heading.id}
+							className={`toc-link l${heading.level}`}
+							onClick={() => document.getElementById(heading.id)?.scrollIntoView()}
+						>{heading.text}</button>
 					))}
 				</aside>
 			)}

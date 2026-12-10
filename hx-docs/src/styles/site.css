@@ -445,6 +445,18 @@ body {
 	color: var(--docs-text);
 }
 
+/* the outline uses buttons so scrolling never replaces the hash route */
+.doc-toc button.toc-link {
+	appearance: none;
+	background: none;
+	border-block: 0;
+	border-inline-end: 0;
+	width: 100%;
+	text-align: start;
+	font: inherit;
+	cursor: pointer;
+}
+
 .toc-link.l3 {
 	padding-inline-start: 24px;
 }
