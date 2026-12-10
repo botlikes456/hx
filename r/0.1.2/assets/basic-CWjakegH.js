@@ -1,0 +1,1 @@
+import{R as e,dt as t,t as n}from"./index-COknmAXp.js";var r=n(),i=[{value:`cn`,label:`China`},{value:`us`,label:`United States`},{value:`jp`,label:`Japan`}],a=t.reactive({country:`cn`}),o=()=>(0,r.jsx)(e,{$model:a,$field:`country`,options:i,clearable:!0});export{o as default};

@@ -1,1 +1,0 @@
-import{T as e,dt as t,t as n}from"./index-MLz3nA2i.js";var r=n(),i=t.reactive({username:``,password:``}),a=()=>(0,r.jsxs)(`div`,{style:{display:`flex`,flexDirection:`column`,gap:10,width:240},children:[(0,r.jsx)(e,{$model:i,$field:`username`,placeholder:`Enter username`}),(0,r.jsx)(e,{$model:i,$field:`password`,type:`password`,placeholder:`Password`})]});export{a as default};

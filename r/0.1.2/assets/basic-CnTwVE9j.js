@@ -1,1 +1,0 @@
-import{dt as e,m as t,t as n,u as r}from"./index-MLz3nA2i.js";var i=n(),a=e.reactive({}),o=()=>(0,i.jsx)(r,{$model:a,leading:(0,i.jsx)(t,{text:`Actions`}),tailing:[(0,i.jsx)(t,{text:`Edit`}),(0,i.jsx)(t,{text:`Duplicate`}),[(0,i.jsx)(t,{text:`Delete`,color:`danger`})]],color:`primary`,variant:`outline`});export{o as default};

@@ -1,0 +1,1 @@
+import{T as e,b as t,dt as n,t as r}from"./index-COknmAXp.js";var i=r(),a=n.reactive({name:``,email:``}),o=()=>(0,i.jsxs)(t,{direction:`dir-y`,gapY:`sm`,style:{width:240},children:[(0,i.jsx)(e,{$model:a,$field:`name`,placeholder:`Name`}),(0,i.jsx)(e,{$model:a,$field:`email`,placeholder:`Email`})]});export{o as default};

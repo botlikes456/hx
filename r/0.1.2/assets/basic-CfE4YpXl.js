@@ -1,1 +1,0 @@
-import{K as e,dt as t,t as n}from"./index-MLz3nA2i.js";var r=n(),i=t.reactive({desc:``,bio:``}),a=()=>(0,r.jsxs)(`div`,{style:{display:`flex`,flexDirection:`column`,gap:10,width:300},children:[(0,r.jsx)(e,{$model:i,$field:`desc`,rows:4,placeholder:`Enter description`}),(0,r.jsx)(e,{$model:i,$field:`bio`,charLimit:200,autoRows:6})]});export{a as default};

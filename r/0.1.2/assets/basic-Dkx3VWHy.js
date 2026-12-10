@@ -1,1 +1,0 @@
-import{dt as e,k as t,t as n}from"./index-MLz3nA2i.js";var r=n(),i=[{value:`cn`,label:`China`},{value:`us`,label:`United States`},{value:`jp`,label:`Japan`}],a=e.reactive({country:[`cn`]}),o=()=>(0,r.jsx)(t,{$model:a,$field:`country`,options:i,clearable:!0});export{o as default};

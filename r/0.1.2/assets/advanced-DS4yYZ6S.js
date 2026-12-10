@@ -1,1 +1,0 @@
-import{O as e,dt as t,t as n}from"./index-MLz3nA2i.js";var r=n(),i=[{value:`s`,label:`Small`},{value:`m`,label:`Medium`},{value:`l`,label:`Large`}],a=t.reactive({size:`s`}),o=()=>(0,r.jsx)(e,{$model:a,$field:`size`,options:i});export{o as default};

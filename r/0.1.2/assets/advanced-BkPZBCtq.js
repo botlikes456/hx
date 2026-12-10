@@ -1,1 +1,0 @@
-import{J as e,dt as t,lt as n,m as r,t as i}from"./index-MLz3nA2i.js";var a=i(),o=t.reactive({}),s=()=>{let t=n();return(0,a.jsxs)(a.Fragment,{children:[(0,a.jsx)(r,{text:`Show 10s warning`,color:`warn`,onClick:()=>t.show(`demo-toast-warn`,o)}),(0,a.jsx)(e,{id:`demo-toast-warn`,type:`warn`,message:`Session expires soon`,dismissDelay:1e4})]})};export{s as default};

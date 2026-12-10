@@ -1,0 +1,1 @@
+import{b as e,m as t,t as n}from"./index-COknmAXp.js";var r=n(),i=()=>(0,r.jsxs)(e,{direction:`dir-x`,gapX:`sm`,children:[(0,r.jsx)(t,{text:`Top`,tooltip:`A short hint`}),(0,r.jsx)(t,{text:`Bottom`,tooltip:{content:`Below the button`,position:`bottom`}})]});export{i as default};
