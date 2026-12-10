@@ -17,12 +17,15 @@ interface DocVersion {
  * redirects to the newest one.
  */
 const siteRoot = import.meta.env.BASE_URL.replace(/r\/[^/]+\/$/, '');
+// The manifest is shared by every version; tag the request with this build's base
+// so a browser or CDN cache from an older release cannot hide a newer version.
+const versionsQuery = encodeURIComponent(import.meta.env.BASE_URL);
 
 const VersionSelect = () => {
 	const [versions, setVersions] = useState<DocVersion[]>([]);
 
 	useEffect(() => {
-		fetch(`${siteRoot}versions.json`).then(r => r.json()).then((list: DocVersion[]) => setVersions(list)).catch(() => {
+		fetch(`${siteRoot}versions.json?v=${versionsQuery}`).then(r => r.json()).then((list: DocVersion[]) => setVersions(list)).catch(() => {
 			/* local dev has no manifest; the switcher renders only when versions exist */
 		});
 	}, []);
