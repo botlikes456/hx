@@ -9,6 +9,15 @@
 	font-weight: 400;
 }
 
+/* Primary lzh face: the complete, unmodified Chongxi Seal OTF
+ * (CC BY-ND 3.0 TW). No subsetting or format conversion is applied. */
+@font-face {
+	font-family: 'Chongxi Seal';
+	src: url('../assets/fonts/chongxi_seal.otf') format('opentype');
+	font-display: swap;
+	font-weight: 400;
+}
+
 :root {
 	--docs-text: #1c2024;
 	--docs-muted: rgba(0, 7, 20, 0.624);
@@ -219,6 +228,35 @@
 	--docs-header-bg: rgba(9, 10, 36, 0.9);
 	--docs-inline-code-bg: #141637;
 	--docs-shadow: rgba(167, 139, 250, 0.22);
+}
+
+/* Chu lacquer: black lacquer, cinnabar and gold; lzh-only. */
+:root[data-docs-theme="chu-lacquer"] {
+	--docs-text: #f0dfc0;
+	--docs-muted: rgba(240, 223, 192, 0.7);
+	--docs-faint: rgba(240, 223, 192, 0.42);
+	--docs-accent: #d4a24c;
+	--docs-border: rgba(212, 162, 76, 0.24);
+	--docs-surface: #120a08;
+	--docs-surface-soft: #1e100c;
+	--docs-code-bg: #0a0504;
+	--docs-code-border: rgba(200, 55, 45, 0.25);
+	--docs-header-bg: rgba(18, 10, 8, 0.92);
+	--docs-inline-code-bg: #1e100c;
+	--docs-shadow: rgba(0, 0, 0, 0.65);
+	/* The whole lzh page uses the seal face, including prose, navigation,
+	 * sidebar, TOC, controls and code. Latin/punctuation falls through to the
+	 * later families because the seal fonts only carry CJK. */
+	--docs-font: 'Chongxi Seal', 'ZCOOL XiaoWei', 'Songti SC', 'Noto Serif CJK SC', ui-serif, serif;
+	--docs-mono: 'Chongxi Seal', 'ZCOOL XiaoWei', 'Songti SC', 'Noto Serif CJK SC', ui-serif, serif;
+}
+
+:root[data-docs-theme="chu-lacquer"] .doc-page h1,
+:root[data-docs-theme="chu-lacquer"] .doc-page h2,
+:root[data-docs-theme="chu-lacquer"] .doc-page h3,
+:root[data-docs-theme="chu-lacquer"] .brand {
+	font-family: var(--docs-font);
+	letter-spacing: 0.02em;
 }
 
 /* Docs-only hx theme bridge: the components follow the active docs palette and
@@ -847,6 +885,16 @@ div[data-hx-portal-root] div[data-hx-overlay][role=dialog]:has(.search-panel) {
 .footer-mark {
 	color: var(--docs-accent);
 	font-weight: 600;
+}
+
+:root[data-docs-theme="chu-lacquer"] .footer-attribution {
+	font-family: 'ZCOOL XiaoWei', 'Songti SC', 'Noto Serif CJK SC', ui-serif, serif;
+}
+
+.footer-attribution a {
+	color: var(--docs-accent);
+	text-decoration: underline;
+	text-underline-offset: 2px;
 }
 
 /* responsive: collapse toc and sidebar under content on narrow screens */

@@ -3,7 +3,8 @@ import {HxThemeContext} from '@hxbl/components';
 export type DocsTheme =
 	| 'light' | 'dark' | 'fresh'
 	| 'terminal' | 'ink' | 'vaporwave'
-	| 'hawaii' | 'bering' | 'sahara' | 'mars' | 'm78';
+	| 'hawaii' | 'bering' | 'sahara' | 'mars' | 'm78'
+	| 'chu-lacquer';
 
 export type DocsThemeMode = 'light' | 'dark';
 export type DocsHxTheme = 'light' | 'dark' | 'fresh';
@@ -25,10 +26,16 @@ const THEME_DEFINITIONS: Record<DocsTheme, DocsThemeDefinition> = {
 	bering: {mode: 'dark', hxTheme: 'dark'},
 	sahara: {mode: 'light', hxTheme: 'light'},
 	mars: {mode: 'dark', hxTheme: 'dark'},
-	m78: {mode: 'dark', hxTheme: 'dark'}
+	m78: {mode: 'dark', hxTheme: 'dark'},
+	'chu-lacquer': {mode: 'dark', hxTheme: 'dark'}
 };
 
+/** The Chu lacquer theme is reserved for the Literary Chinese page tree. */
+export const CHU_THEME: DocsTheme = 'chu-lacquer';
+export const CHU_LANGUAGE = 'lzh';
+
 export const DOCS_THEME_GROUPS = [
+	{key: 'chu', themes: ['chu-lacquer']},
 	{key: 'featured', themes: ['terminal', 'ink', 'vaporwave']},
 	{key: 'standard', themes: ['light', 'dark', 'fresh']},
 	{key: 'scenes', themes: ['hawaii', 'bering', 'sahara', 'mars', 'm78']}
@@ -41,6 +48,15 @@ const DEFAULT_THEME: DocsTheme = 'light';
 
 export const isDocsTheme = (value: string | null): value is DocsTheme =>
 	value != null && (DOCS_THEMES as string[]).includes(value);
+
+export const isThemeAllowed = (theme: DocsTheme, lang: string): boolean =>
+	theme !== CHU_THEME || lang === CHU_LANGUAGE;
+
+export const themesForLanguage = (lang: string): DocsTheme[] =>
+	DOCS_THEMES.filter(theme => isThemeAllowed(theme, lang));
+
+export const themeForLanguage = (theme: DocsTheme, lang: string): DocsTheme =>
+	isThemeAllowed(theme, lang) ? theme : DEFAULT_THEME;
 
 export const getStoredTheme = (): DocsTheme => {
 	const stored = localStorage.getItem(STORAGE_KEY);

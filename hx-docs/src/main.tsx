@@ -17,22 +17,27 @@ import '@fontsource/zcool-xiaowei/chinese-simplified-400.css';
 import '@fontsource/zcool-qingke-huangyou/chinese-simplified-400.css';
 import './styles/site.css';
 import {HxFrDefaults} from './lib/hx-fr';
+import {HxLzhDefaults} from './lib/hx-lzh';
 import {HxZhCnDefaults} from './lib/hx-zh-cn';
 import {detectLanguage, languageFromPath} from './lib/languages';
-import {applyTheme, getStoredTheme} from './lib/theme';
+import {CHU_LANGUAGE, CHU_THEME, applyTheme, getStoredTheme, themeForLanguage} from './lib/theme';
 import {router} from './router';
 
 // install the built-in labels so component text (upload, pagination, ...) is not a raw key
 StdHxLanguages.install('en', HxI18NDefaults);
 StdHxLanguages.install('fr', HxFrDefaults);
 StdHxLanguages.install('zh-CN', HxZhCnDefaults);
+StdHxLanguages.install('lzh', HxLzhDefaults);
 
 // pick the language from the hash before the first render, so demos do not flash English
 const hashPath = window.location.hash.replace(/^#/, '') || '/';
-HxLanguageContext.switchTo(languageFromPath(hashPath) ?? detectLanguage());
+const initialLang = languageFromPath(hashPath) ?? detectLanguage();
+HxLanguageContext.switchTo(initialLang);
 
 // apply the saved theme before the first render so the chrome never flashes light
-applyTheme(getStoredTheme());
+// lzh always opens in Chu Lacquer
+const initialTheme = initialLang === CHU_LANGUAGE ? CHU_THEME : themeForLanguage(getStoredTheme(), initialLang);
+applyTheme(initialTheme);
 
 createRoot(document.getElementById('root')!).render(
 	<RouterProvider router={router}/>

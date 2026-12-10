@@ -75,6 +75,17 @@ const strings = {
 			refactor: '重构', build: '构建', ci: 'CI', test: '测试',
 			chore: '杂项', other: '其他变更'
 		}
+	},
+	lzh: {
+		title: '更定录',
+		intro: '`@hxbl/data` 与 `@hxbl/components` 之版本记。二包同仓而版，共发布；此页据 git 史而成，逐版累之。',
+		empty: '版本记据仓史而成，此检出中不可得。',
+		noChanges: '无所记。',
+		groups: {
+			feat: '新', fix: '修', perf: '能', docs: '文',
+			refactor: '整', build: '构', ci: 'CI', test: '试',
+			chore: '杂', other: '其他'
+		}
 	}
 };
 

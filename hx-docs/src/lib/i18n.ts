@@ -34,7 +34,8 @@ const en: DocsStrings = {
 	themeLabels: {
 		light: 'Light', dark: 'Dark', fresh: 'Mint',
 		terminal: 'Terminal', ink: 'Ink', vaporwave: 'Vaporwave',
-		hawaii: 'Hawaii', bering: 'Bering Sea', sahara: 'Sahara', mars: 'Mars', m78: 'M78 Nebula'
+		hawaii: 'Hawaii', bering: 'Bering Sea', sahara: 'Sahara', mars: 'Mars', m78: 'M78 Nebula',
+		'chu-lacquer': 'Chu Lacquer'
 	},
 	themeLabel: 'Color theme',
 	versionLabel: 'Documentation version',
@@ -60,7 +61,8 @@ const fr: DocsStrings = {
 	themeLabels: {
 		light: 'Clair', dark: 'Sombre', fresh: 'Menthe',
 		terminal: 'Terminal', ink: 'Encre', vaporwave: 'Vaporwave',
-		hawaii: 'Hawaï', bering: 'Mer de Béring', sahara: 'Sahara', mars: 'Mars', m78: 'Nébuleuse M78'
+		hawaii: 'Hawaï', bering: 'Mer de Béring', sahara: 'Sahara', mars: 'Mars', m78: 'Nébuleuse M78',
+		'chu-lacquer': 'Laque de Chu'
 	},
 	themeLabel: 'Thème de couleur',
 	versionLabel: 'Version de la documentation',
@@ -86,7 +88,8 @@ const zhCN: DocsStrings = {
 	themeLabels: {
 		light: '浅色', dark: '深色', fresh: '薄荷',
 		terminal: '终端', ink: '水墨', vaporwave: '蒸汽波',
-		hawaii: '夏威夷', bering: '白令海', sahara: '撒哈拉', mars: '火星', m78: 'M78 星云'
+		hawaii: '夏威夷', bering: '白令海', sahara: '撒哈拉', mars: '火星', m78: 'M78 星云',
+		'chu-lacquer': '楚漆'
 	},
 	themeLabel: '颜色主题',
 	versionLabel: '文档版本',
@@ -100,7 +103,34 @@ const zhCN: DocsStrings = {
 	demoMissing: id => `未找到示例 “${id}”。`
 };
 
-const translations: Record<string, Partial<DocsStrings>> = {en, fr, 'zh-CN': zhCN};
+const lzh: DocsStrings = {
+	searchTrigger: '搜寻…',
+	searchPlaceholder: '搜寻文书…',
+	searchEmpty: '请书关键字以搜。',
+	searchNoResults: '无所获。',
+	loading: '载入中…',
+	previous: '前篇',
+	next: '后篇',
+	onThisPage: '此页所载',
+	themeLabels: {
+		light: '素', dark: '玄', fresh: '青',
+		terminal: '终端', ink: '水墨', vaporwave: '蒸汽',
+		hawaii: '夏威夷', bering: '白令海', sahara: '撒哈拉', mars: '火星', m78: 'M78星云',
+		'chu-lacquer': '楚漆'
+	},
+	themeLabel: '主题',
+	versionLabel: '文书版本',
+	languageLabel: '文书语言',
+	untranslated: '此页尚未译，暂示英文。',
+	demoSource: '源',
+	demoHideSource: '藏源',
+	demoCopy: '抄录',
+	demoCopied: '已抄录',
+	demoLoading: '示例载入中…',
+	demoMissing: id => `未得示例「${id}」。`
+};
+
+const translations: Record<string, Partial<DocsStrings>> = {en, fr, 'zh-CN': zhCN, lzh};
 
 /** UI strings for a language, falling back to English for missing keys. */
 export const getDocsStrings = (lang: string): DocsStrings => ({

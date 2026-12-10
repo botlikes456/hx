@@ -102,6 +102,24 @@ const NAV_TRANSLATIONS: Record<string, NavTranslations> = {
 			Development: '开发',
 			Releases: '版本'
 		}
+	},
+	lzh: {
+		areas: {concepts: '义理', data: '@hxbl/data', components: '@hxbl/components', changelog: '更定录'},
+		groups: {
+			Concepts: '义理',
+			'@hxbl/data': '@hxbl/data',
+			Overview: '总览',
+			Patterns: '法式',
+			Styling: '文饰',
+			Form: '文牍',
+			Layout: '布陈',
+			Display: '陈列',
+			Overlay: '浮幕',
+			Structure: '结构',
+			Ecosystem: '旁通',
+			Development: '营造',
+			Releases: '版本'
+		}
 	}
 };
 

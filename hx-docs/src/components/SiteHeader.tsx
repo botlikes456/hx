@@ -1,12 +1,12 @@
 import {NavLink, Link, useLocation, useNavigate} from 'react-router';
 import {HxButton, HxSelect, useHxOverlay} from '@hxbl/components';
 import {ERO, reactive} from '@hxbl/data';
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {getNavAreas} from '../nav';
 import {resolvePage} from '../lib/content';
 import {DOCS_LANGUAGES, contentPathOfPath, languageOfPath, storeLanguage} from '../lib/languages';
 import {getDocsStrings, type DocsStrings} from '../lib/i18n';
-import {DOCS_THEMES, applyTheme, getStoredTheme, type DocsTheme} from '../lib/theme';
+import {CHU_LANGUAGE, CHU_THEME, applyTheme, getStoredTheme, isThemeAllowed, themeForLanguage, themesForLanguage, type DocsTheme} from '../lib/theme';
 import {SearchDialog} from './SearchDialog';
 
 interface DocVersion {
@@ -25,6 +25,34 @@ const siteRoot = import.meta.env.BASE_URL.replace(/r\/[^/]+\/$/, '');
 // so a browser or CDN cache from an older release cannot hide a newer version.
 const versionsQuery = encodeURIComponent(import.meta.env.BASE_URL);
 
+const VersionSelectInner = ({versions, current, strings}: {versions: DocVersion[]; current: DocVersion; strings: DocsStrings}) => {
+	const [settings] = useState(() => reactive({version: current.path}));
+
+	useEffect(() => {
+		ERO.setValueSilent(settings, 'version', current.path);
+	}, [settings, current.path]);
+
+	return (
+		<HxSelect
+			$model={settings}
+			$field="version"
+			options={versions.map(version => ({value: version.path, label: `v${version.version}`}))}
+			aria-label={strings.versionLabel}
+			style={{width: 108}}
+			filter={false}
+			$change={{
+				on: 'version',
+				handle: () => {
+					const target = versions.find(version => version.path === settings.version);
+					if (target != null) {
+						window.location.href = `${siteRoot}${target.path}`;
+					}
+				}
+			}}
+		/>
+	);
+};
+
 const VersionSelect = ({strings}: {strings: DocsStrings}) => {
 	const [versions, setVersions] = useState<DocVersion[]>([]);
 
@@ -38,21 +66,7 @@ const VersionSelect = ({strings}: {strings: DocsStrings}) => {
 		return (void 0);
 	}
 	const current = versions.find(v => window.location.pathname.startsWith(`${siteRoot}${v.path}`)) ?? versions[0];
-	return (
-		<select
-			className="select-control"
-			value={current.path}
-			onChange={event => {
-				const target = versions.find(v => v.path === event.target.value);
-				if (target != null) {
-					window.location.href = `${siteRoot}${target.path}`;
-				}
-			}}
-			aria-label={strings.versionLabel}
-		>
-			{versions.map(v => <option key={v.version} value={v.path}>v{v.version}</option>)}
-		</select>
-	);
+	return <VersionSelectInner key={current.path} versions={versions} current={current} strings={strings}/>;
 };
 
 const LanguageSelect = ({lang}: {lang: string}) => {
@@ -92,26 +106,50 @@ const LanguageSelect = ({lang}: {lang: string}) => {
 	);
 };
 
-const ThemeSelect = ({strings}: {strings: DocsStrings}) => {
-	const [theme, setTheme] = useState<DocsTheme>(() => getStoredTheme());
-	const [settings] = useState(() => reactive({theme}));
+const ThemeSelect = ({strings, lang}: {strings: DocsStrings; lang: string}) => {
+	const initialTheme = lang === CHU_LANGUAGE ? CHU_THEME : themeForLanguage(getStoredTheme(), lang);
+	const [theme, setTheme] = useState<DocsTheme>(() => initialTheme);
+	const [settings] = useState(() => reactive({theme: initialTheme}));
+	const previousLangRef = useRef(lang);
 
 	useEffect(() => {
+		const previousLang = previousLangRef.current;
+		previousLangRef.current = lang;
+		if (previousLang !== lang) {
+			if (lang === CHU_LANGUAGE) {
+				// Entering Literary Chinese always selects Chu Lacquer.
+				setTheme(CHU_THEME);
+				applyTheme(CHU_THEME);
+				ERO.setValueSilent(settings, 'theme', CHU_THEME);
+				return;
+			}
+			if (!isThemeAllowed(theme, lang)) {
+				// Chu lacquer only belongs to the lzh tree; leave other languages in Light.
+				setTheme('light');
+				applyTheme('light');
+				ERO.setValueSilent(settings, 'theme', 'light');
+				return;
+			}
+		}
 		ERO.setValueSilent(settings, 'theme', theme);
-	}, [settings, theme]);
+	}, [settings, theme, lang]);
 
 	return (
 		<HxSelect
-			key={`theme-${theme}`}
+			key={`theme-${lang}-${theme}`}
 			$model={settings}
 			$field="theme"
-			options={DOCS_THEMES.map(code => ({value: code, label: strings.themeLabels[code]}))}
+			options={themesForLanguage(lang).map(code => ({value: code, label: strings.themeLabels[code]}))}
 			aria-label={strings.themeLabel}
 			style={{width: 150}}
+			filter={false}
 			$change={{
 				on: 'theme',
 				handle: () => {
 					const next = settings.theme as DocsTheme;
+					if (!isThemeAllowed(next, lang)) {
+						return;
+					}
 					setTheme(next);
 					applyTheme(next);
 				}
@@ -175,7 +213,7 @@ export const SiteHeader = () => {
 						{strings.searchTrigger}<kbd>⌘K</kbd>
 					</button>
 					<LanguageSelect lang={lang}/>
-					<ThemeSelect strings={strings}/>
+					<ThemeSelect strings={strings} lang={lang}/>
 					<VersionSelect strings={strings}/>
 					<HxButton text="GitHub" variant="outline" onClick={() => {
 						window.open('https://github.com/botlikes456/hx', '_blank');
