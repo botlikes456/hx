@@ -1,0 +1,17 @@
+import{t as e}from"./index-DO75kV5m.js";var t=e(),n=void 0,r="# 所限\n\n响应式系属，有意其小：惟传值耳，不代 React state，亦不代校验之制。凡设计者，当循下列约束。\n\n## 模型之约束\n\n- **根须为对象。** `reactive([])` 抛错；当以对象裹数组（`reactive({items: []})`）。\n- **`.` 与 `*` 为路径之保留字符。** 名含 `.` 之属性，将被析为数段；名为 `*` 之属性，将被视为通配，故二者皆不可以字面相指。\n- **当由代理而变。** `ERO.revoke()` 返其所裹之常对象；变该对象不发事件。凡离脱之副本，亦然。\n- **长路径为字符串。** 路径于运行时不对模型类型而校验。读误写之路径，返 `undefined`；写之，则实化其所受之路径，故一误可造意外之结构，而不致败。\n\n## 静默之写\n\n`ERO.setValueSilent()` 默认 `mute-all`：写已施行，而变更事件不发。若须部分听者仍行，则传 `'loud'` 或 `'mute-leaf'`。输入组件以防抖键入故用静默之形，故系属之逻辑不可假定每击键皆生事件。\n\n## 与 React 之合\n\n- **勿以模型映于 React state。** 留同一数据之 `useState` 副本，则复生模型本欲免之同步之患。React state 用于独属界面之事（`open`、`hovered`、本地草稿），响应式模型用于业务数据。\n- **模型非校验之引擎。** 系属予汝值之传布，非规则也。校验当用 [`HxWithCheck`](/components/with-check) 及表单上下文之 API。\n- **变非求渲。** 组件于其所订阅之路径变时重渲。写入无物显示之路径，正而当，且其费廉，然不能更新渲染时读取模型之任意 React 组件。\n";function i(e){let n={a:`a`,code:`code`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...e.components};return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)(n.h1,{id:`所限`,children:`所限`}),`
+`,(0,t.jsx)(n.p,{children:`响应式系属，有意其小：惟传值耳，不代 React state，亦不代校验之制。凡设计者，当循下列约束。`}),`
+`,(0,t.jsx)(n.h2,{id:`模型之约束`,children:`模型之约束`}),`
+`,(0,t.jsxs)(n.ul,{children:[`
+`,(0,t.jsxs)(n.li,{children:[(0,t.jsx)(n.strong,{children:`根须为对象。`}),` `,(0,t.jsx)(n.code,{children:`reactive([])`}),` 抛错；当以对象裹数组（`,(0,t.jsx)(n.code,{children:`reactive({items: []})`}),`）。`]}),`
+`,(0,t.jsxs)(n.li,{children:[(0,t.jsxs)(n.strong,{children:[(0,t.jsx)(n.code,{children:`.`}),` 与 `,(0,t.jsx)(n.code,{children:`*`}),` 为路径之保留字符。`]}),` 名含 `,(0,t.jsx)(n.code,{children:`.`}),` 之属性，将被析为数段；名为 `,(0,t.jsx)(n.code,{children:`*`}),` 之属性，将被视为通配，故二者皆不可以字面相指。`]}),`
+`,(0,t.jsxs)(n.li,{children:[(0,t.jsx)(n.strong,{children:`当由代理而变。`}),` `,(0,t.jsx)(n.code,{children:`ERO.revoke()`}),` 返其所裹之常对象；变该对象不发事件。凡离脱之副本，亦然。`]}),`
+`,(0,t.jsxs)(n.li,{children:[(0,t.jsx)(n.strong,{children:`长路径为字符串。`}),` 路径于运行时不对模型类型而校验。读误写之路径，返 `,(0,t.jsx)(n.code,{children:`undefined`}),`；写之，则实化其所受之路径，故一误可造意外之结构，而不致败。`]}),`
+`]}),`
+`,(0,t.jsx)(n.h2,{id:`静默之写`,children:`静默之写`}),`
+`,(0,t.jsxs)(n.p,{children:[(0,t.jsx)(n.code,{children:`ERO.setValueSilent()`}),` 默认 `,(0,t.jsx)(n.code,{children:`mute-all`}),`：写已施行，而变更事件不发。若须部分听者仍行，则传 `,(0,t.jsx)(n.code,{children:`'loud'`}),` 或 `,(0,t.jsx)(n.code,{children:`'mute-leaf'`}),`。输入组件以防抖键入故用静默之形，故系属之逻辑不可假定每击键皆生事件。`]}),`
+`,(0,t.jsx)(n.h2,{id:`与-react-之合`,children:`与 React 之合`}),`
+`,(0,t.jsxs)(n.ul,{children:[`
+`,(0,t.jsxs)(n.li,{children:[(0,t.jsx)(n.strong,{children:`勿以模型映于 React state。`}),` 留同一数据之 `,(0,t.jsx)(n.code,{children:`useState`}),` 副本，则复生模型本欲免之同步之患。React state 用于独属界面之事（`,(0,t.jsx)(n.code,{children:`open`}),`、`,(0,t.jsx)(n.code,{children:`hovered`}),`、本地草稿），响应式模型用于业务数据。`]}),`
+`,(0,t.jsxs)(n.li,{children:[(0,t.jsx)(n.strong,{children:`模型非校验之引擎。`}),` 系属予汝值之传布，非规则也。校验当用 `,(0,t.jsx)(n.a,{href:`/components/with-check`,children:(0,t.jsx)(n.code,{children:`HxWithCheck`})}),` 及表单上下文之 API。`]}),`
+`,(0,t.jsxs)(n.li,{children:[(0,t.jsx)(n.strong,{children:`变非求渲。`}),` 组件于其所订阅之路径变时重渲。写入无物显示之路径，正而当，且其费廉，然不能更新渲染时读取模型之任意 React 组件。`]}),`
+`]})]})}function a(e={}){let{wrapper:n}=e.components||{};return n?(0,t.jsx)(n,{...e,children:(0,t.jsx)(i,{...e})}):i(e)}export{a as default,n as frontmatter,r as source};

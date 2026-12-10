@@ -37,44 +37,44 @@ const form = reactive({ username: '', password: '' });
 | 组件 | 页面 | 描述 |
 |-----------|------|-------------|
 | **表单** | | |
-| Button | [→](/components/button) | 带颜色／变体系统的操作触发器 |
-| Input | [→](/components/input) | 带前缀／后缀的文本／密码输入框 |
-| FormatInput | [→](/components/format-input) | 格式化的数字／日期／时间输入 |
-| Textarea | [→](/components/textarea) | 多行文本，自动增长 |
-| Checkbox | [→](/components/checkbox) | 带值对的单个复选框 |
-| Radio | [→](/components/radio) | 支持取消选择的单个单选框 |
-| MCheckbox | [→](/components/mcheckbox) | 多选复选框组 |
-| MRadio | [→](/components/mradio) | 单选框组 |
-| Select | [→](/components/select) | 带筛选／排序／清除的下拉 |
-| MSelect | [→](/components/mselect) | 带可移除徽标的多选下拉 |
-| DateTimePicker | [→](/components/date-time-picker) | 带日历弹出层和多日历支持的日期／时间选择器 |
-| Upload | [→](/components/upload) | 带进度跟踪的文件上传 |
-| Table | [→](/components/table) | 支持排序、筛选、选择的数据网格 |
+| 按钮 | [→](/components/button) | 带颜色／变体系统的操作触发器 |
+| 输入框 | [→](/components/input) | 带前缀／后缀的文本／密码输入框 |
+| 格式化输入 | [→](/components/format-input) | 格式化的数字／日期／时间输入 |
+| 多行文本 | [→](/components/textarea) | 多行文本，自动增长 |
+| 复选框 | [→](/components/checkbox) | 带值对的单个复选框 |
+| 单选框 | [→](/components/radio) | 支持取消选择的单个单选框 |
+| 多选复选框 | [→](/components/mcheckbox) | 多选复选框组 |
+| 单选组 | [→](/components/mradio) | 单选框组 |
+| 选择器 | [→](/components/select) | 带筛选／排序／清除的下拉 |
+| 多选选择器 | [→](/components/mselect) | 带可移除徽标的多选下拉 |
+| 日期时间选择器 | [→](/components/date-time-picker) | 带日历弹出层和多日历支持的日期／时间选择器 |
+| 上传 | [→](/components/upload) | 带进度跟踪的文件上传 |
+| 表格 | [→](/components/table) | 支持排序、筛选、选择的数据网格 |
 | **布局** | | |
-| Box | [→](/components/box) | 带边框／内边距的容器 |
-| Flex | [→](/components/flex) | 带方向／对齐／间距的 Flexbox |
-| Grid | [→](/components/grid) | 支持 12/15/16 列的 CSS Grid |
-| Separator | [→](/components/separator) | 水平／垂直分隔线 |
-| PenetrableBasic 组件 | [→](/components/penetrable-basic) | 语义化 HTML 包装器（HxDiv、HxH1……） |
+| 容器 | [→](/components/box) | 带边框／内边距的容器 |
+| 弹性布局 | [→](/components/flex) | 带方向／对齐／间距的 Flexbox |
+| 网格布局 | [→](/components/grid) | 支持 12/15/16 列的 CSS Grid |
+| 分隔线 | [→](/components/separator) | 水平／垂直分隔线 |
+| 语义化组件 | [→](/components/penetrable-basic) | 语义化 HTML 包装器（HxDiv、HxH1……） |
 | **展示** | | |
-| Badge | [→](/components/badge) | 状态胶囊／标签 |
-| Label | [→](/components/label) | 带悬停／激活状态的样式化文本 |
-| OptionsLabel | [→](/components/options-label) | 将绑定值解析为选项标签 |
-| Callout | [→](/components/callout) | 内联警告消息 |
+| 徽标 | [→](/components/badge) | 状态胶囊／标签 |
+| 标签 | [→](/components/label) | 带悬停／激活状态的样式化文本 |
+| 选项标签 | [→](/components/options-label) | 将绑定值解析为选项标签 |
+| 提示框 | [→](/components/callout) | 内联警告消息 |
 | 图标 | [→](/components/icons) | 61 个 SVG 图标组件 |
 | **浮层** | | |
-| Overlay | [→](/components/overlay) | 基于 Portal 的模态框／抽屉／轻提示系统 |
-| Alert | [→](/components/alert) | 模态警告对话框 |
-| Toast | [→](/components/toast) | 非阻塞通知 |
-| Popup | [→](/components/popup) | 锚定的弹出浮层 |
-| Actions | [→](/components/actions) | 下拉操作菜单 |
+| 浮层系统 | [→](/components/overlay) | 基于 Portal 的模态框／抽屉／轻提示系统 |
+| 警告弹窗 | [→](/components/alert) | 模态警告对话框 |
+| 轻提示 | [→](/components/toast) | 非阻塞通知 |
+| 弹出层 | [→](/components/popup) | 锚定的弹出浮层 |
+| 操作菜单 | [→](/components/actions) | 下拉操作菜单 |
 | **结构** | | |
-| Tabs | [→](/components/tabs) | 带表头导航的标签页内容 |
-| Panel | [→](/components/panel) | 带表头的可折叠面板 |
-| Pagination | [→](/components/pagination) | 带每页大小选择器的分页导航 |
-| ButtonBar | [→](/components/button-bar) | 水平按钮分组 |
+| 标签页 | [→](/components/tabs) | 带表头导航的标签页内容 |
+| 面板 | [→](/components/panel) | 带表头的可折叠面板 |
+| 分页 | [→](/components/pagination) | 带每页大小选择器的分页导航 |
+| 按钮栏 | [→](/components/button-bar) | 水平按钮分组 |
 | **校验** | | |
-| WithCheck | [→](/components/with-check) | 校验 HOC + 预置变体 |
+| 校验组件 | [→](/components/with-check) | 校验 HOC + 预置变体 |
 | **共享** | | |
 | 通用概念 | [→](/components/common) | 全局配置、样式约定、事件转发 |
 | 组件设计 | [→](/components/design) | 组件代码设计理念及其优势 |
@@ -82,9 +82,9 @@ const form = reactive({ username: '', password: '' });
 | 主题 | [→](/components/theming) | 主题切换和自定义调色板 |
 | 国际化（i18n） | [→](/components/i18n) | 国际化系统与内置 key |
 | data-hx-* 属性 | [→](/components/data-attributes) | 每个组件的所有 `data-hx-*` 属性 |
-| Hooks | [→](/components/hooks) | useHxPopup、usePopupVisibleRef、共享内部 hook |
+| Hooks（钩子） | [→](/components/hooks) | useHxPopup、usePopupVisibleRef、共享内部 hook |
 | 工具 | [→](/components/utilities) | readPaginationData、parseFileName、日期本地化…… |
-| Tooltip | [→](/components/tooltip) | 共享的 `tooltip` prop 和提示上下文 |
+| 提示气泡 | [→](/components/tooltip) | 共享的 `tooltip` prop 和提示上下文 |
 
 ## 架构
 

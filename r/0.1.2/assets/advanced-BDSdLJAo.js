@@ -1,0 +1,1 @@
+import{g as e,t}from"./index-DO75kV5m.js";var n=t(),r=()=>(0,n.jsx)(`div`,{style:{width:360},children:(0,n.jsx)(e,{kind:`question`,message:`Proceed with deletion?`})});export{r as default};

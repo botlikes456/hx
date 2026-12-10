@@ -1,1 +1,0 @@
-import{I as e,dt as t,t as n}from"./index-DRm5a2n4.js";var r=n(),i=t.reactive({option:`A`}),a=()=>(0,r.jsxs)(`div`,{style:{display:`flex`,gap:16},children:[(0,r.jsx)(e,{$model:i,$field:`option`,values:[`A`,void 0],allowUnchecked:!0,text:`Option A`}),(0,r.jsx)(e,{$model:i,$field:`option`,values:[`B`,void 0],allowUnchecked:!0,text:`Option B`})]});export{a as default};

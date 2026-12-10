@@ -1,1 +1,0 @@
-import{dt as e,ot as t,t as n}from"./index-DRm5a2n4.js";var r=n(),i=e.reactive({bio:`Hello there`}),a=()=>(0,r.jsx)(`div`,{style:{width:280},children:(0,r.jsx)(t,{$model:i,$field:`bio`,rows:3,placeholder:`Tell us about yourself`,$check:{handle:(e,t)=>(t.bio?.length??0)>=10?void 0:`Write at least 10 characters`}})});export{a as default};

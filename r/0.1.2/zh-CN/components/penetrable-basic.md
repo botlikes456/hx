@@ -1,4 +1,4 @@
-# PenetrableBasic 组件
+# 语义化组件
 
 ## 基本用法
 

@@ -1,0 +1,1 @@
+import{b as e,m as t,t as n}from"./index-DO75kV5m.js";var r=n(),i=()=>(0,r.jsxs)(e,{direction:`dir-x`,gapX:`sm`,alignItems:`center`,children:[(0,r.jsx)(t,{text:`Cancel`,variant:`outline`}),(0,r.jsx)(t,{text:`Save`})]});export{i as default};
