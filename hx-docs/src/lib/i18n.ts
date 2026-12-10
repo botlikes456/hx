@@ -31,7 +31,11 @@ const en: DocsStrings = {
 	previous: 'Previous',
 	next: 'Next',
 	onThisPage: 'On this page',
-	themeLabels: {light: 'Light', dark: 'Dark', fresh: 'Mint'},
+	themeLabels: {
+		light: 'Light', dark: 'Dark', fresh: 'Mint',
+		terminal: 'Terminal', ink: 'Ink', vaporwave: 'Vaporwave',
+		hawaii: 'Hawaii', bering: 'Bering Sea', sahara: 'Sahara', mars: 'Mars', m78: 'M78 Nebula'
+	},
 	themeLabel: 'Color theme',
 	versionLabel: 'Documentation version',
 	languageLabel: 'Documentation language',
@@ -53,7 +57,11 @@ const fr: DocsStrings = {
 	previous: 'Précédent',
 	next: 'Suivant',
 	onThisPage: 'Sur cette page',
-	themeLabels: {light: 'Clair', dark: 'Sombre', fresh: 'Menthe'},
+	themeLabels: {
+		light: 'Clair', dark: 'Sombre', fresh: 'Menthe',
+		terminal: 'Terminal', ink: 'Encre', vaporwave: 'Vaporwave',
+		hawaii: 'Hawaï', bering: 'Mer de Béring', sahara: 'Sahara', mars: 'Mars', m78: 'Nébuleuse M78'
+	},
 	themeLabel: 'Thème de couleur',
 	versionLabel: 'Version de la documentation',
 	languageLabel: 'Langue de la documentation',
@@ -75,7 +83,11 @@ const zhCN: DocsStrings = {
 	previous: '上一篇',
 	next: '下一篇',
 	onThisPage: '本页内容',
-	themeLabels: {light: '浅色', dark: '深色', fresh: '薄荷'},
+	themeLabels: {
+		light: '浅色', dark: '深色', fresh: '薄荷',
+		terminal: '终端', ink: '水墨', vaporwave: '蒸汽波',
+		hawaii: '夏威夷', bering: '白令海', sahara: '撒哈拉', mars: '火星', m78: 'M78 星云'
+	},
 	themeLabel: '颜色主题',
 	versionLabel: '文档版本',
 	languageLabel: '文档语言',

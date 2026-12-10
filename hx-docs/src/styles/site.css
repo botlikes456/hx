@@ -1,6 +1,14 @@
 /* Site chrome in the restrained radix-ui.com manner: light, quiet surfaces, one blue accent.
    Proportions follow the radix docs measurements: content 730px, sidebar 268px, body 16px. */
 
+/* Chinese pixel font for the stylized themes; bundled under src/assets/fonts. */
+@font-face {
+	font-family: 'Fusion Pixel';
+	src: url('../assets/fonts/fusion-pixel.ttf') format('truetype');
+	font-display: swap;
+	font-weight: 400;
+}
+
 :root {
 	--docs-text: #1c2024;
 	--docs-muted: rgba(0, 7, 20, 0.624);
@@ -50,6 +58,201 @@
 	--docs-header-bg: rgba(252, 253, 253, 0.88);
 	--docs-inline-code-bg: #eaf3f0;
 	--docs-shadow: rgba(15, 58, 49, 0.18);
+}
+
+/* ---------- docs-only themes ---------- */
+
+/* Terminal: phosphor green on black, monospace chrome */
+:root[data-docs-theme="terminal"] {
+	--docs-text: #b8ffcb;
+	--docs-muted: rgba(184, 255, 203, 0.68);
+	--docs-faint: rgba(184, 255, 203, 0.4);
+	--docs-accent: #39ff14;
+	--docs-border: rgba(57, 255, 20, 0.18);
+	--docs-surface: #050805;
+	--docs-surface-soft: #0a120a;
+	--docs-code-bg: #020402;
+	--docs-code-border: rgba(57, 255, 20, 0.14);
+	--docs-header-bg: rgba(5, 8, 5, 0.9);
+	--docs-inline-code-bg: #0a120a;
+	--docs-shadow: rgba(0, 0, 0, 0.7);
+	--docs-mono: 'Share Tech Mono', 'Fusion Pixel', 'JetBrains Mono', 'IBM Plex Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+	--docs-font: 'VT323', 'Fusion Pixel', 'Share Tech Mono', 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* terminal headings keep the mono rhythm instead of the default tight tracking */
+:root[data-docs-theme="terminal"] .doc-page h1,
+:root[data-docs-theme="terminal"] .doc-page h2,
+:root[data-docs-theme="terminal"] .doc-page h3,
+:root[data-docs-theme="terminal"] .brand {
+	font-family: var(--docs-font);
+	letter-spacing: 0;
+}
+
+/* pixel fonts have a small x-height; give the terminal theme a readable body size.
+ * The hx common font rule sets --hx-font-size-this-default on every descendant, so
+ * the docs prose overrides that variable while demo components keep their own size. */
+:root[data-docs-theme="terminal"] body {
+	font-size: 18px;
+	line-height: 1.7;
+}
+
+:root[data-docs-theme="terminal"] .doc-page,
+:root[data-docs-theme="terminal"] .doc-page :not(.demo-card):not(.demo-card *) {
+	--hx-font-size-this-default: 18px;
+}
+
+/* Ink wash: rice paper, ink text, seal red */
+:root[data-docs-theme="ink"] {
+	--docs-text: #201c17;
+	--docs-muted: rgba(32, 28, 23, 0.68);
+	--docs-faint: rgba(32, 28, 23, 0.42);
+	--docs-accent: #a33a2a;
+	--docs-border: rgba(32, 28, 23, 0.14);
+	--docs-surface: #f4efe4;
+	--docs-surface-soft: #ebe3d3;
+	--docs-code-bg: #e7ddcb;
+	--docs-code-border: rgba(32, 28, 23, 0.12);
+	--docs-header-bg: rgba(244, 239, 228, 0.9);
+	--docs-inline-code-bg: #e7ddcb;
+	--docs-shadow: rgba(70, 52, 35, 0.2);
+	--docs-font: 'ZCOOL XiaoWei', 'Songti SC', 'Noto Serif CJK SC', ui-serif, Georgia, 'Times New Roman', serif;
+}
+
+/* Vaporwave: neon pink and cyan over deep violet */
+:root[data-docs-theme="vaporwave"] {
+	--docs-text: #f5e8ff;
+	--docs-muted: rgba(245, 232, 255, 0.68);
+	--docs-faint: rgba(245, 232, 255, 0.42);
+	--docs-accent: #01cdfe;
+	--docs-border: rgba(255, 113, 206, 0.22);
+	--docs-surface: #1b0b2e;
+	--docs-surface-soft: #2a1244;
+	--docs-code-bg: #120620;
+	--docs-code-border: rgba(1, 205, 254, 0.18);
+	--docs-header-bg: rgba(27, 11, 46, 0.9);
+	--docs-inline-code-bg: #2a1244;
+	--docs-shadow: rgba(255, 113, 206, 0.22);
+	--docs-font: 'Chakra Petch', 'ZCOOL QingKe HuangYou', 'Fusion Pixel', 'Jost', Futura, 'Avenir Next', 'Century Gothic', 'Trebuchet MS', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* wider tracking gives the display headings the retro-futurist poster feel */
+:root[data-docs-theme="vaporwave"] .doc-page h1,
+:root[data-docs-theme="vaporwave"] .doc-page h2,
+:root[data-docs-theme="vaporwave"] .doc-page h3,
+:root[data-docs-theme="vaporwave"] .brand {
+	font-family: 'Orbitron', 'ZCOOL QingKe HuangYou', 'Fusion Pixel', Futura, 'Avenir Next Condensed', 'Avenir Next', 'Century Gothic', 'Trebuchet MS', ui-sans-serif, sans-serif;
+	letter-spacing: 0.02em;
+}
+
+/* Scene themes */
+:root[data-docs-theme="hawaii"] {
+	--docs-text: #173b3a;
+	--docs-muted: rgba(23, 59, 58, 0.66);
+	--docs-faint: rgba(23, 59, 58, 0.4);
+	--docs-accent: #e85d3f;
+	--docs-border: rgba(23, 59, 58, 0.12);
+	--docs-surface: #fdf8ee;
+	--docs-surface-soft: #eef7f3;
+	--docs-code-bg: #e6f4ee;
+	--docs-code-border: rgba(23, 59, 58, 0.1);
+	--docs-header-bg: rgba(253, 248, 238, 0.9);
+	--docs-inline-code-bg: #e6f4ee;
+	--docs-shadow: rgba(23, 59, 58, 0.16);
+}
+
+:root[data-docs-theme="bering"] {
+	--docs-text: #d9edf7;
+	--docs-muted: rgba(217, 237, 247, 0.68);
+	--docs-faint: rgba(217, 237, 247, 0.4);
+	--docs-accent: #6ec6ff;
+	--docs-border: rgba(110, 198, 255, 0.18);
+	--docs-surface: #081824;
+	--docs-surface-soft: #10283a;
+	--docs-code-bg: #04111a;
+	--docs-code-border: rgba(110, 198, 255, 0.14);
+	--docs-header-bg: rgba(8, 24, 36, 0.9);
+	--docs-inline-code-bg: #10283a;
+	--docs-shadow: rgba(0, 0, 0, 0.6);
+}
+
+:root[data-docs-theme="sahara"] {
+	--docs-text: #3d2b16;
+	--docs-muted: rgba(61, 43, 22, 0.66);
+	--docs-faint: rgba(61, 43, 22, 0.4);
+	--docs-accent: #c47a1b;
+	--docs-border: rgba(61, 43, 22, 0.14);
+	--docs-surface: #fbf1dd;
+	--docs-surface-soft: #f4e6c9;
+	--docs-code-bg: #f0dfbd;
+	--docs-code-border: rgba(61, 43, 22, 0.12);
+	--docs-header-bg: rgba(251, 241, 221, 0.9);
+	--docs-inline-code-bg: #f0dfbd;
+	--docs-shadow: rgba(97, 66, 30, 0.18);
+}
+
+:root[data-docs-theme="mars"] {
+	--docs-text: #ffd9c7;
+	--docs-muted: rgba(255, 217, 199, 0.68);
+	--docs-faint: rgba(255, 217, 199, 0.4);
+	--docs-accent: #ff6b35;
+	--docs-border: rgba(255, 107, 53, 0.2);
+	--docs-surface: #2a1210;
+	--docs-surface-soft: #3a1814;
+	--docs-code-bg: #1d0a08;
+	--docs-code-border: rgba(255, 107, 53, 0.16);
+	--docs-header-bg: rgba(42, 18, 16, 0.9);
+	--docs-inline-code-bg: #3a1814;
+	--docs-shadow: rgba(0, 0, 0, 0.6);
+}
+
+:root[data-docs-theme="m78"] {
+	--docs-text: #dce4ff;
+	--docs-muted: rgba(220, 228, 255, 0.68);
+	--docs-faint: rgba(220, 228, 255, 0.4);
+	--docs-accent: #a78bfa;
+	--docs-border: rgba(167, 139, 250, 0.22);
+	--docs-surface: #090a24;
+	--docs-surface-soft: #141637;
+	--docs-code-bg: #050616;
+	--docs-code-border: rgba(167, 139, 250, 0.18);
+	--docs-header-bg: rgba(9, 10, 36, 0.9);
+	--docs-inline-code-bg: #141637;
+	--docs-shadow: rgba(167, 139, 250, 0.22);
+}
+
+/* Docs-only hx theme bridge: the components follow the active docs palette and
+ * body font instead of only the built-in light/dark/fresh themes. These
+ * overrides live here, not in @hxbl/components. The unlayered rules beat the
+ * library's @layer hx variables. */
+div[data-hx-root],
+div[data-hx-portal-root] {
+	--hx-font-family: var(--docs-font);
+	--hx-color-primary: var(--docs-accent);
+	--hx-color-hover-primary: var(--docs-accent);
+	--hx-color-focus-primary: var(--docs-accent);
+	--hx-color-contrast-primary: var(--docs-surface);
+	--hx-border-color-primary: var(--docs-border);
+	--hx-border-color-hover-primary: var(--docs-accent);
+	--hx-border-color-focus-primary: var(--docs-accent);
+	--hx-text-color-strong: var(--docs-text);
+	--hx-text-color: var(--docs-text);
+	--hx-text-color-placeholder: var(--docs-muted);
+	--hx-text-color-assistant: var(--docs-muted);
+	--hx-text-color-disabled: var(--docs-faint);
+	--hx-text-color-readonly: var(--docs-muted);
+	--hx-bg-color: var(--docs-surface);
+	--hx-bg-color-hover: var(--docs-surface-soft);
+	--hx-bg-color-active: var(--docs-surface-soft);
+	--hx-bg-color-disabled: var(--docs-surface-soft);
+	--hx-bg-color-readonly: var(--docs-surface-soft);
+	--hx-bg-color-empty-table-cell: var(--docs-surface-soft);
+	--hx-bg-color-shade: var(--docs-surface-soft);
+	--hx-border-color: var(--docs-border);
+	--hx-border-color-light: var(--docs-border);
+	--hx-border-color-fix: var(--docs-accent);
+	--hx-bg-color-backdrop: var(--docs-shadow);
+	--hx-color-box-shadow: var(--docs-shadow);
 }
 
 * {
@@ -188,7 +391,7 @@ body {
 	cursor: pointer;
 }
 
-:root[data-docs-theme="dark"] .select-control {
+:root[data-docs-mode="dark"] .select-control {
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa4b2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
@@ -353,12 +556,8 @@ body {
 	color: var(--shiki-light);
 }
 
-:root[data-docs-theme="dark"] .shiki span {
+:root[data-docs-mode="dark"] .shiki span {
 	color: var(--shiki-dark);
-}
-
-:root[data-docs-theme="fresh"] .shiki span {
-	color: var(--shiki-light);
 }
 
 .doc-page pre code {
@@ -527,7 +726,7 @@ div[data-hx-portal-root] div[data-hx-overlay-backdrop] {
 	--hx-bg-color-this-default: rgba(12, 18, 28, 0.36);
 }
 
-:root[data-docs-theme="dark"] div[data-hx-portal-root] div[data-hx-overlay-backdrop] {
+:root[data-docs-mode="dark"] div[data-hx-portal-root] div[data-hx-overlay-backdrop] {
 	--hx-bg-color-this-default: rgba(0, 0, 0, 0.62);
 }
 

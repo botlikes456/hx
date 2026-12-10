@@ -41,9 +41,15 @@ The routing (`#/<lang>/<area>/<slug>`), language selector, per-language search i
 
 When the site is opened without a language in the hash, it uses the language stored by the header selector first, then the browser's `navigator.languages` (matching `fr-FR` to `fr`; all `zh` variants currently resolve to `zh-CN`), then English. An explicit `#/en/...`, `#/fr/...` or `#/zh-CN/...` URL always wins.
 
-Component and API names stay in English in translated trees (`Button`, `Table`, `HxTable`, props, identifiers); prose and descriptive page titles are translated.
+Component and API identifiers stay in English (`HxTable`, props, `$model`). Page titles are localized: French keeps the English component names (`Button`, `Table`), while Chinese translates them (`按钮`, `表格`, `操作菜单`, ...).
 
 `node scripts/check-translations.mjs` compares each translated tree against English and reports missing files or accidentally changed code blocks, demo ids, link targets and heading counts.
+
+## Themes
+
+The header theme menu is docs-only. `src/lib/theme.ts` declares the themes and maps each one to a built-in hx theme (`light` / `dark` / `fresh`) for the embedded components; `src/styles/site.css` holds the site-chrome tokens. The featured themes are Terminal, Ink and Vaporwave; the scene palettes are Hawaii, Bering Sea, Sahara, Mars and M78 Nebula. `data-docs-mode` on `<html>` selects the light/dark variants for Shiki, native selects and overlay backdrops.
+
+Terminal, Ink and Vaporwave bundle their fonts so the look does not depend on the visitor's system fonts: VT323 for Terminal body/headings, Share Tech Mono for Terminal code, ZCOOL XiaoWei for the Ink Chinese face, Chakra Petch for Vaporwave body text and Orbitron for its headings; JetBrains Mono and Jost remain fallbacks. `src/assets/fonts/fusion-pixel.ttf` adds Simplified Chinese pixel glyphs to Terminal, and ZCOOL QingKe HuangYou adds the Chinese face for Vaporwave. The license texts live in `public/fonts/`; the other themes still fall back to system CJK fonts.
 
 ## Changelog
 

@@ -1,11 +1,12 @@
 import {NavLink, Link, useLocation, useNavigate} from 'react-router';
-import {HxButton, useHxOverlay} from '@hxbl/components';
+import {HxButton, HxSelect, useHxOverlay} from '@hxbl/components';
+import {ERO, reactive} from '@hxbl/data';
 import {useEffect, useState} from 'react';
 import {getNavAreas} from '../nav';
 import {resolvePage} from '../lib/content';
 import {DOCS_LANGUAGES, contentPathOfPath, languageOfPath, storeLanguage} from '../lib/languages';
 import {getDocsStrings, type DocsStrings} from '../lib/i18n';
-import {applyTheme, getStoredTheme, type DocsTheme} from '../lib/theme';
+import {DOCS_THEMES, applyTheme, getStoredTheme, type DocsTheme} from '../lib/theme';
 import {SearchDialog} from './SearchDialog';
 
 interface DocVersion {
@@ -59,43 +60,63 @@ const LanguageSelect = ({lang}: {lang: string}) => {
 	const navigate = useNavigate();
 	const strings = getDocsStrings(lang);
 	const contentPath = contentPathOfPath(location.pathname);
+	const [settings] = useState(() => reactive({language: lang}));
+
+	useEffect(() => {
+		// external navigation changes the URL language; keep the select in sync without
+		// firing $change again
+		ERO.setValueSilent(settings, 'language', lang);
+	}, [settings, lang]);
 
 	return (
-		<select
-			className="select-control"
-			value={lang}
-			onChange={event => {
-				const target = event.target.value;
-				storeLanguage(target);
-				const next = `/${target}/${contentPath}`;
-				void navigate(resolvePage(`${target}/${contentPath}`) == null ? `/${target}/components/overview` : next);
-			}}
+		<HxSelect
+			key={`language-${lang}`}
+			$model={settings}
+			$field="language"
+			options={DOCS_LANGUAGES.map(language => ({value: language.code, label: language.nativeLabel}))}
 			aria-label={strings.languageLabel}
-		>
-			{DOCS_LANGUAGES.map(language => (
-				<option key={language.code} value={language.code}>{language.nativeLabel}</option>
-			))}
-		</select>
+			style={{width: 148}}
+			$change={{
+				on: 'language',
+				handle: () => {
+					const target = settings.language;
+					if (target === lang) {
+						return;
+					}
+					storeLanguage(target);
+					const next = `/${target}/${contentPath}`;
+					void navigate(resolvePage(`${target}/${contentPath}`) == null ? `/${target}/components/overview` : next);
+				}
+			}}
+		/>
 	);
 };
 
 const ThemeSelect = ({strings}: {strings: DocsStrings}) => {
 	const [theme, setTheme] = useState<DocsTheme>(() => getStoredTheme());
+	const [settings] = useState(() => reactive({theme}));
+
+	useEffect(() => {
+		ERO.setValueSilent(settings, 'theme', theme);
+	}, [settings, theme]);
+
 	return (
-		<select
-			className="select-control"
-			value={theme}
-			onChange={event => {
-				const next = event.target.value as DocsTheme;
-				setTheme(next);
-				applyTheme(next);
-			}}
+		<HxSelect
+			key={`theme-${theme}`}
+			$model={settings}
+			$field="theme"
+			options={DOCS_THEMES.map(code => ({value: code, label: strings.themeLabels[code]}))}
 			aria-label={strings.themeLabel}
-		>
-			{(Object.keys(strings.themeLabels) as DocsTheme[]).map(code => (
-				<option key={code} value={code}>{strings.themeLabels[code]}</option>
-			))}
-		</select>
+			style={{width: 150}}
+			$change={{
+				on: 'theme',
+				handle: () => {
+					const next = settings.theme as DocsTheme;
+					setTheme(next);
+					applyTheme(next);
+				}
+			}}
+		/>
 	);
 };
 
