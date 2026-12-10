@@ -1,0 +1,1 @@
+import{b as e,t,z as n}from"./index-CMa1cN_f.js";var r=t(),i=()=>(0,r.jsxs)(e,{direction:`dir-x`,alignItems:`center`,gapX:`sm`,style:{width:240},children:[(0,r.jsx)(`span`,{children:`Left`}),(0,r.jsx)(n,{direction:`dir-y`}),(0,r.jsx)(`span`,{children:`Middle`}),(0,r.jsx)(n,{direction:`dir-y`}),(0,r.jsx)(`span`,{children:`Right`})]});export{i as default};

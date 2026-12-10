@@ -1,0 +1,1 @@
+import{E as e,p as t,t as n}from"./index-CMa1cN_f.js";var r=n(),i=()=>(0,r.jsx)(t,{border:!0,borderRadius:`md`,paddingX:`md`,paddingT:`md`,paddingB:`md`,style:{width:240},children:(0,r.jsx)(e,{text:`Boxed content`})});export{i as default};

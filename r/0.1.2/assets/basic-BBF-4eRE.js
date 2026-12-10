@@ -1,0 +1,1 @@
+import{O as e,dt as t,t as n}from"./index-CMa1cN_f.js";var r=n(),i=[{value:`s`,label:`Small`},{value:`m`,label:`Medium`},{value:`l`,label:`Large`}],a=t.reactive({size:`m`}),o=()=>(0,r.jsx)(e,{$model:a,$field:`size`,options:i,direction:`dir-x`,lanes:3});export{o as default};

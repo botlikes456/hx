@@ -1,0 +1,1 @@
+import{dt as e,et as t,t as n}from"./index-CMa1cN_f.js";var r=n(),i=e.reactive({email:`user@example.com`}),a=()=>(0,r.jsx)(`div`,{style:{width:280},children:(0,r.jsx)(t,{$model:i,$field:`email`,placeholder:`you@example.com`,$check:{handle:(e,t)=>t.email?.includes(`@`)?void 0:`Email must contain @`}})});export{a as default};

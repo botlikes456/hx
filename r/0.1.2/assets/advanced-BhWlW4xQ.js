@@ -1,0 +1,1 @@
+import{dt as e,t,x as n}from"./index-CMa1cN_f.js";var r=t(),i=e.reactive({total:98.5,price:123.456}),a=()=>(0,r.jsxs)(`div`,{style:{display:`flex`,flexDirection:`column`,gap:10,width:240},children:[(0,r.jsx)(n,{$model:i,$field:`total`,pattern:`@nugd7f2x`}),(0,r.jsx)(n,{$model:i,$field:`price`,pattern:`@nd5f2`})]});export{a as default};

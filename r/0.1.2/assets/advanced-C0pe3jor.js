@@ -1,0 +1,1 @@
+import{b as e,dt as t,m as n,t as r}from"./index-CMa1cN_f.js";var i=r(),a=t.reactive({locked:!0}),o=()=>(0,i.jsxs)(e,{direction:`dir-x`,gapX:`sm`,children:[(0,i.jsx)(n,{$model:a,text:`Save`,$disabled:{on:`locked`,handle:(e,t)=>!!t.locked,default:e=>!!e.locked}}),(0,i.jsx)(n,{text:`Force save`,variant:`outline`})]});export{o as default};
