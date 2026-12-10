@@ -1,6 +1,6 @@
 {
 	"name": "@hxbl/data",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "Lightweight proxy-based reactive data model with path-addressed change events and no runtime dependencies",
 	"keywords": [
 		"reactive",

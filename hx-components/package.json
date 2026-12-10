@@ -1,6 +1,6 @@
 {
 	"name": "@hxbl/components",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "Lightweight design-system driven React component library for enterprise applications",
 	"keywords": [
 		"react",
