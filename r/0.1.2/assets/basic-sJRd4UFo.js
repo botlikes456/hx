@@ -1,0 +1,1 @@
+import{E as e,t}from"./index-MLz3nA2i.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:16,alignItems:`center`},children:[(0,n.jsx)(e,{text:`Username`}),(0,n.jsx)(e,{text:`Clickable`,clickable:!0}),(0,n.jsx)(e,{text:`Selected`,active:!0})]});export{r as default};

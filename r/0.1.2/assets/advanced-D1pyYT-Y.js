@@ -1,1 +1,0 @@
-import{K as e,dt as t,t as n}from"./index-CMa1cN_f.js";var r=n(),i=t.reactive({notes:``}),a=()=>(0,r.jsx)(`div`,{style:{width:300},children:(0,r.jsx)(e,{$model:i,$field:`notes`,autoRows:10,charLimit:500,placeholder:`Type more…`})});export{a as default};

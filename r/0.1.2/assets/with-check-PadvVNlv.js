@@ -1,0 +1,1 @@
+import{dt as e,it as t,t as n}from"./index-MLz3nA2i.js";var r=n(),i=e.reactive({option:`A`}),a=()=>(0,r.jsx)(`div`,{style:{width:280},children:(0,r.jsx)(t,{$model:i,$field:`option`,values:[`A`,void 0],allowUnchecked:!0,text:`Choose A`,$check:{handle:(e,t)=>t.option?void 0:`An option is required`}})});export{a as default};

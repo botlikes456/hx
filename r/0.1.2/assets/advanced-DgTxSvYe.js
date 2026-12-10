@@ -1,0 +1,1 @@
+import{D as e,dt as t,t as n}from"./index-MLz3nA2i.js";var r=n(),i=[{value:`js`,label:`JavaScript`},{value:`ts`,label:`TypeScript`},{value:`rs`,label:`Rust`},{value:`go`,label:`Go`},{value:`py`,label:`Python`},{value:`java`,label:`Java`}],a=t.reactive({skills:[`ts`,`go`]}),o=()=>(0,r.jsx)(e,{$model:a,$field:`skills`,options:i,direction:`dir-x`,lanes:3});export{o as default};

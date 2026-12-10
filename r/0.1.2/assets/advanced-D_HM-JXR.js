@@ -1,1 +1,0 @@
-import{_ as e,dt as t,t as n}from"./index-CMa1cN_f.js";var r=n(),i=t.reactive({status:`active`}),a=()=>(0,r.jsxs)(`div`,{style:{display:`flex`,flexDirection:`column`,gap:8},children:[(0,r.jsx)(e,{$model:i,$field:`status`,values:[`active`,`inactive`],text:`Active`}),(0,r.jsx)(e,{$model:i,$field:`status`,values:[`inactive`,`active`],text:`Inactive`})]});export{a as default};

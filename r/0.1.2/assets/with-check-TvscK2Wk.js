@@ -1,0 +1,1 @@
+import{Q as e,dt as t,t as n}from"./index-MLz3nA2i.js";var r=n(),i=t.reactive({date:`2026-12-09`}),a=()=>(0,r.jsx)(`div`,{style:{width:280},children:(0,r.jsx)(e,{$model:i,$field:`date`,displayFormat:`@d/ymd`,valueFormat:`y/m/d`,clearable:!0,$check:{handle:(e,t)=>t.date?void 0:`Date is required`}})});export{a as default};

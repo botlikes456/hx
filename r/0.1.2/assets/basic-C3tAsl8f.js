@@ -1,1 +1,0 @@
-import{N as e,dt as t,t as n}from"./index-CMa1cN_f.js";var r=n(),i=t.reactive({pageNumber:1,pageSize:10,totalPages:8,totalItems:80}),a=()=>(0,r.jsx)(e,{$model:i,onPageNumberChange:async()=>void 0});export{a as default};

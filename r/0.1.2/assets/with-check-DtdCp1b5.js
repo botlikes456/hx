@@ -1,0 +1,1 @@
+import{Z as e,dt as t,t as n}from"./index-MLz3nA2i.js";var r=n(),i=t.reactive({agreed:!0}),a=()=>(0,r.jsx)(`div`,{style:{width:280},children:(0,r.jsx)(e,{$model:i,$field:`agreed`,text:`I agree to the terms`,$check:{handle:(e,t)=>t.agreed?void 0:`Please accept the terms`}})});export{a as default};
