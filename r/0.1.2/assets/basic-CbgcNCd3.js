@@ -1,1 +1,0 @@
-import{m as e,t}from"./index-DO75kV5m.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,flexWrap:`wrap`,gap:8},children:[(0,n.jsx)(e,{text:`Primary`}),(0,n.jsx)(e,{text:`Danger`,color:`danger`,variant:`outline`}),(0,n.jsx)(e,{text:`Ghost`,variant:`ghost`}),(0,n.jsx)(e,{text:`Link`,variant:`link`}),(0,n.jsx)(e,{text:`Disabled`,$disabled:!0})]});export{r as default};

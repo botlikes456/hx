@@ -1,0 +1,1 @@
+import{R as e,dt as t,t as n}from"./index-BhXv3sSq.js";var r=n(),i=t.reactive({country:``}),a=async()=>(await new Promise(e=>setTimeout(e,400)),[{value:`cn`,label:`China`},{value:`us`,label:`United States`},{value:`jp`,label:`Japan`}]),o=()=>(0,r.jsx)(e,{$model:i,$field:`country`,options:a,clearable:!0,filter:!0});export{o as default};

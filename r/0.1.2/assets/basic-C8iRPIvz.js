@@ -1,1 +1,0 @@
-import{_ as e,dt as t,t as n}from"./index-DO75kV5m.js";var r=n(),i=t.reactive({agreed:!0,subscribed:!1}),a=()=>(0,r.jsxs)(`div`,{style:{display:`flex`,flexDirection:`column`,gap:8},children:[(0,r.jsx)(e,{$model:i,$field:`agreed`,text:`I agree to the terms`}),(0,r.jsx)(e,{$model:i,$field:`subscribed`,text:`Subscribe to updates`})]});export{a as default};

@@ -1,1 +1,0 @@
-import{dt as e,j as t,t as n}from"./index-DO75kV5m.js";var r=n(),i=[{value:`design`,label:`Design`},{value:`marketing`,label:`Marketing`}],a=e.reactive({departments:[`design`,`marketing`]}),o=()=>(0,r.jsx)(t,{$model:a,$field:`departments`,options:i});export{o as default};
