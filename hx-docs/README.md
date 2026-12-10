@@ -55,7 +55,7 @@ The Markdown comes from the same MDX sources through a `source` export the MDX p
 
 Every release tag freezes its own build under `/r/<version>/`. Older version directories are append-only and never rebuilt; the newest release can be rebuilt when its docs workflow is rerun. The site root holds no documentation of its own — only `versions.json`, the accumulated `change-logs.txt`, and a redirect to the newest frozen version. `versions.json` lists the released versions (paths relative to the site root) and drives the switcher in the header.
 
-Releases are published by `.github/workflows/release.yml`: after the version tag is created, it dispatches `.github/workflows/docs.yml` with that tag. `docs.yml` can also be run manually on a `d-X.Y.Z` tag for testing. It builds the docs with `DOCS_BASE=/r/X.Y.Z/`, copies the output into the `gh-pages` branch under that path, and updates the manifest plus the root redirect.
+Releases are published by `.github/workflows/release.yml`: after the version tag is created, it dispatches `.github/workflows/docs.yml` with that tag. `docs.yml` can also be run manually on a `d-X.Y.Z` tag for testing; after a successful publish the tag is renamed to `d-X.Y.Z-YYYYMMDDHHMMSS` so it cannot be reused by accident. It builds the docs with `DOCS_BASE=/r/X.Y.Z/`, copies the output into the `gh-pages` branch under that path, and updates the manifest plus the root redirect.
 
 Deployment prerequisites (one-time): the repository has a `gh-pages` branch and Pages is configured to serve it.
 
