@@ -42,7 +42,9 @@ export const Demo = ({pageId, id}: {pageId: string; id: string}) => {
 				<HxButton variant="ghost" text={copied ? 'Copied!' : 'Copy'} onClick={copy}/>
 			</div>
 			{showSource && (
-				<pre className="demo-source"><code>{demo.raw}</code></pre>
+				// Trusted build-time HTML: the ?source plugin feeds repo-owned demo files
+				// through shiki, which escapes the code before emitting its span markup.
+				<div className="demo-source" dangerouslySetInnerHTML={{__html: demo.html}}/>
 			)}
 		</div>
 	);

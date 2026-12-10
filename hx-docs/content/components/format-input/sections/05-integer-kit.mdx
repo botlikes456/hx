@@ -1,0 +1,13 @@
+## Integer Kit
+
+Integer patterns use the `@i` prefix and are deliberately lighter than the number kit (`@n`): no grouping, no decimals, no sign tokens — just an optional lower/upper bound and zero padding. At least one bound (`l` or `u`) is required; a bare `@i` downgrades. Bounds compare as strings, so values beyond `Number.MAX_SAFE_INTEGER` stay exact.
+
+| Pattern | Meaning |
+|---------|---------|
+| `@iu23z` | 0–23, displayed with leading zero (`09`) |
+| `@il-100u-10` | all-negative domain, sign becomes typable |
+| `@iu-10` | unbounded below, up to -10 |
+
+Compare with the number kit below: `@nugd7` groups digits and is unsigned; `@nd5f2` allows a sign and two decimals.
+
+<Demo id="integer-kit"/>

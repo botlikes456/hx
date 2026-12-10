@@ -1,0 +1,7 @@
+## Date Patterns
+
+Date patterns use the `@d` prefix and control field order and separators. While editing, `.` is accepted in place of `/`, `-`, `:` and `T` stands in for the space.
+
+Model values stay in `options.valueFormat` (default `y/m/dTh:n:s`), independent of the display pattern — the `@d-mdy` field above still reads `2026/12/09` from the model and renders it as `12-09-2026`.
+
+<Demo id="date-patterns"/>

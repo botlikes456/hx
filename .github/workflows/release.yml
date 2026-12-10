@@ -6,6 +6,7 @@ on:
       - 'r-*'
 
 permissions:
+  actions: write
   contents: write
   id-token: write
   pull-requests: write
@@ -17,6 +18,9 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      source_branch: ${{ steps.source.outputs.source_branch }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -24,6 +28,7 @@ jobs:
           fetch-depth: 0
 
       - name: Validate tag
+        id: version
         run: |
           set -euo pipefail
           TAG="${GITHUB_REF_NAME}"
@@ -33,6 +38,7 @@ jobs:
           fi
           echo "VERSION=${TAG#r-}" >> "$GITHUB_ENV"
           echo "PRERELEASE_BRANCH=prerelease-${TAG#r-}" >> "$GITHUB_ENV"
+          echo "version=${TAG#r-}" >> "$GITHUB_OUTPUT"
 
       - name: Configure git
         run: |
@@ -73,6 +79,7 @@ jobs:
           fi
 
       - name: Resolve source branch
+        id: source
         run: |
           set -euo pipefail
           git fetch origin '+refs/heads/*:refs/remotes/origin/*'
@@ -95,6 +102,7 @@ jobs:
             exit 1
           fi
           echo "SOURCE_BRANCH=$SOURCE_BRANCH" >> "$GITHUB_ENV"
+          echo "source_branch=$SOURCE_BRANCH" >> "$GITHUB_OUTPUT"
           echo "Source branch: $SOURCE_BRANCH"
 
       - name: Setup pnpm
@@ -161,23 +169,43 @@ jobs:
             echo "::warning::Could not delete the trigger tag $GITHUB_REF_NAME"
           fi
 
+  create-release:
+    needs: release
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      VERSION: ${{ needs.release.outputs.version }}
+    steps:
       - name: Create GitHub release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view "$VERSION" >/dev/null 2>&1; then
+          set -euo pipefail
+          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Release $VERSION already exists"
           else
-            gh release create "$VERSION" --title "$VERSION" --generate-notes --verify-tag
+            gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --title "$VERSION" --generate-notes --verify-tag
           fi
+
+  merge-pr:
+    needs: release
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      VERSION: ${{ needs.release.outputs.version }}
+      SOURCE_BRANCH: ${{ needs.release.outputs.source_branch }}
+      PRERELEASE_BRANCH: prerelease-${{ needs.release.outputs.version }}
+    steps:
+      - name: Checkout version tag
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.release.outputs.version }}
+          fetch-depth: 0
 
       - name: Open and merge the release pull request
         continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          if [ "$(git rev-list --count "origin/${SOURCE_BRANCH}..${PRERELEASE_BRANCH}")" -eq 0 ]; then
+          git fetch origin '+refs/heads/*:refs/remotes/origin/*'
+          if [ "$(git rev-list --count "origin/${SOURCE_BRANCH}..origin/${PRERELEASE_BRANCH}")" -eq 0 ]; then
             echo "No commits to merge from ${PRERELEASE_BRANCH} into ${SOURCE_BRANCH}"
             git push origin --delete "$PRERELEASE_BRANCH" >/dev/null 2>&1 || true
             exit 0
@@ -203,3 +231,13 @@ jobs:
           else
             echo "::warning::Could not merge pull request #${PR_NUMBER} automatically; merge it manually"
           fi
+
+  trigger-docs:
+    needs: release
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      VERSION: ${{ needs.release.outputs.version }}
+    steps:
+      - name: Trigger docs for the version tag
+        run: gh workflow run docs.yml --repo "$GITHUB_REPOSITORY" --ref "$VERSION"

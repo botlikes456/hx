@@ -1,15 +1,17 @@
 name: Docs
 
 # Every release tag freezes its own copy of the documentation under /r/<version>/.
-# Nothing is ever rebuilt for an old version: the gh-pages branch is append-only for
-# released version directories, and the site root only redirects to the newest one.
+# Older version directories are never rebuilt: the gh-pages branch is append-only for
+# them, and the site root holds only the version manifest, the accumulated changelog
+# and a redirect to the newest frozen version.
 #
-# Trigger note: `d-*` is the temporary test trigger. Release tags are `r-*`; switch the
-# pattern back once the publishing pipeline has been verified end to end.
+# Trigger note: release.yml dispatches this workflow with the new version tag (X.Y.Z).
+# Pushing a d-X.Y.Z tag still allows manual test runs without the release pipeline.
 on:
   push:
     tags:
       - 'd-*'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -24,6 +26,18 @@ jobs:
     steps:
       - name: Checkout release tag
         uses: actions/checkout@v5
+        with:
+          # The changelog is generated from release tags and commit history.
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Validate ref
+        run: |
+          set -euo pipefail
+          if [[ ! "$GITHUB_REF_NAME" =~ ^(d-|r-)?[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::docs.yml must run on a release tag (X.Y.Z, d-X.Y.Z or r-X.Y.Z); got $GITHUB_REF_NAME"
+            exit 1
+          fi
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
@@ -43,33 +57,55 @@ jobs:
       - name: Build libraries
         run: pnpm run build:all
 
-      - name: Build docs for this version
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
-          REPOSITORY_NAME: ${{ github.event.repository.name }}
-        run: |
-          version="${RELEASE_TAG#[rd]-}"
-          case "$REPOSITORY_NAME" in
-            *.github.io) prefix="/" ;;
-            *) prefix="/${REPOSITORY_NAME}/" ;;
-          esac
-          export DOCS_BASE="${prefix}r/${version}/"
-          pnpm run build:docs
-
+      # The changelog is accumulated in site/change-logs.txt: read it before
+      # the docs build, which appends this release and writes the MDX page.
       - name: Checkout gh-pages
         uses: actions/checkout@v5
         with:
           ref: gh-pages
           path: site
 
+      - name: Build docs for this version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          REPOSITORY_NAME: ${{ github.event.repository.name }}
+          CHANGELOG_BASE: ${{ github.workspace }}/site/change-logs.txt
+          CHANGELOG_OUTPUT: ${{ github.workspace }}/site/change-logs.txt
+        run: |
+          version="${RELEASE_TAG#[rd]-}"
+          # Rebuilding the newest release replaces its changelog entry instead of
+          # appending a duplicate. Older tags stay frozen.
+          last_version=$(git tag --list | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1 || true)
+          if [ -z "$last_version" ] || [ "$(printf '%s\n%s\n' "$last_version" "$version" | sort -V | tail -n 1)" = "$version" ]; then
+            export CHANGELOG_REPLACE_LATEST=1
+            echo "Building the newest release ${version}: its changelog entry is overwritten if it already exists."
+          fi
+          case "$REPOSITORY_NAME" in
+            *.github.io) prefix="/" ;;
+            *) prefix="/${REPOSITORY_NAME}/" ;;
+          esac
+          export DOCS_BASE="${prefix}r/${version}/"
+          export CHANGELOG_CURRENT_VERSION="${version}"
+          pnpm run build:docs
+
       - name: Freeze this version
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           version="${RELEASE_TAG#[rd]-}"
-          rm -rf "site/r/${version}"
-          mkdir -p "site/r"
-          cp -R hx-docs/dist "site/r/${version}"
+          last_version=$(git tag --list | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1 || true)
+          if [ -d "site/r/${version}" ]; then
+            if [ -n "$last_version" ] && [ "$(printf '%s\n%s\n' "$last_version" "$version" | sort -V | tail -n 1)" != "$version" ]; then
+              echo "Keeping the frozen docs for older release ${version}; site/r/${version} is not overwritten."
+              exit 0
+            fi
+            echo "Replacing the existing docs for the newest release ${version}."
+            # Drop the previous build from the working tree; the gh-pages
+            # commit history keeps it. Then copy the fresh build in.
+            git -C site rm -r "r/${version}"
+          fi
+          mkdir -p "site/r/${version}"
+          cp -R hx-docs/dist/. "site/r/${version}/"
           node hx-docs/scripts/versions-merge.mjs site "$version"
 
       - name: Publish

@@ -1,0 +1,13 @@
+import {ERO} from '@hxbl/data';
+import {HxMRadio} from '@hxbl/components';
+
+const options = [
+	{value: 's', label: 'Small'},
+	{value: 'm', label: 'Medium'},
+	{value: 'l', label: 'Large'}
+];
+const model = ERO.reactive({size: 's'});
+
+export default () => (
+	<HxMRadio $model={model} $field="size" options={options}/>
+);

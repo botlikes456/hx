@@ -1,0 +1,11 @@
+## Column Widths
+
+Every column declares a `width` and the table declares none: the table is exactly the sum of the column widths (48 + 90 + 140 + 160 + 80 = 518) and does not stretch to the container.
+
+<Demo id="advanced"/>
+
+## Fixed Table Width
+
+The same columns, but the table itself declares `width: 700px`. The declared widths become minimums: the remaining 180px is split equally across the four data columns (each +45), while the row-index column stays capped at 48.
+
+<Demo id="fixed-table-width"/>

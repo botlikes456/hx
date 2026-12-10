@@ -9,12 +9,47 @@
 	--docs-border: rgba(0, 7, 20, 0.09);
 	--docs-surface: #ffffff;
 	--docs-surface-soft: #f9f9fa;
-	--docs-code-bg: #fbfbfc;
+	--docs-code-bg: #f2f4f7;
+	--docs-code-border: rgba(0, 7, 20, 0.08);
+	--docs-header-bg: rgba(255, 255, 255, 0.88);
+	--docs-inline-code-bg: #f2f4f7;
+	--docs-shadow: rgba(0, 7, 20, 0.18);
 	--docs-header-height: 64px;
 	--docs-sidebar-width: 268px;
-	--docs-content-width: 730px;
 	--docs-font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 	--docs-mono: ui-monospace, 'SF Mono', 'Söhne Mono', Menlo, Consolas, monospace;
+}
+
+/* aligned with the hx "Graphite" theme canvas (--hx-bg-color: #1d2127) so the
+ * hx root background and the site chrome read as one surface */
+:root[data-docs-theme="dark"] {
+	--docs-text: #e6e9ee;
+	--docs-muted: rgba(230, 235, 242, 0.66);
+	--docs-faint: rgba(230, 235, 242, 0.42);
+	--docs-accent: #5cb3ff;
+	--docs-border: rgba(230, 235, 242, 0.12);
+	--docs-surface: #1d2127;
+	--docs-surface-soft: #262b32;
+	--docs-code-bg: #14181e;
+	--docs-code-border: rgba(230, 235, 242, 0.09);
+	--docs-header-bg: rgba(29, 33, 39, 0.88);
+	--docs-inline-code-bg: #262b32;
+	--docs-shadow: rgba(0, 0, 0, 0.55);
+}
+
+:root[data-docs-theme="fresh"] {
+	--docs-text: #384944;
+	--docs-muted: rgba(31, 61, 54, 0.66);
+	--docs-faint: rgba(31, 61, 54, 0.4);
+	--docs-accent: #0d9488;
+	--docs-border: rgba(31, 61, 54, 0.12);
+	--docs-surface: #fcfdfd;
+	--docs-surface-soft: #f1f7f5;
+	--docs-code-bg: #eaf3f0;
+	--docs-code-border: rgba(31, 61, 54, 0.1);
+	--docs-header-bg: rgba(252, 253, 253, 0.88);
+	--docs-inline-code-bg: #eaf3f0;
+	--docs-shadow: rgba(15, 58, 49, 0.18);
 }
 
 * {
@@ -50,7 +85,7 @@ body {
 	z-index: 20;
 	inset-inline: 0;
 	height: var(--docs-header-height);
-	background: rgba(255, 255, 255, 0.88);
+	background: var(--docs-header-bg);
 	backdrop-filter: blur(8px);
 	border-block-end: 1px solid var(--docs-border);
 }
@@ -135,24 +170,37 @@ body {
 	color: var(--docs-faint);
 }
 
-.version-select {
+/* native selects get a custom chevron so the arrow sits inside the right padding */
+.select-control {
+	appearance: none;
 	font: inherit;
 	font-size: 13px;
 	color: var(--docs-text);
-	padding: 5px 8px;
+	padding-block: 5px;
+	padding-inline: 10px 30px;
 	border: 1px solid var(--docs-border);
 	border-radius: 6px;
-	background: var(--docs-surface);
+	background-color: var(--docs-surface);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23808a99' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 9px center;
+	background-size: 12px 12px;
 	cursor: pointer;
+}
+
+:root[data-docs-theme="dark"] .select-control {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa4b2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 /* ---------- shell ---------- */
 
+/* no max-width on the page layout: the shell and content grow with the viewport */
 .shell {
 	flex: 1;
 	display: flex;
 	align-items: flex-start;
-	max-width: 1280px;
+	gap: 48px;
+	min-width: 0;
 	width: 100%;
 	margin-inline: auto;
 	padding-inline: 24px;
@@ -166,7 +214,6 @@ body {
 	max-height: calc(100vh - var(--docs-header-height));
 	overflow-y: auto;
 	padding-block: 32px 64px;
-	padding-inline-end: 24px;
 }
 
 .nav-group {
@@ -219,7 +266,6 @@ body {
 .doc-page {
 	flex: 1;
 	min-width: 0;
-	max-width: var(--docs-content-width);
 }
 
 .doc-loading {
@@ -274,8 +320,8 @@ body {
 .doc-page code {
 	font-family: var(--docs-mono);
 	font-size: 0.875em;
-	background: var(--docs-code-bg);
-	border: 1px solid var(--docs-border);
+	background: var(--docs-inline-code-bg);
+	border: 1px solid var(--docs-code-border);
 	border-radius: 4px;
 	padding: 1px 5px;
 }
@@ -284,11 +330,24 @@ body {
 	margin-block: 16px 24px;
 	padding: 16px;
 	background: var(--docs-code-bg);
-	border: 1px solid var(--docs-border);
+	border: 1px solid var(--docs-code-border);
 	border-radius: 8px;
 	overflow-x: auto;
 	font-size: 13.5px;
 	line-height: 1.6;
+}
+
+/* shiki emits dual themes as --shiki-light / --shiki-dark custom properties */
+.shiki span {
+	color: var(--shiki-light);
+}
+
+:root[data-docs-theme="dark"] .shiki span {
+	color: var(--shiki-dark);
+}
+
+:root[data-docs-theme="fresh"] .shiki span {
+	color: var(--shiki-light);
 }
 
 .doc-page pre code {
@@ -348,7 +407,7 @@ body {
 .doc-toc {
 	position: sticky;
 	inset-block-start: calc(var(--docs-header-height) + 40px);
-	width: 220px;
+	min-width: 260px;
 	flex-shrink: 0;
 	max-height: calc(100vh - var(--docs-header-height) - 80px);
 	overflow-y: auto;
@@ -367,6 +426,8 @@ body {
 	padding-block: 4px;
 	border-inline-start: 1px solid var(--docs-border);
 	padding-inline-start: 12px;
+	/* long API names must wrap instead of being clipped by the toc column */
+	overflow-wrap: anywhere;
 }
 
 .toc-link:hover {
@@ -422,19 +483,54 @@ body {
 	line-height: 1.6;
 }
 
+/* the source panel wraps shiki's own <pre>; strip its chrome, keep the token colors */
+.demo-source pre.shiki {
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	overflow: visible;
+	font-family: inherit;
+	font-size: inherit;
+	line-height: inherit;
+}
+
 /* ---------- search ---------- */
 
+/* search sits above the vertical center and pops against the text-heavy page:
+ * darker backdrop, elevated card, larger input */
+div[data-hx-portal-root] div[data-hx-overlay-backdrop] {
+	/* dialogs ship with a transparent backdrop by default; the docs site only opens
+	 * the search dialog, so dimming every portal backdrop here is intentional */
+	--hx-bg-color-this-default: rgba(12, 18, 28, 0.36);
+}
+
+:root[data-docs-theme="dark"] div[data-hx-portal-root] div[data-hx-overlay-backdrop] {
+	--hx-bg-color-this-default: rgba(0, 0, 0, 0.62);
+}
+
+div[data-hx-portal-root] div[data-hx-overlay][role=dialog]:has(.search-panel) {
+	--hx-margin-y-this-default: 12vh;
+	--hx-width-this: min(560px, 92vw);
+	--hx-bg-color-this-default: var(--docs-surface-soft);
+
+	box-shadow: 0 18px 50px var(--docs-shadow);
+	border: 1px solid var(--docs-border);
+	border-radius: 10px;
+}
+
 .search-panel {
-	padding: 8px;
+	padding: 12px;
 }
 
 .search-input {
 	width: 100%;
-	padding: 10px 12px;
+	padding: 12px 14px;
 	font: inherit;
-	font-size: 15px;
+	font-size: 16px;
+	color: var(--docs-text);
+	background: var(--docs-surface-soft);
 	border: 1px solid var(--docs-border);
-	border-radius: 6px;
+	border-radius: 8px;
 	outline: none;
 }
 
@@ -512,6 +608,23 @@ body {
 	font-size: 14px;
 	font-weight: 500;
 	color: var(--docs-accent);
+}
+
+.site-footer {
+	padding: 20px 24px 28px;
+	border-block-start: 1px solid var(--docs-border);
+	text-align: center;
+	font-size: 13px;
+	letter-spacing: 0.06em;
+	color: var(--docs-faint);
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.footer-mark {
+	color: var(--docs-accent);
+	font-weight: 600;
 }
 
 /* responsive: collapse toc and sidebar under content on narrow screens */

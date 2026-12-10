@@ -7,7 +7,7 @@ export const HxTableContentLayout = () => {
 	const tableContext = useHxTable();
 	const {delay} = useDelayedFunc(30);
 	const ref = useRef<HTMLDivElement>(null);
-	const resizeMonitorEnablementRef = useRef(false);
+	const resizeMonitorEnablementRef = useRef(true);
 	useEffect(() => {
 		let resizeObserver: ResizeObserver | undefined;
 
@@ -46,15 +46,24 @@ export const HxTableContentLayout = () => {
 			if (parent == null) {
 				return;
 			}
-			// set width of no data row
-			const noDataDiv = parent.querySelector<HTMLDivElement>(':scope > div[data-hx-table-body-no-data-cell]');
-			noDataDiv?.style.setProperty('--hx-width-this-default', `${parent.clientWidth}px`);
 
+			// set width of no data row / full line group cells
+			const noDataDiv = parent.querySelector<HTMLDivElement>(':scope > div[data-hx-table-body-no-data-cell]');
 			// set width of full line group cells
 			const fullLineGroupCells = parent.querySelectorAll<HTMLDivElement>(':scope > div[data-hx-table-body-group-full-line-cell]');
-			fullLineGroupCells.forEach(cell => {
-				cell.style.setProperty('--hx-width-this-default', `${parent.clientWidth}px`);
-			});
+			if (parent.scrollWidth > parent.clientWidth) {
+				noDataDiv?.style.setProperty('--hx-width-this-default', `${parent.clientWidth}px`);
+				fullLineGroupCells.forEach(cell => {
+					cell.style.setProperty('--hx-width-this-default', `${parent.clientWidth}px`);
+				});
+			} else {
+				noDataDiv?.style.removeProperty('--hx-width-this-default');
+				// set width of full line group cells
+				const fullLineGroupCells = parent.querySelectorAll<HTMLDivElement>(':scope > div[data-hx-table-body-group-full-line-cell]');
+				fullLineGroupCells.forEach(cell => {
+					cell.style.removeProperty('--hx-width-this-default');
+				});
+			}
 
 			if (!parent.hasAttribute('data-hx-table-content-sticky')) {
 				clearAllCells(parent);
@@ -138,9 +147,9 @@ export const HxTableContentLayout = () => {
 					// use this flag to avoid the first round when call observe of observer
 					if (!resizeMonitorEnablementRef.current) {
 						resizeMonitorEnablementRef.current = true;
-						return;
+					} else {
+						onContentLayout();
 					}
-					onContentLayout();
 				});
 				// observe will invoke the callback function once
 				resizeObserver.observe(parent);

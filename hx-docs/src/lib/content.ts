@@ -19,7 +19,12 @@ export interface PageEntry {
 const metaModules = import.meta.glob('/content/**/page.json', {eager: true, import: 'default'}) as Record<string, PageMeta>;
 const sectionLoaders = import.meta.glob('/content/**/sections/*.mdx') as Record<string, () => Promise<any>>;
 const demoLoaders = import.meta.glob('/content/**/demos/*.tsx') as Record<string, () => Promise<any>>;
-const demoSources = import.meta.glob('/content/**/demos/*.tsx', {query: '?source', import: 'default', eager: true}) as Record<string, string>;
+interface DemoSource {
+	html: string;
+	raw: string;
+}
+
+const demoSources = import.meta.glob('/content/**/demos/*.tsx', {query: '?source', import: 'default', eager: true}) as Record<string, DemoSource>;
 
 const byPage = new Map<string, PageEntry>();
 
@@ -62,9 +67,9 @@ export const allPages = [...byPage.values()].sort((a, b) => a.id.localeCompare(b
 
 export const resolvePage = (id: string): PageEntry | undefined => byPage.get(id);
 
-const demoCache = new Map<string, {load: () => Promise<any>; raw: string}>();
+const demoCache = new Map<string, {load: () => Promise<any>; html: string; raw: string}>();
 
-export const getDemo = (pageId: string, id: string): {load: () => Promise<any>; raw: string} | undefined => {
+export const getDemo = (pageId: string, id: string): {load: () => Promise<any>; html: string; raw: string} | undefined => {
 	const key = `/content/${pageId}/demos/${id}.tsx`;
 	if (demoLoaders[key] == null) {
 		return (void 0);
@@ -72,7 +77,8 @@ export const getDemo = (pageId: string, id: string): {load: () => Promise<any>; 
 	// stable identity per demo: callers pass the result into effect deps
 	let demo = demoCache.get(key);
 	if (demo == null) {
-		demo = {load: demoLoaders[key], raw: demoSources[key] ?? ''};
+		const source = demoSources[key];
+		demo = {load: demoLoaders[key], html: source?.html ?? '', raw: source?.raw ?? ''};
 		demoCache.set(key, demo);
 	}
 	return demo;

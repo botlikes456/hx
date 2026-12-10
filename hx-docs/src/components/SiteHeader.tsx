@@ -2,6 +2,7 @@ import {NavLink, Link} from 'react-router';
 import {HxButton, useHxOverlay} from '@hxbl/components';
 import {useEffect, useState} from 'react';
 import {navAreas} from '../nav';
+import {applyTheme, getStoredTheme, type DocsTheme} from '../lib/theme';
 import {SearchDialog} from './SearchDialog';
 
 interface DocVersion {
@@ -32,7 +33,7 @@ const VersionSelect = () => {
 	const current = versions.find(v => window.location.pathname.startsWith(`${siteRoot}${v.path}`)) ?? versions[0];
 	return (
 		<select
-			className="version-select"
+			className="select-control"
 			value={current.path}
 			onChange={event => {
 				const target = versions.find(v => v.path === event.target.value);
@@ -43,6 +44,32 @@ const VersionSelect = () => {
 			aria-label="Documentation version"
 		>
 			{versions.map(v => <option key={v.version} value={v.path}>v{v.version}</option>)}
+		</select>
+	);
+};
+
+const THEME_LABELS: Record<DocsTheme, string> = {
+	light: 'Light',
+	dark: 'Dark',
+	fresh: 'Mint'
+};
+
+const ThemeSelect = () => {
+	const [theme, setTheme] = useState<DocsTheme>(() => getStoredTheme());
+	return (
+		<select
+			className="select-control"
+			value={theme}
+			onChange={event => {
+				const next = event.target.value as DocsTheme;
+				setTheme(next);
+				applyTheme(next);
+			}}
+			aria-label="Color theme"
+		>
+			{(Object.keys(THEME_LABELS) as DocsTheme[]).map(code => (
+				<option key={code} value={code}>{THEME_LABELS[code]}</option>
+			))}
 		</select>
 	);
 };
@@ -97,6 +124,7 @@ export const SiteHeader = () => {
 					>
 						Search…<kbd>⌘K</kbd>
 					</button>
+					<ThemeSelect/>
 					<VersionSelect/>
 					<HxButton text="GitHub" variant="outline" onClick={() => {
 						window.open('https://github.com/botlikes456/hx', '_blank');

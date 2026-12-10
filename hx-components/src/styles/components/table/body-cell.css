@@ -7,6 +7,16 @@ div[data-hx-portal-root] div[data-hx-table] > div[data-hx-table-content] {
         z-index: var(--hx-table-cell-z-index, revert);
     }
 
+    /* Spanning cells default to the grid area width: percentages do not contribute to
+     * intrinsic track sizing, so this neither feeds back into the grid width nor repeats
+     * the row-index minmax(40px,48px) quirk (a px width there resolves 8px wider).
+     * Sticky tables with horizontal overflow are the exception: relayout writes an inline
+     * px width equal to the scroll port so the cell can stay pinned while scrolling. */
+    > div[data-hx-table-body-group-full-line-cell],
+    > div[data-hx-table-body-no-data-cell] {
+        --hx-width-this-default: 100%;
+    }
+
     > div[data-hx-table-body-cell] {
         --hx-display-this-default: flex;
 

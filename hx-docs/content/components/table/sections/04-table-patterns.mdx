@@ -1,0 +1,35 @@
+## Multi-Row Headers
+
+Headers merge across `rows` / `cols`; cells in later header rows declare their starting `row`. The grid merges them into grouped column titles.
+
+<Demo id="multiheader"/>
+
+## Nested Rows
+
+Appending a `{nested: true}` cell turns each data row into an expandable row. With `rowIndex` on, the +/− operator shares the row index column.
+
+<Demo id="nested"/>
+
+## Group Rows
+
+A `columns` function can append group cells under specific rows: standard cells follow the column grid, `fullLine` cells grab the whole width.
+
+<Demo id="groups"/>
+
+## Pagination
+
+`pagination` wires a footer pager into the table. Slicing happens in the table body; `renderPrepare` returns the full (filtered) rows and fixes the totals on the criteria object in place.
+
+<Demo id="pagination"/>
+
+## Built-in Footer Buttons
+
+`buttons` opts into the predefined footer actions — they render as a button bar and act on the bound model directly: `addInlineRow` (appends a row, optionally from a factory), `removeSelectedRows` (the remove queue filled by the row checkboxes), `removeRenderedRows` (the current page) and `removeAllRows`. `custom` slots extra content next to them.
+
+<Demo id="add-remove"/>
+
+## Horizontal Scroll
+
+With fixed leading columns, the grid scrolls horizontally while the first columns stay pinned. A full-line group cell takes the scrollport width and stays pinned to the inline-start edge, so the label remains visible while the content scrolls under it.
+
+<Demo id="horizontal-scroll"/>

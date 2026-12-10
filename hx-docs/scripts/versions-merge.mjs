@@ -27,22 +27,22 @@ const next = [...others, {version, path: `r/${version}/`}]
 	.sort((a, b) => compareVersions(a.version, b.version));
 
 writeFileSync(manifestPath, `${JSON.stringify(next, null, 2)}\n`);
+
+// The root page must not be visible: the newest version path is inlined, so the jump
+// happens synchronously in <head>. Meta refresh is the no-JS fallback, and the body is
+// intentionally empty so nothing flashes before the redirect.
+const latestPath = next[0].path;
 writeFileSync(join(siteDir, 'index.html'), `<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
-        <title>hx documentation</title>
         <meta name="robots" content="noindex" />
+        <meta http-equiv="refresh" content="0; url=${latestPath}" />
+        <script>location.replace(${JSON.stringify(latestPath)});</script>
+        <title>hx documentation</title>
+        <style>html{background:#fff}</style>
     </head>
-    <body>
-        <p>Redirecting to the latest documentation… <a href="${next[0].path}">${next[0].path}</a></p>
-        <script>
-            fetch('versions.json')
-                .then(response => response.json())
-                .then(versions => location.replace(versions[0]?.path ?? './r/'))
-                .catch(() => location.replace('./r/'));
-        </script>
-    </body>
+    <body></body>
 </html>
 `);
 

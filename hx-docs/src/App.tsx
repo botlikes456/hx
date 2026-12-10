@@ -21,6 +21,12 @@ export const App = () => {
 						<Outlet/>
 					</main>
 				</div>
+				<footer className="site-footer">
+					<div>
+						黄歇(<span className="footer-mark">H</span>uang<span className="footer-mark">X</span>ie) 春申(Chunshne) 上海(Shanghai){' '}
+						<span className="footer-mark">B</span>ot<span className="footer-mark">L</span>ikes456
+					</div>
+				</footer>
 			</div>
 		</HxRoot>
 	);

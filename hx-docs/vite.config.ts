@@ -7,6 +7,7 @@ import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 import rehypeSlug from 'rehype-slug';
 import rehypeShiki from '@shikijs/rehype';
 import {readFileSync} from 'fs';
+import {createHighlighter, type Highlighter} from 'shiki';
 
 /**
  * Exports the original markdown of every MDX module as `export const source`.
@@ -48,22 +49,41 @@ const mdxPlugin = mdx({
     remarkPlugins: [remarkExportSource, remarkGfm, remarkFrontmatter, [remarkMdxFrontmatter, {name: 'frontmatter'}]],
     rehypePlugins: [
         rehypeSlug,
-        [rehypeShiki, {themes: {light: 'github-light', dark: 'github-dark'}, defaultColor: 'light'}]
+        // dual themes: shiki emits --shiki-light/--shiki-dark and site.css picks per docs theme
+        [rehypeShiki, {themes: {light: 'github-light', dark: 'github-dark'}, defaultColor: false}]
     ]
 });
 
-/** Serves demo sources: `demos/x.tsx?source` imports default to the file text. */
-const demoSourcePlugin = () => ({
-    name: 'hx-docs-demo-source',
-    enforce: 'pre',
-    transform(value: string, id: string) {
-        if (!id.endsWith('?source')) {
-            return null;
+/** Serves demo sources: `demos/x.tsx?source` imports {html, raw} - highlighted for the
+ * source panel, raw for the copy button. Highlighting runs once per module at transform
+ * time with the same dual themes as the prose code blocks. */
+const demoSourcePlugin = () => {
+    let highlighterPromise: Promise<Highlighter> | null = null;
+    const highlight = async (code: string) => {
+        highlighterPromise ??= createHighlighter({
+            themes: ['github-light', 'github-dark'],
+            langs: ['tsx']
+        });
+        const highlighter = await highlighterPromise;
+        return highlighter.codeToHtml(code, {
+            lang: 'tsx',
+            themes: {light: 'github-light', dark: 'github-dark'},
+            defaultColor: false
+        });
+    };
+    return {
+        name: 'hx-docs-demo-source',
+        enforce: 'pre' as const,
+        async transform(_value: string, id: string) {
+            if (!id.endsWith('?source')) {
+                return null;
+            }
+            const file = id.slice(0, -'?source'.length);
+            const raw = readFileSync(file, 'utf8');
+            return `export default ${JSON.stringify({html: await highlight(raw), raw})};`;
         }
-        const file = id.slice(0, -'?source'.length);
-        return `export default ${JSON.stringify(readFileSync(file, 'utf8'))};`;
-    }
-});
+    };
+};
 
 // DOCS_BASE supports versioned deployments: each release tag builds to /r/<tag>/, main builds to /
 export default defineConfig({

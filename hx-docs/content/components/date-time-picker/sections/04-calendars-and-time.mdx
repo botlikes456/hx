@@ -1,0 +1,11 @@
+## Multiple Calendar Systems
+
+The popup follows `calendarLocale`; each non-Gregorian calendar's provider must be enabled first (`Date*Utils.enable()`). Open any picker to see the calendar-specific header, month names and era handling. The numeric input keeps the Gregorian `y/m/d` unless `displayFormat` is a function.
+
+<Demo id="calendars"/>
+
+## Date and Time
+
+Time parts are detected from `displayFormat`. The popups below add hour / minute / second columns and the Start / Noon / End shortcuts; the second picker stops at minutes.
+
+<Demo id="time"/>
