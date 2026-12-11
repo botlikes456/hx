@@ -6,15 +6,93 @@ settings:
 
 catalogs:
   default:
+    '@chromatic-com/storybook':
+      specifier: ^5.0.1
+      version: 5.0.1
+    '@eslint/js':
+      specifier: ^10.0.1
+      version: 10.0.1
+    '@storybook/addon-a11y':
+      specifier: ^10.6.10
+      version: 10.6.10
+    '@storybook/addon-docs':
+      specifier: ^10.6.10
+      version: 10.6.10
+    '@storybook/addon-onboarding':
+      specifier: ^10.6.10
+      version: 10.6.10
+    '@storybook/addon-vitest':
+      specifier: ^10.6.10
+      version: 10.6.10
+    '@storybook/react-vite':
+      specifier: ^10.6.10
+      version: 10.6.10
+    '@types/node':
+      specifier: ^25.9.3
+      version: 25.9.3
     '@types/react':
       specifier: ^18.3.28
       version: 18.3.28
     '@types/react-dom':
       specifier: ^18.3.7
       version: 18.3.7
+    '@typescript/native-preview':
+      specifier: 7.0.0-dev.20260617.2
+      version: 7.0.0-dev.20260617.2
     '@vitejs/plugin-react':
       specifier: ^5.1.1
       version: 5.1.4
+    '@vitest/browser-playwright':
+      specifier: 4.1.12
+      version: 4.1.12
+    '@vitest/coverage-v8':
+      specifier: 4.1.12
+      version: 4.1.12
+    '@vitest/ui':
+      specifier: ^4.1.12
+      version: 4.1.12
+    dayjs:
+      specifier: ^1.11.21
+      version: 1.11.21
+    eslint:
+      specifier: ^10.5.0
+      version: 10.5.0
+    eslint-plugin-react-hooks:
+      specifier: 7.0.1
+      version: 7.0.1
+    eslint-plugin-react-refresh:
+      specifier: ^0.4.24
+      version: 0.4.26
+    eslint-plugin-storybook:
+      specifier: ^10.6.10
+      version: 10.6.10
+    globals:
+      specifier: ^17.6.0
+      version: 17.6.0
+    happy-dom:
+      specifier: 21.0.4
+      version: 21.0.4
+    nanoid:
+      specifier: ^5.1.16
+      version: 5.1.16
+    playwright:
+      specifier: ^1.58.2
+      version: 1.58.2
+    react:
+      specifier: ^18.3.1
+      version: 18.3.1
+    react-dom:
+      specifier: ^18.3.1
+      version: 18.3.1
+    storybook:
+      specifier: ^10.6.10
+      version: 10.6.10
+    typescript:
+      specifier: ~6.0.3
+      version: 6.0.3
+    typescript-eslint:
+      specifier: ^8.61.1
+      version: 8.61.1
     vite-plus:
       specifier: 0.1.24
       version: 0.1.24
@@ -258,6 +336,109 @@ importers:
       vite-plus:
         specifier: 'catalog:'
         version: 0.1.24(@types/node@25.9.3)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))(esbuild@0.27.3)(happy-dom@21.0.4)(typescript@6.0.3)(yaml@2.9.1)
+
+  hx-page:
+    dependencies:
+      '@hxbl/components':
+        specifier: workspace:*
+        version: link:../hx-components
+      '@hxbl/data':
+        specifier: workspace:*
+        version: link:../hx-data
+    devDependencies:
+      '@chromatic-com/storybook':
+        specifier: 'catalog:'
+        version: 5.0.1(storybook@10.6.10(@types/react@18.3.28)(react@18.3.1)(vite-plus@0.1.24(@types/node@25.9.3)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))(esbuild@0.27.3)(happy-dom@21.0.4)(typescript@6.0.3)(yaml@2.9.1)))
+      '@eslint/js':
+        specifier: 'catalog:'
+        version: 10.0.1(eslint@10.5.0)
+      '@storybook/addon-a11y':
+        specifier: 'catalog:'
+        version: 10.6.10(storybook@10.6.10(@types/react@18.3.28)(react@18.3.1)(vite-plus@0.1.24(@types/node@25.9.3)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))(esbuild@0.27.3)(happy-dom@21.0.4)(typescript@6.0.3)(yaml@2.9.1)))
+      '@storybook/addon-docs':
+        specifier: 'catalog:'
+        version: 10.6.10(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(storybook@10.6.10(@types/react@18.3.28)(react@18.3.1)(vite-plus@0.1.24(@types/node@25.9.3)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))(esbuild@0.27.3)(happy-dom@21.0.4)(typescript@6.0.3)(yaml@2.9.1)))
+      '@storybook/addon-onboarding':
+        specifier: 'catalog:'
+        version: 10.6.10(storybook@10.6.10(@types/react@18.3.28)(react@18.3.1)(vite-plus@0.1.24(@types/node@25.9.3)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))(esbuild@0.27.3)(happy-dom@21.0.4)(typescript@6.0.3)(yaml@2.9.1)))
+      '@storybook/addon-vitest':
+        specifier: 'catalog:'
+        version: 10.6.10(@vitest/browser-playwright@4.1.12)(@vitest/browser@4.1.12)(react@18.3.1)(storybook@10.6.10(@types/react@18.3.28)(react@18.3.1)(vite-plus@0.1.24(@types/node@25.9.3)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))(esbuild@0.27.3)(happy-dom@21.0.4)(typescript@6.0.3)(yaml@2.9.1)))(vitest@4.1.12)
+      '@storybook/react-vite':
+        specifier: 'catalog:'
+        version: 10.6.10(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.59.0)(storybook@10.6.10(@types/react@18.3.28)(react@18.3.1)(vite-plus@0.1.24(@types/node@25.9.3)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))(esbuild@0.27.3)(happy-dom@21.0.4)(typescript@6.0.3)(yaml@2.9.1)))(typescript@6.0.3)
+      '@testing-library/react':
+        specifier: ^16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 25.9.3
+      '@types/react':
+        specifier: 'catalog:'
+        version: 18.3.28
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 18.3.7(@types/react@18.3.28)
+      '@typescript/native-preview':
+        specifier: 'catalog:'
+        version: 7.0.0-dev.20260617.2
+      '@vitejs/plugin-react':
+        specifier: 'catalog:'
+        version: 5.1.4(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 4.1.12(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))(playwright@1.58.2)(vitest@4.1.12)
+      '@vitest/coverage-v8':
+        specifier: 'catalog:'
+        version: 4.1.12(@vitest/browser@4.1.12)(vitest@4.1.12)
+      '@vitest/ui':
+        specifier: 'catalog:'
+        version: 4.1.12(vitest@4.1.12)
+      eslint:
+        specifier: 'catalog:'
+        version: 10.5.0
+      eslint-plugin-react-hooks:
+        specifier: 'catalog:'
+        version: 7.0.1(eslint@10.5.0)
+      eslint-plugin-react-refresh:
+        specifier: 'catalog:'
+        version: 0.4.26(eslint@10.5.0)
+      eslint-plugin-storybook:
+        specifier: 'catalog:'
+        version: 10.6.10(eslint@10.5.0)(typescript@6.0.3)
+      globals:
+        specifier: 'catalog:'
+        version: 17.6.0
+      happy-dom:
+        specifier: 'catalog:'
+        version: 21.0.4
+      playwright:
+        specifier: 'catalog:'
+        version: 1.58.2
+      react:
+        specifier: 'catalog:'
+        version: 18.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 18.3.1(react@18.3.1)
+      storybook:
+        specifier: 'catalog:'
+        version: 10.6.10(@types/react@18.3.28)(react@18.3.1)(vite-plus@0.1.24(@types/node@25.9.3)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))(esbuild@0.27.3)(happy-dom@21.0.4)(typescript@6.0.3)(yaml@2.9.1))
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      typescript-eslint:
+        specifier: 'catalog:'
+        version: 8.61.1(eslint@10.5.0)(typescript@6.0.3)
+      vite:
+        specifier: npm:@voidzero-dev/vite-plus-core@0.1.24
+        version: '@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1)'
+      vite-plus:
+        specifier: 'catalog:'
+        version: 0.1.24(@types/node@25.9.3)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))(esbuild@0.27.3)(happy-dom@21.0.4)(typescript@6.0.3)(yaml@2.9.1)
+      vitest:
+        specifier: 4.1.12
+        version: 4.1.12(@types/node@25.9.3)(@vitest/browser-playwright@4.1.12)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))(happy-dom@21.0.4)
 
 packages:
 
@@ -641,9 +822,6 @@ packages:
   '@jridgewell/resolve-uri@3.1.2':
     resolution: {integrity: sha512-bRISgCIjP20/tbWSPWMEi54QVPRZExkuD9lJL+UIxUKtwVJA8wW1Trb1jMs1RFXo1CBTNZ/5hpC9QvmKWdopKw==}
     engines: {node: '>=6.0.0'}
-
-  '@jridgewell/sourcemap-codec@1.5.5':
-    resolution: {integrity: sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og==}
 
   '@jridgewell/sourcemap-codec@1.6.0':
     resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
@@ -3866,8 +4044,6 @@ snapshots:
 
   '@jridgewell/resolve-uri@3.1.2': {}
 
-  '@jridgewell/sourcemap-codec@1.5.5': {}
-
   '@jridgewell/sourcemap-codec@1.6.0': {}
 
   '@jridgewell/trace-mapping@0.3.31':
@@ -4944,47 +5120,6 @@ snapshots:
       - utf-8-validate
       - yaml
 
-  '@voidzero-dev/vite-plus-test@0.1.24(@types/node@25.9.3)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))(esbuild@0.27.3)(happy-dom@21.0.4)(typescript@6.0.3)(yaml@2.9.1)':
-    dependencies:
-      '@standard-schema/spec': 1.1.0
-      '@types/chai': 5.2.3
-      '@voidzero-dev/vite-plus-core': 0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1)
-      es-module-lexer: 1.7.0
-      obug: 2.1.3
-      pixelmatch: 7.1.0
-      pngjs: 7.0.0
-      sirv: 3.0.2
-      std-env: 4.1.0
-      tinybench: 2.9.0
-      tinyexec: 1.0.2
-      tinyglobby: 0.2.17
-      vite: '@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1)'
-      ws: 8.23.0
-    optionalDependencies:
-      '@types/node': 25.9.3
-      happy-dom: 21.0.4
-    transitivePeerDependencies:
-      - '@arethetypeswrong/core'
-      - '@tsdown/css'
-      - '@tsdown/exe'
-      - '@vitejs/devtools'
-      - bufferutil
-      - esbuild
-      - jiti
-      - less
-      - publint
-      - sass
-      - sass-embedded
-      - stylus
-      - sugarss
-      - terser
-      - tsx
-      - typescript
-      - unplugin-unused
-      - unrun
-      - utf-8-validate
-      - yaml
-
   '@voidzero-dev/vite-plus-test@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(happy-dom@21.0.4)(typescript@6.0.3)(vite@8.0.16(@types/node@25.9.3)(esbuild@0.27.3)(yaml@2.9.1))(yaml@2.9.1)':
     dependencies:
       '@standard-schema/spec': 1.1.0
@@ -5697,7 +5832,7 @@ snapshots:
 
   magic-string@0.30.21:
     dependencies:
-      '@jridgewell/sourcemap-codec': 1.5.5
+      '@jridgewell/sourcemap-codec': 1.6.0
 
   magic-string@1.4.5:
     dependencies:
@@ -7018,7 +7153,7 @@ snapshots:
       '@oxc-project/types': 0.133.0
       '@oxlint/plugins': 1.61.0
       '@voidzero-dev/vite-plus-core': 0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1)
-      '@voidzero-dev/vite-plus-test': 0.1.24(@types/node@25.9.3)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))(esbuild@0.27.3)(happy-dom@21.0.4)(typescript@6.0.3)(yaml@2.9.1)
+      '@voidzero-dev/vite-plus-test': 0.1.24(@types/node@25.9.3)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))(esbuild@0.27.3)(happy-dom@21.0.4)(typescript@6.0.3)(yaml@2.9.1)
       oxfmt: 0.52.0(vite-plus@0.1.24(@types/node@25.9.3)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))(esbuild@0.27.3)(happy-dom@21.0.4)(typescript@6.0.3)(yaml@2.9.1))
       oxlint: 1.67.0(oxlint-tsgolint@0.23.0)(vite-plus@0.1.24(@types/node@25.9.3)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@25.9.3)(esbuild@0.27.3)(typescript@6.0.3)(yaml@2.9.1))(esbuild@0.27.3)(happy-dom@21.0.4)(typescript@6.0.3)(yaml@2.9.1))
       oxlint-tsgolint: 0.23.0

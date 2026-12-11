@@ -3,11 +3,12 @@ import {join} from 'path';
 import type {Plugin} from 'vite-plus';
 
 /**
- * Generate barrel index.js files from index.d.ts for directories where
- * rolldown's preserveModules did not produce a runtime index.js.
+ * Generate barrel JavaScript files from `.d.ts` files where rolldown's
+ * preserveModules did not produce a runtime file.
  *
- * Parses re-export declarations from index.d.ts and emits corresponding
- * index.js, skipping type-only exports.
+ * Parses re-export declarations and emits the corresponding `.js` file,
+ * skipping type-only exports. This covers `index.d.ts` as well as companion
+ * barrels such as `ai-index.d.ts`.
  */
 export const generateBarrelJsPlugin = (distDir: string): Plugin => {
 	return {
@@ -26,16 +27,23 @@ export const generateBarrelJsPlugin = (distDir: string): Plugin => {
 				fn(dir);
 			}
 
-			function generate(dir: string): boolean {
-				const dts = join(dir, 'index.d.ts');
-				if (!existsSync(dts)) {
-					return false;
+			function runtimeTarget(dir: string, target: string): string | undefined {
+				if (existsSync(join(dir, `${target}.js`))) {
+					return `${target}.js`;
 				}
-				if (existsSync(join(dir, 'index.js'))) {
+				if (existsSync(join(dir, target, 'index.js'))) {
+					return `${target}/index.js`;
+				}
+				return (void 0);
+			}
+
+			function generateFile(dir: string, dtsFile: string): boolean {
+				const jsFile = dtsFile.replace(/\.d\.ts$/, '.js');
+				if (existsSync(join(dir, jsFile))) {
 					return false;
 				}
 
-				const content = readFileSync(dts, 'utf8');
+				const content = readFileSync(join(dir, dtsFile), 'utf8');
 				const lines: Array<string> = [];
 
 				for (const raw of content.split('\n')) {
@@ -47,7 +55,10 @@ export const generateBarrelJsPlugin = (distDir: string): Plugin => {
 					// export * from './xxx';
 					const starMatch = line.match(/^export \* from ['"]([^'"]+)['"];?$/);
 					if (starMatch) {
-						lines.push(`export * from '${starMatch[1]}.js';`);
+						const target = runtimeTarget(dir, starMatch[1]);
+						if (target != null) {
+							lines.push(`export * from '${target}';`);
+						}
 						continue;
 					}
 
@@ -63,24 +74,36 @@ export const generateBarrelJsPlugin = (distDir: string): Plugin => {
 							.split(',')
 							.map(s => s.trim())
 							.filter(s => !s.startsWith('type '));
-						if (names.length > 0) {
-							lines.push(`export { ${names.join(', ')} } from '${namedMatch[2]}.js';`);
+						const target = runtimeTarget(dir, namedMatch[2]);
+						if (names.length > 0 && target != null) {
+							lines.push(`export { ${names.join(', ')} } from '${target}';`);
 						}
 					}
 				}
 
 				if (lines.length > 0) {
-					writeFileSync(join(dir, 'index.js'), lines.join('\n') + '\n');
+					writeFileSync(join(dir, jsFile), lines.join('\n') + '\n');
 					return true;
 				}
 				return false;
 			}
 
+			function generate(dir: string): number {
+				let generated = 0;
+				const entries = readdirSync(dir).filter((entry) => entry.endsWith('.d.ts'));
+				// Generate companion barrels before index files so the index can resolve them.
+				entries.sort((a, b) => Number(a === 'index.d.ts') - Number(b === 'index.d.ts'));
+				for (const entry of entries) {
+					if (generateFile(dir, entry)) {
+						generated++;
+					}
+				}
+				return generated;
+			}
+
 			try {
 				walk(distDir, (dir) => {
-					if (generate(dir)) {
-						count++;
-					}
+					count += generate(dir);
 				});
 				const diff = process.hrtime(start);
 				const ms = Math.round(diff[0] * 1000 + diff[1] / 1e6);

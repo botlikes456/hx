@@ -1,6 +1,7 @@
 packages:
   - hx-data
   - hx-components
+  - hx-page
   - hx-docs
 allowBuilds:
   esbuild: true
