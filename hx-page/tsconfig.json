@@ -11,7 +11,8 @@
 		],
 		"module": "ESNext",
 		"types": [
-			"vite-plus/client"
+			"vite-plus/client",
+			"node"
 		],
 		"sourceMap": true,
 		"skipLibCheck": true,

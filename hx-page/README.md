@@ -131,7 +131,7 @@ page.flex.vertical({gapY: 'md'}, [button('Save')]);
 Because the tree is plain data, it can be inspected, tested, stored, and generated
 by AI. The page root is simply the outermost `$hx-flex` or `$hx-grid` node; there
 is no separate page node type. The machine-readable vocabulary is a static JSON
-file, `ai/vocabulary.json`, also exported at runtime as `PAGE_VOCABULARY` / `NODES`.
+asset, `ai/vocabulary.json`.
 
 ## For AI
 
@@ -142,12 +142,39 @@ running the library and without relying on runtime exports:
 @hxbl/page/ai/vocabulary.json
 ```
 
-It contains the node types, their fields (`required`, `values`, `description`),
-and a complete example. `NODES` exposes the same data at runtime.
+It contains the node types, their fields (`required`, `type`, `values`,
+`description`), how each node is authored (`authoring.factories`,
+`authoring.call`), the shared type values (`types`) and the per-element
+attribute and event lists (`bases`), a complete example, and a `guide` field
+that explains how to read the file. The JSON is the single AI artifact: nothing
+about the vocabulary is exported at runtime.
 
-`NODE_TYPES` is intentionally not exported: it would only be
-`NODES.map((node) => node.type)`, so nothing is lost when it is absent from a
-bundle.
+### Where the vocabulary comes from
+
+Each component node accepts three kinds of fields, and the vocabulary is
+assembled accordingly:
+
+- **Component props** — generated at build time by
+  `ai/generate-fields.ts` from the component prop types
+  (`HxExtFlexProps`, ...): names, type text and the JSDoc descriptions of the
+  source interfaces, plus per-node corrections (button's required `text`).
+  The result is committed as one file per node under `ai/spec/`
+  (`flex.ts`, `grid.ts`, `button.ts`), alongside the generated `bases.ts`
+  (per-element attrs and events) and `types.ts` (shared type names like
+  `HxGap` with their allowed values, resolved once instead of per field);
+  a build refreshes them, so a prop change without a regeneration shows up
+  as a git diff.
+- **Shared Hx props and DOM groups** — described once in
+  `ai/spec/common.ts`: `$model` / `$field` / `$visible` / `$change` /
+  `$disabled`, size and spacing tokens, cell position props, and the
+  `attrs` / `style` / `events` / `tooltip` groups. The generator lists which
+  shared props each node inherits.
+- **Authoring semantics** — written per node in `ai/builder/<node>.ts`:
+  description, element reference, factory list, call syntax and variant notes
+  (for example `flex.horizontal` fixing `direction`).
+
+`test/ai-spec.test.ts` asserts that every node's field list covers exactly its
+generated fields plus the shared entries — nothing missing, nothing extra.
 
 ## Project Layout
 
@@ -155,30 +182,38 @@ bundle.
 src/
   model/
     components/
-      flex/            # types.ts, node.ts, render.ts, validate.ts, ai.ts
+      flex/            # types.ts, node.ts, render.ts, validate.ts
       grid/
       button/
       component/
-      validate-utils.ts  # validation helpers shared by multiple components
+      tooltip/         # tooltip helpers shared by multiple components
+      utils/           # validation helpers shared by multiple components
       index.ts
     page.ts         # page entry namespace
     types.ts        # PredefinedPageContentNode union + shared types
     index.ts
   runtime/
-    types.ts        # runtime node and validation types
+    types.ts        # runtime node, validation and shared DOM-group types
     rt.ts           # HxPageRuntime, validatePage, renderPage, renderRoot
     index.ts
-  ai/
-    index.ts        # aggregates every component AI spec
-    README.md
   index.ts
+ai/               # AI vocabulary: spec content + builder -> dist/ai/vocabulary.json
+  spec/           # spec content: per-node fields, bases, shared types, common fields
+  builder/        # composes the spec content into one NodeSpec per node
+  types.ts        # the contract of the ai tree
+  vocabulary.ts   # assembles NODES / the vocabulary from the specs
+  write.ts        # writes dist/ai/vocabulary.json
+  generate-fields.ts  # derives the generated content from the component prop types
+  tsconfig.json   # type-checks the ai tree (it lives outside src)
+  README.md
 ```
 
 Each `model/components/<name>/` directory owns its own `types.ts`, `node.ts`,
-`render.ts`, `validate.ts` and `ai.ts`. `node.ts` calls
+`render.ts` and `validate.ts`. `node.ts` calls
 `HxPageRuntime.register(...)` at module load, so loading the model populates the
 runtime registry without a central list. `runtime` does not import `model`.
-Shared validation helpers live in `model/components/validate-utils.ts`.
+Shared validation helpers live in `model/components/utils/`, and the AI
+vocabulary lives entirely under `ai/` (see above).
 
 ## Validation
 

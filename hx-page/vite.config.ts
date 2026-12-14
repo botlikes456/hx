@@ -1,11 +1,12 @@
 import react from '@vitejs/plugin-react';
-import {copyFileSync, mkdirSync, readFileSync, writeFileSync} from 'fs';
+import {copyFileSync, readFileSync, writeFileSync} from 'fs';
 import {resolve} from 'path';
-import {pathToFileURL} from 'url';
 import {defineConfig, lazyPlugins} from 'vite-plus';
 import {generateBarrelJsPlugin} from '../scripts/generate-barrel-index-js-plugin';
 import {tsgoPlugin} from '../scripts/tsgo-plugin';
 import {viteConfig} from '../scripts/vite.config.default';
+import {writeGeneratedAiFields} from './ai/generate-fields';
+import {writeVocabulary} from './ai/write';
 
 const pkg = JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf8')) as {version: string};
 
@@ -14,6 +15,12 @@ export default defineConfig({
 		__HX_PAGE_VERSION__: JSON.stringify(pkg.version)
 	},
 	plugins: lazyPlugins(() => [
+		{
+			name: 'generate-ai-fields',
+			buildStart() {
+				writeGeneratedAiFields();
+			}
+		},
 		react({
 			jsxRuntime: 'classic'
 		}),
@@ -29,16 +36,9 @@ export default defineConfig({
 		generateBarrelJsPlugin(resolve(__dirname, 'dist/esm')),
 		{
 			name: 'write-ai-vocabulary',
-			async closeBundle() {
-				const moduleUrl = pathToFileURL(resolve(__dirname, 'dist/esm/ai/index.js')).href;
-				const {PAGE_VOCABULARY} = (await import(moduleUrl)) as {PAGE_VOCABULARY: unknown};
-				const targetDir = resolve(__dirname, 'dist/ai');
-				mkdirSync(targetDir, {recursive: true});
-				writeFileSync(
-					resolve(targetDir, 'vocabulary.json'),
-					`${JSON.stringify(PAGE_VOCABULARY, null, '\t')}\n`
-				);
-				copyFileSync(resolve(__dirname, 'src/ai/README.md'), resolve(targetDir, 'README.md'));
+			closeBundle() {
+				writeVocabulary(resolve(__dirname, 'dist/ai'), pkg.version);
+				copyFileSync(resolve(__dirname, 'ai/README.md'), resolve(__dirname, 'dist/ai/README.md'));
 			}
 		}
 	]),

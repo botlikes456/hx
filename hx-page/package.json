@@ -39,7 +39,8 @@
 	],
 	"files": [
 		"dist",
-		"src"
+		"src",
+		"ai"
 	],
 	"scripts": {
 		"dts": "tsgo -p tsconfig.json --declaration --emitDeclarationOnly --noEmit false --rootDir src --outDir dist/esm",
