@@ -4,15 +4,11 @@ import {HxPageRuntime, type PageContentNodeRenderer} from '../../../runtime';
 import type {FlexNode} from './types';
 
 export const renderFlex: PageContentNodeRenderer<FlexNode> = (node): ReactElement => {
+	const {type, direction, children, ...props} = node;
+	void type;
 	return createElement(
 		HxFlex,
-		{
-			direction: node.direction,
-			gapX: node.gapX,
-			gapY: node.gapY,
-			alignItems: node.align,
-			wrap: node.wrap
-		},
-		...HxPageRuntime.renderChildren(node.children ?? [])
+		{direction, ...props},
+		...HxPageRuntime.renderChildren(children ?? [])
 	);
 };

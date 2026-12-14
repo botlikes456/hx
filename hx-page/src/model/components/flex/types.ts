@@ -1,19 +1,14 @@
-import type {HxDirection, HxGap} from '@hxbl/components';
+import type {HxDirection, HxExtFlexProps} from '@hxbl/components';
 import type {PageContainerNode, PageContentNode} from '../../../runtime';
-import type {Align} from '../../types';
 
-export interface FlexOptions {
-	readonly gapX?: HxGap;
-	readonly gapY?: HxGap;
-	readonly align?: Align;
-	readonly wrap?: boolean;
-}
+/** Flex options; direction is decided by the flex constructor. */
+export type FlexOptions = Omit<HxExtFlexProps<object>, 'direction'>;
 
 /** Flex container used for nested layout groups. */
-export interface FlexNode extends FlexOptions, PageContainerNode {
+export type FlexNode = FlexOptions & PageContainerNode & {
 	readonly type: '$hx-flex';
 	readonly direction: HxDirection;
-}
+};
 
 /** Creates a flex node for one direction. */
 export type FlexFactory = (children: readonly PageContentNode[], options?: FlexOptions) => FlexNode;

@@ -4,14 +4,11 @@ import {HxPageRuntime, type PageContentNodeRenderer} from '../../../runtime';
 import type {GridNode} from './types';
 
 export const renderGrid: PageContentNodeRenderer<GridNode> = (node): ReactElement => {
+	const {type, children, ...props} = node;
+	void type;
 	return createElement(
 		HxGrid,
-		{
-			columns: node.columns,
-			gapX: node.gapX,
-			gapY: node.gapY,
-			alignItems: node.align
-		},
-		...HxPageRuntime.renderChildren(node.children ?? [])
+		props,
+		...HxPageRuntime.renderChildren(children ?? [])
 	);
 };

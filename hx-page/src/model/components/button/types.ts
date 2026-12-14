@@ -1,19 +1,13 @@
-import type {HxButtonVariant, HxColor} from '@hxbl/components';
+import type {HxButtonProps, HxExtButtonProps} from '@hxbl/components';
 import type {PageContentNode} from '../../../runtime';
 
-/** Button element. */
-export interface ButtonNode extends PageContentNode {
-	readonly type: '$hx-button';
-	readonly text: string;
-	readonly variant?: HxButtonVariant;
-	readonly color?: HxColor;
-	readonly disabled?: boolean;
-	readonly onPress?: () => void;
-}
+/** Button options; text is provided as the constructor argument. */
+export type ButtonOptions = Omit<HxExtButtonProps<object>, 'text'> & {
+	readonly onClick?: HxButtonProps<object>['onClick'];
+};
 
-export interface ButtonOptions {
-	readonly variant?: HxButtonVariant;
-	readonly color?: HxColor;
-	readonly disabled?: boolean;
-	readonly onPress?: () => void;
-}
+/** Button element. */
+export type ButtonNode = ButtonOptions & PageContentNode & {
+	readonly type: '$hx-button';
+	readonly text: PageContentNode | string;
+};

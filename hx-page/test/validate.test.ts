@@ -34,7 +34,16 @@ describe('validatePage', () => {
 		expect(valid).toBe(false);
 		expect(errors).toHaveLength(1);
 		expect(errors[0].path).toBe('$hx-flex[0] > $hx-button');
-		expect(errors[0].message).toBe('Property[text] must be a non-empty string.');
+		expect(errors[0].message).toBe('Property[text] must be a non-empty string or a page node.');
+	});
+
+	it('accepts a page node as button text', () => {
+		const {valid, errors} = validatePage({
+			type: '$hx-button',
+			text: {type: '$hx-button', text: 'Inner'}
+		}).result();
+		expect(valid).toBe(true);
+		expect(errors).toEqual([]);
 	});
 
 	it('reports unknown node types', () => {
@@ -65,6 +74,51 @@ describe('validatePage', () => {
 		]);
 	});
 
+	it('reports invalid flex alignment options', () => {
+		const {valid, errors} = validatePage({
+			type: '$hx-flex',
+			direction: 'dir-x',
+			children: [],
+			alignItems: 'middle',
+			justifyContent: 'middle',
+			alignContent: 'middle'
+		}).result();
+		expect(valid).toBe(false);
+		expect(errors.map((error) => error.message)).toEqual([
+			'Property[alignItems] must be one of normal, start, end, center, stretch, baseline.',
+			'Property[justifyContent] must be one of normal, start, end, center, space-between, space-around, space-evenly.',
+			'Property[alignContent] must be one of normal, start, end, center, stretch, space-between, space-around.'
+		]);
+	});
+
+	it('reports invalid grid alignment options', () => {
+		const {valid, errors} = validatePage({
+			type: '$hx-grid',
+			children: [],
+			justifyItems: 'middle',
+			justifyContent: 'middle',
+			alignItems: 'middle',
+			alignContent: 'middle'
+		}).result();
+		expect(valid).toBe(false);
+		expect(errors.map((error) => error.message)).toEqual([
+			'Property[justifyItems] must be one of normal, start, end, center, stretch.',
+			'Property[justifyContent] must be one of normal, start, end, center, stretch, space-between, space-around, space-evenly.',
+			'Property[alignItems] must be one of normal, start, end, center, stretch, baseline.',
+			'Property[alignContent] must be one of normal, start, end, center, stretch, space-between, space-around, space-evenly.'
+		]);
+	});
+
+	it('reports an invalid button disabled value', () => {
+		const {valid, errors} = validatePage({
+			type: '$hx-button',
+			text: 'Save',
+			$disabled: 'yes'
+		}).result();
+		expect(valid).toBe(false);
+		expect(errors.map((error) => error.message)).toEqual(['Property[$disabled] must be a boolean.']);
+	});
+
 	it('reports invalid grid columns', () => {
 		const {valid, errors} = validatePage({
 			type: '$hx-grid',
@@ -79,13 +133,20 @@ describe('validatePage', () => {
 		const {valid, errors} = validatePage({
 			type: '$hx-flex',
 			direction: 'dir-y',
-			children: [{type: '$hx-flex', direction: 'diagonal', children: [], gapX: 'huge', align: 'middle', wrap: 'yes'}]
+			children: [{
+				type: '$hx-flex',
+				direction: 'diagonal',
+				children: [],
+				gapX: 'huge',
+				alignItems: 'middle',
+				wrap: 'yes'
+			}]
 		}).result();
 		expect(valid).toBe(false);
 		expect(errors.map((error) => error.message)).toEqual([
 			'Property[direction] must be "dir-x" or "dir-y".',
 			'Property[gapX] must be one of none, xs, sm, md, lg, xl.',
-			'Property[align] must be one of start, center, end, stretch.',
+			'Property[alignItems] must be one of normal, start, end, center, stretch, baseline.',
 			'Property[wrap] must be a boolean.'
 		]);
 	});

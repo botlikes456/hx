@@ -22,7 +22,7 @@ describe('constructors', () => {
 	});
 
 	it('creates a grid page', () => {
-		expect(page.grid([button('Save')], {columns: 12, gapX: 'md', gapY: 'sm'})).toEqual({
+		expect(page.grid.c12([button('Save')], {gapX: 'md', gapY: 'sm'})).toEqual({
 			type: '$hx-grid',
 			children: [{type: '$hx-button', text: 'Save'}],
 			columns: 12,
@@ -32,13 +32,23 @@ describe('constructors', () => {
 	});
 
 	it('creates a horizontal flex group with options', () => {
-		expect(flex.horizontal([button('Save')], {gapX: 'md', gapY: 'sm', align: 'center', wrap: true})).toEqual({
+		const options = {
+			gapX: 'md',
+			gapY: 'sm',
+			justifyContent: 'space-between',
+			alignItems: 'center',
+			alignContent: 'stretch',
+			wrap: true
+		} as const;
+		expect(flex.horizontal([button('Save')], options)).toEqual({
 			type: '$hx-flex',
 			direction: 'dir-x',
 			children: [{type: '$hx-button', text: 'Save'}],
 			gapX: 'md',
 			gapY: 'sm',
-			align: 'center',
+			justifyContent: 'space-between',
+			alignItems: 'center',
+			alignContent: 'stretch',
 			wrap: true
 		});
 	});
@@ -53,20 +63,28 @@ describe('constructors', () => {
 	});
 
 	it('creates a grid group', () => {
-		expect(grid([button('Save')], {columns: 16})).toEqual({
+		expect(grid.c16([button('Save')])).toEqual({
 			type: '$hx-grid',
 			children: [{type: '$hx-button', text: 'Save'}],
 			columns: 16
 		});
 	});
 
+	it('creates a grid group with the default columns', () => {
+		expect(grid([button('Save')])).toEqual({
+			type: '$hx-grid',
+			children: [{type: '$hx-button', text: 'Save'}]
+		});
+	});
+
 	it('creates a button', () => {
-		const onPress = () => (void 0);
-		expect(button('Save', {color: 'primary', onPress})).toEqual({
+		const onClick = () => (void 0);
+		expect(button('Save', {color: 'primary', $disabled: true, onClick})).toEqual({
 			type: '$hx-button',
 			text: 'Save',
 			color: 'primary',
-			onPress
+			$disabled: true,
+			onClick
 		});
 	});
 

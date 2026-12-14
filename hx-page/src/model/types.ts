@@ -1,8 +1,5 @@
 import type {ButtonNode, ComponentNode, FlexNode, GridNode} from './components';
 
-/** Cross-axis alignment shared by every layout node. */
-export type Align = 'start' | 'center' | 'end' | 'stretch';
-
 /**
  * A page is a plain data tree. Each component directory owns its own node
  * type; this module collects them into the content union.

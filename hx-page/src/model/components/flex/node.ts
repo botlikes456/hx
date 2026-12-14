@@ -1,8 +1,8 @@
 import type {HxDirection} from '@hxbl/components';
 import {HxPageRuntime, type PageContentNode} from '../../../runtime';
-import {renderFlex} from './render.ts';
+import {renderFlex} from './render';
 import type {FlexConstructors, FlexFactory, FlexNode, FlexOptions} from './types';
-import {validateFlex} from './validate.ts';
+import {validateFlex} from './validate';
 
 const createFlex = (direction: HxDirection): FlexFactory => {
 	return (children: readonly PageContentNode[], options: FlexOptions = {}): FlexNode => ({

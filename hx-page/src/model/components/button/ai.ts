@@ -7,7 +7,7 @@ export const buttonSpec: NodeSpec = {
 	type: '$hx-button',
 	description: 'Button element.',
 	fields: [
-		{name: 'text', required: true, type: 'string', description: 'Button label.'},
+		{name: 'text', required: true, type: 'string | PageContentNode', description: 'Button label or a nested page node.'},
 		{
 			name: 'variant',
 			required: false,
@@ -22,7 +22,7 @@ export const buttonSpec: NodeSpec = {
 			values: BUTTON_COLOR_VALUES,
 			description: 'Design-system color.'
 		},
-		{name: 'disabled', required: false, type: 'boolean', description: 'Whether the button is disabled.'},
-		{name: 'onPress', required: false, type: '() => void', description: 'Click handler.'}
+		{name: '$disabled', required: false, type: 'boolean', description: 'Whether the button is disabled.'},
+		{name: 'onClick', required: false, type: '(event, model, context) => void', description: 'Click handler.'}
 	]
 };

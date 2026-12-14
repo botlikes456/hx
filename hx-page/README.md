@@ -42,11 +42,21 @@ The page root must choose its layout mode first:
 ```ts
 page.flex.vertical([...], {gapY: 'md'});   // flex column
 page.flex.horizontal([...], {gapX: 'md'}); // flex row
-page.grid([...], {columns: 12, gapX: 'md'}); // 12/15/16-column grid
+page.grid([...], {gapX: 'md'});            // 12-column grid by default
+page.grid.c15([...]);                      // 15-column grid
 ```
 
-`page.flex.horizontal` and `page.flex.vertical` also accept `align`, `gapX`,
-`gapY` and `wrap`. `page.grid` accepts `columns`, `gapX`, `gapY` and `align`.
+`page.flex.horizontal` and `page.flex.vertical` accept the `HxFlex` props except
+`direction`, which the constructor sets; this includes `alignItems`,
+`justifyContent`, `alignContent`, `gapX`, `gapY` and `wrap`.
+
+`page.grid` accepts the `HxGrid` props except `columns`; use `page.grid.c12`,
+`page.grid.c15` or `page.grid.c16` to fix the column count. It includes
+`justifyItems`, `justifyContent`, `alignItems`, `alignContent`, `gapX` and `gapY`.
+
+`button` accepts the `HxButton` props except `text`, which is the constructor
+argument and may be a string or a `PageContentNode`; `onClick` uses the same
+`(event, model, context)` signature as the components.
 
 ## Vocabulary
 
@@ -54,11 +64,11 @@ page.grid([...], {columns: 12, gapX: 'md'}); // 12/15/16-column grid
 | --- | --- |
 | `page.flex.vertical(children, options?)` | Flex page laid out top to bottom. |
 | `page.flex.horizontal(children, options?)` | Flex page laid out left to right. |
-| `page.grid(children, options?)` | Grid page. Options: `columns` (12, 15, 16), `gapX`, `gapY`, `align`. |
+| `page.grid(children, options?)` | Grid page; `page.grid.c12/c15/c16` fixes the column count. |
 | `flex.horizontal(children, options?)` | Nested flex row. |
 | `flex.vertical(children, options?)` | Nested flex column. |
-| `grid(children, options?)` | Nested grid. Options: `columns` (12, 15, 16), `gapX`, `gapY`, `align`. |
-| `button(text, options?)` | Button. Options: `variant`, `color`, `disabled`, `onPress`. |
+| `grid(children, options?)` | Nested grid; `grid.c12/c15/c16` fixes the column count. |
+| `button(text, options?)` | Button; `text` is a string or a page node. Options mirror the `HxButton` props plus `onClick`. |
 | `component(type, props?, children?)` | Advanced escape hatch; prefer a semantic constructor when one exists. |
 
 ### Layout options
@@ -67,7 +77,9 @@ page.grid([...], {columns: 12, gapX: 'md'}); // 12/15/16-column grid
 | --- | --- |
 | `gapX` | Horizontal space between children (or grid columns). |
 | `gapY` | Vertical space between children (or grid rows). |
-| `align` | Cross-axis alignment: `start`, `center`, `end`, `stretch`. |
+| `alignItems` | Cross-axis alignment: `normal`, `start`, `end`, `center`, `stretch`, `baseline`. |
+| `justifyContent` | Main-axis distribution: `normal`, `start`, `end`, `center`, `space-between`, `space-around`, `space-evenly` (grid also accepts `stretch`). |
+| `alignContent` | Cross-axis distribution of wrapped lines: `normal`, `start`, `end`, `center`, `stretch`, `space-between`, `space-around` (grid also accepts `space-evenly`). |
 | `wrap` | Allow flex children to wrap onto multiple lines. |
 
 Option names follow the Hx convention: `gapX` / `gapY`, and the same
