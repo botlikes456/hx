@@ -56,7 +56,9 @@ page.grid.c15([...]);                      // 15-column grid
 
 `button` accepts the `HxButton` props except `text`, which is the constructor
 argument and may be a string or a `PageContentNode`; `onClick` uses the same
-`(event, model, context)` signature as the components.
+`(event, model, context)` signature as the components. Clicks are protected by
+the component's repeated-event (AEMT) guard, so a second click while the handler
+is still running is ignored.
 
 ## Vocabulary
 
