@@ -46,6 +46,12 @@ Renders `<button type="button">`. The primary action trigger in forms and dialog
 
 `onClick` is the primary event for Button. All other standard `<button>` events are forwarded but rarely needed:
 
+`onClick` is guarded by the repeated-event (AEMT) mechanism: while a handler is
+still running, a second `click` on the same button is ignored. A synchronous
+handler releases the guard when it returns; a handler that returns a promise
+holds it until that promise settles. See
+[Utilities](/components/utilities#repeated-event-guard) for the guard rules.
+
 **Commonly used**: `onClick`.
 
 **Available but usually unnecessary** (component handles these internally): value/disabled via `$model`/`$disabled`.
