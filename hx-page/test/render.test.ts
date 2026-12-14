@@ -1,6 +1,9 @@
 import {cleanup, render, screen} from '@testing-library/react';
+import {isValidElement} from 'react';
+import type {HxTooltipProps} from '@hxbl/components';
 import {afterEach, describe, expect, it} from 'vitest';
-import {button, component, flex, page, renderRoot} from '../src';
+import {button, component, flex, grid, page, renderRoot} from '../src';
+import {renderTooltip} from '../src/model/components/tooltip';
 
 afterEach(cleanup);
 
@@ -8,7 +11,9 @@ describe('renderRoot', () => {
 	it('renders a flex page', () => {
 		render(
 			renderRoot(
-				page.flex.vertical([flex.horizontal([button('New order'), button('Export')])], {gapY: 'md'})
+				page.flex.vertical({gapY: 'md'}, [
+					flex.horizontal([button('New order'), button('Export')])
+				])
 			)
 		);
 
@@ -16,14 +21,22 @@ describe('renderRoot', () => {
 		expect(screen.getByRole('button', {name: 'Export'})).toBeTruthy();
 	});
 
+	it('marks page roots with data-hx-page', () => {
+		const {container: flexContainer} = render(renderRoot(page.flex.vertical([button('Save')])));
+		expect(flexContainer.querySelector('[data-hx-flex]')?.hasAttribute('data-hx-page')).toBe(true);
+
+		const {container: gridContainer} = render(renderRoot(page.grid([button('Save')])));
+		expect(gridContainer.querySelector('[data-hx-grid]')?.hasAttribute('data-hx-page')).toBe(true);
+	});
+
 	it('renders flex alignment options as data attributes', () => {
 		const {container} = render(
 			renderRoot(
-				page.flex.horizontal([button('Save')], {
+				page.flex.horizontal({
 					justifyContent: 'space-between',
 					alignItems: 'center',
 					alignContent: 'stretch'
-				})
+				}, [button('Save')])
 			)
 		);
 
@@ -33,21 +46,55 @@ describe('renderRoot', () => {
 		expect(flex?.getAttribute('data-hx-align-content')).toBe('stretch');
 	});
 
+	it('renders the bare flex constructor with the component default direction', () => {
+		const {container} = render(renderRoot(flex([button('Save')])));
+
+		const root = container.querySelector('[data-hx-flex]');
+		expect(root?.getAttribute('data-hx-flex-direction')).toBe('dir-x');
+	});
+
+	it('renders the attrs, style and events groups on the root element', () => {
+		let clicked = 0;
+		const {container} = render(
+			renderRoot(
+				page.flex.vertical({
+					attrs: {'data-testid': 'root', className: 'root'},
+					style: {minHeight: '100vh'},
+					events: {onClick: () => { clicked += 1; }}
+				}, [button('Save')])
+			)
+		);
+
+		const root = container.querySelector('[data-hx-flex]');
+		expect(root?.getAttribute('data-testid')).toBe('root');
+		expect(root?.classList.contains('root')).toBe(true);
+		expect((root as HTMLElement).style.minHeight).toBe('100vh');
+		root?.dispatchEvent(new MouseEvent('click', {bubbles: true}));
+		expect(clicked).toBe(1);
+	});
+
 	it('renders a grid page', () => {
-		render(renderRoot(page.grid([button('Dashboard')], {gapX: 'md'})));
+		render(renderRoot(page.grid({gapX: 'md'}, [button('Dashboard')])));
 
 		expect(screen.getByRole('button', {name: 'Dashboard'})).toBeTruthy();
+	});
+
+	it('renders the bare grid constructor with the component default columns', () => {
+		const {container} = render(renderRoot(grid([button('Save')])));
+
+		const root = container.querySelector('[data-hx-grid]');
+		expect(root?.getAttribute('data-hx-grid-columns')).toBe('12');
 	});
 
 	it('renders grid alignment options as data attributes', () => {
 		const {container} = render(
 			renderRoot(
-				page.grid([button('Save')], {
+				page.grid({
 					justifyItems: 'center',
 					justifyContent: 'space-between',
 					alignItems: 'center',
 					alignContent: 'stretch'
-				})
+				}, [button('Save')])
 			)
 		);
 
@@ -59,9 +106,32 @@ describe('renderRoot', () => {
 	});
 
 	it('renders a page node as button text', () => {
-		render(renderRoot(page.flex.vertical([button(component('span', {children: 'Inner'}))])));
+		render(renderRoot(page.flex.vertical([
+			button(component('span', {children: 'Inner'}))
+		])));
 
 		expect(screen.getByText('Inner')).toBeTruthy();
+	});
+
+	it('renders button attrs, style and events groups', () => {
+		let clicked = 0;
+		render(
+			renderRoot(
+				page.flex.vertical([
+					button('Save', {
+						attrs: {'data-testid': 'save', className: 'save'},
+						style: {color: 'red'},
+						events: {onClick: () => { clicked += 1; }}
+					})
+				])
+			)
+		);
+
+		const target = screen.getByTestId('save');
+		expect(target.classList.contains('save')).toBe(true);
+		expect((target as HTMLElement).style.color).toBe('red');
+		target.click();
+		expect(clicked).toBe(1);
 	});
 
 	it('routes button onClick through the component AEMT guard', () => {
@@ -69,7 +139,7 @@ describe('renderRoot', () => {
 		render(
 			renderRoot(
 				page.flex.vertical([
-					button('Save', {onClick: () => { clicked += 1; }})
+					button('Save', {events: {onClick: () => { clicked += 1; }}})
 				])
 			)
 		);
@@ -81,7 +151,9 @@ describe('renderRoot', () => {
 	});
 
 	it('renders a disabled button', () => {
-		render(renderRoot(page.flex.vertical([button('Save', {$disabled: true})])));
+		render(renderRoot(page.flex.vertical([
+			button('Save', {$disabled: true})
+		])));
 
 		expect((screen.getByRole('button', {name: 'Save'}) as HTMLButtonElement).disabled).toBe(true);
 	});
@@ -93,5 +165,21 @@ describe('renderRoot', () => {
 			children: [{type: '$hx-button', text: ''}]
 		} as unknown as Parameters<typeof renderRoot>[0];
 		expect(() => renderRoot(invalid)).toThrow(/Invalid page/);
+	});
+});
+
+describe('renderTooltip', () => {
+	it('converts page-node content into an element', () => {
+		const rendered = renderTooltip({content: button('Tip')}) as HxTooltipProps;
+		expect(isValidElement(rendered.content)).toBe(true);
+	});
+
+	it('accepts a page node as the shorthand content', () => {
+		const rendered = renderTooltip(button('Tip')) as HxTooltipProps;
+		expect(isValidElement(rendered.content)).toBe(true);
+	});
+
+	it('passes a string through', () => {
+		expect(renderTooltip('Tip')).toBe('Tip');
 	});
 });

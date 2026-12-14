@@ -1,5 +1,6 @@
 import {HxPageRuntime, type PageContentNodeValidator} from '../../../runtime';
-import {validateSpacingOptions} from '../validate-utils';
+import {validateTooltip} from '../tooltip';
+import {validateDomGroups, validateSpacingOptions} from '../utils';
 import type {GridNode} from './types';
 
 const GRID_COLUMNS = new Set([12, 15, 16]);
@@ -29,5 +30,7 @@ export const validateGrid: PageContentNodeValidator<GridNode> = (node, path, err
 	if (!HxPageRuntime.isAbsent(node.alignContent) && !ALIGN_CONTENTS.has(node.alignContent)) {
 		errors.error(path, `Property[alignContent] must be one of ${[...ALIGN_CONTENTS].join(', ')}.`);
 	}
+	validateDomGroups(node, path, errors);
+	validateTooltip(node.tooltip, path, errors);
 	HxPageRuntime.validateChildrenOfContainer(node, path, errors);
 };

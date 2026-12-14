@@ -1,9 +1,64 @@
-import {flex, grid} from './components';
+import type {PageContentNode} from '../runtime';
+import {
+	flex,
+	type FlexConstructors,
+	type FlexFactory,
+	type FlexNode,
+	type FlexOptions,
+	grid,
+	type GridConstructors,
+	type GridFactory,
+	type GridNode,
+	type GridOptions
+} from './components';
+
+const markFlexPage = (node: FlexNode): FlexNode => ({
+	...node,
+	attrs: {...node.attrs, 'data-hx-page': ''}
+});
+
+const markGridPage = (node: GridNode): GridNode => ({
+	...node,
+	attrs: {...node.attrs, 'data-hx-page': ''}
+});
+
+const pageFlexFactory = (factory: FlexFactory): FlexFactory => {
+	return (first: FlexOptions | readonly PageContentNode[], second?: readonly PageContentNode[]): FlexNode => {
+		const call = factory as unknown as (
+			value: FlexOptions | readonly PageContentNode[],
+			children?: readonly PageContentNode[]
+		) => FlexNode;
+		return markFlexPage(call(first, second));
+	};
+};
+
+const pageGridFactory = (factory: GridFactory): GridFactory => {
+	return (first: GridOptions | readonly PageContentNode[], second?: readonly PageContentNode[]): GridNode => {
+		const call = factory as unknown as (
+			value: GridOptions | readonly PageContentNode[],
+			children?: readonly PageContentNode[]
+		) => GridNode;
+		return markGridPage(call(first, second));
+	};
+};
 
 /**
  * Page entry point. Choose the root layout: flex or grid.
  *
- * The root itself is a plain `$hx-flex` or `$hx-grid` node; `page` does not
- * introduce a separate node type.
+ * The root itself is a plain `$hx-flex` or `$hx-grid` node, marked with
+ * `data-hx-page` in its `attrs`. `page` does not introduce a separate node type.
  */
-export const page = {flex, grid} as const;
+export const page: {
+	readonly flex: FlexConstructors;
+	readonly grid: GridConstructors;
+} = {
+	flex: Object.assign(pageFlexFactory(flex), {
+		horizontal: pageFlexFactory(flex.horizontal),
+		vertical: pageFlexFactory(flex.vertical)
+	}),
+	grid: Object.assign(pageGridFactory(grid), {
+		c12: pageGridFactory(grid.c12),
+		c15: pageGridFactory(grid.c15),
+		c16: pageGridFactory(grid.c16)
+	})
+};

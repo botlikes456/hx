@@ -1,5 +1,6 @@
 import {HxPageRuntime, type PageContentNodeValidator} from '../../../runtime';
-import {validateSpacingOptions} from '../validate-utils';
+import {validateTooltip} from '../tooltip';
+import {validateDomGroups, validateSpacingOptions} from '../utils';
 import type {FlexNode} from './types';
 
 const DIRECTIONS = new Set(['dir-x', 'dir-y']);
@@ -8,7 +9,7 @@ const ALIGN_ITEMS = new Set(['normal', 'start', 'end', 'center', 'stretch', 'bas
 const ALIGN_CONTENTS = new Set(['normal', 'start', 'end', 'center', 'stretch', 'space-between', 'space-around']);
 
 export const validateFlex: PageContentNodeValidator<FlexNode> = (node, path, errors): void => {
-	if (!DIRECTIONS.has(node.direction)) {
+	if (!HxPageRuntime.isAbsent(node.direction) && !DIRECTIONS.has(node.direction)) {
 		errors.error(path, 'Property[direction] must be "dir-x" or "dir-y".');
 	}
 	validateSpacingOptions(node, path, errors);
@@ -24,5 +25,7 @@ export const validateFlex: PageContentNodeValidator<FlexNode> = (node, path, err
 	if (!HxPageRuntime.isAbsent(node.wrap) && typeof node.wrap !== 'boolean') {
 		errors.error(path, 'Property[wrap] must be a boolean.');
 	}
+	validateDomGroups(node, path, errors);
+	validateTooltip(node.tooltip, path, errors);
 	HxPageRuntime.validateChildrenOfContainer(node, path, errors);
 };

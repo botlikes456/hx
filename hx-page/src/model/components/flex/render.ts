@@ -1,14 +1,22 @@
 import {createElement, type ReactElement} from 'react';
 import {HxFlex} from '@hxbl/components';
 import {HxPageRuntime, type PageContentNodeRenderer} from '../../../runtime';
+import {renderTooltip} from '../tooltip';
 import type {FlexNode} from './types';
 
 export const renderFlex: PageContentNodeRenderer<FlexNode> = (node): ReactElement => {
-	const {type, direction, children, ...props} = node;
+	const {type, direction, children, attrs, style, events, tooltip, ...props} = node;
 	void type;
 	return createElement(
 		HxFlex,
-		{direction, ...props},
+		{
+			...(direction == null ? {} : {direction}),
+			...props,
+			...attrs,
+			...events,
+			...(style ? {style} : {}),
+			...(tooltip == null ? {} : {tooltip: renderTooltip(tooltip)})
+		},
 		...HxPageRuntime.renderChildren(children ?? [])
 	);
 };

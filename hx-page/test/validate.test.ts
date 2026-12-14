@@ -15,6 +15,15 @@ describe('validatePage', () => {
 		expect(errors).toEqual([]);
 	});
 
+	it('accepts a flex page without a direction', () => {
+		const {valid, errors} = validatePage({
+			type: '$hx-flex',
+			children: [{type: '$hx-button', text: 'Save'}]
+		}).result();
+		expect(valid).toBe(true);
+		expect(errors).toEqual([]);
+	});
+
 	it('accepts a valid grid page', () => {
 		const {valid, errors} = validatePage({
 			type: '$hx-grid',
@@ -72,6 +81,49 @@ describe('validatePage', () => {
 			'Property[gapX] must be one of none, xs, sm, md, lg, xl.',
 			'Property[wrap] must be a boolean.'
 		]);
+	});
+
+	it('reports invalid flex dom groups', () => {
+		const {valid, errors} = validatePage({
+			type: '$hx-flex',
+			direction: 'dir-y',
+			children: [],
+			attrs: 'nope',
+			style: 'nope',
+			events: {click: () => (void 0)}
+		}).result();
+		expect(valid).toBe(false);
+		expect(errors.map((error) => error.message)).toEqual([
+			'Property[attrs] must be an object.',
+			'Property[style] must be an object.',
+			'Property[events.click] must be an "onXxx" function.'
+		]);
+	});
+
+	it('reports invalid tooltip content', () => {
+		const {valid, errors} = validatePage({
+			type: '$hx-flex',
+			direction: 'dir-y',
+			children: [],
+			tooltip: {content: 123}
+		}).result();
+		expect(valid).toBe(false);
+		expect(errors.map((error) => error.message)).toEqual([
+			'Property[tooltip.content] must be a string or a page node.'
+		]);
+	});
+
+	it('validates a page node used as tooltip content', () => {
+		const {valid, errors} = validatePage({
+			type: '$hx-flex',
+			direction: 'dir-y',
+			children: [],
+			tooltip: {content: {type: '$hx-button', text: ''}}
+		}).result();
+		expect(valid).toBe(false);
+		expect(errors).toHaveLength(1);
+		expect(errors[0].path).toBe('$hx-flex > tooltip > $hx-button');
+		expect(errors[0].message).toBe('Property[text] must be a non-empty string or a page node.');
 	});
 
 	it('reports invalid flex alignment options', () => {

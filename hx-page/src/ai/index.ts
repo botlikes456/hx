@@ -18,6 +18,6 @@ export const PAGE_VOCABULARY: PageVocabulary = {
 	version: typeof __HX_PAGE_VERSION__ === 'string' ? __HX_PAGE_VERSION__ : '0.0.0',
 	description:
 		'Page DSL vocabulary. Build a tree with page.flex.vertical, page.flex.horizontal, page.grid, flex.horizontal, flex.vertical, grid, button and component, then pass it to renderPage.',
-	example: "page.flex.vertical([flex.horizontal([button('New order'), button('Export')])], {gapY: 'md'})",
+	example: "page.flex.vertical({gapY: 'md'}, [flex.horizontal([button('New order'), button('Export')])])",
 	nodes: NODES
 };

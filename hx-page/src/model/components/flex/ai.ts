@@ -14,12 +14,11 @@ export const flexSpec: NodeSpec = {
 	fields: [
 		{
 			name: 'direction',
-			required: true,
+			required: false,
 			type: 'HxDirection',
 			values: DIRECTION_VALUES,
-			description: 'Layout direction, matching HxFlex: dir-x is horizontal, dir-y is vertical.'
+			description: 'Layout direction. flex.horizontal sets dir-x, flex.vertical sets dir-y; the bare flex constructor leaves it to HxFlex, which defaults to dir-x.'
 		},
-		{name: 'children', required: true, type: 'PageContentNode[]', description: 'Nodes placed along the direction.'},
 		{
 			name: 'gapX',
 			required: false,
@@ -55,6 +54,31 @@ export const flexSpec: NodeSpec = {
 			values: ALIGN_CONTENT_VALUES,
 			description: 'Cross-axis distribution of the wrapped lines.'
 		},
-		{name: 'wrap', required: false, type: 'boolean', description: 'Allow children to wrap onto multiple lines.'}
+		{name: 'wrap', required: false, type: 'boolean', description: 'Allow children to wrap onto multiple lines.'},
+		{
+			name: 'attrs',
+			required: false,
+			type: 'Record<string, unknown>',
+			description: 'Pass-through DOM attributes, including data-* values; kept apart from component props.'
+		},
+		{
+			name: 'style',
+			required: false,
+			type: 'CSSProperties',
+			description: 'Inline CSS; kept apart from props and attributes.'
+		},
+		{
+			name: 'events',
+			required: false,
+			type: 'Record<onXxx, HxSyntheticEventHandler>',
+			description: 'DOM event handlers with the (event, model, context) signature; kept apart from props.'
+		},
+		{
+			name: 'tooltip',
+			required: false,
+			type: 'string | PageContentNode | {content: string | PageContentNode, position?, showDelay?, hideDelay?}',
+			description: 'Tooltip content and placement; content may be a page node. Kept apart from props.'
+		},
+		{name: 'children', required: true, type: 'PageContentNode[]', description: 'Nested nodes, written after the parent options.'}
 	]
 };

@@ -14,13 +14,12 @@ export const gridSpec: NodeSpec = {
 	type: '$hx-grid',
 	description: 'Grid container.',
 	fields: [
-		{name: 'children', required: true, type: 'PageContentNode[]', description: 'Nodes placed in the grid.'},
 		{
 			name: 'columns',
 			required: false,
 			type: 'HxGridColumns',
 			values: ['12', '15', '16'],
-			description: 'Column count; defaults to 12.'
+			description: 'Column count. grid.c12 / c15 / c16 set it; the bare grid constructor leaves it to HxGrid, which defaults to 12.'
 		},
 		{name: 'gapX', required: false, type: 'HxGap', values: GAP_VALUES, description: 'Space between columns.'},
 		{name: 'gapY', required: false, type: 'HxGap', values: GAP_VALUES, description: 'Space between rows.'},
@@ -51,6 +50,31 @@ export const gridSpec: NodeSpec = {
 			type: 'HxGridAlignContent',
 			values: ALIGN_CONTENT_VALUES,
 			description: 'Block axis distribution of the grid rows.'
-		}
+		},
+		{
+			name: 'attrs',
+			required: false,
+			type: 'Record<string, unknown>',
+			description: 'Pass-through DOM attributes, including data-* values; kept apart from component props.'
+		},
+		{
+			name: 'style',
+			required: false,
+			type: 'CSSProperties',
+			description: 'Inline CSS; kept apart from props and attributes.'
+		},
+		{
+			name: 'events',
+			required: false,
+			type: 'Record<onXxx, HxSyntheticEventHandler>',
+			description: 'DOM event handlers with the (event, model, context) signature; kept apart from props.'
+		},
+		{
+			name: 'tooltip',
+			required: false,
+			type: 'string | PageContentNode | {content: string | PageContentNode, position?, showDelay?, hideDelay?}',
+			description: 'Tooltip content and placement; content may be a page node. Kept apart from props.'
+		},
+		{name: 'children', required: true, type: 'PageContentNode[]', description: 'Nested nodes, written after the parent options.'}
 	]
 };

@@ -19,13 +19,13 @@ pnpm add @hxbl/page
 import {page, flex, button, renderRoot} from '@hxbl/page';
 
 const ordersPage = page.flex.vertical(
+	{gapY: 'md'},
 	[
 		flex.horizontal([
 			button('New order', {color: 'primary'}),
 			button('Export')
 		])
-	],
-	{gapY: 'md'}
+	]
 );
 
 const element = renderRoot(ordersPage);
@@ -40,37 +40,64 @@ application already provides an `HxRoot`.
 The page root must choose its layout mode first:
 
 ```ts
-page.flex.vertical([...], {gapY: 'md'});   // flex column
-page.flex.horizontal([...], {gapX: 'md'}); // flex row
-page.grid([...], {gapX: 'md'});            // 12-column grid by default
+page.flex.vertical({gapY: 'md'}, [...]);   // flex column
+page.flex.horizontal({gapX: 'md'}, [...]); // flex row
+page.grid({gapX: 'md'}, [...]);            // 12-column grid by default
 page.grid.c15([...]);                      // 15-column grid
 ```
 
+Every constructor takes parent options first and children last. Either part may
+be omitted, so `page.flex.vertical([...])`, `page.flex.vertical({gapY: 'md'})`
+and `page.flex.vertical({gapY: 'md'}, [...])` are all valid.
+
+The options object flattens the component props (`gapX`, `alignItems`,
+`$visible`, `$model`, ...) at the top level. DOM attributes, CSS, event handlers
+and the tooltip are separate groups:
+
+```ts
+flex.vertical(
+	{
+		gapY: 'md',
+		attrs: {'data-testid': 'orders', className: 'orders'},
+		style: {minHeight: '100vh'},
+		events: {onClick: (event, model, context) => (void 0)},
+		tooltip: {content: 'Orders', position: 'top'}
+	},
+	[...]
+);
+```
+
+- `attrs` — pass-through DOM attributes, including reactive `data-*` values.
+- `style` — inline CSS.
+- `events` — `onXxx` handlers with the `(event, model, context)` signature.
+- `tooltip` — text, a page node, or `{content, position, showDelay, hideDelay}`.
+
 `page.flex.horizontal` and `page.flex.vertical` accept the `HxFlex` props except
-`direction`, which the constructor sets; this includes `alignItems`,
-`justifyContent`, `alignContent`, `gapX`, `gapY` and `wrap`.
+`direction`, which the variant sets (`dir-x` / `dir-y`); the bare `page.flex`
+constructor leaves `direction` to `HxFlex`, which defaults to `dir-x`.
 
 `page.grid` accepts the `HxGrid` props except `columns`; use `page.grid.c12`,
-`page.grid.c15` or `page.grid.c16` to fix the column count. It includes
-`justifyItems`, `justifyContent`, `alignItems`, `alignContent`, `gapX` and `gapY`.
+`page.grid.c15` or `page.grid.c16` to fix the column count. The bare
+`page.grid` constructor leaves `columns` to `HxGrid`, which defaults to 12.
 
-`button` accepts the `HxButton` props except `text`, which is the constructor
-argument and may be a string or a `PageContentNode`; `onClick` uses the same
-`(event, model, context)` signature as the components. Clicks are protected by
-the component's repeated-event (AEMT) guard, so a second click while the handler
-is still running is ignored.
+`button` takes the label first (`text`, a string or a `PageContentNode`) and an
+optional options object second. Component props such as `color`, `variant` and
+`$disabled` are top level in that object; DOM events go in `events`, and
+`onClick` uses the same `(event, model, context)` signature as the components.
+Clicks are protected by the component's repeated-event (AEMT) guard, so a second
+click while the handler is still running is ignored.
 
 ## Vocabulary
 
 | Node | Meaning |
 | --- | --- |
-| `page.flex.vertical(children, options?)` | Flex page laid out top to bottom. |
-| `page.flex.horizontal(children, options?)` | Flex page laid out left to right. |
-| `page.grid(children, options?)` | Grid page; `page.grid.c12/c15/c16` fixes the column count. |
-| `flex.horizontal(children, options?)` | Nested flex row. |
-| `flex.vertical(children, options?)` | Nested flex column. |
-| `grid(children, options?)` | Nested grid; `grid.c12/c15/c16` fixes the column count. |
-| `button(text, options?)` | Button; `text` is a string or a page node. Options mirror the `HxButton` props plus `onClick`. |
+| `page.flex.vertical(children)` or `(options, children)` | Flex page laid out top to bottom. |
+| `page.flex.horizontal(children)` or `(options, children)` | Flex page laid out left to right. |
+| `page.grid(children)` or `(options, children)` | Grid page; `page.grid.c12/c15/c16` fixes the column count. |
+| `flex.horizontal(children)` or `(options, children)` | Nested flex row. |
+| `flex.vertical(children)` or `(options, children)` | Nested flex column. |
+| `grid(children)` or `(options, children)` | Nested grid; `grid.c12/c15/c16` fixes the column count. |
+| `button(text, options?)` | Button; `text` is a string or a page node. Options hold component props plus `attrs`, `style`, `events` and `tooltip`. |
 | `component(type, props?, children?)` | Advanced escape hatch; prefer a semantic constructor when one exists. |
 
 ### Layout options
@@ -92,12 +119,12 @@ Option names follow the Hx convention: `gapX` / `gapY`, and the same
 Constructors return plain objects and never render anything themselves:
 
 ```ts
-page.flex.vertical([button('Save')], {gapY: 'md'});
+page.flex.vertical({gapY: 'md'}, [button('Save')]);
 // {
 //   type: '$hx-flex',
 //   direction: 'dir-y',
-//   children: [{type: '$hx-button', text: 'Save'}],
-//   gapY: 'md'
+//   gapY: 'md',
+//   children: [{type: '$hx-button', text: 'Save'}]
 // }
 ```
 

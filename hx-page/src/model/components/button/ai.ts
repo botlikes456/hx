@@ -23,6 +23,29 @@ export const buttonSpec: NodeSpec = {
 			description: 'Design-system color.'
 		},
 		{name: '$disabled', required: false, type: 'boolean', description: 'Whether the button is disabled.'},
-		{name: 'onClick', required: false, type: '(event, model, context) => void', description: 'Click handler.'}
+		{
+			name: 'attrs',
+			required: false,
+			type: 'Record<string, unknown>',
+			description: 'Pass-through DOM attributes, including data-* values; kept apart from component props.'
+		},
+		{
+			name: 'style',
+			required: false,
+			type: 'CSSProperties',
+			description: 'Inline CSS; kept apart from props and attributes.'
+		},
+		{
+			name: 'events',
+			required: false,
+			type: 'Record<onXxx, HxSyntheticEventHandler>',
+			description: 'DOM event handlers with the (event, model, context) signature; kept apart from props.'
+		},
+		{
+			name: 'tooltip',
+			required: false,
+			type: 'string | PageContentNode | {content: string | PageContentNode, position?, showDelay?, hideDelay?}',
+			description: 'Tooltip content and placement; content may be a page node. Kept apart from props.'
+		}
 	]
 };

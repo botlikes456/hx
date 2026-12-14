@@ -3,6 +3,8 @@ import {
 	type PageContentNodeValidationErrors,
 	type PageContentNodeValidator
 } from '../../../runtime';
+import {validateTooltip} from '../tooltip';
+import {validateDomGroups} from '../utils';
 import type {ButtonNode} from './types';
 
 const BUTTON_VARIANTS = new Set(['solid', 'outline', 'ghost', 'link']);
@@ -31,7 +33,6 @@ export const validateButton: PageContentNodeValidator<ButtonNode> = (node, path,
 	if (!HxPageRuntime.isAbsent(node.$disabled) && typeof node.$disabled !== 'boolean') {
 		errors.error(path, 'Property[$disabled] must be a boolean.');
 	}
-	if (!HxPageRuntime.isAbsent(node.onClick) && typeof node.onClick !== 'function') {
-		errors.error(path, 'Property[onClick] must be a function.');
-	}
+	validateDomGroups(node, path, errors);
+	validateTooltip(node.tooltip, path, errors);
 };

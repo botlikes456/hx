@@ -5,10 +5,14 @@ import {validateButton} from './validate';
 
 /** Create a button. */
 export const button = (text: PageContentNode | string, options: ButtonOptions = {}): ButtonNode => {
+	const {attrs, style, events, ...props} = options;
 	return {
-		...options,
 		type: '$hx-button',
-		text
+		text,
+		...props,
+		...(attrs ? {attrs} : {}),
+		...(style ? {style} : {}),
+		...(events ? {events} : {})
 	};
 };
 
