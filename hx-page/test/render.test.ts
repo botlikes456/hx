@@ -1,4 +1,4 @@
-import {cleanup, render, screen} from '@testing-library/react';
+import {cleanup, fireEvent, render, screen, waitFor} from '@testing-library/react';
 import {ERO} from '@hxbl/data';
 import {isValidElement} from 'react';
 import type {HxTooltipProps} from '@hxbl/components';
@@ -199,7 +199,7 @@ describe('renderRoot', () => {
 				$field: 'site',
 				prefix: ['https://'],
 				suffix: [label('.com')],
-				$box: {attrs: {'data-testid': 'box'}, style: {minHeight: '10px'}}
+				$box: {$attrs: {'data-testid': 'box'}, $style: {minHeight: '10px'}}
 			})
 		])));
 
@@ -220,6 +220,49 @@ describe('renderRoot', () => {
 		])));
 
 		expect((screen.getByTestId('secret') as HTMLInputElement).type).toBe('password');
+	});
+
+	it('renders an input with a $check rule through the pre-built validation wrapper', async () => {
+		const model = ERO.reactive({email: ''});
+		const {container} = render(renderRoot(page.flex.vertical([
+			input({
+				$model: model,
+				$field: 'email',
+				emitChangeDelay: 0,
+				$check: {
+					handle: (_event, boundModel) => {
+						const email = (boundModel as {email?: string}).email;
+						return email?.includes('@') ? (void 0) : 'Email must contain @';
+					}
+				},
+				$checkBox: {$attrs: {'data-testid': 'email-check-box'}},
+				$checkMsg: {$attrs: {'data-testid': 'email-check-msg'}}
+			})
+		])));
+
+		expect(container.querySelector('[data-hx-with-check]')).not.toBeNull();
+		expect(screen.getByTestId('email-check-box').hasAttribute('data-hx-with-check-box')).toBe(true);
+		const target = container.querySelector('input') as HTMLInputElement;
+		fireEvent.change(target, {target: {value: 'nope'}});
+		await waitFor(() => {
+			expect(screen.getByTestId('email-check-msg').textContent).toBe('Email must contain @');
+		});
+	});
+
+	it('drops with-check wrapper options when $check is absent', () => {
+		const {container} = render(renderRoot(page.flex.vertical([
+			input({
+				$model: ERO.reactive({name: 'Ada'}),
+				$field: 'name',
+				alwaysKeepMessageDOM: true,
+				$checkBox: {$attrs: {'data-testid': 'ignored-check-box'}},
+				$checkMsg: {$attrs: {'data-testid': 'ignored-check-msg'}}
+			})
+		])));
+
+		expect(container.querySelector('[data-hx-with-check]')).toBeNull();
+		expect(screen.queryByTestId('ignored-check-box')).toBeNull();
+		expect(screen.queryByTestId('ignored-check-msg')).toBeNull();
 	});
 
 	it('throws when the tree is invalid', () => {

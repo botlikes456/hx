@@ -246,7 +246,7 @@ describe('validatePage', () => {
 			$children: [
 				{$nodeType: '$hx-input', $model: {}, $field: 'a', prefix: [' ', {}]},
 				{$nodeType: '$hx-input', $model: {}, $field: 'b', suffix: 'nope'},
-				{$nodeType: '$hx-input', $model: {}, $field: 'c', $box: {attrs: 'nope', style: 3}}
+				{$nodeType: '$hx-input', $model: {}, $field: 'c', $box: {$attrs: 'nope', $style: 3}}
 			]
 		}).result();
 		expect(valid).toBe(false);
@@ -254,8 +254,8 @@ describe('validatePage', () => {
 			'Property[prefix[0]] must be a non-empty string, a page node or a React element.',
 			'Property[prefix[1]] must be a non-empty string, a page node or a React element.',
 			'Property[suffix] must be an array of content values.',
-			'Property[$box.attrs] must be an object.',
-			'Property[$box.style] must be an object.'
+			'Property[$box.$attrs] must be an object.',
+			'Property[$box.$style] must be an object.'
 		]);
 	});
 
@@ -271,6 +271,89 @@ describe('validatePage', () => {
 		expect(errors.map((error) => error.message)).toEqual([
 			'Property[type] must be one of text, password.',
 			'Property[$readonly] must be a boolean, a function of the model, or an object with "on" and "handle".'
+		]);
+	});
+
+	it('accepts $check and the with-check wrapper options on input', () => {
+		const handle = () => (void 0);
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			$children: [
+				{
+					$nodeType: '$hx-input',
+					$model: {},
+					$field: 'email',
+					$check: {on: ['email', 'nick'], scopes: 'save', handle},
+					alwaysKeepMessageDOM: true,
+					$checkBox: {$attrs: {'data-testid': 'box'}, $style: {minWidth: '10px'}, $events: {onClick: handle}},
+					$checkMsg: {$attrs: {'data-testid': 'msg'}}
+				}
+			]
+		}).result();
+		expect(valid).toBe(true);
+		expect(errors).toEqual([]);
+	});
+
+	it('reports invalid $check and wrapper values', () => {
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			$children: [
+				{$nodeType: '$hx-input', $model: {}, $field: 'a', $check: 'nope'},
+				{$nodeType: '$hx-input', $model: {}, $field: 'b', $check: {handle: 'nope', on: 1, scopes: [1]}},
+				{
+					$nodeType: '$hx-input',
+					$model: {},
+					$field: 'c',
+					$check: {handle: () => (void 0)},
+					alwaysKeepMessageDOM: 'yes',
+					$checkBox: {$attrs: 'nope', $events: {click: () => (void 0)}},
+					$checkMsg: 'nope'
+				}
+			]
+		}).result();
+		expect(valid).toBe(false);
+		expect(errors.map((error) => error.message)).toEqual([
+			'Property[$check] must be an object.',
+			'Property[$check.handle] must be a function.',
+			'Property[$check.on] must be a string or an array of strings.',
+			'Property[$check.scopes] must be a string or an array of strings.',
+			'Property[alwaysKeepMessageDOM] must be a boolean.',
+			'Property[$checkBox.$attrs] must be an object.',
+			'Property[$checkBox.$events.click] must be an "onXxx" function.',
+			'Property[$checkMsg] must be an object.'
+		]);
+	});
+
+	it('ignores with-check wrapper options when $check is absent', () => {
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			$children: [{
+				$nodeType: '$hx-input',
+				$model: {},
+				$field: 'a',
+				alwaysKeepMessageDOM: 'yes',
+				$checkBox: 'nope',
+				$checkMsg: 'nope'
+			}]
+		}).result();
+		expect(valid).toBe(true);
+		expect(errors).toEqual([]);
+	});
+
+	it('reports unknown keys inside DOM groups', () => {
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			$children: [{
+				$nodeType: '$hx-input',
+				$model: {},
+				$field: 'a',
+				$box: {attrs: {id: 'legacy'}, style: {}}
+			}]
+		}).result();
+		expect(valid).toBe(false);
+		expect(errors.map((error) => error.message)).toEqual([
+			'Property[$box.attrs] is not allowed; valid properties are $attrs, $style and $events.',
+			'Property[$box.style] is not allowed; valid properties are $attrs, $style and $events.'
 		]);
 	});
 

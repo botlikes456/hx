@@ -19,37 +19,6 @@ const validateContentList = (node: InputNode, name: 'prefix' | 'suffix', path: s
 	});
 };
 
-/** The `$box` wrapper DOM groups. */
-const validateBox = (node: InputNode, path: string, errors: PageContentNodeValidationErrors): void => {
-	const $box = node.$box;
-	if (HxPageRuntime.isAbsent($box)) {
-		return;
-	}
-	if (!HxPageRuntime.isObject($box)) {
-		errors.error(path, 'Property[$box] must be an object.');
-		return;
-	}
-	if (!HxPageRuntime.isAbsent($box.attrs) && !HxPageRuntime.isObject($box.attrs)) {
-		errors.error(path, 'Property[$box.attrs] must be an object.');
-	}
-	if (!HxPageRuntime.isAbsent($box.style) && !HxPageRuntime.isObject($box.style)) {
-		errors.error(path, 'Property[$box.style] must be an object.');
-	}
-	const handlers = $box.events;
-	if (HxPageRuntime.isAbsent(handlers)) {
-		return;
-	}
-	if (!HxPageRuntime.isObject(handlers)) {
-		errors.error(path, 'Property[$box.events] must be an object.');
-		return;
-	}
-	Object.entries(handlers).forEach(([name, handler]) => {
-		if (!/^on[A-Z]/.test(name) || typeof handler !== 'function') {
-			errors.error(path, `Property[$box.events.${name}] must be an "onXxx" function.`);
-		}
-	});
-};
-
 /** `$readonly` mirrors `$disabled` but also accepts a function or a monitor object. */
 const validateReadonly = (node: InputNode, path: string, errors: PageContentNodeValidationErrors): void => {
 	const $readonly = node.$readonly;
@@ -63,6 +32,40 @@ const validateReadonly = (node: InputNode, path: string, errors: PageContentNode
 		return;
 	}
 	errors.error(path, 'Property[$readonly] must be a boolean, a function of the model, or an object with "on" and "handle".');
+};
+
+const isPathOrPathList = (value: unknown): boolean => {
+	if (typeof value === 'string') {
+		return true;
+	}
+	return Array.isArray(value) && value.every((item) => typeof item === 'string');
+};
+
+/** The with-check props of the pre-built `HxWithCheckInput` wrapper. */
+const validateCheck = (node: InputNode, path: string, errors: PageContentNodeValidationErrors): void => {
+	const {$check, alwaysKeepMessageDOM, $checkBox, $checkMsg} = node;
+	if (HxPageRuntime.isAbsent($check)) {
+		// without $check the wrapper is not rendered, so the other options are ignored
+		return;
+	}
+	if (!HxPageRuntime.isObject($check)) {
+		errors.error(path, 'Property[$check] must be an object.');
+	} else {
+		if (typeof $check.handle !== 'function') {
+			errors.error(path, 'Property[$check.handle] must be a function.');
+		}
+		if (!HxPageRuntime.isAbsent($check.on) && !isPathOrPathList($check.on)) {
+			errors.error(path, 'Property[$check.on] must be a string or an array of strings.');
+		}
+		if (!HxPageRuntime.isAbsent($check.scopes) && !isPathOrPathList($check.scopes)) {
+			errors.error(path, 'Property[$check.scopes] must be a string or an array of strings.');
+		}
+	}
+	if (!HxPageRuntime.isAbsent(alwaysKeepMessageDOM) && typeof alwaysKeepMessageDOM !== 'boolean') {
+		errors.error(path, 'Property[alwaysKeepMessageDOM] must be a boolean.');
+	}
+	HxPageRuntime.validateDomGroup($checkBox, '$checkBox', path, errors);
+	HxPageRuntime.validateDomGroup($checkMsg, '$checkMsg', path, errors);
 };
 
 export const validateInput: PageContentNodeValidator<InputNode> = (node, path, errors): void => {
@@ -81,11 +84,12 @@ export const validateInput: PageContentNodeValidator<InputNode> = (node, path, e
 	}
 	validateContentList(node, 'prefix', path, errors);
 	validateContentList(node, 'suffix', path, errors);
-	validateBox(node, path, errors);
+	HxPageRuntime.validateDomGroup(node.$box, '$box', path, errors);
 	if (!HxPageRuntime.isAbsent(node.$disabled) && typeof node.$disabled !== 'boolean') {
 		errors.error(path, 'Property[$disabled] must be a boolean.');
 	}
 	validateReadonly(node, path, errors);
+	validateCheck(node, path, errors);
 	validateDomGroups(node, path, errors);
 	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
 };

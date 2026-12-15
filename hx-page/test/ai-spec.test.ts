@@ -1,13 +1,18 @@
 import {describe, expect, it} from 'vitest';
-import {FIELDS as buttonFields} from '../ai/components/button/fields.ts';
-import {FIELDS as flexFields} from '../ai/components/flex/fields.ts';
-import {FIELDS as gridFields} from '../ai/components/grid/fields.ts';
-import {FIELDS as inputFields} from '../ai/components/input/fields.ts';
-import {FIELDS as labelFields} from '../ai/components/label/fields.ts';
-import {CHILDREN_FIELD, DOM_GROUP_FIELDS, TOOLTIP_FIELD} from '../ai/spec/common.ts';
-import {TYPE_VALUES} from '../ai/spec/base.ts';
-import type {NodeFields, NodeSpec} from '../ai/types.ts';
-import {NODES, buildVocabulary} from '../ai/vocabulary.ts';
+import {FIELDS as buttonFields} from '../ai/components/button/fields';
+import {FIELDS as flexFields} from '../ai/components/flex/fields';
+import {FIELDS as gridFields} from '../ai/components/grid/fields';
+import {FIELDS as inputFields} from '../ai/components/input/fields';
+import {FIELDS as labelFields} from '../ai/components/label/fields';
+import {
+	CHILDREN_FIELD,
+	DOM_GROUP_FIELDS,
+	TOOLTIP_FIELD,
+	TYPE_VALUES,
+	WITH_CHECK_FIELDS
+} from '../ai/spec';
+import type {NodeFields, NodeSpec} from '../ai/types';
+import {buildVocabulary, NODES} from '../ai/vocabulary';
 
 const NODE_FIELD_TABLES: Record<string, NodeFields> = {
 	'$hx-flex': flexFields,
@@ -31,6 +36,7 @@ describe('ai spec coverage', () => {
 				...table.common,
 				...DOM_GROUP_FIELDS.map((field) => field.name),
 				TOOLTIP_FIELD.name,
+				...(type === '$hx-input' ? WITH_CHECK_FIELDS.map((field) => field.name) : []),
 				...(containerTypes.includes(type) ? [CHILDREN_FIELD.name] : [])
 			].sort();
 			const actual = spec?.fields.map((field) => field.name).sort() ?? [];

@@ -60,7 +60,7 @@ export const FIELDS: NodeFields = {
 		{
 			'name': '$box',
 			'optional': true,
-			'type': '{attrs?, style?, events?}',
+			'type': '{$attrs?, $style?, $events?}',
 			'description': 'DOM groups of the HxInputBox wrapper div: pass-through attributes, inline CSS and event handlers, applied through the component $domInputBox.'
 		},
 		{

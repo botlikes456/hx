@@ -6,7 +6,7 @@ import {
 	type PageContentNodeRenderer,
 	type PageContentNodeRuntime,
 	type PageContentNodeStdProps,
-	type PageContentNodeTooltipOptions,
+	type PageContentNodeTooltip,
 	type PageContentNodeType,
 	type PageContentNodeValidationError,
 	type PageContentNodeValidationErrors,
@@ -70,7 +70,7 @@ export class HxPageRuntime {
 			return value.every((item) => HxPageRuntime.isReactNode(item));
 		}
 		if (typeof value === 'object' && '$$typeof' in value) {
-			return (value as {$$typeof?: unknown}).$$typeof === Symbol.for('react.portal');
+			return (value as { $$typeof?: unknown }).$$typeof === Symbol.for('react.portal');
 		}
 		return false;
 	}
@@ -123,7 +123,7 @@ export class HxPageRuntime {
 	}
 
 	/** Convert a page tooltip into the value a hx component consumes. */
-	static renderTooltip(tooltip: PageContentNodeTooltipOptions | undefined): ReactNode | HxTooltipProps {
+	static renderTooltip(tooltip: PageContentNodeTooltip | undefined): ReactNode | HxTooltipProps {
 		if (tooltip == null || typeof tooltip === 'string') {
 			return tooltip;
 		}
@@ -163,6 +163,57 @@ export class HxPageRuntime {
 		}
 		HxPageRuntime.validateNode(content, `${path} > $tooltip`, errors);
 	};
+
+	/** Flatten a page DOM-groups object into component DOM props: attrs, style and events. */
+	static buildDomGroup<G extends {
+		readonly $attrs?: object;
+		readonly $style?: object;
+		readonly $events?: object
+	}>(groups: G): Record<string, unknown> {
+		return {
+			...(groups.$attrs ?? {}),
+			...(groups.$style == null ? {} : {style: groups.$style}),
+			...(groups.$events ?? {})
+		};
+	}
+
+	/**
+	 * Validate a page DOM-groups object (`$attrs`, `$style`, `$events`).
+	 * `property` is the page field name reported in error messages.
+	 */
+	static validateDomGroup(value: unknown, property: string, path: string, errors: PageContentNodeValidationErrors): void {
+		if (HxPageRuntime.isAbsent(value)) {
+			return;
+		}
+		if (!HxPageRuntime.isObject(value)) {
+			errors.error(path, `Property[${property}] must be an object.`);
+			return;
+		}
+		if (!HxPageRuntime.isAbsent(value.$attrs) && !HxPageRuntime.isObject(value.$attrs)) {
+			errors.error(path, `Property[${property}.$attrs] must be an object.`);
+		}
+		if (!HxPageRuntime.isAbsent(value.$style) && !HxPageRuntime.isObject(value.$style)) {
+			errors.error(path, `Property[${property}.$style] must be an object.`);
+		}
+		Object.keys(value).forEach((key) => {
+			if (key !== '$attrs' && key !== '$style' && key !== '$events') {
+				errors.error(path, `Property[${property}.${key}] is not allowed; valid properties are $attrs, $style and $events.`);
+			}
+		});
+		const events = value.$events;
+		if (HxPageRuntime.isAbsent(events)) {
+			return;
+		}
+		if (!HxPageRuntime.isObject(events)) {
+			errors.error(path, `Property[${property}.$events] must be an object.`);
+			return;
+		}
+		Object.entries(events).forEach(([name, handler]) => {
+			if (!/^on[A-Z]/.test(name) || typeof handler !== 'function') {
+				errors.error(path, `Property[${property}.$events.${name}] must be an "onXxx" function.`);
+			}
+		});
+	}
 
 	/**
 	 * Map a node's `$` groups onto the component prop names: `$attrs` and

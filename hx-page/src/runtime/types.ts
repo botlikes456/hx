@@ -1,4 +1,4 @@
-import type {HxDataAttrFunc, HxDataAttrValue, HxTooltipProps, HxWrappedReactEvents} from '@hxbl/components';
+import type {CheckProps, HxDataAttrFunc, HxDataAttrValue, HxTooltipProps, HxWrappedReactEvents} from '@hxbl/components';
 import type {CSSProperties, HTMLAttributes, ReactElement, ReactNode} from 'react';
 
 export type PageContentNodeType = string;
@@ -21,13 +21,13 @@ export interface PageContainerNode extends PageContentNode {
 }
 
 /** Event handler prop names on a DOM element. */
-type EventName = `on${string}`;
-
-/** Attribute names of an element type, without style, children and event handlers. */
-type AttrName<EA, O extends string> = Exclude<keyof EA, 'style' | 'children' | EventName | O>;
+type PageNodeDomEventName = `on${string}`;
 
 /** Event handler names of an element type. */
-type EventNames<EA> = Extract<keyof EA, EventName>;
+type PageNodeDomEventNames<EA> = Extract<keyof EA, PageNodeDomEventName>;
+
+/** Attribute names of an element type, without style, children and event handlers. */
+type PageNodeAttrName<EA, O extends string> = Exclude<keyof EA, 'style' | 'children' | PageNodeDomEventName | O>;
 
 /**
  * Pass-through DOM attributes of a page node: ordinary HTML attributes plus
@@ -38,7 +38,7 @@ type EventNames<EA> = Extract<keyof EA, EventName>;
  * panel), so they are not offered here a second time.
  */
 export type PageContentNodeAttrs<E extends HTMLElement, EA extends HTMLAttributes<E>, T extends object, O extends string = never> =
-	{ [K in AttrName<EA, O>]?: EA[K] }
+	{ [K in PageNodeAttrName<EA, O>]?: EA[K] }
 	& { [key in `data-${string}`]?: HxDataAttrValue | HxDataAttrFunc<T> };
 
 /** Inline CSS of a page node. */
@@ -46,7 +46,32 @@ export type PageContentNodeStyle = CSSProperties;
 
 /** Event handlers of a page node, using the Hx `(event, model, context)` signature. */
 export type PageContentNodeEvents<E extends HTMLElement, EA extends HTMLAttributes<E>, T extends object> =
-	HxWrappedReactEvents<Pick<EA, EventNames<EA>>, T>;
+	HxWrappedReactEvents<Pick<EA, PageNodeDomEventNames<EA>>, T>;
+
+/** DOM groups of a rendered element (a page node or a wrapper element): `$attrs`, `$style` and `$events`. */
+export interface PageContentNodeDOMProps<E extends HTMLElement, EA extends HTMLAttributes<E>, T extends object = object, O extends string = never> {
+	/** Pass-through DOM attributes of the element, including `data-*`. */
+	readonly $attrs?: PageContentNodeAttrs<E, EA, T, O>;
+	/** Inline CSS of the element. */
+	readonly $style?: PageContentNodeStyle;
+	/** Event handlers of the element, using the Hx `(event, model, context)` signature. */
+	readonly $events?: PageContentNodeEvents<E, EA, T>;
+}
+
+/**
+ * With-check props of a pre-built HxWithCheck wrapper: the rule `$check`, the
+ * message flag and the DOM groups of the wrapper div (`$checkBox`, component
+ * prop `$domCheckBox`) and message element (`$checkMsg`, component prop
+ * `$domCheckMsg`).
+ */
+export interface PageContentNodeWithCheckProps<T extends object = object> extends CheckProps<T> {
+	/** Always render the message element even when there is no error, to prevent layout shift. */
+	readonly alwaysKeepMessageDOM?: boolean;
+	/** DOM groups of the validation wrapper div; maps to the component's `$domCheckBox`. */
+	readonly $checkBox?: PageContentNodeDOMProps<HTMLDivElement, HTMLAttributes<HTMLDivElement>, T>;
+	/** DOM groups of the validation message element; maps to the component's `$domCheckMsg`. */
+	readonly $checkMsg?: PageContentNodeDOMProps<HTMLSpanElement, HTMLAttributes<HTMLSpanElement>, T>;
+}
 
 /** Tooltip content: text or a nested page node. */
 export type PageContentNodeTooltipContent = PageContentOrReactNode;
@@ -56,31 +81,21 @@ export type PageContentNodeTooltipContent = PageContentOrReactNode;
  * `ReactNode`, so the tree stays serializable; the renderer turns a page node
  * into an element before it reaches the tooltip context.
  */
-export type PageContentNodeTooltipOptions = PageContentNodeTooltipContent
-	| (Omit<HxTooltipProps, 'content'> & { readonly content: PageContentNodeTooltipContent });
+export type PageContentNodeTooltip =
+	| PageContentNodeTooltipContent
+	| (Readonly<Omit<HxTooltipProps, 'content'>> & { readonly content: PageContentNodeTooltipContent });
 
 /**
- * Optional DOM groups shared by component page nodes: pass-through attributes,
+ * Optional groups shared by component page nodes: pass-through attributes,
  * inline CSS, event handlers and the tooltip. Component options extend this
- * instead of repeating the four fields.
+ * instead of repeating the fields.
  *
  * `EA` is the element's attribute interface and `O` lists the attributes the
  * component owns, so they are not offered a second time.
  */
-export interface PageContentNodeStdProps<
-	E extends HTMLElement,
-	EA extends HTMLAttributes<E>,
-	T extends object = object,
-	O extends string = never
-> {
-	/** Pass-through DOM attributes, including `data-*`. */
-	readonly $attrs?: PageContentNodeAttrs<E, EA, T, O>;
-	/** Inline CSS. */
-	readonly $style?: PageContentNodeStyle;
-	/** Event handlers. */
-	readonly $events?: PageContentNodeEvents<E, EA, T>;
+export interface PageContentNodeStdProps<E extends HTMLElement, EA extends HTMLAttributes<E>, T extends object = object, O extends string = never> extends PageContentNodeDOMProps<E, EA, T, O> {
 	/** Tooltip content and placement. */
-	readonly $tooltip?: PageContentNodeTooltipOptions;
+	readonly $tooltip?: PageContentNodeTooltip;
 }
 
 /** Uniform renderer signature used by the node registry. */

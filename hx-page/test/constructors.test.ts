@@ -237,7 +237,7 @@ describe('constructors', () => {
 			placeholder: 'Type a name',
 			prefix: ['https://'],
 			suffix: [label('.com')],
-			$box: {attrs: {'data-testid': 'box'}, style: {width: 'lg'}},
+			$box: {$attrs: {'data-testid': 'box'}, $style: {width: 'lg'}},
 			$events: {onInput}
 		})).toEqual({
 			$nodeType: '$hx-input',
@@ -246,7 +246,7 @@ describe('constructors', () => {
 			placeholder: 'Type a name',
 			prefix: ['https://'],
 			suffix: [{$nodeType: '$hx-label', text: '.com'}],
-			$box: {attrs: {'data-testid': 'box'}, style: {width: 'lg'}},
+			$box: {$attrs: {'data-testid': 'box'}, $style: {width: 'lg'}},
 			$events: {onInput}
 		});
 	});

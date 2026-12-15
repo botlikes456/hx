@@ -139,6 +139,40 @@ export const TOOLTIP_FIELD: NodeFieldSpec = {
 	description: 'Tooltip content and placement; content may be text or a page node. Kept apart from props.'
 };
 
+/**
+ * The with-check props of the pre-built HxWithCheckInput wrapper: the
+ * validation rule, the message flag and the DOM groups of the wrapper div and
+ * message element (mapped to `$domCheckBox` / `$domCheckMsg`).
+ */
+export const WITH_CHECK_FIELDS: readonly NodeFieldSpec[] = [
+	{
+		name: '$check',
+		optional: true,
+		type: '{on?: string | string[], handle: (event, model, context) => string | {level: \'warn\' | \'error\', message: ReactNode} | undefined, scopes?: string | string[]}',
+		description: 'Validation rule rendered through the HxWithCheckInput wrapper: handle returns an error message, a {level, message} result, or undefined to pass; on lists the model paths that trigger it (defaults to $field), and scopes limits manual dispatches.'
+	},
+	{
+		name: 'alwaysKeepMessageDOM',
+		optional: true,
+		type: 'boolean',
+		default: false,
+		defaultConfig: 'configHxWithCheck.alwaysKeepMessageDOM',
+		description: 'Always render the validation message element even when there is no error, to prevent layout shift.'
+	},
+	{
+		name: '$checkBox',
+		optional: true,
+		type: '{$attrs?, $style?, $events?}',
+		description: 'DOM groups of the HxWithCheck wrapper div: pass-through attributes, inline CSS and event handlers, applied through the component $domCheckBox.'
+	},
+	{
+		name: '$checkMsg',
+		optional: true,
+		type: '{$attrs?, $style?, $events?}',
+		description: 'DOM groups of the validation message element: pass-through attributes, inline CSS and event handlers, applied through the component $domCheckMsg.'
+	}
+];
+
 /** Children field of a container node, written after the parent options. */
 export const CHILDREN_FIELD: NodeFieldSpec = {
 	name: '$children',
