@@ -5,11 +5,7 @@ import type {
 	PageContentNode,
 	PageContentNodeStdProps
 } from '../../../runtime';
-
-/** Component props, without the `data-*` values that belong to `attrs`. */
-type StripDataAttrs<T> = {
-	[K in keyof T as K extends `data-${string}` ? never : K]: T[K];
-};
+import type {StripDataAttrs} from '../types';
 
 /** Grid component props; the column count is chosen by the constructor. */
 export type GridProps = StripDataAttrs<Omit<HxExtGridProps<object>, 'columns' | 'tooltip'>>;
@@ -21,7 +17,7 @@ export interface GridOptions
 
 /** Grid container. Group boundaries stay in the node. */
 export interface GridNode extends GridOptions, PageContainerNode {
-	readonly type: '$hx-grid';
+	readonly $nodeType: '$hx-grid';
 	/** Set by grid.c12 / grid.c15 / grid.c16; the bare grid constructor leaves it to HxGrid. */
 	readonly columns?: HxGridColumns;
 }

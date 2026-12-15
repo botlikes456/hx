@@ -9,23 +9,32 @@ static JSON asset, `dist/ai/vocabulary.json`, published as
 
 | File | Purpose |
 | --- | --- |
-| `types.ts` | The contract of the whole tree: `NodeSpec`, `NodeFieldSpec`, `NodeAuthoring`, `GeneratedField`, `GeneratedNodeFields`, `GeneratedElementBase`, `GeneratedTypes`. |
-| `spec/` | The spec content. `flex.ts` / `grid.ts` / `button.ts` / `bases.ts` / `types.ts` are generated at build time (do not edit by hand); `common.ts` holds the stable shared field descriptions, maintained by hand. |
-| `builder/` | Organizes the spec content into `NodeSpec` entries: `std.ts` (composition) and one file per node with description, element reference and authoring semantics. |
+| `types.ts` | The contract of the whole tree: `NodeSpec`, `NodeFieldSpec`, `NodeAuthoring`, `FieldEntry`, `NodeFields`, `ElementBase`, `TypeValues`. |
+| `registry.ts` | The spec registry: `registerNodeSpec` (called by the builders at load time) and `nodeSpecs` (read by the vocabulary), mirroring the runtime node registry. |
 | `vocabulary.ts` | Assembles `NODES` and the vocabulary, including the reading `guide`. |
+| `spec/` | The shared spec content. `base.ts` holds the element bases and the shared type values. `common.ts` holds the stable shared field descriptions. `index.ts` re-exports both. |
+| `builder/std.ts` | `composeFields`: assembles one node's field list from its field table, the shared props and the DOM groups. |
+| `components/<name>/` | One directory per node. `fields.ts` is the node's field table; `builder.ts` assembles the `NodeSpec` — description, element reference, authoring — and registers it at load time; `index.ts` re-exports both. |
+| `components/index.ts` | One namespace per node, in vocabulary (registration) order. |
 | `write.ts` | Writes `dist/ai/vocabulary.json` (called by the build). |
-| `generate-fields.ts` | Derives the spec content from the component prop types (called by the build). |
 | `tsconfig.json` | Type-checks this tree; it lives outside `src`. |
 | `README.md` | This file. |
 
-`spec/` holds what the vocabulary says, `builder/` holds how it is organized
-plus the per-node description. `generate-fields.ts` derives the
-component-declared fields from the `HxExt*Props` interfaces (type text, JSDoc
-descriptions, per-node corrections such as button's required `text`) and lists
-which shared props each node inherits. Every build refreshes the generated
-files, so a prop change without a regeneration shows up as a git diff.
-`test/ai-spec.test.ts` asserts each node's field list covers exactly its
-generated fields plus the shared entries.
+Everything specific to one component lives in its own directory: `fields.ts`
+says what fields the node accepts (component-declared props, shared props,
+defaults with their `configHx*` entry points), `builder.ts` says how the node
+is presented and registers it. The vocabulary describes the **node**, not the
+component props: a few fields live on the node only — `flex.direction`,
+`grid.columns`, `button.text`, `label.text` and `input.type` are written by
+the factories or constructors, never by hand in the page tree.
+
+## Keeping it in sync
+
+The field tables are hand-maintained files (reviewed like any code, authored
+with AI assistance); there is no build-time generation. When a component prop
+changes, update its `fields.ts` in the same change. `test/ai-spec.test.ts`
+asserts each node's field list covers exactly its field table plus the shared
+entries, and that `required` / `optional` stay mutually exclusive.
 
 ## Reading the manifest
 
@@ -33,7 +42,8 @@ generated fields plus the shared entries.
 
 - `version` — package version.
 - `description` — one-paragraph summary of the DSL.
-- `guide` — how to read the file: tree rules, the four DOM groups, how
+- `guide` — how to read the file: tree rules, the three DOM groups and the
+  tooltip, how
   `element` maps into `bases` and how `types` resolves field values.
 - `example` — a complete, valid page expression.
 - `nodes` — one entry per node type.
@@ -49,14 +59,19 @@ Each node entry has:
 - `type` — the node type name.
 - `description` — what the node means.
 - `element` — key into `bases` naming the rendered element.
-- `fields` — the node's properties, each with `name`, `required`, `type`,
-  optional `values`, and `description`.
+- `fields` — the node's properties, each with `name`, `required`, `optional`,
+  `type`, optional `values`, optional `default` (the value used when the field
+  is omitted; most defaults are reconfigurable, and `defaultConfig` names the
+  `configHx*` function and settings key that override it — the same defaults
+  are also reachable through `HxSettings.setup` or the fluent
+  `HxSettings.<component>` calls, which dispatch to the same functions), and
+  `description`.
 - `authoring` — `factories` (constructor paths) and `call` (call syntax);
   `notes` explains variant semantics when applicable.
 
 ## Why a static file
 
-The generated JSON is a plain asset. It survives tree-shaking, needs no runtime
+The vocabulary JSON is a plain asset. It survives tree-shaking, needs no runtime
 import, and can be read directly from the published package:
 
 ```

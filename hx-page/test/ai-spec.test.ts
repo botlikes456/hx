@@ -1,31 +1,36 @@
 import {describe, expect, it} from 'vitest';
-import {GENERATED_FIELDS as buttonFields} from '../ai/spec/button.ts';
-import {CHILDREN_FIELD, DOM_GROUP_FIELDS} from '../ai/spec/common.ts';
-import {GENERATED_FIELDS as flexFields} from '../ai/spec/flex.ts';
-import {GENERATED_FIELDS as gridFields} from '../ai/spec/grid.ts';
-import {GENERATED_TYPES} from '../ai/spec/types.ts';
-import type {GeneratedNodeFields, NodeSpec} from '../ai/types.ts';
+import {FIELDS as buttonFields} from '../ai/components/button/fields.ts';
+import {FIELDS as flexFields} from '../ai/components/flex/fields.ts';
+import {FIELDS as gridFields} from '../ai/components/grid/fields.ts';
+import {FIELDS as inputFields} from '../ai/components/input/fields.ts';
+import {FIELDS as labelFields} from '../ai/components/label/fields.ts';
+import {CHILDREN_FIELD, DOM_GROUP_FIELDS, TOOLTIP_FIELD} from '../ai/spec/common.ts';
+import {TYPE_VALUES} from '../ai/spec/base.ts';
+import type {NodeFields, NodeSpec} from '../ai/types.ts';
 import {NODES, buildVocabulary} from '../ai/vocabulary.ts';
 
-const GENERATED_NODE_FIELDS: Record<string, GeneratedNodeFields> = {
+const NODE_FIELD_TABLES: Record<string, NodeFields> = {
 	'$hx-flex': flexFields,
 	'$hx-grid': gridFields,
-	'$hx-button': buttonFields
+	'$hx-button': buttonFields,
+	'$hx-label': labelFields,
+	'$hx-input': inputFields
 };
 
 const specByName = new Map(NODES.map((spec) => [spec.type, spec]));
 const vocabulary = buildVocabulary('0.0.0');
 
 describe('ai spec coverage', () => {
-	it('covers every generated field, shared prop and DOM group exactly once', () => {
+	it('covers every field table entry, shared prop and DOM group exactly once', () => {
 		const containerTypes = ['$hx-flex', '$hx-grid'];
-		for (const [type, generated] of Object.entries(GENERATED_NODE_FIELDS)) {
+		for (const [type, table] of Object.entries(NODE_FIELD_TABLES)) {
 			const spec = specByName.get(type);
 			expect(spec, `missing spec for ${type}`).toBeDefined();
 			const expected = [
-				...generated.custom.map((field) => field.name),
-				...generated.common,
+				...table.custom.map((field) => field.name),
+				...table.common,
 				...DOM_GROUP_FIELDS.map((field) => field.name),
+				TOOLTIP_FIELD.name,
 				...(containerTypes.includes(type) ? [CHILDREN_FIELD.name] : [])
 			].sort();
 			const actual = spec?.fields.map((field) => field.name).sort() ?? [];
@@ -50,6 +55,60 @@ describe('ai spec coverage', () => {
 		expect(text?.type).toBe('string | PageContentNode');
 	});
 
+	it('describes the label text as an optional constructor argument', () => {
+		const spec = specByName.get('$hx-label') as NodeSpec;
+		const text = spec.fields.find((field) => field.name === 'text');
+		expect(text?.required).toBe(false);
+		expect(text?.optional).toBe(true);
+		expect(text?.type).toBe('string | PageContentNode');
+	});
+
+	it('marks optional fields and their defaults', () => {
+		const grid = specByName.get('$hx-grid') as NodeSpec;
+		const columns = grid.fields.find((field) => field.name === 'columns');
+		expect(columns?.optional).toBe(true);
+		expect(columns?.default).toBe(12);
+		expect(columns?.defaultConfig).toBe('configHxGrid.columns');
+
+		const flex = specByName.get('$hx-flex') as NodeSpec;
+		const direction = flex.fields.find((field) => field.name === 'direction');
+		expect(direction?.default).toBe('dir-x');
+		expect(direction?.defaultConfig).toBe('configHxFlex.direction');
+
+		const input = specByName.get('$hx-input') as NodeSpec;
+		const selectAll = input.fields.find((field) => field.name === 'selectAll');
+		expect(selectAll?.optional).toBe(true);
+		expect(selectAll?.default).toBe(true);
+		expect(selectAll?.defaultConfig).toBe('configHxInput.selectAll');
+
+		const button = specByName.get('$hx-button') as NodeSpec;
+		const color = button.fields.find((field) => field.name === 'color');
+		expect(color?.default).toBe('primary');
+		expect(color?.defaultConfig).toBe('configHxButton.color');
+	});
+
+	it('requires required and optional to be mutually exclusive', () => {
+		for (const spec of NODES) {
+			for (const field of spec.fields) {
+				if (field.required) {
+					expect(field.optional, `${spec.type}.${field.name}`).toBeUndefined();
+				} else {
+					expect(field.optional, `${spec.type}.${field.name}`).toBe(true);
+				}
+			}
+		}
+	});
+
+	it('describes the input without a text field but with placeholder', () => {
+		const spec = specByName.get('$hx-input') as NodeSpec;
+		expect(spec.fields.find((field) => field.name === 'text')).toBeUndefined();
+		const placeholder = spec.fields.find((field) => field.name === 'placeholder');
+		expect(placeholder?.type).toBe('ReactNode | PageContentNode');
+		expect(placeholder?.description.length).toBeGreaterThan(0);
+		const readonly = spec.fields.find((field) => field.name === '$readonly');
+		expect(readonly?.description.length).toBeGreaterThan(0);
+	});
+
 	it('documents how each node is authored', () => {
 		for (const spec of NODES) {
 			expect(spec.authoring?.factories.length, spec.type).toBeGreaterThan(0);
@@ -59,7 +118,7 @@ describe('ai spec coverage', () => {
 
 	it('resolves shared type values through the registry, not per field', () => {
 		for (const name of ['HxColor', 'HxDirection', 'HxGap', 'HxGridColumns', 'HxSize', 'HxPadding', 'HxButtonVariant']) {
-			expect(GENERATED_TYPES[name]?.length, name).toBeGreaterThan(0);
+			expect(TYPE_VALUES[name]?.length, name).toBeGreaterThan(0);
 		}
 		const flex = specByName.get('$hx-flex') as NodeSpec;
 		const gapX = flex.fields.find((field) => field.name === 'gapX');
@@ -67,12 +126,12 @@ describe('ai spec coverage', () => {
 		expect(gapX?.values).toBeUndefined();
 	});
 
-	it('references a generated element base with per-element attrs and events', () => {
-		for (const [type, generated] of Object.entries(GENERATED_NODE_FIELDS)) {
+	it('references an element base with per-element attrs and events', () => {
+		for (const [type, table] of Object.entries(NODE_FIELD_TABLES)) {
 			const spec = specByName.get(type) as NodeSpec;
-			expect(spec.element).toBe(generated.base);
-			const base = vocabulary.bases[generated.base];
-			expect(base, generated.base).toBeDefined();
+			expect(spec.element).toBe(table.base);
+			const base = vocabulary.bases[table.base];
+			expect(base, table.base).toBeDefined();
 			expect(base.attrs.length).toBeGreaterThan(0);
 			expect(base.events).toContain('onClick');
 		}
@@ -98,7 +157,7 @@ describe('ai spec coverage', () => {
 
 	it('assembles the vocabulary from the specs', () => {
 		expect(vocabulary.nodes).toEqual(NODES);
-		expect(vocabulary.types).toBe(GENERATED_TYPES);
+		expect(vocabulary.types).toBe(TYPE_VALUES);
 		expect(vocabulary.example).toContain('page.flex.vertical');
 	});
 

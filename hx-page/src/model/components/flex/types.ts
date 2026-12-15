@@ -5,11 +5,7 @@ import type {
 	PageContentNode,
 	PageContentNodeStdProps
 } from '../../../runtime';
-
-/** Component props, without the `data-*` values that belong to `attrs`. */
-type StripDataAttrs<T> = {
-	[K in keyof T as K extends `data-${string}` ? never : K]: T[K];
-};
+import type {StripDataAttrs} from '../types';
 
 /** Flex component props; direction is decided by the flex constructor. */
 export type FlexProps = StripDataAttrs<Omit<HxExtFlexProps<object>, 'direction' | 'tooltip'>>;
@@ -21,7 +17,7 @@ export interface FlexOptions
 
 /** Flex container used for nested layout groups. Group boundaries stay in the node. */
 export interface FlexNode extends FlexOptions, PageContainerNode {
-	readonly type: '$hx-flex';
+	readonly $nodeType: '$hx-flex';
 	/** Set by flex.horizontal / flex.vertical; the base flex constructor leaves it to HxFlex. */
 	readonly direction?: HxDirection;
 }

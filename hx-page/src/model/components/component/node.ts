@@ -11,7 +11,7 @@ export const component = (
 	children?: readonly PageContentNode[]
 ): ComponentNode => {
 	return {
-		type: 'component',
+		$nodeType: 'component',
 		component,
 		...(props ? {props} : {}),
 		...(children ? {children} : {})

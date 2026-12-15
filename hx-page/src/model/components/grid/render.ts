@@ -5,8 +5,8 @@ import {renderTooltip} from '../tooltip';
 import type {GridNode} from './types';
 
 export const renderGrid: PageContentNodeRenderer<GridNode> = (node): ReactElement => {
-	const {type, children, attrs, style, events, tooltip, ...props} = node;
-	void type;
+	const {$nodeType, children, attrs, style, events, tooltip, ...props} = node;
+	void $nodeType;
 	return createElement(
 		HxGrid,
 		{

@@ -1,23 +1,24 @@
+import {ERO} from '@hxbl/data';
 import {describe, expect, it} from 'vitest';
-import {button, component, flex, grid, page} from '../src';
+import {button, component, flex, grid, input, label, page} from '../src';
 
 describe('constructors', () => {
 	it('creates a vertical flex page', () => {
 		expect(page.flex.vertical({gapY: 'md'}, [button('Save')])).toEqual({
-			type: '$hx-flex',
+			$nodeType: '$hx-flex',
 			direction: 'dir-y',
 			attrs: {'data-hx-page': ''},
-			children: [{type: '$hx-button', text: 'Save'}],
+			children: [{$nodeType: '$hx-button', text: 'Save'}],
 			gapY: 'md'
 		});
 	});
 
 	it('creates a horizontal flex page', () => {
 		expect(page.flex.horizontal({gapX: 'sm', wrap: true}, [button('Save')])).toEqual({
-			type: '$hx-flex',
+			$nodeType: '$hx-flex',
 			direction: 'dir-x',
 			attrs: {'data-hx-page': ''},
-			children: [{type: '$hx-button', text: 'Save'}],
+			children: [{$nodeType: '$hx-button', text: 'Save'}],
 			gapX: 'sm',
 			wrap: true
 		});
@@ -25,19 +26,19 @@ describe('constructors', () => {
 
 	it('creates a flex node without a direction', () => {
 		expect(flex([button('Save')])).toEqual({
-			type: '$hx-flex',
-			children: [{type: '$hx-button', text: 'Save'}]
+			$nodeType: '$hx-flex',
+			children: [{$nodeType: '$hx-button', text: 'Save'}]
 		});
 		expect(flex({gapY: 'md'}, [button('Save')])).toEqual({
-			type: '$hx-flex',
+			$nodeType: '$hx-flex',
 			gapY: 'md',
-			children: [{type: '$hx-button', text: 'Save'}]
+			children: [{$nodeType: '$hx-button', text: 'Save'}]
 		});
 	});
 
 	it('creates a flex node without children', () => {
 		expect(flex.vertical({gapY: 'md'})).toEqual({
-			type: '$hx-flex',
+			$nodeType: '$hx-flex',
 			direction: 'dir-y',
 			gapY: 'md'
 		});
@@ -45,17 +46,17 @@ describe('constructors', () => {
 
 	it('creates a flex node from children only', () => {
 		expect(flex.vertical([button('Save')])).toEqual({
-			type: '$hx-flex',
+			$nodeType: '$hx-flex',
 			direction: 'dir-y',
-			children: [{type: '$hx-button', text: 'Save'}]
+			children: [{$nodeType: '$hx-button', text: 'Save'}]
 		});
 	});
 
 	it('creates a grid page', () => {
 		expect(page.grid.c12({gapX: 'md', gapY: 'sm'}, [button('Save')])).toEqual({
-			type: '$hx-grid',
+			$nodeType: '$hx-grid',
 			attrs: {'data-hx-page': ''},
-			children: [{type: '$hx-button', text: 'Save'}],
+			children: [{$nodeType: '$hx-button', text: 'Save'}],
 			columns: 12,
 			gapX: 'md',
 			gapY: 'sm'
@@ -78,13 +79,13 @@ describe('constructors', () => {
 
 	it('creates a grid node without columns', () => {
 		expect(grid({gapX: 'md'}, [button('Save')])).toEqual({
-			type: '$hx-grid',
+			$nodeType: '$hx-grid',
 			gapX: 'md',
-			children: [{type: '$hx-button', text: 'Save'}]
+			children: [{$nodeType: '$hx-button', text: 'Save'}]
 		});
 		expect(grid([button('Save')])).toEqual({
-			type: '$hx-grid',
-			children: [{type: '$hx-button', text: 'Save'}]
+			$nodeType: '$hx-grid',
+			children: [{$nodeType: '$hx-button', text: 'Save'}]
 		});
 	});
 
@@ -97,13 +98,13 @@ describe('constructors', () => {
 			events: {onClick}
 		}, [button('Save')]);
 		expect(node).toEqual({
-			type: '$hx-grid',
+			$nodeType: '$hx-grid',
 			columns: 12,
 			gapX: 'md',
 			attrs: {'data-testid': 'grid'},
 			style: {minHeight: '100vh'},
 			events: {onClick},
-			children: [{type: '$hx-button', text: 'Save'}]
+			children: [{$nodeType: '$hx-button', text: 'Save'}]
 		});
 		expect(Object.keys(node).at(-1)).toBe('children');
 	});
@@ -118,9 +119,9 @@ describe('constructors', () => {
 			wrap: true
 		} as const;
 		expect(flex.horizontal(options, [button('Save')])).toEqual({
-			type: '$hx-flex',
+			$nodeType: '$hx-flex',
 			direction: 'dir-x',
-			children: [{type: '$hx-button', text: 'Save'}],
+			children: [{$nodeType: '$hx-button', text: 'Save'}],
 			gapX: 'md',
 			gapY: 'sm',
 			justifyContent: 'space-between',
@@ -132,9 +133,9 @@ describe('constructors', () => {
 
 	it('creates a vertical flex group', () => {
 		expect(flex.vertical({gapY: 'sm'}, [button('Save')])).toEqual({
-			type: '$hx-flex',
+			$nodeType: '$hx-flex',
 			direction: 'dir-y',
-			children: [{type: '$hx-button', text: 'Save'}],
+			children: [{$nodeType: '$hx-button', text: 'Save'}],
 			gapY: 'sm'
 		});
 	});
@@ -148,36 +149,36 @@ describe('constructors', () => {
 			events: {onClick}
 		}, [button('Save')]);
 		expect(node).toEqual({
-			type: '$hx-flex',
+			$nodeType: '$hx-flex',
 			direction: 'dir-y',
 			gapY: 'sm',
 			attrs: {'data-testid': 'root', className: 'root'},
 			style: {minHeight: '100vh'},
 			events: {onClick},
-			children: [{type: '$hx-button', text: 'Save'}]
+			children: [{$nodeType: '$hx-button', text: 'Save'}]
 		});
 		expect(Object.keys(node).at(-1)).toBe('children');
 	});
 
 	it('creates a grid group', () => {
 		expect(grid.c16([button('Save')])).toEqual({
-			type: '$hx-grid',
-			children: [{type: '$hx-button', text: 'Save'}],
+			$nodeType: '$hx-grid',
+			children: [{$nodeType: '$hx-button', text: 'Save'}],
 			columns: 16
 		});
 	});
 
 	it('creates a grid group with the default columns', () => {
 		expect(grid([button('Save')])).toEqual({
-			type: '$hx-grid',
-			children: [{type: '$hx-button', text: 'Save'}]
+			$nodeType: '$hx-grid',
+			children: [{$nodeType: '$hx-button', text: 'Save'}]
 		});
 	});
 
 	it('creates a button', () => {
 		const onClick = () => (void 0);
 		expect(button('Save', {color: 'primary', $disabled: true, events: {onClick}})).toEqual({
-			type: '$hx-button',
+			$nodeType: '$hx-button',
 			text: 'Save',
 			color: 'primary',
 			$disabled: true,
@@ -193,7 +194,7 @@ describe('constructors', () => {
 			style: {color: 'red'},
 			events: {onClick}
 		})).toEqual({
-			type: '$hx-button',
+			$nodeType: '$hx-button',
 			text: 'Save',
 			color: 'primary',
 			attrs: {'data-testid': 'save', className: 'save'},
@@ -202,16 +203,84 @@ describe('constructors', () => {
 		});
 	});
 
+	it('creates a label with static text', () => {
+		expect(label('User name')).toEqual({$nodeType: '$hx-label', text: 'User name'});
+	});
+
+	it('creates a model-bound label without text', () => {
+		expect(label({$field: 'user.name'})).toEqual({$nodeType: '$hx-label', $field: 'user.name'});
+	});
+
+	it('keeps label attrs, style and events in separate groups', () => {
+		const onClick = () => (void 0);
+		expect(label('Name', {
+			color: 'primary',
+			attrs: {'data-testid': 'name', className: 'name'},
+			style: {color: 'red'},
+			events: {onClick}
+		})).toEqual({
+			$nodeType: '$hx-label',
+			text: 'Name',
+			color: 'primary',
+			attrs: {'data-testid': 'name', className: 'name'},
+			style: {color: 'red'},
+			events: {onClick}
+		});
+	});
+
+	it('creates an input bound to the model', () => {
+		const onInput = () => (void 0);
+		const model = ERO.reactive({user: {name: 'Ada'}});
+		expect(input({
+			$model: model,
+			$field: 'user.name',
+			placeholder: 'Type a name',
+			prefix: ['https://'],
+			suffix: [label('.com')],
+			$box: {attrs: {'data-testid': 'box'}, style: {width: 'lg'}},
+			events: {onInput}
+		})).toEqual({
+			$nodeType: '$hx-input',
+			$model: model,
+			$field: 'user.name',
+			placeholder: 'Type a name',
+			prefix: ['https://'],
+			suffix: [{$nodeType: '$hx-label', text: '.com'}],
+			$box: {attrs: {'data-testid': 'box'}, style: {width: 'lg'}},
+			events: {onInput}
+		});
+	});
+
+	it('creates a password input with input.pwd', () => {
+		const onClick = () => (void 0);
+		const model = ERO.reactive({secret: ''});
+		expect(input.pwd({
+			$model: model,
+			$field: 'secret',
+			attrs: {'data-testid': 'secret', className: 'secret'},
+			style: {width: 'md'},
+			events: {onClick}
+		})).toEqual({
+			$nodeType: '$hx-input',
+			type: 'password',
+			$model: model,
+			$field: 'secret',
+			attrs: {'data-testid': 'secret', className: 'secret'},
+			style: {width: 'md'},
+			events: {onClick}
+		});
+	});
+
 	it('keeps tooltip apart from props and accepts page data as content', () => {
 		const tooltip = {content: button('Tip'), position: 'top'} as const;
 		expect(flex.vertical({tooltip}, [button('Save')])).toEqual({
-			type: '$hx-flex',
+			$nodeType: '$hx-flex',
 			direction: 'dir-y',
 			tooltip,
-			children: [{type: '$hx-button', text: 'Save'}]
+			children: [{$nodeType: '$hx-button', text: 'Save'}]
 		});
 		expect(button('Save', {tooltip: 'Delete'})).toEqual({
-			type: '$hx-button',
+			$nodeType: '$hx-button',
 			text: 'Save',
 			tooltip: 'Delete'
 		});
@@ -220,10 +289,10 @@ describe('constructors', () => {
 	it('creates an escape-hatch component node', () => {
 		const Tag = 'section';
 		expect(component(Tag, {}, [button('Hi')])).toEqual({
-			type: 'component',
+			$nodeType: 'component',
 			component: Tag,
 			props: {},
-			children: [{type: '$hx-button', text: 'Hi'}]
+			children: [{$nodeType: '$hx-button', text: 'Hi'}]
 		});
 	});
 });

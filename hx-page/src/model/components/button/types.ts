@@ -4,11 +4,7 @@ import type {
 	PageContentNode,
 	PageContentNodeStdProps
 } from '../../../runtime';
-
-/** Component props, without text or the `data-*` values that belong to `attrs`. */
-type StripDataAttrs<T> = {
-	[K in keyof T as K extends `data-${string}` ? never : K]: T[K];
-};
+import type {StripDataAttrs} from '../types';
 
 /** Button component props; text is the constructor argument. */
 export type ButtonProps = StripDataAttrs<Omit<HxExtButtonProps<object>, 'text' | 'tooltip'>>;
@@ -20,7 +16,12 @@ export interface ButtonOptions
 
 /** Button element. */
 export interface ButtonNode extends ButtonOptions, PageContentNode {
-	readonly type: '$hx-button';
+	readonly $nodeType: '$hx-button';
 	/** Label text or a nested page node. */
 	readonly text: PageContentNode | string;
+}
+
+/** Creates a button node. */
+export interface ButtonFactory {
+	(text: PageContentNode | string, options?: ButtonOptions): ButtonNode;
 }

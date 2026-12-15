@@ -5,8 +5,8 @@ import {renderTooltip} from '../tooltip';
 import type {FlexNode} from './types';
 
 export const renderFlex: PageContentNodeRenderer<FlexNode> = (node): ReactElement => {
-	const {type, direction, children, attrs, style, events, tooltip, ...props} = node;
-	void type;
+	const {$nodeType, direction, children, attrs, style, events, tooltip, ...props} = node;
+	void $nodeType;
 	return createElement(
 		HxFlex,
 		{

@@ -5,7 +5,6 @@ import {defineConfig, lazyPlugins} from 'vite-plus';
 import {generateBarrelJsPlugin} from '../scripts/generate-barrel-index-js-plugin';
 import {tsgoPlugin} from '../scripts/tsgo-plugin';
 import {viteConfig} from '../scripts/vite.config.default';
-import {writeGeneratedAiFields} from './ai/generate-fields';
 import {writeVocabulary} from './ai/write';
 
 const pkg = JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf8')) as {version: string};
@@ -15,12 +14,6 @@ export default defineConfig({
 		__HX_PAGE_VERSION__: JSON.stringify(pkg.version)
 	},
 	plugins: lazyPlugins(() => [
-		{
-			name: 'generate-ai-fields',
-			buildStart() {
-				writeGeneratedAiFields();
-			}
-		},
 		react({
 			jsxRuntime: 'classic'
 		}),

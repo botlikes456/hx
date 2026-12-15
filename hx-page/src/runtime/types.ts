@@ -1,11 +1,20 @@
-import type {CSSProperties, HTMLAttributes, ReactElement} from 'react';
 import type {HxDataAttrFunc, HxDataAttrValue, HxTooltipProps, HxWrappedReactEvents} from '@hxbl/components';
+import type {CSSProperties, HTMLAttributes, ReactElement, ReactNode} from 'react';
 
 export type PageContentNodeType = string;
 
 export interface PageContentNode {
-	readonly type: PageContentNodeType;
+	/** `$`-prefixed so the discriminator can never collide with a component prop or a DOM attribute. */
+	readonly $nodeType: PageContentNodeType;
 }
+
+/**
+ * Page content: a nested page node or any React node. The tree stays
+ * declarative through page nodes; raw React nodes are accepted where a
+ * component renders content, so code authoring never has to wrap one-off
+ * elements in the `component` escape hatch.
+ */
+export type PageContentOrReactNode = PageContentNode | ReactNode;
 
 export interface PageContainerNode extends PageContentNode {
 	readonly children?: readonly PageContentNode[];
@@ -29,8 +38,8 @@ type EventNames<EA> = Extract<keyof EA, EventName>;
  * panel), so they are not offered here a second time.
  */
 export type PageContentNodeAttrs<E extends HTMLElement, EA extends HTMLAttributes<E>, T extends object, O extends string = never> =
-	{[K in AttrName<EA, O>]?: EA[K]}
-	& {[key in `data-${string}`]?: HxDataAttrValue | HxDataAttrFunc<T>};
+	{ [K in AttrName<EA, O>]?: EA[K] }
+	& { [key in `data-${string}`]?: HxDataAttrValue | HxDataAttrFunc<T> };
 
 /** Inline CSS of a page node. */
 export type PageContentNodeStyle = CSSProperties;
@@ -48,7 +57,7 @@ export type PageContentNodeTooltipContent = string | PageContentNode;
  * into an element before it reaches the tooltip context.
  */
 export type PageContentNodeTooltipOptions = PageContentNodeTooltipContent
-	| (Omit<HxTooltipProps, 'content'> & {readonly content: PageContentNodeTooltipContent});
+	| (Omit<HxTooltipProps, 'content'> & { readonly content: PageContentNodeTooltipContent });
 
 /**
  * Optional DOM groups shared by component page nodes: pass-through attributes,

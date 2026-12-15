@@ -5,8 +5,8 @@ import {renderTooltip} from '../tooltip';
 import type {ButtonNode} from './types';
 
 export const renderButton: PageContentNodeRenderer<ButtonNode> = (node): ReactElement => {
-	const {type, text, attrs, style, events, tooltip, ...props} = node;
-	void type;
+	const {$nodeType, text, attrs, style, events, tooltip, ...props} = node;
+	void $nodeType;
 	const content = typeof text === 'string' ? text : HxPageRuntime.renderNode(text);
 	return createElement(HxButton, {
 		...props,

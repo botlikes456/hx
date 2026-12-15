@@ -2,19 +2,16 @@ import type {ReactNode} from 'react';
 import type {HxTooltipProps} from '@hxbl/components';
 import {
 	HxPageRuntime,
-	type PageContentNode,
 	type PageContentNodeTooltipOptions,
 	type PageContentNodeValidationErrors
 } from '../../../runtime';
-
-const isPageNode = (value: object): value is PageContentNode => 'type' in value;
 
 /** Convert a page tooltip into the value an Hx component consumes. */
 export const renderTooltip = (tooltip: PageContentNodeTooltipOptions | undefined): ReactNode | HxTooltipProps => {
 	if (tooltip == null || typeof tooltip === 'string') {
 		return tooltip;
 	}
-	if (isPageNode(tooltip)) {
+	if (HxPageRuntime.isPageNode(tooltip)) {
 		return {content: HxPageRuntime.renderNode(tooltip)};
 	}
 	return {
@@ -32,7 +29,7 @@ export const validateTooltip = (tooltip: unknown, path: string, errors: PageCont
 		errors.error(path, 'Property[tooltip] must be a string or an object.');
 		return;
 	}
-	if (isPageNode(tooltip)) {
+	if (HxPageRuntime.isPageNode(tooltip)) {
 		HxPageRuntime.validateNode(tooltip, `${path} > tooltip`, errors);
 		return;
 	}

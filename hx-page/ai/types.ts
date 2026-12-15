@@ -2,8 +2,14 @@
 export interface NodeFieldSpec {
 	readonly name: string;
 	readonly required: boolean;
+	/** `true` when the field may be omitted; every non-required field carries it. */
+	readonly optional?: boolean;
 	readonly type: string;
 	readonly values?: ReadonlyArray<string | number>;
+	/** The value used when the field is omitted; most defaults are reconfigurable through `configHx*`. */
+	readonly default?: string | number | boolean;
+	/** The `configHx*` function and settings key that override this default, e.g. "configHxButton.uppercase". */
+	readonly defaultConfig?: string;
 	readonly description: string;
 }
 
@@ -17,7 +23,7 @@ export interface NodeAuthoring {
 	readonly notes?: string;
 }
 
-/** A node entry of the vocabulary, as built by ai/builder. */
+/** A node entry of the vocabulary, as built by the `components/<name>/builder.ts` modules. */
 export interface NodeSpec {
 	readonly type: string;
 	readonly description: string;
@@ -27,20 +33,26 @@ export interface NodeSpec {
 	readonly element?: string;
 }
 
-/** A component-declared prop, generated from the component prop types at build time. */
-export interface GeneratedField {
+/** One entry of a node field table, hand-maintained in `components/<name>/fields.ts`. */
+export interface FieldEntry {
 	readonly name: string;
 	readonly required?: boolean;
+	/** `true` when the source prop is declared optional. */
+	readonly optional?: boolean;
 	readonly type: string;
 	/** Inline values, only for a literal union without a shared type name. */
 	readonly values?: ReadonlyArray<string | number>;
+	/** The value used when the prop is omitted, from JSDoc `@default` or a hand override. */
+	readonly default?: string | number | boolean;
+	/** The `configHx*` function and settings key that override this default, e.g. "configHxButton.uppercase". */
+	readonly defaultConfig?: string;
 	readonly description: string;
 }
 
-/** Per-node spec content produced by ai/generate-fields.ts. */
-export interface GeneratedNodeFields {
+/** The field table of one node, written in `components/<name>/fields.ts`. */
+export interface NodeFields {
 	/** Props declared by the component itself. */
-	readonly custom: readonly GeneratedField[];
+	readonly custom: readonly FieldEntry[];
 	/** Props inherited from the shared Hx prop blocks, described once in common.ts. */
 	readonly common: readonly string[];
 	/** Key into the element bases: the attrs / events list of the rendered element. */
@@ -48,10 +60,10 @@ export interface GeneratedNodeFields {
 }
 
 /** The pass-through attributes and event handlers of one rendered element type. */
-export interface GeneratedElementBase {
+export interface ElementBase {
 	readonly attrs: readonly string[];
 	readonly events: readonly string[];
 }
 
 /** Shared type names (HxGap, HxColor, ...) with their allowed values. */
-export type GeneratedTypes = Record<string, ReadonlyArray<string | number>>;
+export type TypeValues = Record<string, ReadonlyArray<string | number>>;

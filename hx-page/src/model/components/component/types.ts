@@ -6,7 +6,7 @@ import type {PageContainerNode} from '../../../runtime';
  * constructor yet. It is deliberately kept out of the main vocabulary.
  */
 export interface ComponentNode extends PageContainerNode {
-	readonly type: 'component';
+	readonly $nodeType: 'component';
 	readonly component: ElementType;
 	readonly props?: Readonly<Record<string, unknown>>;
 }

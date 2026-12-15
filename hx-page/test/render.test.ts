@@ -1,8 +1,9 @@
 import {cleanup, render, screen} from '@testing-library/react';
+import {ERO} from '@hxbl/data';
 import {isValidElement} from 'react';
 import type {HxTooltipProps} from '@hxbl/components';
 import {afterEach, describe, expect, it} from 'vitest';
-import {button, component, flex, grid, page, renderRoot} from '../src';
+import {button, component, flex, grid, input, label, page, renderRoot} from '../src';
 import {renderTooltip} from '../src/model/components/tooltip';
 
 afterEach(cleanup);
@@ -158,11 +159,74 @@ describe('renderRoot', () => {
 		expect((screen.getByRole('button', {name: 'Save'}) as HTMLButtonElement).disabled).toBe(true);
 	});
 
+	it('renders a label with static text', () => {
+		render(renderRoot(page.flex.vertical([label('User name')])));
+
+		expect(screen.getByText('User name')).toBeTruthy();
+	});
+
+	it('renders a model-bound label', () => {
+		render(renderRoot(page.flex.vertical([
+			label({$model: ERO.reactive({name: 'Ada'}), $field: 'name'})
+		])));
+
+		expect(screen.getByText('Ada')).toBeTruthy();
+	});
+
+	it('renders a page node as label text', () => {
+		render(renderRoot(page.flex.vertical([
+			label(component('span', {children: 'Rich'}))
+		])));
+
+		expect(screen.getByText('Rich')).toBeTruthy();
+	});
+
+	it('renders an input bound to the model', () => {
+		const {container} = render(renderRoot(page.flex.vertical([
+			input({$model: ERO.reactive({name: 'Ada'}), $field: 'name', placeholder: 'Type a name'})
+		])));
+
+		// the input box renders the placeholder as its own span, not an input attribute
+		expect(container.querySelector('[data-hx-label-input-placeholder]')?.textContent).toBe('Type a name');
+		const target = container.querySelector('input') as HTMLInputElement;
+		expect(target.value).toBe('Ada');
+	});
+
+	it('renders input prefix, suffix and box groups', () => {
+		const {container} = render(renderRoot(page.flex.vertical([
+			input({
+				$model: ERO.reactive({site: ''}),
+				$field: 'site',
+				prefix: ['https://'],
+				suffix: [label('.com')],
+				$box: {attrs: {'data-testid': 'box'}, style: {minHeight: '10px'}}
+			})
+		])));
+
+		expect(screen.getByText('https://')).toBeTruthy();
+		expect(screen.getByText('.com')).toBeTruthy();
+		const box = container.querySelector('[data-hx-input-box][data-testid="box"]');
+		expect(box).toBeTruthy();
+		expect((box as HTMLElement).style.minHeight).toBe('10px');
+	});
+
+	it('renders a password input through input.pwd', () => {
+		render(renderRoot(page.flex.vertical([
+			input.pwd({
+				$model: ERO.reactive({secret: 'hush'}),
+				$field: 'secret',
+				attrs: {'data-testid': 'secret'}
+			})
+		])));
+
+		expect((screen.getByTestId('secret') as HTMLInputElement).type).toBe('password');
+	});
+
 	it('throws when the tree is invalid', () => {
 		const invalid = {
-			type: '$hx-flex',
+			$nodeType: '$hx-flex',
 			direction: 'dir-y',
-			children: [{type: '$hx-button', text: ''}]
+			children: [{$nodeType: '$hx-button', text: ''}]
 		} as unknown as Parameters<typeof renderRoot>[0];
 		expect(() => renderRoot(invalid)).toThrow(/Invalid page/);
 	});

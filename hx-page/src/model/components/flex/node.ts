@@ -12,7 +12,7 @@ const createFlex = (direction?: HxDirection): FlexFactory => {
 	const build = (options: FlexOptions, children: readonly PageContentNode[]): FlexNode => {
 		const {attrs, style, events, ...props} = options;
 		return {
-			type: '$hx-flex',
+			$nodeType: '$hx-flex',
 			...(direction == null ? {} : {direction}),
 			...props,
 			...(attrs ? {attrs} : {}),

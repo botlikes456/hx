@@ -12,7 +12,7 @@ const createGrid = (columns?: HxGridColumns): GridFactory => {
 	const build = (options: GridOptions, children: readonly PageContentNode[]): GridNode => {
 		const {attrs, style, events, ...props} = options;
 		return {
-			type: '$hx-grid',
+			$nodeType: '$hx-grid',
 			...(columns == null ? {} : {columns}),
 			...props,
 			...(attrs ? {attrs} : {}),

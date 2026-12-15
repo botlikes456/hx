@@ -1,10 +1,10 @@
-import type {NodeFieldSpec} from '../types.ts';
+import type {NodeFieldSpec} from '../types';
 
 /**
  * Stable shared field descriptions of the AI vocabulary, maintained by hand.
- * They live in `generated/` because they are spec content shared by every
- * node, not per-node organization. Field types that reference a shared type
- * name resolve their allowed values through `generated/types.ts`.
+ * They live in `spec/` because they are spec content shared by every node,
+ * not per-node organization. Field types that reference a shared type name
+ * resolve their allowed values through `spec/base.ts`.
  */
 
 /**
@@ -19,6 +19,7 @@ export const COMMON_FIELDS: Readonly<Record<string, NodeFieldSpec>> = {
 	$visible: {name: '$visible', required: false, type: 'boolean | (model, context) => boolean | {on, handle, default?}', description: 'Whether the component is visible: a boolean, a function of the model, or {on, handle, default} monitoring the given paths.'},
 	$change: {name: '$change', required: false, type: '{on, handle} | Array<{on, handle}>', description: 'Runs when the bound paths change: {on, handle} or a list; handle may return "repaint" to repaint the page.'},
 	$disabled: {name: '$disabled', required: false, type: 'boolean | (model, context) => boolean | {on, handle, default?}', description: 'Whether the component is disabled: a boolean, a function of the model, or {on, handle, default} monitoring the given paths.'},
+	$readonly: {name: '$readonly', required: false, type: 'boolean | (model, context) => boolean | {on, handle, default?}', description: 'Whether the component is read-only: a boolean, a function of the model, or {on, handle, default} monitoring the given paths.'},
 	minWidth: {name: 'minWidth', required: false, type: 'HxSize', description: 'Minimum width size token.'},
 	width: {name: 'width', required: false, type: 'HxSize', description: 'Width size token.'},
 	maxWidth: {name: 'maxWidth', required: false, type: 'HxSize', description: 'Maximum width size token.'},
@@ -49,42 +50,54 @@ export const COMMON_FIELDS: Readonly<Record<string, NodeFieldSpec>> = {
 
 /**
  * The optional DOM groups shared by every component page node: pass-through
- * attributes, inline CSS, event handlers and the tooltip. Each group is kept
- * apart from component props. The available attribute and handler names depend
- * on the rendered element; every node references its element base, and the
+ * attributes, inline CSS and event handlers. Each group is kept apart from
+ * component props. The available attribute and handler names depend on the
+ * rendered element; every node references its element base, and the
  * vocabulary carries those bases alongside the nodes.
  */
 export const DOM_GROUP_FIELDS: readonly NodeFieldSpec[] = [
 	{
 		name: 'attrs',
 		required: false,
+		optional: true,
 		type: '{[htmlAttr]: value} & {[data-*]: value | (model, context) => value}',
 		description: 'Pass-through DOM attributes of the rendered element, kept apart from component props. Ordinary HTML attributes (id, className, role, aria-*, ...) take plain values; only data-* attributes additionally accept a (model, context) function recomputed from the model on every change. The available attribute names depend on the rendered element: see the node\'s element entry in the vocabulary bases.'
 	},
 	{
 		name: 'style',
 		required: false,
+		optional: true,
 		type: 'CSSProperties',
 		description: 'Inline CSS of the rendered element; kept apart from props and attributes.'
 	},
 	{
 		name: 'events',
 		required: false,
+		optional: true,
 		type: 'Record<onXxx, (event, model, context) => void>',
 		description: 'DOM event handlers of the rendered element. `event` is the React synthetic event for the element, `model` is the object bound through $model (may be undefined) and `context` is the HxContext (theme, language, checks, tooltip, overlay, hierarchy). Handlers are functions, so they are written in code rather than JSON; the available handler names depend on the rendered element: see the node\'s element entry in the vocabulary bases.'
-	},
-	{
-		name: 'tooltip',
-		required: false,
-		type: 'string | PageContentNode | {content: string | PageContentNode, position?, showDelay?, hideDelay?}',
-		description: 'Tooltip content and placement; content may be text or a page node. Kept apart from props.'
 	}
 ];
+
+/**
+ * The tooltip, kept apart from both the component props and the DOM groups:
+ * it is a page-level composition, not an attribute of the rendered element.
+ * Content is page data (text or a nested page node), turned into an element
+ * by the renderer.
+ */
+export const TOOLTIP_FIELD: NodeFieldSpec = {
+	name: 'tooltip',
+	required: false,
+	optional: true,
+	type: 'string | PageContentNode | {content: string | PageContentNode, position?, showDelay?, hideDelay?}',
+	description: 'Tooltip content and placement; content may be text or a page node. Kept apart from props.'
+};
 
 /** Children field of a container node, written after the parent options. */
 export const CHILDREN_FIELD: NodeFieldSpec = {
 	name: 'children',
 	required: false,
+	optional: true,
 	type: 'PageContentNode[]',
 	description: 'Nested nodes, written after the parent options; optional when the group has no children.'
 };

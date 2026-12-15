@@ -39,12 +39,22 @@ export class HxPageRuntime {
 	private constructor() {
 	}
 
+	static isAbsent(value: unknown): value is undefined {
+		return value === (void 0);
+	}
+
 	static isObject(value: unknown): value is Record<string, unknown> {
 		return typeof value === 'object' && value !== null && !Array.isArray(value);
 	}
 
-	static isAbsent(value: unknown): value is undefined {
-		return value === (void 0);
+	/** Whether the value is a page node: an object carrying the `$nodeType` discriminator. */
+	static isPageNode(value: unknown): value is PageContentNode {
+		return HxPageRuntime.isObject(value) && '$nodeType' in value;
+	}
+
+	/** Whether the value is a plain options object: an object that is not a page node. */
+	static isNodeOptions<T>(value: unknown): value is T {
+		return HxPageRuntime.isObject(value) && !HxPageRuntime.isPageNode(value);
 	}
 
 	static register<Node extends PageContentNode>(type: PageContentNodeType, render: PageContentNodeRenderer<Node>, validate: PageContentNodeValidator<Node>): void {
@@ -73,17 +83,17 @@ export class HxPageRuntime {
 			return;
 		}
 
-		const type = node.type;
-		if (typeof type !== 'string' || type.length === 0) {
-			errors.error(path || 'root', 'Node.type must be a non-empty string.');
+		const nodeType = node.$nodeType;
+		if (typeof nodeType !== 'string' || nodeType.length === 0) {
+			errors.error(path || 'root', 'Node.$nodeType must be a non-empty string.');
 			return;
 		}
 
-		const nodePath = path.length === 0 ? type : `${path} > ${type}`;
+		const nodePath = path.length === 0 ? nodeType : `${path} > ${nodeType}`;
 
-		const registration = HxPageRuntime.REGISTRY.get(type);
+		const registration = HxPageRuntime.REGISTRY.get(nodeType);
 		if (registration == null) {
-			errors.error(nodePath, `Unknown node type "${type}".`);
+			errors.error(nodePath, `Unknown node type "${nodeType}".`);
 			return;
 		}
 		// validate node
@@ -106,9 +116,9 @@ export class HxPageRuntime {
 	}
 
 	static renderNode(node: PageContentNode): ReactElement {
-		const registration = HxPageRuntime.REGISTRY.get(node.type);
+		const registration = HxPageRuntime.REGISTRY.get(node.$nodeType);
 		if (registration == null) {
-			throw new Error(`Unknown node type "${node.type}"`);
+			throw new Error(`Unknown node type "${node.$nodeType}"`);
 		}
 		return registration.render(node);
 	}

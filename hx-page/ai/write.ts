@@ -1,6 +1,6 @@
 import {mkdirSync, writeFileSync} from 'fs';
 import {resolve} from 'path';
-import {buildVocabulary} from './vocabulary.ts';
+import {buildVocabulary} from './vocabulary';
 
 /** Write the AI vocabulary JSON (plus README copy handled by the build) next to the built package. */
 export const writeVocabulary = (targetDir: string, version: string): void => {
