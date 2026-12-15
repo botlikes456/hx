@@ -1,9 +1,6 @@
-import type {ButtonHTMLAttributes} from 'react';
 import type {HxExtButtonProps, OmittedButtonHTMLProps} from '@hxbl/components';
-import type {
-	PageContentNode,
-	PageContentNodeStdProps, PageContentOrReactNode
-} from '../../../runtime';
+import type {ButtonHTMLAttributes} from 'react';
+import type {PageContentNode, PageContentNodeStdProps, PageContentOrReactNode} from '../../../runtime';
 import type {StripDataAttrs} from '../types';
 
 /** Button component props; text is the constructor argument. */

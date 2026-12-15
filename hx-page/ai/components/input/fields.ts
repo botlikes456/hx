@@ -2,112 +2,112 @@
 import type {NodeFields} from '../../types';
 
 export const FIELDS: NodeFields = {
-	"custom": [
+	'custom': [
 		{
-			"name": "selectAll",
-			"type": "boolean",
-			"optional": true,
-			"description": "select all text on focus",
-			"default": true,
-			"defaultConfig": "configHxInput.selectAll"
+			'name': 'selectAll',
+			'type': 'boolean',
+			'optional': true,
+			'description': 'select all text on focus',
+			'default': true,
+			'defaultConfig': 'configHxInput.selectAll'
 		},
 		{
-			"name": "emitChangeOnBlur",
-			"type": "boolean",
-			"optional": true,
-			"description": "When true, updates the model value only when input loses focus or Enter key is pressed. When false, updates model after emitChangeDelay milliseconds of inactivity.",
-			"default": false,
-			"defaultConfig": "configHxInput.emitChangeOnBlur"
+			'name': 'emitChangeOnBlur',
+			'type': 'boolean',
+			'optional': true,
+			'description': 'When true, updates the model value only when input loses focus or Enter key is pressed. When false, updates model after emitChangeDelay milliseconds of inactivity.',
+			'default': false,
+			'defaultConfig': 'configHxInput.emitChangeOnBlur'
 		},
 		{
-			"name": "emitChangeDelay",
-			"type": "number",
-			"optional": true,
-			"description": "Delay in milliseconds before committing value to model when emitChangeOnBlur is false. Negative values will be clamped to 0.",
-			"default": 150,
-			"defaultConfig": "configHxInput.emitChangeDelay"
+			'name': 'emitChangeDelay',
+			'type': 'number',
+			'optional': true,
+			'description': 'Delay in milliseconds before committing value to model when emitChangeOnBlur is false. Negative values will be clamped to 0.',
+			'default': 150,
+			'defaultConfig': 'configHxInput.emitChangeDelay'
 		},
 		{
-			"name": "toModel",
-			"type": "(value: string | null | undefined, context: HxContext) => any",
-			"optional": true,
-			"description": "try to convert given display value to model value"
+			'name': 'toModel',
+			'type': '(value: string | null | undefined, context: HxContext) => any',
+			'optional': true,
+			'description': 'try to convert given display value to model value'
 		},
 		{
-			"name": "fromModel",
-			"type": "(value: any, context: HxContext) => string | null | undefined",
-			"optional": true,
-			"description": "convert given model value to display value"
+			'name': 'fromModel',
+			'type': '(value: any, context: HxContext) => string | null | undefined',
+			'optional': true,
+			'description': 'convert given model value to display value'
 		},
 		{
-			"name": "placeholder",
-			"optional": true,
-			"type": "ReactNode | PageContentNode",
-			"description": "Text shown while the input is empty; strings keep the \"~key\" i18n semantics, page nodes render."
+			'name': 'placeholder',
+			'optional': true,
+			'type': 'ReactNode | PageContentNode',
+			'description': 'Text shown while the input is empty; strings keep the "~key" i18n semantics, page nodes render.'
 		},
 		{
-			"name": "prefix",
-			"optional": true,
-			"type": "(ReactNode | PageContentNode)[]",
-			"description": "Content shown before the input inside the box; strings pass through, page nodes render."
+			'name': 'prefix',
+			'optional': true,
+			'type': '(ReactNode | PageContentNode)[]',
+			'description': 'Content shown before the input inside the box; strings pass through, page nodes render.'
 		},
 		{
-			"name": "suffix",
-			"optional": true,
-			"type": "(ReactNode | PageContentNode)[]",
-			"description": "Content shown after the input inside the box; strings pass through, page nodes render."
+			'name': 'suffix',
+			'optional': true,
+			'type': '(ReactNode | PageContentNode)[]',
+			'description': 'Content shown after the input inside the box; strings pass through, page nodes render.'
 		},
 		{
-			"name": "$box",
-			"optional": true,
-			"type": "{attrs?, style?, events?}",
-			"description": "DOM groups of the HxInputBox wrapper div: pass-through attributes, inline CSS and event handlers, applied through the component $domInputBox."
+			'name': '$box',
+			'optional': true,
+			'type': '{attrs?, style?, events?}',
+			'description': 'DOM groups of the HxInputBox wrapper div: pass-through attributes, inline CSS and event handlers, applied through the component $domInputBox.'
 		},
 		{
-			"name": "type",
-			"optional": true,
-			"type": "\"text\" | \"password\"",
-			"values": [
-				"text",
-				"password"
+			'name': 'type',
+			'optional': true,
+			'type': '"text" | "password"',
+			'values': [
+				'text',
+				'password'
 			],
-			"default": "text",
-			"description": "Input kind; written by the input.pwd constructor, never by hand. The bare input factory leaves it to HxInput, which renders a text input."
+			'default': 'text',
+			'description': 'Input kind; written by the input.pwd constructor, never by hand. The bare input factory leaves it to HxInput, which renders a text input.'
 		}
 	],
-	"common": [
-		"$field",
-		"$model",
-		"$visible",
-		"$change",
-		"$disabled",
-		"$readonly",
-		"minWidth",
-		"width",
-		"maxWidth",
-		"minHeight",
-		"height",
-		"maxHeight",
-		"paddingX",
-		"paddingY",
-		"paddingT",
-		"paddingB",
-		"marginX",
-		"marginY",
-		"marginT",
-		"marginR",
-		"marginB",
-		"marginL",
-		"border",
-		"borderRadius",
-		"fGrow",
-		"fAlignSelf",
-		"gRow",
-		"gRows",
-		"gCol",
-		"gCols",
-		"gJustifySelf",
-		"gAlignSelf"
+	'common': [
+		'$field',
+		'$model',
+		'$visible',
+		'$change',
+		'$disabled',
+		'$readonly',
+		'minWidth',
+		'width',
+		'maxWidth',
+		'minHeight',
+		'height',
+		'maxHeight',
+		'paddingX',
+		'paddingY',
+		'paddingT',
+		'paddingB',
+		'marginX',
+		'marginY',
+		'marginT',
+		'marginR',
+		'marginB',
+		'marginL',
+		'border',
+		'borderRadius',
+		'fGrow',
+		'fAlignSelf',
+		'gRow',
+		'gRows',
+		'gCol',
+		'gCols',
+		'gJustifySelf',
+		'gAlignSelf'
 	],
-	"base": "InputHTMLAttributes<HTMLInputElement>"
+	'base': 'InputHTMLAttributes<HTMLInputElement>'
 };

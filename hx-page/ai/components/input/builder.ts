@@ -1,7 +1,7 @@
 import {composeFields} from '../../builder/std';
 import {registerNodeSpec} from '../../registry';
-import {FIELDS} from './fields';
 import type {NodeSpec} from '../../types';
+import {FIELDS} from './fields';
 
 export const inputSpec: NodeSpec = {
 	type: '$hx-input',

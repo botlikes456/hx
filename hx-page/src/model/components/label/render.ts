@@ -1,5 +1,5 @@
-import {createElement, type ReactElement} from 'react';
 import {HxLabel} from '@hxbl/components';
+import {createElement, type ReactElement} from 'react';
 import {HxPageRuntime, type PageContentNodeRenderer} from '../../../runtime';
 import type {LabelNode} from './types';
 

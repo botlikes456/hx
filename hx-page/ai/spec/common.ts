@@ -14,12 +14,42 @@ import type {NodeFieldSpec} from '../types';
  * once instead of being repeated per component.
  */
 export const COMMON_FIELDS: Readonly<Record<string, NodeFieldSpec>> = {
-	$model: {name: '$model', required: false, type: 'HxObject', description: 'Reactive model object the component reads and writes.'},
-	$field: {name: '$field', required: false, type: 'string', description: 'Path of the field to bind in the model; supports "a.b", "a.b.[0]" and "./" or "../" relative paths.'},
-	$visible: {name: '$visible', required: false, type: 'boolean | (model, context) => boolean | {on, handle, default?}', description: 'Whether the component is visible: a boolean, a function of the model, or {on, handle, default} monitoring the given paths.'},
-	$change: {name: '$change', required: false, type: '{on, handle} | Array<{on, handle}>', description: 'Runs when the bound paths change: {on, handle} or a list; handle may return "repaint" to repaint the page.'},
-	$disabled: {name: '$disabled', required: false, type: 'boolean | (model, context) => boolean | {on, handle, default?}', description: 'Whether the component is disabled: a boolean, a function of the model, or {on, handle, default} monitoring the given paths.'},
-	$readonly: {name: '$readonly', required: false, type: 'boolean | (model, context) => boolean | {on, handle, default?}', description: 'Whether the component is read-only: a boolean, a function of the model, or {on, handle, default} monitoring the given paths.'},
+	$model: {
+		name: '$model',
+		required: false,
+		type: 'HxObject',
+		description: 'Reactive model object the component reads and writes.'
+	},
+	$field: {
+		name: '$field',
+		required: false,
+		type: 'string',
+		description: 'Path of the field to bind in the model; supports "a.b", "a.b.[0]" and "./" or "../" relative paths.'
+	},
+	$visible: {
+		name: '$visible',
+		required: false,
+		type: 'boolean | (model, context) => boolean | {on, handle, default?}',
+		description: 'Whether the component is visible: a boolean, a function of the model, or {on, handle, default} monitoring the given paths.'
+	},
+	$change: {
+		name: '$change',
+		required: false,
+		type: '{on, handle} | Array<{on, handle}>',
+		description: 'Runs when the bound paths change: {on, handle} or a list; handle may return "repaint" to repaint the page.'
+	},
+	$disabled: {
+		name: '$disabled',
+		required: false,
+		type: 'boolean | (model, context) => boolean | {on, handle, default?}',
+		description: 'Whether the component is disabled: a boolean, a function of the model, or {on, handle, default} monitoring the given paths.'
+	},
+	$readonly: {
+		name: '$readonly',
+		required: false,
+		type: 'boolean | (model, context) => boolean | {on, handle, default?}',
+		description: 'Whether the component is read-only: a boolean, a function of the model, or {on, handle, default} monitoring the given paths.'
+	},
 	minWidth: {name: 'minWidth', required: false, type: 'HxSize', description: 'Minimum width size token.'},
 	width: {name: 'width', required: false, type: 'HxSize', description: 'Width size token.'},
 	maxWidth: {name: 'maxWidth', required: false, type: 'HxSize', description: 'Maximum width size token.'},
@@ -37,15 +67,35 @@ export const COMMON_FIELDS: Readonly<Record<string, NodeFieldSpec>> = {
 	marginB: {name: 'marginB', required: false, type: 'HxMargin', description: 'Bottom margin size token.'},
 	marginL: {name: 'marginL', required: false, type: 'HxMargin', description: 'Left margin size token.'},
 	border: {name: 'border', required: false, type: 'boolean', description: 'Show the component border.'},
-	borderRadius: {name: 'borderRadius', required: false, type: 'HxBorderRadius', description: 'Border radius size token.'},
+	borderRadius: {
+		name: 'borderRadius',
+		required: false,
+		type: 'HxBorderRadius',
+		description: 'Border radius size token.'
+	},
 	fGrow: {name: 'fGrow', required: false, type: 'number', description: 'Flex cell grow factor inside a flex parent.'},
-	fAlignSelf: {name: 'fAlignSelf', required: false, type: 'HxFlexCellAlignSelf', description: 'Flex cell cross-axis alignment inside a flex parent.'},
+	fAlignSelf: {
+		name: 'fAlignSelf',
+		required: false,
+		type: 'HxFlexCellAlignSelf',
+		description: 'Flex cell cross-axis alignment inside a flex parent.'
+	},
 	gCol: {name: 'gCol', required: false, type: 'number', description: 'Grid cell start column inside a grid parent.'},
 	gCols: {name: 'gCols', required: false, type: 'number', description: 'Grid cell column span inside a grid parent.'},
 	gRow: {name: 'gRow', required: false, type: 'number', description: 'Grid cell start row inside a grid parent.'},
 	gRows: {name: 'gRows', required: false, type: 'number', description: 'Grid cell row span inside a grid parent.'},
-	gJustifySelf: {name: 'gJustifySelf', required: false, type: 'HxGridCellJustifySelf', description: 'Grid cell inline-axis alignment inside a grid parent.'},
-	gAlignSelf: {name: 'gAlignSelf', required: false, type: 'HxGridCellAlignSelf', description: 'Grid cell block-axis alignment inside a grid parent.'}
+	gJustifySelf: {
+		name: 'gJustifySelf',
+		required: false,
+		type: 'HxGridCellJustifySelf',
+		description: 'Grid cell inline-axis alignment inside a grid parent.'
+	},
+	gAlignSelf: {
+		name: 'gAlignSelf',
+		required: false,
+		type: 'HxGridCellAlignSelf',
+		description: 'Grid cell block-axis alignment inside a grid parent.'
+	}
 };
 
 /**
@@ -85,7 +135,7 @@ export const DOM_GROUP_FIELDS: readonly NodeFieldSpec[] = [
 export const TOOLTIP_FIELD: NodeFieldSpec = {
 	name: '$tooltip',
 	optional: true,
-	type: 'string | PageContentNode | {content: string | PageContentNode, position?, showDelay?, hideDelay?}',
+	type: 'PageContentOrReactNode | {content: PageContentOrReactNode, position?, showDelay?, hideDelay?}',
 	description: 'Tooltip content and placement; content may be text or a page node. Kept apart from props.'
 };
 

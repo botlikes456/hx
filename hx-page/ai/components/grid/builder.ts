@@ -1,6 +1,6 @@
 import {composeFields} from '../../builder/std';
-import {CHILDREN_FIELD} from '../../spec';
 import {registerNodeSpec} from '../../registry';
+import {CHILDREN_FIELD} from '../../spec';
 import type {NodeSpec} from '../../types';
 import {FIELDS} from './fields';
 

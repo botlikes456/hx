@@ -1,12 +1,12 @@
-import type {HTMLAttributes, InputHTMLAttributes} from 'react';
 import type {HxExtInputInnerProps, OmittedInputHTMLProps} from '@hxbl/components';
+import type {HTMLAttributes, InputHTMLAttributes} from 'react';
 import type {
-	PageContentOrReactNode,
 	PageContentNode,
 	PageContentNodeAttrs,
 	PageContentNodeEvents,
 	PageContentNodeStdProps,
-	PageContentNodeStyle
+	PageContentNodeStyle,
+	PageContentOrReactNode
 } from '../../../runtime';
 import type {StripDataAttrs} from '../types';
 

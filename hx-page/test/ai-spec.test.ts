@@ -52,7 +52,7 @@ describe('ai spec coverage', () => {
 		const spec = specByName.get('$hx-button') as NodeSpec;
 		const text = spec.fields.find((field) => field.name === 'text');
 		expect(text?.required).toBe(true);
-		expect(text?.type).toBe('string | PageContentNode');
+		expect(text?.type).toBe('PageContentOrReactNode');
 	});
 
 	it('describes the label text as an optional constructor argument', () => {
@@ -60,7 +60,7 @@ describe('ai spec coverage', () => {
 		const text = spec.fields.find((field) => field.name === 'text');
 		expect(text?.required).toBeUndefined();
 		expect(text?.optional).toBe(true);
-		expect(text?.type).toBe('string | PageContentNode');
+		expect(text?.type).toBe('PageContentOrReactNode');
 	});
 
 	it('marks optional fields and their defaults', () => {

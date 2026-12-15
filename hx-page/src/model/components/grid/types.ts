@@ -1,10 +1,6 @@
 import type {HxExtGridProps, HxGridColumns, OmittedGridHTMLProps} from '@hxbl/components';
 import type {HTMLAttributes} from 'react';
-import type {
-	PageContainerNode,
-	PageContentOrReactNode,
-	PageContentNodeStdProps
-} from '../../../runtime';
+import type {PageContainerNode, PageContentNodeStdProps, PageContentOrReactNode} from '../../../runtime';
 import type {StripDataAttrs} from '../types';
 
 /** Grid component props; the column count is chosen by the constructor. */

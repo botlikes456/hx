@@ -55,6 +55,26 @@ export class HxPageRuntime {
 		return HxPageRuntime.isObject(value) && '$nodeType' in value;
 	}
 
+	/**
+	 * Whether the value is a React node: a renderable primitive, a React element
+	 * or portal, or an array of React nodes.
+	 */
+	static isReactNode(value: unknown): value is ReactNode {
+		if (value == null || typeof value === 'boolean' || typeof value === 'string' || typeof value === 'number' || typeof value === 'bigint') {
+			return true;
+		}
+		if (isValidElement(value)) {
+			return true;
+		}
+		if (Array.isArray(value)) {
+			return value.every((item) => HxPageRuntime.isReactNode(item));
+		}
+		if (typeof value === 'object' && '$$typeof' in value) {
+			return (value as {$$typeof?: unknown}).$$typeof === Symbol.for('react.portal');
+		}
+		return false;
+	}
+
 	/** Whether the value is a plain options object: an object that is not a page node. */
 	static isNodeOptions<T>(value: unknown): value is T {
 		return HxPageRuntime.isObject(value) && !HxPageRuntime.isContentNode(value);
@@ -102,15 +122,18 @@ export class HxPageRuntime {
 		return node as unknown as Node;
 	}
 
-	/** Convert a page tooltip into the value an Hx component consumes. */
+	/** Convert a page tooltip into the value a hx component consumes. */
 	static renderTooltip(tooltip: PageContentNodeTooltipOptions | undefined): ReactNode | HxTooltipProps {
 		if (tooltip == null || typeof tooltip === 'string') {
 			return tooltip;
 		}
 		if (HxPageRuntime.isContentNode(tooltip)) {
 			return {content: HxPageRuntime.renderNode(tooltip)};
+		} else if (HxPageRuntime.isReactNode(tooltip)) {
+			return {content: HxPageRuntime.renderNode(tooltip)};
+		} else {
+			return {...tooltip, content: HxPageRuntime.renderNode(tooltip.content)};
 		}
-		return {...tooltip, content: HxPageRuntime.renderNode(tooltip.content)};
 	};
 
 	/** Validate a page tooltip without throwing. */
@@ -148,7 +171,7 @@ export class HxPageRuntime {
 	 */
 	static buildReactProps<P>(options: object): P {
 		const {
-			$attrs, $style, $events,$tooltip, ...props
+			$attrs, $style, $events, $tooltip, ...props
 		} = options as PageContentNodeStdProps<HTMLElement, HTMLAttributes<HTMLElement>>;
 
 		return {

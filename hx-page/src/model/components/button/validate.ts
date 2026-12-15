@@ -1,8 +1,4 @@
-import {
-	HxPageRuntime,
-	type PageContentNodeValidationErrors,
-	type PageContentNodeValidator
-} from '../../../runtime';
+import {HxPageRuntime, type PageContentNodeValidationErrors, type PageContentNodeValidator} from '../../../runtime';
 import {validateDomGroups} from '../utils';
 import type {ButtonNode} from './types';
 

@@ -1,5 +1,5 @@
-import {createElement, type ReactElement} from 'react';
 import {HxGrid} from '@hxbl/components';
+import {createElement, type ReactElement} from 'react';
 import {HxPageRuntime, type PageContentNodeRenderer} from '../../../runtime';
 import type {GridNode} from './types';
 

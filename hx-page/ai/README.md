@@ -7,18 +7,18 @@ static JSON asset, `dist/ai/vocabulary.json`, published as
 
 ## What lives here
 
-| File | Purpose |
-| --- | --- |
-| `types.ts` | The contract of the whole tree: `NodeSpec`, `NodeFieldSpec`, `NodeAuthoring`, `FieldEntry`, `NodeFields`, `ElementBase`, `TypeValues`. |
-| `registry.ts` | The spec registry: `registerNodeSpec` (called by the builders at load time) and `nodeSpecs` (read by the vocabulary), mirroring the runtime node registry. |
-| `vocabulary.ts` | Assembles `NODES` and the vocabulary, including the reading `guide`. |
-| `spec/` | The shared spec content. `base.ts` holds the element bases and the shared type values. `common.ts` holds the stable shared field descriptions. `index.ts` re-exports both. |
-| `builder/std.ts` | `composeFields`: assembles one node's field list from its field table, the shared props and the DOM groups. |
-| `components/<name>/` | One directory per node. `fields.ts` is the node's field table; `builder.ts` assembles the `NodeSpec` — description, element reference, authoring — and registers it at load time; `index.ts` re-exports both. |
-| `components/index.ts` | One namespace per node, in vocabulary (registration) order. |
-| `write.ts` | Writes `dist/ai/vocabulary.json` (called by the build). |
-| `tsconfig.json` | Type-checks this tree; it lives outside `src`. |
-| `README.md` | This file. |
+| File                  | Purpose                                                                                                                                                                                                       |
+|-----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `types.ts`            | The contract of the whole tree: `NodeSpec`, `NodeFieldSpec`, `NodeAuthoring`, `FieldEntry`, `NodeFields`, `ElementBase`, `TypeValues`.                                                                        |
+| `registry.ts`         | The spec registry: `registerNodeSpec` (called by the builders at load time) and `nodeSpecs` (read by the vocabulary), mirroring the runtime node registry.                                                    |
+| `vocabulary.ts`       | Assembles `NODES` and the vocabulary, including the reading `guide`.                                                                                                                                          |
+| `spec/`               | The shared spec content. `base.ts` holds the element bases and the shared type values. `common.ts` holds the stable shared field descriptions. `index.ts` re-exports both.                                    |
+| `builder/std.ts`      | `composeFields`: assembles one node's field list from its field table, the shared props and the DOM groups.                                                                                                   |
+| `components/<name>/`  | One directory per node. `fields.ts` is the node's field table; `builder.ts` assembles the `NodeSpec` — description, element reference, authoring — and registers it at load time; `index.ts` re-exports both. |
+| `components/index.ts` | One namespace per node, in vocabulary (registration) order.                                                                                                                                                   |
+| `write.ts`            | Writes `dist/ai/vocabulary.json` (called by the build).                                                                                                                                                       |
+| `tsconfig.json`       | Type-checks this tree; it lives outside `src`.                                                                                                                                                                |
+| `README.md`           | This file.                                                                                                                                                                                                    |
 
 Everything specific to one component lives in its own directory: `fields.ts`
 says what fields the node accepts (component-declared props, shared props,

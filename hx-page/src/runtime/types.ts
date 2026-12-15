@@ -49,7 +49,7 @@ export type PageContentNodeEvents<E extends HTMLElement, EA extends HTMLAttribut
 	HxWrappedReactEvents<Pick<EA, EventNames<EA>>, T>;
 
 /** Tooltip content: text or a nested page node. */
-export type PageContentNodeTooltipContent = string | PageContentNode;
+export type PageContentNodeTooltipContent = PageContentOrReactNode;
 
 /**
  * Tooltip configuration. Content is expressed as page data instead of

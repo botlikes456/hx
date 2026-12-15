@@ -1,10 +1,6 @@
-import type {HTMLAttributes} from 'react';
 import type {HxDirection, HxExtFlexProps, OmittedFlexHTMLProps} from '@hxbl/components';
-import type {
-	PageContainerNode,
-	PageContentOrReactNode,
-	PageContentNodeStdProps
-} from '../../../runtime';
+import type {HTMLAttributes} from 'react';
+import type {PageContainerNode, PageContentNodeStdProps, PageContentOrReactNode} from '../../../runtime';
 import type {StripDataAttrs} from '../types';
 
 /** Flex component props; direction is decided by the flex constructor. */

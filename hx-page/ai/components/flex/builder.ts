@@ -1,8 +1,8 @@
 import {composeFields} from '../../builder/std';
 import {registerNodeSpec} from '../../registry';
 import {CHILDREN_FIELD} from '../../spec/common';
-import {FIELDS} from './fields';
 import type {NodeSpec} from '../../types';
+import {FIELDS} from './fields';
 
 export const flexSpec: NodeSpec = {
 	type: '$hx-flex',
