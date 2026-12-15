@@ -11,7 +11,12 @@ export const buttonSpec: NodeSpec = {
 	authoring: {
 		factories: ['button'],
 		call: 'button(text, options?) — text is a string or a page node; the options object may be omitted.',
-		notes: 'DOM events go in the events group; onClick uses the (event, model, context) signature and is protected by the repeated-event (AEMT) guard.'
+		notes: 'DOM events go in the events group; onClick uses the (event, model, context) signature and is protected by the repeated-event (AEMT) guard.',
+		examples: [
+			'button(\'Save\')',
+			'button(\'Delete\', {color: \'danger\', variant: \'outline\'})',
+			'button(\'Save\', {$disabled: (m) => !m.valid, $events: {onClick: save}, $tooltip: \'Saves the current order\', $style: {minWidth: \'lg\'}})'
+		]
 	}
 };
 

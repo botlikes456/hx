@@ -1,5 +1,5 @@
 import type {ElementType} from 'react';
-import {HxPageRuntime, type PageContentNode} from '../../../runtime';
+import {HxPageRuntime, type PageContentOrReactNode} from '../../../runtime';
 import {renderComponent} from './render';
 import type {ComponentNode} from './types';
 import {validateComponent} from './validate';
@@ -8,14 +8,9 @@ import {validateComponent} from './validate';
 export const component = (
 	component: ElementType,
 	props?: Readonly<Record<string, unknown>>,
-	children?: readonly PageContentNode[]
+	$children?: readonly PageContentOrReactNode[]
 ): ComponentNode => {
-	return {
-		$nodeType: 'component',
-		component,
-		...(props ? {props} : {}),
-		...(children ? {children} : {})
-	};
+	return HxPageRuntime.buildContentNode<ComponentNode>('component', {props: props ?? {}}, {component}, $children);
 };
 
 HxPageRuntime.register('component', renderComponent, validateComponent);

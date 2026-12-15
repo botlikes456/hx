@@ -1,31 +1,16 @@
 import type {HxGridColumns} from '@hxbl/components';
-import {HxPageRuntime, type PageContentNode} from '../../../runtime';
+import {HxPageRuntime, type PageContentOrReactNode} from '../../../runtime';
 import {renderGrid} from './render';
 import type {GridConstructors, GridFactory, GridNode, GridOptions} from './types';
 import {validateGrid} from './validate';
 
-const isChildren = (value: GridOptions | readonly PageContentNode[]): value is readonly PageContentNode[] => {
-	return Array.isArray(value);
-};
-
 const createGrid = (columns?: HxGridColumns): GridFactory => {
-	const build = (options: GridOptions, children: readonly PageContentNode[]): GridNode => {
-		const {attrs, style, events, ...props} = options;
-		return {
-			$nodeType: '$hx-grid',
-			...(columns == null ? {} : {columns}),
-			...props,
-			...(attrs ? {attrs} : {}),
-			...(style ? {style} : {}),
-			...(events ? {events} : {}),
-			...(children.length === 0 ? {} : {children})
-		};
-	};
-	return (first: GridOptions | readonly PageContentNode[], second?: readonly PageContentNode[]): GridNode => {
-		if (isChildren(first)) {
-			return build({}, first);
+	return (first: GridOptions | readonly PageContentOrReactNode[], $children?: readonly PageContentOrReactNode[]): GridNode => {
+		const factoryFields = columns == null ? (void 0) : {columns};
+		if (HxPageRuntime.isChildrenNodes(first)) {
+			return HxPageRuntime.buildContentNode<GridNode>('$hx-grid', {}, factoryFields, first);
 		}
-		return build(first, second ?? []);
+		return HxPageRuntime.buildContentNode<GridNode>('$hx-grid', first, factoryFields, $children ?? []);
 	};
 };
 

@@ -11,7 +11,12 @@ export const labelSpec: NodeSpec = {
 	authoring: {
 		factories: ['label'],
 		call: 'label(text?, options?) — text may be omitted when the label is bound to the model through $model/$field; the options object may be omitted.',
-		notes: 'DOM events go in the events group; onClick uses the (event, model, context) signature and is protected by the repeated-event (AEMT) guard.'
+		notes: 'DOM events go in the events group; onClick uses the (event, model, context) signature and is protected by the repeated-event (AEMT) guard.',
+		examples: [
+			'label(\'Order number\')',
+			'label({$model: order, $field: \'no\'})',
+			'label({$model: order, $field: \'createdAt\', format: \'df\', color: \'primary\', valueUseI18N: true})'
+		]
 	}
 };
 

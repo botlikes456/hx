@@ -4,7 +4,7 @@ import {isValidElement} from 'react';
 import type {HxTooltipProps} from '@hxbl/components';
 import {afterEach, describe, expect, it} from 'vitest';
 import {button, component, flex, grid, input, label, page, renderRoot} from '../src';
-import {renderTooltip} from '../src/model/components/tooltip';
+import {HxPageRuntime} from '../src';
 
 afterEach(cleanup);
 
@@ -54,14 +54,14 @@ describe('renderRoot', () => {
 		expect(root?.getAttribute('data-hx-flex-direction')).toBe('dir-x');
 	});
 
-	it('renders the attrs, style and events groups on the root element', () => {
+	it('renders the , $style and $events groups on the root element', () => {
 		let clicked = 0;
 		const {container} = render(
 			renderRoot(
 				page.flex.vertical({
-					attrs: {'data-testid': 'root', className: 'root'},
-					style: {minHeight: '100vh'},
-					events: {onClick: () => { clicked += 1; }}
+					$attrs: {'data-testid': 'root', className: 'root'},
+					$style: {minHeight: '100vh'},
+					$events: {onClick: () => { clicked += 1; }}
 				}, [button('Save')])
 			)
 		);
@@ -114,15 +114,15 @@ describe('renderRoot', () => {
 		expect(screen.getByText('Inner')).toBeTruthy();
 	});
 
-	it('renders button attrs, style and events groups', () => {
+	it('renders button , $style and $events groups', () => {
 		let clicked = 0;
 		render(
 			renderRoot(
 				page.flex.vertical([
 					button('Save', {
-						attrs: {'data-testid': 'save', className: 'save'},
-						style: {color: 'red'},
-						events: {onClick: () => { clicked += 1; }}
+						$attrs: {'data-testid': 'save', className: 'save'},
+						$style: {color: 'red'},
+						$events: {onClick: () => { clicked += 1; }}
 					})
 				])
 			)
@@ -140,7 +140,7 @@ describe('renderRoot', () => {
 		render(
 			renderRoot(
 				page.flex.vertical([
-					button('Save', {events: {onClick: () => { clicked += 1; }}})
+					button('Save', {$events: {onClick: () => { clicked += 1; }}})
 				])
 			)
 		);
@@ -215,7 +215,7 @@ describe('renderRoot', () => {
 			input.pwd({
 				$model: ERO.reactive({secret: 'hush'}),
 				$field: 'secret',
-				attrs: {'data-testid': 'secret'}
+				$attrs: {'data-testid': 'secret'}
 			})
 		])));
 
@@ -226,7 +226,7 @@ describe('renderRoot', () => {
 		const invalid = {
 			$nodeType: '$hx-flex',
 			direction: 'dir-y',
-			children: [{$nodeType: '$hx-button', text: ''}]
+			$children: [{$nodeType: '$hx-button', text: ''}]
 		} as unknown as Parameters<typeof renderRoot>[0];
 		expect(() => renderRoot(invalid)).toThrow(/Invalid page/);
 	});
@@ -234,16 +234,16 @@ describe('renderRoot', () => {
 
 describe('renderTooltip', () => {
 	it('converts page-node content into an element', () => {
-		const rendered = renderTooltip({content: button('Tip')}) as HxTooltipProps;
+		const rendered = HxPageRuntime.renderTooltip({content: button('Tip')}) as HxTooltipProps;
 		expect(isValidElement(rendered.content)).toBe(true);
 	});
 
 	it('accepts a page node as the shorthand content', () => {
-		const rendered = renderTooltip(button('Tip')) as HxTooltipProps;
+		const rendered = HxPageRuntime.renderTooltip(button('Tip')) as HxTooltipProps;
 		expect(isValidElement(rendered.content)).toBe(true);
 	});
 
 	it('passes a string through', () => {
-		expect(renderTooltip('Tip')).toBe('Tip');
+		expect(HxPageRuntime.renderTooltip('Tip')).toBe('Tip');
 	});
 });

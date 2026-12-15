@@ -2,7 +2,7 @@ import type {ButtonHTMLAttributes} from 'react';
 import type {HxExtButtonProps, OmittedButtonHTMLProps} from '@hxbl/components';
 import type {
 	PageContentNode,
-	PageContentNodeStdProps
+	PageContentNodeStdProps, PageContentOrReactNode
 } from '../../../runtime';
 import type {StripDataAttrs} from '../types';
 
@@ -18,10 +18,10 @@ export interface ButtonOptions
 export interface ButtonNode extends ButtonOptions, PageContentNode {
 	readonly $nodeType: '$hx-button';
 	/** Label text or a nested page node. */
-	readonly text: PageContentNode | string;
+	readonly text: PageContentOrReactNode;
 }
 
 /** Creates a button node. */
 export interface ButtonFactory {
-	(text: PageContentNode | string, options?: ButtonOptions): ButtonNode;
+	(text: PageContentOrReactNode, options?: ButtonOptions): ButtonNode;
 }

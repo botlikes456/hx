@@ -5,16 +5,7 @@ import {validateInput} from './validate';
 
 const createInput = (type?: 'text' | 'password'): InputFactory => {
 	return (options: InputOptions): InputNode => {
-		const {$box, attrs, style, events, ...props} = options;
-		return {
-			$nodeType: '$hx-input',
-			...(type == null ? {} : {type}),
-			...props,
-			...($box == null ? {} : {$box}),
-			...(attrs ? {attrs} : {}),
-			...(style ? {style} : {}),
-			...(events ? {events} : {})
-		};
+		return HxPageRuntime.buildContentNode<InputNode>('$hx-input', options, type == null ? (void 0) : {type});
 	};
 };
 

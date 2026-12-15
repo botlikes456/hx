@@ -17,7 +17,7 @@ export interface PageContentNode {
 export type PageContentOrReactNode = PageContentNode | ReactNode;
 
 export interface PageContainerNode extends PageContentNode {
-	readonly children?: readonly PageContentNode[];
+	readonly $children?: readonly PageContentOrReactNode[];
 }
 
 /** Event handler prop names on a DOM element. */
@@ -74,13 +74,13 @@ export interface PageContentNodeStdProps<
 	O extends string = never
 > {
 	/** Pass-through DOM attributes, including `data-*`. */
-	readonly attrs?: PageContentNodeAttrs<E, EA, T, O>;
+	readonly $attrs?: PageContentNodeAttrs<E, EA, T, O>;
 	/** Inline CSS. */
-	readonly style?: PageContentNodeStyle;
+	readonly $style?: PageContentNodeStyle;
 	/** Event handlers. */
-	readonly events?: PageContentNodeEvents<E, EA, T>;
+	readonly $events?: PageContentNodeEvents<E, EA, T>;
 	/** Tooltip content and placement. */
-	readonly tooltip?: PageContentNodeTooltipOptions;
+	readonly $tooltip?: PageContentNodeTooltipOptions;
 }
 
 /** Uniform renderer signature used by the node registry. */

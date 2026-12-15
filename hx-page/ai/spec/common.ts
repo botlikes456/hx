@@ -57,22 +57,19 @@ export const COMMON_FIELDS: Readonly<Record<string, NodeFieldSpec>> = {
  */
 export const DOM_GROUP_FIELDS: readonly NodeFieldSpec[] = [
 	{
-		name: 'attrs',
-		required: false,
+		name: '$attrs',
 		optional: true,
 		type: '{[htmlAttr]: value} & {[data-*]: value | (model, context) => value}',
 		description: 'Pass-through DOM attributes of the rendered element, kept apart from component props. Ordinary HTML attributes (id, className, role, aria-*, ...) take plain values; only data-* attributes additionally accept a (model, context) function recomputed from the model on every change. The available attribute names depend on the rendered element: see the node\'s element entry in the vocabulary bases.'
 	},
 	{
-		name: 'style',
-		required: false,
+		name: '$style',
 		optional: true,
 		type: 'CSSProperties',
 		description: 'Inline CSS of the rendered element; kept apart from props and attributes.'
 	},
 	{
-		name: 'events',
-		required: false,
+		name: '$events',
 		optional: true,
 		type: 'Record<onXxx, (event, model, context) => void>',
 		description: 'DOM event handlers of the rendered element. `event` is the React synthetic event for the element, `model` is the object bound through $model (may be undefined) and `context` is the HxContext (theme, language, checks, tooltip, overlay, hierarchy). Handlers are functions, so they are written in code rather than JSON; the available handler names depend on the rendered element: see the node\'s element entry in the vocabulary bases.'
@@ -86,8 +83,7 @@ export const DOM_GROUP_FIELDS: readonly NodeFieldSpec[] = [
  * by the renderer.
  */
 export const TOOLTIP_FIELD: NodeFieldSpec = {
-	name: 'tooltip',
-	required: false,
+	name: '$tooltip',
 	optional: true,
 	type: 'string | PageContentNode | {content: string | PageContentNode, position?, showDelay?, hideDelay?}',
 	description: 'Tooltip content and placement; content may be text or a page node. Kept apart from props.'
@@ -95,9 +91,8 @@ export const TOOLTIP_FIELD: NodeFieldSpec = {
 
 /** Children field of a container node, written after the parent options. */
 export const CHILDREN_FIELD: NodeFieldSpec = {
-	name: 'children',
-	required: false,
+	name: '$children',
 	optional: true,
-	type: 'PageContentNode[]',
+	type: 'PageContentOrReactNode[]',
 	description: 'Nested nodes, written after the parent options; optional when the group has no children.'
 };

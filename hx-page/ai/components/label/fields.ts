@@ -43,7 +43,7 @@ export const FIELDS: NodeFields = {
 			"name": "valueUseI18N",
 			"type": "boolean",
 			"optional": true,
-			"description": "Whether to apply i18n translation to values retrieved from the reactive model",
+			"description": "Whether to run i18n translation on the value bound through $model/$field; only meaningful when the field is model-bound.",
 			"default": false,
 			"defaultConfig": "configHxLabel.valueUseI18N"
 		},

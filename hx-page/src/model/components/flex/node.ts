@@ -1,31 +1,16 @@
 import type {HxDirection} from '@hxbl/components';
-import {HxPageRuntime, type PageContentNode} from '../../../runtime';
+import {HxPageRuntime, type PageContentOrReactNode} from '../../../runtime';
 import {renderFlex} from './render';
 import type {FlexConstructors, FlexFactory, FlexNode, FlexOptions} from './types';
 import {validateFlex} from './validate';
 
-const isChildren = (value: FlexOptions | readonly PageContentNode[]): value is readonly PageContentNode[] => {
-	return Array.isArray(value);
-};
-
 const createFlex = (direction?: HxDirection): FlexFactory => {
-	const build = (options: FlexOptions, children: readonly PageContentNode[]): FlexNode => {
-		const {attrs, style, events, ...props} = options;
-		return {
-			$nodeType: '$hx-flex',
-			...(direction == null ? {} : {direction}),
-			...props,
-			...(attrs ? {attrs} : {}),
-			...(style ? {style} : {}),
-			...(events ? {events} : {}),
-			...(children.length === 0 ? {} : {children})
-		};
-	};
-	return (first: FlexOptions | readonly PageContentNode[], second?: readonly PageContentNode[]): FlexNode => {
-		if (isChildren(first)) {
-			return build({}, first);
+	return (first: FlexOptions | readonly PageContentOrReactNode[], $children?: readonly PageContentOrReactNode[]): FlexNode => {
+		const factoryFields = direction == null ? (void 0) : {direction};
+		if (HxPageRuntime.isChildrenNodes(first)) {
+			return HxPageRuntime.buildContentNode<FlexNode>('$hx-flex', {}, factoryFields, first);
 		}
-		return build(first, second ?? []);
+		return HxPageRuntime.buildContentNode<FlexNode>('$hx-flex', first, factoryFields, $children ?? []);
 	};
 };
 

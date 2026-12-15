@@ -14,7 +14,12 @@ export const inputSpec: NodeSpec = {
 	authoring: {
 		factories: ['input', 'input.pwd'],
 		call: 'input(options) / input.pwd(options) — $model and $field are required and bind the value to the reactive model; there is no text argument.',
-		notes: 'input.pwd writes the password input type; the bare input constructor leaves it to HxInput. DOM events go in the events group; handlers use the (event, model, context) signature and onClick is protected by the repeated-event (AEMT) guard.'
+		notes: 'input.pwd writes the password input type; the bare input constructor leaves it to HxInput. DOM events go in the events group; handlers use the (event, model, context) signature and onClick is protected by the repeated-event (AEMT) guard.',
+		examples: [
+			'input({$model: user, $field: \'name\'})',
+			'input.pwd({$model: user, $field: \'password\', placeholder: \'At least 8 characters\'})',
+			'input({$model: user, $field: \'site\', placeholder: \'example.com\', prefix: [\'https://\'], suffix: [label(\'.com\')], $box: {attrs: {\'data-testid\': \'site-box\'}}, $readonly: {on: \'locked\', handle: (m) => m.locked}})'
+		]
 	}
 };
 

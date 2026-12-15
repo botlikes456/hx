@@ -47,6 +47,9 @@ entries, and that `required` / `optional` stay mutually exclusive.
   `element` maps into `bases` and how `types` resolves field values.
 - `example` — a complete, valid page expression.
 - `nodes` — one entry per node type.
+- `wrap_nodes` — the page-level wrappers (`page.*`): a wrapper call builds the
+  same node as the plain factory and marks it as the page root; a node's
+  `authoring.wraps` names the entry that applies to it.
 - `types` — shared type names (`HxGap`, ...) with the values fields may use.
 - `bases` — per rendered element: the pass-through attrs and event handlers its
   nodes accept.
@@ -59,15 +62,17 @@ Each node entry has:
 - `type` — the node type name.
 - `description` — what the node means.
 - `element` — key into `bases` naming the rendered element.
-- `fields` — the node's properties, each with `name`, `required`, `optional`,
-  `type`, optional `values`, optional `default` (the value used when the field
-  is omitted; most defaults are reconfigurable, and `defaultConfig` names the
-  `configHx*` function and settings key that override it — the same defaults
-  are also reachable through `HxSettings.setup` or the fluent
-  `HxSettings.<component>` calls, which dispatch to the same functions), and
-  `description`.
-- `authoring` — `factories` (constructor paths) and `call` (call syntax);
-  `notes` explains variant semantics when applicable.
+- `fields` — the node's properties, each carrying exactly one of
+  `required: true` or `optional: true`, plus `type`, optional `values`,
+  optional `default` (the value used when the field is omitted; most defaults
+  are reconfigurable, and `defaultConfig` names the `configHx*` function and
+  settings key that override it — the same defaults are also reachable through
+  `HxSettings.setup` or the fluent `HxSettings.<component>` calls, which
+  dispatch to the same functions), and `description`.
+- `authoring` — `factories` (constructor paths; page-level wrappers live in
+  `wrap_nodes` and are referenced through `wraps`), `call` (call syntax),
+  `examples` (the same node from a minimal call to a fully loaded one, in
+  order), and `notes` explaining variant semantics when applicable.
 
 ## Why a static file
 

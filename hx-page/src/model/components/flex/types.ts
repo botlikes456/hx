@@ -2,7 +2,7 @@ import type {HTMLAttributes} from 'react';
 import type {HxDirection, HxExtFlexProps, OmittedFlexHTMLProps} from '@hxbl/components';
 import type {
 	PageContainerNode,
-	PageContentNode,
+	PageContentOrReactNode,
 	PageContentNodeStdProps
 } from '../../../runtime';
 import type {StripDataAttrs} from '../types';
@@ -28,8 +28,8 @@ export interface FlexNode extends FlexOptions, PageContainerNode {
  */
 export interface FlexFactory {
 	(options: FlexOptions): FlexNode;
-	(options: FlexOptions, children: readonly PageContentNode[]): FlexNode;
-	(children: readonly PageContentNode[]): FlexNode;
+	(options: FlexOptions, $children: readonly PageContentOrReactNode[]): FlexNode;
+	($children: readonly PageContentOrReactNode[]): FlexNode;
 }
 
 /** Callable flex constructor with direction variants. */

@@ -25,7 +25,7 @@ export interface InputBoxProps {
  * members of `HxInputBox`. The value comes from the model binding, so there
  * is no value prop; the component's `type` prop is written by the constructor
  * (`input` / `input.pwd`), so it is lifted to the node, and the raw element
- * `style` and event handlers live in the node's `style` / `events` groups.
+ * `style` and event handlers live in the node's `$style` / `$events` groups.
  */
 export type InputProps = StripDataAttrs<Omit<HxExtInputInnerProps<object>, 'type' | 'tooltip'>> & {
 	/** Text shown while the input is empty; strings keep the "~key" i18n semantics. */

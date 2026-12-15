@@ -1,9 +1,6 @@
-import type {HTMLAttributes} from 'react';
 import type {HxExtLabelProps, OmittedLabelHTMLProps} from '@hxbl/components';
-import type {
-	PageContentNode,
-	PageContentNodeStdProps
-} from '../../../runtime';
+import type {HTMLAttributes} from 'react';
+import type {PageContentNode, PageContentNodeStdProps, PageContentOrReactNode} from '../../../runtime';
 import type {StripDataAttrs} from '../types';
 
 /** Label component props; text is the constructor argument. */
@@ -18,10 +15,10 @@ export interface LabelOptions
 export interface LabelNode extends LabelOptions, PageContentNode {
 	readonly $nodeType: '$hx-label';
 	/** Label text or a nested page node; omitted when bound to the model with $model/$field. */
-	readonly text?: PageContentNode | string;
+	readonly text?: PageContentOrReactNode;
 }
 
 /** Creates a label node; the text may be omitted when it is bound to the model. */
 export interface LabelFactory {
-	(first?: PageContentNode | string | LabelOptions, options?: LabelOptions): LabelNode;
+	(first?: PageContentOrReactNode | LabelOptions, options?: LabelOptions): LabelNode;
 }

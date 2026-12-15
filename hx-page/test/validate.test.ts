@@ -6,9 +6,9 @@ describe('validatePage', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-flex',
 			direction: 'dir-y',
-			children: [
+			$children: [
 				{$nodeType: '$hx-button', text: 'Save'},
-				{$nodeType: '$hx-flex', direction: 'dir-x', children: [{$nodeType: '$hx-button', text: 'New'}]}
+				{$nodeType: '$hx-flex', direction: 'dir-x', $children: [{$nodeType: '$hx-button', text: 'New'}]}
 			]
 		}).result();
 		expect(valid).toBe(true);
@@ -18,7 +18,7 @@ describe('validatePage', () => {
 	it('accepts a flex page without a direction', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-flex',
-			children: [{$nodeType: '$hx-button', text: 'Save'}]
+			$children: [{$nodeType: '$hx-button', text: 'Save'}]
 		}).result();
 		expect(valid).toBe(true);
 		expect(errors).toEqual([]);
@@ -28,7 +28,7 @@ describe('validatePage', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-grid',
 			columns: 12,
-			children: [{$nodeType: '$hx-button', text: 'Save'}]
+			$children: [{$nodeType: '$hx-button', text: 'Save'}]
 		}).result();
 		expect(valid).toBe(true);
 		expect(errors).toEqual([]);
@@ -38,7 +38,7 @@ describe('validatePage', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-flex',
 			direction: 'dir-y',
-			children: [{$nodeType: '$hx-button'}]
+			$children: [{$nodeType: '$hx-button'}]
 		}).result();
 		expect(valid).toBe(false);
 		expect(errors).toHaveLength(1);
@@ -59,7 +59,7 @@ describe('validatePage', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-flex',
 			direction: 'dir-y',
-			children: [{$nodeType: 'card'}]
+			$children: [{$nodeType: 'card'}]
 		}).result();
 		expect(valid).toBe(false);
 		expect(errors).toHaveLength(1);
@@ -71,7 +71,7 @@ describe('validatePage', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-flex',
 			direction: 'diagonal',
-			children: [],
+			$children: [],
 			gapX: 'huge',
 			wrap: 'yes'
 		}).result();
@@ -87,16 +87,16 @@ describe('validatePage', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-flex',
 			direction: 'dir-y',
-			children: [],
-			attrs: 'nope',
-			style: 'nope',
-			events: {click: () => (void 0)}
+			$children: [],
+			$attrs: 'nope',
+			$style: 'nope',
+			$events: {click: () => (void 0)}
 		}).result();
 		expect(valid).toBe(false);
 		expect(errors.map((error) => error.message)).toEqual([
-			'Property[attrs] must be an object.',
-			'Property[style] must be an object.',
-			'Property[events.click] must be an "onXxx" function.'
+			'Property[$attrs] must be an object.',
+			'Property[$style] must be an object.',
+			'Property[$events.click] must be an "onXxx" function.'
 		]);
 	});
 
@@ -104,12 +104,12 @@ describe('validatePage', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-flex',
 			direction: 'dir-y',
-			children: [],
-			tooltip: {content: 123}
+			$children: [],
+			$tooltip: {content: 123}
 		}).result();
 		expect(valid).toBe(false);
 		expect(errors.map((error) => error.message)).toEqual([
-			'Property[tooltip.content] must be a string or a page node.'
+			'Property[$tooltip.content] must be a string or a page node.'
 		]);
 	});
 
@@ -117,12 +117,12 @@ describe('validatePage', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-flex',
 			direction: 'dir-y',
-			children: [],
-			tooltip: {content: {$nodeType: '$hx-button', text: ''}}
+			$children: [],
+			$tooltip: {content: {$nodeType: '$hx-button', text: ''}}
 		}).result();
 		expect(valid).toBe(false);
 		expect(errors).toHaveLength(1);
-		expect(errors[0].path).toBe('$hx-flex > tooltip > $hx-button');
+		expect(errors[0].path).toBe('$hx-flex > $tooltip > $hx-button');
 		expect(errors[0].message).toBe('Property[text] must be a non-empty string or a page node.');
 	});
 
@@ -130,7 +130,7 @@ describe('validatePage', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-flex',
 			direction: 'dir-x',
-			children: [],
+			$children: [],
 			alignItems: 'middle',
 			justifyContent: 'middle',
 			alignContent: 'middle'
@@ -146,7 +146,7 @@ describe('validatePage', () => {
 	it('reports invalid grid alignment options', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-grid',
-			children: [],
+			$children: [],
 			justifyItems: 'middle',
 			justifyContent: 'middle',
 			alignItems: 'middle',
@@ -175,7 +175,7 @@ describe('validatePage', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-flex',
 			direction: 'dir-y',
-			children: [{$nodeType: '$hx-label', $field: 'user.name'}]
+			$children: [{$nodeType: '$hx-label', $field: 'user.name'}]
 		}).result();
 		expect(valid).toBe(true);
 		expect(errors).toEqual([]);
@@ -193,7 +193,7 @@ describe('validatePage', () => {
 	it('reports an empty label text', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-flex',
-			children: [{$nodeType: '$hx-label', text: ' '}]
+			$children: [{$nodeType: '$hx-label', text: ' '}]
 		}).result();
 		expect(valid).toBe(false);
 		expect(errors).toHaveLength(1);
@@ -216,7 +216,7 @@ describe('validatePage', () => {
 	it('accepts every input readonly form', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-flex',
-			children: [
+			$children: [
 				{$nodeType: '$hx-input', $model: {}, $field: 'a'},
 				{$nodeType: '$hx-input', $model: {}, $field: 'b', $readonly: true},
 				{$nodeType: '$hx-input', $model: {}, $field: 'c', $readonly: () => true},
@@ -230,7 +230,7 @@ describe('validatePage', () => {
 	it('reports a missing model binding on input', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-flex',
-			children: [{$nodeType: '$hx-input'}]
+			$children: [{$nodeType: '$hx-input'}]
 		}).result();
 		expect(valid).toBe(false);
 		expect(errors).toHaveLength(2);
@@ -243,7 +243,7 @@ describe('validatePage', () => {
 	it('reports invalid input prefix entries and box groups', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-flex',
-			children: [
+			$children: [
 				{$nodeType: '$hx-input', $model: {}, $field: 'a', prefix: [' ', {}]},
 				{$nodeType: '$hx-input', $model: {}, $field: 'b', suffix: 'nope'},
 				{$nodeType: '$hx-input', $model: {}, $field: 'c', $box: {attrs: 'nope', style: 3}}
@@ -262,7 +262,7 @@ describe('validatePage', () => {
 	it('reports an invalid input type and readonly value', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-flex',
-			children: [
+			$children: [
 				{$nodeType: '$hx-input', $model: {}, $field: 'a', type: 'number'},
 				{$nodeType: '$hx-input', $model: {}, $field: 'b', $readonly: 'yes'}
 			]
@@ -278,7 +278,7 @@ describe('validatePage', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-grid',
 			columns: 10,
-			children: []
+			$children: []
 		}).result();
 		expect(valid).toBe(false);
 		expect(errors.map((error) => error.message)).toEqual(['Property[columns] must be 12, 15, or 16.']);
@@ -288,10 +288,10 @@ describe('validatePage', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-flex',
 			direction: 'dir-y',
-			children: [{
+			$children: [{
 				$nodeType: '$hx-flex',
 				direction: 'diagonal',
-				children: [],
+				$children: [],
 				gapX: 'huge',
 				alignItems: 'middle',
 				wrap: 'yes'

@@ -1,33 +1,12 @@
-import {isValidElement} from 'react';
 import {
 	HxPageRuntime,
 	type PageContentNodeValidationErrors,
 	type PageContentNodeValidator
 } from '../../../runtime';
-import {validateTooltip} from '../tooltip';
 import {validateDomGroups} from '../utils';
 import type {InputNode} from './types';
 
 const INPUT_TYPES = new Set(['text', 'password']);
-const CONTENT_MESSAGE = ' must be a non-empty string, a page node or a React element.';
-
-/** One content value: a non-empty string, a page node or a React element. */
-const validateContentValue = (value: unknown, property: string, path: string, errors: PageContentNodeValidationErrors): void => {
-	if (typeof value === 'string') {
-		if (value.trim().length === 0) {
-			errors.error(path, `Property[${property}]${CONTENT_MESSAGE}`);
-		}
-		return;
-	}
-	if (typeof value === 'number' || isValidElement(value)) {
-		return;
-	}
-	if (HxPageRuntime.isPageNode(value)) {
-		HxPageRuntime.validateNode(value, path, errors);
-		return;
-	}
-	errors.error(path, `Property[${property}]${CONTENT_MESSAGE}`);
-};
 
 /** The prefix / suffix content lists. */
 const validateContentList = (node: InputNode, name: 'prefix' | 'suffix', path: string, errors: PageContentNodeValidationErrors): void => {
@@ -40,7 +19,7 @@ const validateContentList = (node: InputNode, name: 'prefix' | 'suffix', path: s
 		return;
 	}
 	list.forEach((entry: unknown, index: number) => {
-		validateContentValue(entry, `${name}[${index}]`, path, errors);
+		HxPageRuntime.validateContentValue(entry, `${name}[${index}]`, path, errors);
 	});
 };
 
@@ -102,7 +81,7 @@ export const validateInput: PageContentNodeValidator<InputNode> = (node, path, e
 		errors.error(path, `Property[type] must be one of ${[...INPUT_TYPES].join(', ')}.`);
 	}
 	if (!HxPageRuntime.isAbsent(node.placeholder)) {
-		validateContentValue(node.placeholder, 'placeholder', path, errors);
+		HxPageRuntime.validateContentValue(node.placeholder, 'placeholder', path, errors);
 	}
 	validateContentList(node, 'prefix', path, errors);
 	validateContentList(node, 'suffix', path, errors);
@@ -112,5 +91,5 @@ export const validateInput: PageContentNodeValidator<InputNode> = (node, path, e
 	}
 	validateReadonly(node, path, errors);
 	validateDomGroups(node, path, errors);
-	validateTooltip(node.tooltip, path, errors);
+	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
 };

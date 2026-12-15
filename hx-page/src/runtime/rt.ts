@@ -1,15 +1,18 @@
-import {HxRoot} from '@hxbl/components';
-import {createElement, type ReactElement} from 'react';
+import {HxRoot, type HxTooltipProps} from '@hxbl/components';
+import {createElement, type HTMLAttributes, isValidElement, type ReactElement, type ReactNode} from 'react';
 import {
 	type PageContainerNode,
 	type PageContentNode,
 	type PageContentNodeRenderer,
 	type PageContentNodeRuntime,
+	type PageContentNodeStdProps,
+	type PageContentNodeTooltipOptions,
 	type PageContentNodeType,
 	type PageContentNodeValidationError,
 	type PageContentNodeValidationErrors,
 	type PageContentNodeValidationResult,
-	type PageContentNodeValidator
+	type PageContentNodeValidator,
+	type PageContentOrReactNode
 } from './types';
 
 export class PageContentNodeValidationErrorsImpl implements PageContentNodeValidationErrors {
@@ -48,29 +51,149 @@ export class HxPageRuntime {
 	}
 
 	/** Whether the value is a page node: an object carrying the `$nodeType` discriminator. */
-	static isPageNode(value: unknown): value is PageContentNode {
+	static isContentNode(value: unknown): value is PageContentNode {
 		return HxPageRuntime.isObject(value) && '$nodeType' in value;
 	}
 
 	/** Whether the value is a plain options object: an object that is not a page node. */
 	static isNodeOptions<T>(value: unknown): value is T {
-		return HxPageRuntime.isObject(value) && !HxPageRuntime.isPageNode(value);
+		return HxPageRuntime.isObject(value) && !HxPageRuntime.isContentNode(value);
+	}
+
+	/**
+	 * Whether the value is a list of page content, as accepted for `$children`.
+	 * Container-level only: the elements are not checked here — element
+	 * validation happens in {@link HxPageRuntime.validateChildren}.
+	 */
+	static isChildrenNodes(value: unknown): value is readonly PageContentOrReactNode[] {
+		return Array.isArray(value);
 	}
 
 	static register<Node extends PageContentNode>(type: PageContentNodeType, render: PageContentNodeRenderer<Node>, validate: PageContentNodeValidator<Node>): void {
 		HxPageRuntime.REGISTRY.set(type, {type, render, validate});
 	}
 
-	static validateChildren(children: unknown, path: string, errors: PageContentNodeValidationErrors): void {
-		if (!Array.isArray(children)) {
-			errors.error(path, 'Children must be an array.');
+	/**
+	 * Build a node from constructor options: the factory-driven fields come
+	 * first, the remaining component props follow, and the `$attrs` / `$style`
+	 * / `$events` groups are kept apart; `$children` is written last.
+	 */
+	static buildContentNode<Node extends PageContentNode>(
+		type: PageContentNodeType,
+		options: object,
+		moreOptions?: Readonly<Record<string, unknown>>,
+		$children?: readonly PageContentOrReactNode[]
+	): Node {
+		const {
+			$attrs, $style, $events, $tooltip, ...props
+		} = options as PageContentNodeStdProps<HTMLElement, HTMLAttributes<HTMLElement>>;
+		const node: Record<string, unknown> = {
+			$nodeType: type,
+			...(moreOptions ?? {}),
+			...props,
+			...($attrs ? {$attrs} : {}),
+			...($style ? {$style} : {}),
+			...($events ? {$events} : {}),
+			...($tooltip == null ? {} : {$tooltip})
+		};
+		if ($children != null && $children.length > 0) {
+			node.$children = $children;
+		}
+		return node as unknown as Node;
+	}
+
+	/** Convert a page tooltip into the value an Hx component consumes. */
+	static renderTooltip(tooltip: PageContentNodeTooltipOptions | undefined): ReactNode | HxTooltipProps {
+		if (tooltip == null || typeof tooltip === 'string') {
+			return tooltip;
+		}
+		if (HxPageRuntime.isContentNode(tooltip)) {
+			return {content: HxPageRuntime.renderNode(tooltip)};
+		}
+		return {...tooltip, content: HxPageRuntime.renderNode(tooltip.content)};
+	};
+
+	/** Validate a page tooltip without throwing. */
+	static validateTooltip(tooltip: unknown, path: string, errors: PageContentNodeValidationErrors): void {
+		if (HxPageRuntime.isAbsent(tooltip) || typeof tooltip === 'string') {
 			return;
 		}
-		children.forEach((child, index) => HxPageRuntime.validateNode(child, `${path}[${index}]`, errors));
+		if (!HxPageRuntime.isObject(tooltip)) {
+			errors.error(path, 'Property[$tooltip] must be a string or an object.');
+			return;
+		}
+		if (HxPageRuntime.isContentNode(tooltip)) {
+			HxPageRuntime.validateNode(tooltip, `${path} > $tooltip`, errors);
+			return;
+		}
+		const content = tooltip.content;
+		if (HxPageRuntime.isAbsent(content)) {
+			errors.error(path, 'Property[$tooltip.content] is required.');
+			return;
+		}
+		if (typeof content === 'string') {
+			return;
+		}
+		if (!HxPageRuntime.isObject(content)) {
+			errors.error(path, 'Property[$tooltip.content] must be a string or a page node.');
+			return;
+		}
+		HxPageRuntime.validateNode(content, `${path} > $tooltip`, errors);
+	};
+
+	/**
+	 * Map a node's `$` groups onto the component prop names: `$attrs` and
+	 * `$events` keep their shapes, `$style` becomes `style` and `$tooltip`
+	 * becomes `tooltip` after the page content is rendered.
+	 */
+	static buildReactProps<P>(options: object): P {
+		const {
+			$attrs, $style, $events,$tooltip, ...props
+		} = options as PageContentNodeStdProps<HTMLElement, HTMLAttributes<HTMLElement>>;
+
+		return {
+			...props,
+			...$attrs,
+			...$events,
+			...($style == null ? {} : {style: $style}),
+			...($tooltip == null ? {} : {tooltip: HxPageRuntime.renderTooltip($tooltip)})
+		} as P;
+	}
+
+	/** One content value: a non-empty string, a page node or a React element. */
+	static validateContentValue(value: unknown, property: string, path: string, errors: PageContentNodeValidationErrors): void {
+		if (typeof value === 'string') {
+			if (value.trim().length === 0) {
+				errors.error(path, `Property[${property}] must be a non-empty string, a page node or a React element.`);
+			}
+			return;
+		}
+		if (typeof value === 'number' || isValidElement(value)) {
+			return;
+		}
+		if (HxPageRuntime.isContentNode(value)) {
+			HxPageRuntime.validateNode(value, path, errors);
+			return;
+		}
+		errors.error(path, `Property[${property}] must be a non-empty string, a page node or a React element.`);
+	}
+
+	static validateChildren(children: unknown, path: string, errors: PageContentNodeValidationErrors): void {
+		if (!Array.isArray(children)) {
+			errors.error(path, 'Property[$children] must be an array.');
+			return;
+		}
+		children.forEach((child, index) => {
+			if (HxPageRuntime.isContentNode(child)) {
+				HxPageRuntime.validateNode(child, `${path}[${index}]`, errors);
+				return;
+			}
+			HxPageRuntime.validateContentValue(child, `$children[${index}]`, path, errors);
+		});
 	}
 
 	static validateChildrenOfContainer(node: PageContainerNode, path: string, errors: PageContentNodeValidationErrors): void {
-		const children = node.children;
+		const children = node.$children;
 		// validate children when absent
 		if (!HxPageRuntime.isAbsent(children)) {
 			HxPageRuntime.validateChildren(children, path, errors);
@@ -111,11 +234,15 @@ export class HxPageRuntime {
 		return errors;
 	};
 
-	static renderChildren(children: readonly PageContentNode[]): ReactElement[] {
+	static renderChildren(children: readonly PageContentOrReactNode[]): ReactNode[] {
 		return children.map(child => HxPageRuntime.renderNode(child));
 	}
 
-	static renderNode(node: PageContentNode): ReactElement {
+	/** Render a page node into a React element; any other React node passes through. */
+	static renderNode(node: PageContentOrReactNode): ReactNode {
+		if (!HxPageRuntime.isContentNode(node)) {
+			return node;
+		}
 		const registration = HxPageRuntime.REGISTRY.get(node.$nodeType);
 		if (registration == null) {
 			throw new Error(`Unknown node type "${node.$nodeType}"`);
@@ -133,7 +260,8 @@ export class HxPageRuntime {
 		if (!valid) {
 			throw new Error(`Invalid page:\n${errors.map((error) => `- ${error.path}: ${error.message}`).join('\n')}`);
 		}
-		return createElement(HxRoot, {children: HxPageRuntime.renderNode(node)});
+		// the root passed validation, so rendering it yields an element
+		return createElement(HxRoot, {children: HxPageRuntime.renderNode(node) as ReactElement});
 	};
 
 	static renderPage = (node: PageContentNode): ReactElement => {
@@ -141,7 +269,7 @@ export class HxPageRuntime {
 		if (!valid) {
 			throw new Error(`Invalid page:\n${errors.map((error) => `- ${error.path}: ${error.message}`).join('\n')}`);
 		}
-		return HxPageRuntime.renderNode(node);
+		return HxPageRuntime.renderNode(node) as ReactElement;
 	};
 }
 

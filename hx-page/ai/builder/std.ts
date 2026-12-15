@@ -4,13 +4,13 @@ import type {NodeFields, NodeFieldSpec} from '../types';
 /**
  * Assemble the field list of one node: component-declared props from the
  * node's field table, then the shared Hx props it inherits, then the DOM
- * groups, the tooltip and finally children.
+ * groups, the tooltip and finally $children.
  */
 export const composeFields = (table: NodeFields, extra: readonly NodeFieldSpec[] = []): readonly NodeFieldSpec[] => {
 	const custom = table.custom.map((field) => {
 		const required = field.required ?? false;
-		// required and optional are mutually exclusive; a table may force either
-		return {...field, required, optional: required ? (void 0) : field.optional};
+		// say it once: required fields carry `required`, the rest carry `optional`
+		return {...field, ...(required ? {required: true} : {optional: true})};
 	});
 	const common = table.common.map((name) => {
 		const field = COMMON_FIELDS[name];
@@ -18,7 +18,7 @@ export const composeFields = (table: NodeFields, extra: readonly NodeFieldSpec[]
 			throw new Error(`No description for common field "${name}".`);
 		}
 		// every shared prop is declared optional on the component interfaces
-		return {...field, optional: true};
+		return {...field, required: (void 0), optional: true};
 	});
 	return [...custom, ...common, ...DOM_GROUP_FIELDS, TOOLTIP_FIELD, ...extra];
 };

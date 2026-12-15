@@ -1,4 +1,4 @@
-import type {PageContentNode} from '../runtime';
+import type {PageContentOrReactNode} from '../runtime';
 import {
 	flex,
 	type FlexConstructors,
@@ -14,29 +14,29 @@ import {
 
 const markFlexPage = (node: FlexNode): FlexNode => ({
 	...node,
-	attrs: {...node.attrs, 'data-hx-page': ''}
+	$attrs: {...node.$attrs, 'data-hx-page': ''}
 });
 
 const markGridPage = (node: GridNode): GridNode => ({
 	...node,
-	attrs: {...node.attrs, 'data-hx-page': ''}
+	$attrs: {...node.$attrs, 'data-hx-page': ''}
 });
 
 const pageFlexFactory = (factory: FlexFactory): FlexFactory => {
-	return (first: FlexOptions | readonly PageContentNode[], second?: readonly PageContentNode[]): FlexNode => {
+	return (first: FlexOptions | readonly PageContentOrReactNode[], second?: readonly PageContentOrReactNode[]): FlexNode => {
 		const call = factory as unknown as (
-			value: FlexOptions | readonly PageContentNode[],
-			children?: readonly PageContentNode[]
+			value: FlexOptions | readonly PageContentOrReactNode[],
+			$children?: readonly PageContentOrReactNode[]
 		) => FlexNode;
 		return markFlexPage(call(first, second));
 	};
 };
 
 const pageGridFactory = (factory: GridFactory): GridFactory => {
-	return (first: GridOptions | readonly PageContentNode[], second?: readonly PageContentNode[]): GridNode => {
+	return (first: GridOptions | readonly PageContentOrReactNode[], second?: readonly PageContentOrReactNode[]): GridNode => {
 		const call = factory as unknown as (
-			value: GridOptions | readonly PageContentNode[],
-			children?: readonly PageContentNode[]
+			value: GridOptions | readonly PageContentOrReactNode[],
+			$children?: readonly PageContentOrReactNode[]
 		) => GridNode;
 		return markGridPage(call(first, second));
 	};
@@ -46,7 +46,7 @@ const pageGridFactory = (factory: GridFactory): GridFactory => {
  * Page entry point. Choose the root layout: flex or grid.
  *
  * The root itself is a plain `$hx-flex` or `$hx-grid` node, marked with
- * `data-hx-page` in its `attrs`. `page` does not introduce a separate node type.
+ * `data-hx-page` in its `$attrs`. `page` does not introduce a separate node type.
  */
 export const page: {
 	readonly flex: FlexConstructors;

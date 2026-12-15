@@ -58,7 +58,7 @@ describe('ai spec coverage', () => {
 	it('describes the label text as an optional constructor argument', () => {
 		const spec = specByName.get('$hx-label') as NodeSpec;
 		const text = spec.fields.find((field) => field.name === 'text');
-		expect(text?.required).toBe(false);
+		expect(text?.required).toBeUndefined();
 		expect(text?.optional).toBe(true);
 		expect(text?.type).toBe('string | PageContentNode');
 	});
@@ -93,6 +93,7 @@ describe('ai spec coverage', () => {
 				if (field.required) {
 					expect(field.optional, `${spec.type}.${field.name}`).toBeUndefined();
 				} else {
+					expect(field.required, `${spec.type}.${field.name}`).toBeUndefined();
 					expect(field.optional, `${spec.type}.${field.name}`).toBe(true);
 				}
 			}
@@ -113,6 +114,33 @@ describe('ai spec coverage', () => {
 		for (const spec of NODES) {
 			expect(spec.authoring?.factories.length, spec.type).toBeGreaterThan(0);
 			expect(spec.authoring?.call.length, spec.type).toBeGreaterThan(0);
+			// every node carries examples ordered from a minimal call to a fully loaded one
+			expect(spec.authoring?.examples.length, spec.type).toBeGreaterThanOrEqual(2);
+			for (const entry of spec.authoring?.examples ?? []) {
+				expect(entry.length, spec.type).toBeGreaterThan(0);
+			}
+		}
+	});
+
+	it('lists the page wrappers and links them from the node authoring', () => {
+		const wrapNames = vocabulary.wrap_nodes.map((wrap) => wrap.name);
+		expect(wrapNames).toEqual(['page.flex', 'page.grid']);
+		for (const wrap of vocabulary.wrap_nodes) {
+			expect(wrap.factories.length).toBeGreaterThan(0);
+			for (const factory of wrap.factories) {
+				expect(factory.startsWith('page.'), factory).toBe(true);
+			}
+		}
+		for (const spec of NODES) {
+			const wraps = spec.authoring?.wraps;
+			if (wraps == null) {
+				continue;
+			}
+			expect(wrapNames, `${spec.type} -> ${wraps}`).toContain(wraps);
+			// a wrapped node must not list the page.* factories itself
+			for (const factory of spec.authoring?.factories ?? []) {
+				expect(factory.startsWith('page.'), `${spec.type}: ${factory}`).toBe(false);
+			}
 		}
 	});
 
@@ -164,6 +192,6 @@ describe('ai spec coverage', () => {
 	it('explains how to read the manifest', () => {
 		expect(vocabulary.guide).toContain('"bases"');
 		expect(vocabulary.guide).toContain('"types"');
-		expect(vocabulary.guide).toContain('children');
+		expect(vocabulary.guide).toContain('$children');
 	});
 });

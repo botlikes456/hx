@@ -1,7 +1,8 @@
 /** One field of a node as the AI vocabulary describes it. */
 export interface NodeFieldSpec {
 	readonly name: string;
-	readonly required: boolean;
+	/** `true` for constructor-mandatory fields; absent otherwise. */
+	readonly required?: boolean;
 	/** `true` when the field may be omitted; every non-required field carries it. */
 	readonly optional?: boolean;
 	readonly type: string;
@@ -21,6 +22,17 @@ export interface NodeAuthoring {
 	readonly factories: readonly string[];
 	readonly call: string;
 	readonly notes?: string;
+	/** Name of the `wrap_nodes` entry that applies to this node, if any. */
+	readonly wraps?: string;
+	/** The same node from a minimal call to a fully loaded one, in order. */
+	readonly examples: readonly string[];
+}
+
+/** A page-level wrapper: builds the wrapped node and marks it as the page root. */
+export interface WrapNode {
+	readonly name: string;
+	readonly description: string;
+	readonly factories: readonly string[];
 }
 
 /** A node entry of the vocabulary, as built by the `components/<name>/builder.ts` modules. */

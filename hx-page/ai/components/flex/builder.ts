@@ -10,9 +10,15 @@ export const flexSpec: NodeSpec = {
 	fields: composeFields(FIELDS, [CHILDREN_FIELD]),
 	element: FIELDS.base,
 	authoring: {
-		factories: ['page.flex.vertical', 'page.flex.horizontal', 'page.flex', 'flex.vertical', 'flex.horizontal', 'flex'],
+		factories: ['flex', 'flex.horizontal', 'flex.vertical'],
 		call: 'factory(options?, children?) — parent options first, children last; either part may be omitted.',
-		notes: 'flex.horizontal sets direction dir-x, flex.vertical sets dir-y; the bare factory leaves direction to HxFlex, which defaults to dir-x.'
+		notes: 'flex.horizontal sets direction dir-x, flex.vertical sets dir-y; the bare factory leaves direction to HxFlex, which defaults to dir-x.',
+		wraps: 'page.flex',
+		examples: [
+			'flex.vertical([button(\'Save\')])',
+			'flex.horizontal({gapX: \'md\', alignItems: \'center\'}, [label(\'Name\'), input({$model: user, $field: \'name\'})])',
+			'page.flex.vertical({gapY: \'md\', $attrs: {\'data-testid\': \'root\'}}, [flex.horizontal([label(\'Order\'), input({$model: user, $field: \'name\', placeholder: \'Type a name\'})]), button(\'Save\', {$events: {onClick: save}})])'
+		]
 	}
 };
 

@@ -3,7 +3,6 @@ import {
 	type PageContentNodeValidationErrors,
 	type PageContentNodeValidator
 } from '../../../runtime';
-import {validateTooltip} from '../tooltip';
 import {validateDomGroups} from '../utils';
 import type {ButtonNode} from './types';
 
@@ -34,5 +33,5 @@ export const validateButton: PageContentNodeValidator<ButtonNode> = (node, path,
 		errors.error(path, 'Property[$disabled] must be a boolean.');
 	}
 	validateDomGroups(node, path, errors);
-	validateTooltip(node.tooltip, path, errors);
+	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
 };

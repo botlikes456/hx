@@ -2,7 +2,7 @@ import type {HxExtGridProps, HxGridColumns, OmittedGridHTMLProps} from '@hxbl/co
 import type {HTMLAttributes} from 'react';
 import type {
 	PageContainerNode,
-	PageContentNode,
+	PageContentOrReactNode,
 	PageContentNodeStdProps
 } from '../../../runtime';
 import type {StripDataAttrs} from '../types';
@@ -28,8 +28,8 @@ export interface GridNode extends GridOptions, PageContainerNode {
  */
 export interface GridFactory {
 	(options: GridOptions): GridNode;
-	(options: GridOptions, children: readonly PageContentNode[]): GridNode;
-	(children: readonly PageContentNode[]): GridNode;
+	(options: GridOptions, $children: readonly PageContentOrReactNode[]): GridNode;
+	($children: readonly PageContentOrReactNode[]): GridNode;
 }
 
 /** Callable grid constructor with fixed-column variants. */
