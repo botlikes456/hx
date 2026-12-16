@@ -45,7 +45,7 @@ const groupSet = new Set(groupOrder);
 const strings = {
 	en: {
 		title: 'Changelog',
-		intro: 'Release notes for [`@hxbl/data`](/data/overview) and [`@hxbl/components`](/components/overview). Both packages are versioned and published together from this repository; this page is generated from the git history and accumulated per release.',
+		intro: 'Release notes for [`@hxbl/data`](/data/overview), [`@hxbl/components`](/components/overview) and `@hxbl/page`. All three packages are versioned and published together from this repository; this page is generated from the git history and accumulated per release.',
 		empty: 'Release notes are generated from the repository history and are unavailable in this checkout.',
 		noChanges: 'No changes recorded.',
 		groups: {
@@ -56,7 +56,7 @@ const strings = {
 	},
 	fr: {
 		title: 'Journal des modifications',
-		intro: "Notes de version pour [`@hxbl/data`](/data/overview) et [`@hxbl/components`](/components/overview). Les deux paquets sont versionnés et publiés ensemble depuis ce dépôt ; cette page est générée à partir de l'historique git et accumulée à chaque version.",
+		intro: "Notes de version pour [`@hxbl/data`](/data/overview), [`@hxbl/components`](/components/overview) et `@hxbl/page`. Les trois paquets sont versionnés et publiés ensemble depuis ce dépôt ; cette page est générée à partir de l'historique git et accumulée à chaque version.",
 		empty: "Les notes de version sont générées à partir de l'historique du dépôt et ne sont pas disponibles dans ce checkout.",
 		noChanges: 'Aucun changement enregistré.',
 		groups: {
@@ -67,7 +67,7 @@ const strings = {
 	},
 	'zh-CN': {
 		title: '更新日志',
-		intro: '`@hxbl/data` 和 `@hxbl/components` 的版本说明。两个包在同一仓库中一起版本化并发布；本页根据 git 历史生成，并按版本累积。',
+		intro: '`@hxbl/data`、`@hxbl/components` 和 `@hxbl/page` 的版本说明。三个包在同一仓库中一起版本化并发布；本页根据 git 历史生成，并按版本累积。',
 		empty: '版本说明根据仓库历史生成，当前检出中不可用。',
 		noChanges: '没有记录变更。',
 		groups: {
@@ -78,7 +78,7 @@ const strings = {
 	},
 	lzh: {
 		title: '更定录',
-		intro: '`@hxbl/data` 与 `@hxbl/components` 之版本记。二包同仓而版，共发布；此页据 git 史而成，逐版累之。',
+		intro: '`@hxbl/data`、`@hxbl/components` 与 `@hxbl/page` 之版本记。三包同仓而版，共发布；此页据 git 史而成，逐版累之。',
 		empty: '版本记据仓史而成，此检出中不可得。',
 		noChanges: '无所记。',
 		groups: {

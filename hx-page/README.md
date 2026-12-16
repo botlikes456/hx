@@ -12,10 +12,12 @@ pnpm add @hxbl/page
 ```
 
 `@hxbl/components` and `@hxbl/data` are pulled in automatically as runtime dependencies.
+Import the component stylesheet once in your app entry (for example `import '@hxbl/components/hx-components.css';`); the page DSL renders HX components but does not bundle their CSS.
 
 ## Quick Start
 
 ```ts
+import '@hxbl/components/hx-components.css';
 import {page, flex, button, renderRoot} from '@hxbl/page';
 
 const ordersPage = page.flex.vertical(
