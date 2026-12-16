@@ -18,8 +18,8 @@ div[data-hx-portal-root] span[data-hx-label] {
             --hx-padding-x-this-default: var(--hx-padding-x-8);
         }
 
-        &[data-hx-label-svg-icon] ~ span[data-hx-label-input-prefix],
-        &[data-hx-label-svg-icon] ~ span[data-hx-label-input-suffix] {
+        &[data-hx-label-svg-icon] + span[data-hx-label-input-prefix],
+        &[data-hx-label-svg-icon] + span[data-hx-label-input-suffix] {
             --hx-padding-l-this-default: var(--hx-padding-x-4);
         }
 
@@ -28,8 +28,8 @@ div[data-hx-portal-root] span[data-hx-label] {
             --hx-padding-r-this-default: var(--hx-padding-x-4);
         }
 
-        &[data-hx-label-input-prefix] ~ span[data-hx-label-input-prefix],
-        &[data-hx-label-input-suffix] ~ span[data-hx-label-input-suffix] {
+        &[data-hx-label-input-prefix] + span[data-hx-label-input-prefix],
+        &[data-hx-label-input-suffix] + span[data-hx-label-input-suffix] {
             --hx-padding-l-this-default: var(--hx-padding-x-none);
         }
     }
