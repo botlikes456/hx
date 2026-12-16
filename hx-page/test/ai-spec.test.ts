@@ -110,7 +110,7 @@ describe('ai spec coverage', () => {
 		const spec = specByName.get('$hx-input') as NodeSpec;
 		expect(spec.fields.find((field) => field.name === 'text')).toBeUndefined();
 		const placeholder = spec.fields.find((field) => field.name === 'placeholder');
-		expect(placeholder?.type).toBe('ReactNode | PageContentNode');
+		expect(placeholder?.type).toBe('PageContentOrReactNode');
 		expect(placeholder?.description.length).toBeGreaterThan(0);
 		const readonly = spec.fields.find((field) => field.name === '$readonly');
 		expect(readonly?.description.length).toBeGreaterThan(0);

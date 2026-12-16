@@ -13,7 +13,7 @@ import {useHxContext} from '../../contexts';
 import {useDataMonitor, usePropsToDomExpose} from '../../hooks';
 import {AnyUtils, HxDataPropToAttrValueComputer} from '../../utils';
 import {HxLabel} from '../label';
-import {HxWithCheck, type HxWithCheckProps, HxWithCheckWithSingleFieldOptions} from '../with-check';
+import {HxWithCheckWithSupplyOn, type HxWithCheckProps, HxWithCheckWithSingleFieldOptions} from '../with-check';
 import {HxRadioDefaults} from './defaults';
 import type {HxRadioProps, HxRadioValuePair} from './types';
 
@@ -189,6 +189,6 @@ HxDataPropToAttrValueComputer.create('HxRadio').register();
 export type HxWithCheckRadioType = <T extends object>(
 	props: HxWithCheckProps<T, HxRadioProps<T>> & RefAttributes<HTMLDivElement>
 ) => ReactElement | null;
-export const HxWithCheckRadio = HxWithCheck(HxRadio, HxWithCheckWithSingleFieldOptions) as unknown as HxWithCheckRadioType;
+export const HxWithCheckRadio = HxWithCheckWithSupplyOn(HxRadio, HxWithCheckWithSingleFieldOptions) as unknown as HxWithCheckRadioType;
 // @ts-expect-error assign component name
 HxWithCheckRadio.displayName = 'HxWithCheckRadio';

@@ -75,9 +75,9 @@ export class HxPageRuntime {
 		return false;
 	}
 
-	/** Whether the value is a plain options object: an object that is not a page node. */
+	/** Whether the value is a plain options object: an object that is not a page node or a React node. */
 	static isNodeOptions<T>(value: unknown): value is T {
-		return HxPageRuntime.isObject(value) && !HxPageRuntime.isContentNode(value);
+		return HxPageRuntime.isObject(value) && !HxPageRuntime.isContentNode(value) && !HxPageRuntime.isReactNode(value);
 	}
 
 	/**
@@ -141,12 +141,15 @@ export class HxPageRuntime {
 		if (HxPageRuntime.isAbsent(tooltip) || typeof tooltip === 'string') {
 			return;
 		}
-		if (!HxPageRuntime.isObject(tooltip)) {
-			errors.error(path, 'Property[$tooltip] must be a string or an object.');
-			return;
-		}
 		if (HxPageRuntime.isContentNode(tooltip)) {
 			HxPageRuntime.validateNode(tooltip, `${path} > $tooltip`, errors);
+			return;
+		}
+		if (HxPageRuntime.isReactNode(tooltip)) {
+			return;
+		}
+		if (!HxPageRuntime.isObject(tooltip)) {
+			errors.error(path, 'Property[$tooltip] must be a string, a page node, a React node or an object.');
 			return;
 		}
 		const content = tooltip.content;
@@ -154,14 +157,13 @@ export class HxPageRuntime {
 			errors.error(path, 'Property[$tooltip.content] is required.');
 			return;
 		}
-		if (typeof content === 'string') {
+		if (HxPageRuntime.isContentNode(content)) {
+			HxPageRuntime.validateNode(content, `${path} > $tooltip`, errors);
 			return;
 		}
-		if (!HxPageRuntime.isObject(content)) {
-			errors.error(path, 'Property[$tooltip.content] must be a string or a page node.');
-			return;
+		if (!HxPageRuntime.isReactNode(content)) {
+			errors.error(path, 'Property[$tooltip.content] must be a page node or a React node.');
 		}
-		HxPageRuntime.validateNode(content, `${path} > $tooltip`, errors);
 	};
 
 	/** Flatten a page DOM-groups object into component DOM props: attrs, style and events. */

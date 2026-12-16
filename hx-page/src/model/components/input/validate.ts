@@ -1,5 +1,12 @@
 import {HxPageRuntime, type PageContentNodeValidationErrors, type PageContentNodeValidator} from '../../../runtime';
-import {validateDomGroups} from '../utils';
+import {
+	isStringOrStringList,
+	validateBooleanProps,
+	validateCommonProps,
+	validateDomGroups,
+	validateFunctionProps,
+	validateReactiveProps
+} from '../utils';
 import type {InputNode} from './types';
 
 const INPUT_TYPES = new Set(['text', 'password']);
@@ -19,28 +26,6 @@ const validateContentList = (node: InputNode, name: 'prefix' | 'suffix', path: s
 	});
 };
 
-/** `$readonly` mirrors `$disabled` but also accepts a function or a monitor object. */
-const validateReadonly = (node: InputNode, path: string, errors: PageContentNodeValidationErrors): void => {
-	const $readonly = node.$readonly;
-	if (HxPageRuntime.isAbsent($readonly)) {
-		return;
-	}
-	if (typeof $readonly === 'boolean' || typeof $readonly === 'function') {
-		return;
-	}
-	if (HxPageRuntime.isObject($readonly) && 'on' in $readonly && 'handle' in $readonly) {
-		return;
-	}
-	errors.error(path, 'Property[$readonly] must be a boolean, a function of the model, or an object with "on" and "handle".');
-};
-
-const isPathOrPathList = (value: unknown): boolean => {
-	if (typeof value === 'string') {
-		return true;
-	}
-	return Array.isArray(value) && value.every((item) => typeof item === 'string');
-};
-
 /** The with-check props of the pre-built `HxWithCheckInput` wrapper. */
 const validateCheck = (node: InputNode, path: string, errors: PageContentNodeValidationErrors): void => {
 	const {$check, alwaysKeepMessageDOM, $checkBox, $checkMsg} = node;
@@ -54,10 +39,10 @@ const validateCheck = (node: InputNode, path: string, errors: PageContentNodeVal
 		if (typeof $check.handle !== 'function') {
 			errors.error(path, 'Property[$check.handle] must be a function.');
 		}
-		if (!HxPageRuntime.isAbsent($check.on) && !isPathOrPathList($check.on)) {
+		if (!HxPageRuntime.isAbsent($check.on) && !isStringOrStringList($check.on)) {
 			errors.error(path, 'Property[$check.on] must be a string or an array of strings.');
 		}
-		if (!HxPageRuntime.isAbsent($check.scopes) && !isPathOrPathList($check.scopes)) {
+		if (!HxPageRuntime.isAbsent($check.scopes) && !isStringOrStringList($check.scopes)) {
 			errors.error(path, 'Property[$check.scopes] must be a string or an array of strings.');
 		}
 	}
@@ -85,10 +70,13 @@ export const validateInput: PageContentNodeValidator<InputNode> = (node, path, e
 	validateContentList(node, 'prefix', path, errors);
 	validateContentList(node, 'suffix', path, errors);
 	HxPageRuntime.validateDomGroup(node.$box, '$box', path, errors);
-	if (!HxPageRuntime.isAbsent(node.$disabled) && typeof node.$disabled !== 'boolean') {
-		errors.error(path, 'Property[$disabled] must be a boolean.');
+	validateBooleanProps(node, ['selectAll', 'emitChangeOnBlur'], path, errors);
+	if (!HxPageRuntime.isAbsent(node.emitChangeDelay) && typeof node.emitChangeDelay !== 'number') {
+		errors.error(path, 'Property[emitChangeDelay] must be a number.');
 	}
-	validateReadonly(node, path, errors);
+	validateFunctionProps(node, ['toModel', 'fromModel'], path, errors);
+	validateReactiveProps(node, path, errors, ['$visible', '$disabled', '$readonly']);
+	validateCommonProps(node, path, errors);
 	validateCheck(node, path, errors);
 	validateDomGroups(node, path, errors);
 	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);

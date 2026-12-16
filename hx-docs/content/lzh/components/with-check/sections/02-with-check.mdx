@@ -6,11 +6,18 @@
 
 以校验裹任一响应式组件。内藉 `ERO.on()` 订阅字段之变，所监视之字段变则呼 `handle` 函数，并以所裹组件下之误/警消息示其结果。
 
-```tsx
-import { HxWithCheck } from '@hxbl/components';
+入口有二：
 
-// Wrap a component; $supplyOn supplies the monitor path for rules that omit `on`
-const ValidatedInput = HxWithCheck(HxInput, {
+- `HxWithCheckWithSupplyOn(C, options)`：创建之时，以必填之 `options.$supplyOn` 供监视之路径。
+- `HxWithCheck(C)`：每实例以 props 供 `$supplyOn`。
+
+二者并供，则创建时之 `options.$supplyOn` 优先于实例之属性。
+
+```tsx
+import { HxWithCheckWithSupplyOn } from '@hxbl/components';
+
+// Creation-time $supplyOn supplies the monitor path for rules that omit `on`
+const ValidatedInput = HxWithCheckWithSupplyOn(HxInput, {
   $supplyOn: props => props.$field
 });
 
@@ -28,12 +35,28 @@ const ValidatedInput = HxWithCheck(HxInput, {
 />
 ```
 
+用 `HxWithCheck(C)`，则每实例传 `$supplyOn`：
+
+```tsx
+import { HxWithCheck } from '@hxbl/components';
+
+const ValidatedInput = HxWithCheck(HxInput);
+
+<ValidatedInput
+  $model={form}
+  $field="email"
+  $supplyOn={props => props.$field}
+  $check={{ handle: validateEmail }}
+/>
+```
+
 ### 属性
 
 | 属性 | 类型 | 默认 | 释义 |
 |------|------|---------|-------------|
 | `$model` | `HxObject<T>` | — | 响应式模型 |
 | `$check` | `DynamicCheck` | — | 校验之检（单条规则），见下之 DynamicCheck |
+| `$supplyOn` | `(props: P) => string \| string[]` | — | 返所监视之字段路径；用作未指明自身 `on` 之检的 `on`。由 `HxWithCheck` 受之；创建时之选项优先 |
 | `alwaysKeepMessageDOM` | `boolean` | `false` | 恒渲消息之 DOM 元素，以防布局之移 |
 | `$domCheckBox` | HTML attributes | — | 外裹 `<div>` 之附加属性 |
 | `$domCheckMsg` | HTML attributes | — | 消息 `<span>` 之附加属性 |
@@ -63,14 +86,14 @@ type HxCheckResult =
 
 `$check` 受单条规则。同一字段之数检，可于一 `handle` 中行之，而返首败；若检有赖于他字段，则尽列于 `on`。
 
-- **`on`**：所监视之模型字段路径。省略则高阶组件用其创建选项中之 `$supplyOn`（通常为所裹组件之 `$field`）。二者皆无，则规则不于值变时行：录一警，惟于[手动发](#manual-check)时行。惟预建之组件（以 `HxWithCheckWithSingleFieldOptions` 造者）自供 `$field`。
+- **`on`**：所监视之模型字段路径。省略则高阶组件用 `$supplyOn`——即 `HxWithCheckWithSupplyOn` 之创建选项，或 `HxWithCheck` 之 `$supplyOn` 属性（通常为所裹组件之 `$field`）。二者皆无，则规则不于值变时行：录一警，惟于[手动发](#manual-check)时行。惟预建之组件（以 `HxWithCheckWithSupplyOn(HxInput, HxWithCheckWithSingleFieldOptions)` 造者）自供 `$field`。
 - **`handle`**：所监视之字段变时，及规则手动发时，皆呼之。返 `undefined` 则过，返 `string` 则误消息，返 `{ level, message }` 则警/误之级消息（警为黄，误为赤）。
 - **`scopes`**：限规则于指名此诸域之手动发；值变则不问。见[手动校验](#manual-check)。
 
 ### 常用之式
 
 ```tsx
-// Single-field validation (omitting `on` — only works when the HOC was created with $supplyOn)
+// Single-field validation (omitting `on` — only works when $supplyOn is provided)
 <ValidatedInput
   $model={form}
   $field="email"
@@ -200,7 +223,7 @@ $check={{ scopes: ['save'], handle: (event, model) => model.agreed ? undefined :
 
 ## 预建之受校验组件
 
-各以 `HxWithCheck(BaseComponent, HxWithCheckWithSingleFieldOptions)` 造之（多行文及上传之变体乃手书之裹）。皆受基组件之全部属性，另加 `$check`、`alwaysKeepMessageDOM`、`$domCheckBox`、`$domCheckMsg`：
+各以 `HxWithCheckWithSupplyOn(BaseComponent, HxWithCheckWithSingleFieldOptions)` 造之（多行文及上传之变体乃手书之裹）。皆受基组件之全部属性，另加 `$check`、`alwaysKeepMessageDOM`、`$domCheckBox`、`$domCheckMsg`：
 
 | 组件 | 基组件 |
 |-----------|------|
@@ -222,15 +245,19 @@ $check={{ scopes: ['save'], handle: (event, model) => model.agreed ? undefined :
 ## 造自定义受校验组件
 
 ```tsx
-import { HxWithCheck } from '@hxbl/components';
+import { HxWithCheck, HxWithCheckWithSupplyOn } from '@hxbl/components';
 
-// Optionally provide $supplyOn to tell the HOC which field(s) to monitor
-const ValidatedCustom = HxWithCheck(MyComponent, {
+// Creation-time $supplyOn (takes precedence over the instance prop)
+const ValidatedCustom = HxWithCheckWithSupplyOn(MyComponent, {
   $supplyOn: (props) => props.$field,  // monitors the component's own $field by default
 });
+
+// Per-instance $supplyOn through props
+const ValidatedCustomPerInstance = HxWithCheck(MyComponent);
+<ValidatedCustomPerInstance $supplyOn={(props) => props.$field} />
 ```
 
-既供 `$supplyOn`，则凡略 `on` 之 `DynamicCheck`，皆以此为监视之路径。`HxWithCheckInput` 即如此——`on` 自 `$field` 推之。
+既供 `$supplyOn`——或为 `HxWithCheckWithSupplyOn` 之创建选项，或为 `HxWithCheck` 之实例属性——则凡略 `on` 之 `DynamicCheck`，皆以此为监视之路径。二者并供，则创建选项胜。`HxWithCheckInput` 即如此——`on` 自 `$field` 推之。
 
 ## 全局配置
 

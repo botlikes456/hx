@@ -3,7 +3,7 @@ import React, {type ForwardedRef, forwardRef, type ReactElement, type RefAttribu
 import {useDataMonitor} from '../../hooks';
 import {HxPopupProvider, type HxPopupProviderProps} from '../popup';
 import {HxSelectOptionsHolder, type HxSelectOptionsProps, HxSelectOptionsProvider} from '../select-options';
-import {HxWithCheck, type HxWithCheckProps, HxWithCheckWithSingleFieldOptions} from '../with-check';
+import {HxWithCheckWithSupplyOn, type HxWithCheckProps, HxWithCheckWithSingleFieldOptions} from '../with-check';
 import {HxMSelectDefaults} from './defaults';
 import {HxMSelectInput, type HxMSelectInputProps} from './m-select-input';
 import {HxMSelectPopup, type HxMSelectPopupProps} from './m-select-popup';
@@ -93,6 +93,6 @@ export type HxWithCheckMSelectType = <T extends object>(
 /**
  * MSelect component wrapped with validation capabilities
  */
-export const HxWithCheckMSelect = HxWithCheck(HxMSelect, HxWithCheckWithSingleFieldOptions) as unknown as HxWithCheckMSelectType;
+export const HxWithCheckMSelect = HxWithCheckWithSupplyOn(HxMSelect, HxWithCheckWithSingleFieldOptions) as unknown as HxWithCheckMSelectType;
 // @ts-expect-error assign component name
 HxWithCheckMSelect.displayName = 'HxWithCheckMSelect';

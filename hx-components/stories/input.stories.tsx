@@ -12,7 +12,7 @@ import {
 	type HxInputType,
 	HxLabel,
 	type HxObject,
-	HxWithCheck,
+	HxWithCheckWithSupplyOn,
 	HxWithCheckInput
 } from '../src';
 
@@ -201,7 +201,7 @@ export const WithReactiveChangeDisplay: Story = {
 export const DefaultWithCheck: Story = {
 	render: (args) => {
 		// Create a wrapped input component
-		const HxValidatedInput = HxWithCheck(HxInput, {
+		const HxValidatedInput = HxWithCheckWithSupplyOn(HxInput, {
 			$supplyOn: (props) => props.$field
 		});
 

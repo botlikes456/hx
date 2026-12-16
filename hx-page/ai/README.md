@@ -28,6 +28,28 @@ component props: a few fields live on the node only — `flex.direction`,
 `grid.columns`, `button.text`, `label.text` and `input.type` are written by
 the factories or constructors, never by hand in the page tree.
 
+## Reactive fields
+
+The `$`-prefixed fields shared by page nodes bind a node to the reactive
+model. Their descriptions live once in `spec/common.ts`:
+
+- `$visible`, `$disabled` and `$readonly` (input only) accept a boolean, a
+  `(model) => boolean` function, or a monitor `{on, handle, default?}`.
+  The function form returns the state and is evaluated at mount and when its
+  identity changes; use the monitor form for values driven by model changes,
+  where `handle` returns the new state (an undefined result falls back to
+  `true` for `$visible` and `false` for `$disabled` / `$readonly`). `$visible`
+  defaults to `true`, `$disabled` and `$readonly` to `false`.
+- `$change` takes `{on, handle}` or an array of those rules and runs `handle`
+  when a monitored path changes. Its return value decides whether to repaint:
+  `'repaint'` (or an array containing it) requests a repaint; any other value
+  or no return does not.
+- `$check` (input only) declares the validation rule of the `HxWithCheckInput`
+  wrapper: `handle` returns `undefined` to pass and clear the message, an error
+  message string, or `{level, message}` (`warn` or `error`) to display that
+  message; `on` lists the paths that trigger validation (defaulting to the
+  input's `$field`) and `scopes` limits manual checks.
+
 ## Keeping it in sync
 
 The field tables are hand-maintained files (reviewed like any code, authored

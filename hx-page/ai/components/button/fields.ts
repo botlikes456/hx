@@ -39,7 +39,7 @@ export const FIELDS: NodeFields = {
 			'name': 'text',
 			'required': true,
 			'type': 'PageContentOrReactNode',
-			'description': 'Button label or a nested page node; the required first constructor argument.'
+			'description': 'Button label, a nested page node or a React node; the required first constructor argument. Ignored when $field is specified.'
 		}
 	],
 	'common': [

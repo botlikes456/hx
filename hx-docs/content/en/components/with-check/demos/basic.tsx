@@ -1,7 +1,7 @@
 import {ERO} from '@hxbl/data';
-import {HxInput, HxWithCheck} from '@hxbl/components';
+import {HxInput, HxWithCheckWithSupplyOn} from '@hxbl/components';
 
-const ValidatedInput = HxWithCheck(HxInput, {
+const ValidatedInput = HxWithCheckWithSupplyOn(HxInput, {
 	$supplyOn: props => props.$field
 });
 const model = ERO.reactive({email: ''});

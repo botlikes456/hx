@@ -27,7 +27,7 @@ export const configHxWithCheck = (settings: HxWithCheckSettings) => {
 	HxWithCheckDefaults.alwaysKeepMessageDOM = settings.alwaysKeepMessageDOM ?? HxWithCheckDefaults.alwaysKeepMessageDOM;
 };
 
-export const HxWithCheckWithSingleFieldOptions: HxWithCheckCreateOptions<object, HxEditSingleFieldProps<object>> = {
+export const HxWithCheckWithSingleFieldOptions: Required<HxWithCheckCreateOptions<object, HxEditSingleFieldProps<object>>> = {
 	$supplyOn: (props: HxEditSingleFieldProps<object>): CheckPropSuppliedOn => {
 		return props.$field;
 	}

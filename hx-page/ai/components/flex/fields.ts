@@ -15,25 +15,33 @@ export const FIELDS: NodeFields = {
 			'name': 'wrap',
 			'type': 'boolean',
 			'optional': true,
-			'description': 'Whether child items wrap onto multiple lines'
+			'description': 'Whether child items wrap onto multiple lines',
+			'default': true,
+			'defaultConfig': 'configHxFlex.wrap'
 		},
 		{
 			'name': 'justifyContent',
 			'type': 'HxFlexJustifyContent',
 			'optional': true,
-			'description': 'Main axis alignment of the child items'
+			'description': 'Main axis alignment of the child items',
+			'default': 'normal',
+			'defaultConfig': 'configHxFlex.justifyContent'
 		},
 		{
 			'name': 'alignItems',
 			'type': 'HxFlexAlignItems',
 			'optional': true,
-			'description': 'Cross axis alignment of the child items within a line'
+			'description': 'Cross axis alignment of the child items within a line',
+			'default': 'normal',
+			'defaultConfig': 'configHxFlex.alignItems'
 		},
 		{
 			'name': 'alignContent',
 			'type': 'HxFlexAlignContent',
 			'optional': true,
-			'description': 'Cross axis alignment of the wrapped lines'
+			'description': 'Cross axis alignment of the wrapped lines',
+			'default': 'normal',
+			'defaultConfig': 'configHxFlex.alignContent'
 		},
 		{
 			'name': 'gapX',

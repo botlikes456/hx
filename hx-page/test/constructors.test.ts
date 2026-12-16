@@ -1,4 +1,5 @@
 import {ERO} from '@hxbl/data';
+import {createElement} from 'react';
 import {describe, expect, it} from 'vitest';
 import {button, component, flex, grid, input, label, page} from '../src';
 
@@ -205,6 +206,11 @@ describe('constructors', () => {
 
 	it('creates a label with static text', () => {
 		expect(label('User name')).toEqual({$nodeType: '$hx-label', text: 'User name'});
+	});
+
+	it('treats a React element passed to label as text, not options', () => {
+		const element = createElement('span', null, 'Rich');
+		expect(label(element)).toEqual({$nodeType: '$hx-label', text: element});
 	});
 
 	it('creates a model-bound label without text', () => {

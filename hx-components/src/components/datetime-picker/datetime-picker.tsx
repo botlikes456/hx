@@ -5,7 +5,7 @@ import {useDataMonitor} from '../../hooks';
 import {DateParseUtils} from '../../utils';
 import {HxFormatInput, type HxFormatInputDateTimeOptions} from '../format-input';
 import {HxPopupProvider, type HxPopupProviderProps} from '../popup';
-import {HxWithCheck, type HxWithCheckProps, HxWithCheckWithSingleFieldOptions} from '../with-check';
+import {HxWithCheckWithSupplyOn, type HxWithCheckProps, HxWithCheckWithSingleFieldOptions} from '../with-check';
 import {HxDateTimePickerInput, type HxDateTimePickerInputProps} from './datetime-picker-input';
 import {HxDateTimePickerPopup} from './datetime-picker-popup';
 import type {HxDateTimePickerPopupProps} from './datetime-picker-popup-types';
@@ -101,6 +101,6 @@ export type HxWithCheckDateTimePickerType = <T extends object>(
 	props: HxWithCheckProps<T, HxDateTimePickerProps<T>> & RefAttributes<HTMLDivElement>
 ) => ReactElement | null;
 
-export const HxWithCheckDateTimePicker = HxWithCheck(HxDateTimePicker, HxWithCheckWithSingleFieldOptions) as unknown as HxWithCheckDateTimePickerType;
+export const HxWithCheckDateTimePicker = HxWithCheckWithSupplyOn(HxDateTimePicker, HxWithCheckWithSingleFieldOptions) as unknown as HxWithCheckDateTimePickerType;
 // @ts-expect-error assign component name
 HxWithCheckDateTimePicker.displayName = 'HxWithCheckDateTimePicker';

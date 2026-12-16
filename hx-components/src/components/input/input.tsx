@@ -1,6 +1,6 @@
 import {type ReactElement, type RefAttributes} from 'react';
 import {HxInputBox} from '../input-box';
-import {HxWithCheck, type HxWithCheckProps, HxWithCheckWithSingleFieldOptions} from '../with-check';
+import {HxWithCheckWithSupplyOn, type HxWithCheckProps, HxWithCheckWithSingleFieldOptions} from '../with-check';
 import {HxInputInner} from './inner';
 import type {HxInputProps} from './types';
 
@@ -32,6 +32,6 @@ export type HxWithCheckInputType = <T extends object>(
  * Input component with built-in form validation features.
  * Supports all HxInput props plus additional validation rules from HxWithCheck.
  */
-export const HxWithCheckInput = HxWithCheck(HxInput, HxWithCheckWithSingleFieldOptions) as unknown as HxWithCheckInputType;
+export const HxWithCheckInput = HxWithCheckWithSupplyOn(HxInput, HxWithCheckWithSingleFieldOptions) as unknown as HxWithCheckInputType;
 // @ts-expect-error assign component name
 HxWithCheckInput.displayName = 'HxWithCheckInput';

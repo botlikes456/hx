@@ -1,3 +1,4 @@
+import {createElement} from 'react';
 import {describe, expect, it} from 'vitest';
 import {validatePage} from '../src';
 
@@ -43,7 +44,7 @@ describe('validatePage', () => {
 		expect(valid).toBe(false);
 		expect(errors).toHaveLength(1);
 		expect(errors[0].path).toBe('$hx-flex[0] > $hx-button');
-		expect(errors[0].message).toBe('Property[text] must be a non-empty string or a page node.');
+		expect(errors[0].message).toBe('Property[text] must be a non-empty string, a page node or a React element.');
 	});
 
 	it('accepts a page node as button text', () => {
@@ -105,12 +106,23 @@ describe('validatePage', () => {
 			$nodeType: '$hx-flex',
 			direction: 'dir-y',
 			$children: [],
-			$tooltip: {content: 123}
+			$tooltip: {content: () => (void 0)}
 		}).result();
 		expect(valid).toBe(false);
 		expect(errors.map((error) => error.message)).toEqual([
-			'Property[$tooltip.content] must be a string or a page node.'
+			'Property[$tooltip.content] must be a page node or a React node.'
 		]);
+	});
+
+	it('accepts React nodes as tooltip content', () => {
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			direction: 'dir-y',
+			$children: [],
+			$tooltip: {content: 123}
+		}).result();
+		expect(valid).toBe(true);
+		expect(errors).toEqual([]);
 	});
 
 	it('validates a page node used as tooltip content', () => {
@@ -123,7 +135,7 @@ describe('validatePage', () => {
 		expect(valid).toBe(false);
 		expect(errors).toHaveLength(1);
 		expect(errors[0].path).toBe('$hx-flex > $tooltip > $hx-button');
-		expect(errors[0].message).toBe('Property[text] must be a non-empty string or a page node.');
+		expect(errors[0].message).toBe('Property[text] must be a non-empty string, a page node or a React element.');
 	});
 
 	it('reports invalid flex alignment options', () => {
@@ -168,7 +180,127 @@ describe('validatePage', () => {
 			$disabled: 'yes'
 		}).result();
 		expect(valid).toBe(false);
-		expect(errors.map((error) => error.message)).toEqual(['Property[$disabled] must be a boolean.']);
+		expect(errors.map((error) => error.message)).toEqual([
+			'Property[$disabled] must be a boolean, a function of the model, or an object with "on" and "handle".'
+		]);
+	});
+
+	it('accepts function and monitor forms for the reactive boolean props', () => {
+		const handle = () => true;
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			$visible: {on: ['locked', 'hidden'], handle, default: false},
+			$change: [
+				{on: 'dirty', handle: () => 'repaint'},
+				{on: ['a', 'b'], handle: () => (void 0)}
+			],
+			$children: [
+				{
+					$nodeType: '$hx-button',
+					text: 'Save',
+					$disabled: (model) => Boolean((model as {valid?: boolean}).valid),
+					$visible: true
+				},
+				{
+					$nodeType: '$hx-label',
+					text: 'Name',
+					$disabled: {on: 'locked', handle: () => true, default: (model) => Boolean(model)}
+				},
+				{
+					$nodeType: '$hx-input',
+					$model: {},
+					$field: 'a',
+					$disabled: {on: 'locked', handle},
+					$readonly: (model) => Boolean(model),
+					$change: {on: 'a', handle: () => 'repaint'}
+				}
+			]
+		}).result();
+		expect(valid).toBe(true);
+		expect(errors).toEqual([]);
+	});
+
+	it('reports invalid reactive boolean props, $readonly and $change', () => {
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			$visible: {on: 1, handle: 'nope', default: 'yes'},
+			$change: {on: 'a', handle: 'nope'},
+			$children: [{
+				$nodeType: '$hx-input',
+				$model: {},
+				$field: 'a',
+				$readonly: {on: '', handle: 'nope'},
+				$disabled: []
+			}]
+		}).result();
+		expect(valid).toBe(false);
+		expect(errors.map((error) => error.message)).toEqual([
+			'Property[$visible.on] must be a string or an array of strings.',
+			'Property[$visible.handle] must be a function.',
+			'Property[$visible.default] must be a boolean or a function of the model.',
+			'Property[$change.handle] must be a function.',
+			'Property[$disabled] must be a boolean, a function of the model, or an object with "on" and "handle".',
+			'Property[$readonly.handle] must be a function.'
+		]);
+	});
+
+	it('accepts React elements as button and label text', () => {
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			$children: [
+				{$nodeType: '$hx-button', text: createElement('span', null, 'Inner')},
+				{$nodeType: '$hx-label', text: createElement('span', null, 'Rich')}
+			]
+		}).result();
+		expect(valid).toBe(true);
+		expect(errors).toEqual([]);
+	});
+
+	it('validates shared layout tokens and component scalar props', () => {
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			paddingX: 'huge',
+			border: 'yes',
+			fGrow: 'x',
+			gCol: '1',
+			$children: [
+				{$nodeType: '$hx-button', text: 'Save', uppercase: 'yes'},
+				{$nodeType: '$hx-label', text: 'Name', paddingX: 'huge', indent: 'yes'},
+				{
+					$nodeType: '$hx-input',
+					$model: {},
+					$field: 'a',
+					selectAll: 'yes',
+					emitChangeDelay: 'fast',
+					toModel: 'nope',
+					$readonly: 'yes'
+				}
+			]
+		}).result();
+		expect(valid).toBe(false);
+		expect(errors.map((error) => error.message)).toEqual([
+			'Property[paddingX] must be one of none, xs, sm, md, lg, xl.',
+			'Property[border] must be a boolean.',
+			'Property[fGrow] must be a number.',
+			'Property[gCol] must be a number.',
+			'Property[uppercase] must be a boolean.',
+			'Property[indent] must be a boolean.',
+			'Property[paddingX] must be one of none, xs, sm, md, lg, xl, text-indent.',
+			'Property[selectAll] must be a boolean.',
+			'Property[emitChangeDelay] must be a number.',
+			'Property[toModel] must be a function.',
+			'Property[$readonly] must be a boolean, a function of the model, or an object with "on" and "handle".'
+		]);
+	});
+
+	it('accepts text-indent as label paddingX', () => {
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-label',
+			text: 'Name',
+			paddingX: 'text-indent'
+		}).result();
+		expect(valid).toBe(true);
+		expect(errors).toEqual([]);
 	});
 
 	it('accepts a model-bound label without text', () => {
@@ -198,7 +330,7 @@ describe('validatePage', () => {
 		expect(valid).toBe(false);
 		expect(errors).toHaveLength(1);
 		expect(errors[0].path).toBe('$hx-flex[0] > $hx-label');
-		expect(errors[0].message).toBe('Property[text] must be a non-empty string or a page node.');
+		expect(errors[0].message).toBe('Property[text] must be a non-empty string, a page node or a React element.');
 	});
 
 	it('reports an invalid label color', () => {

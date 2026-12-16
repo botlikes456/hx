@@ -14,7 +14,7 @@ import {useDataMonitor, usePropsToDomExpose} from '../../hooks';
 import {AnyUtils, HxDataPropToAttrValueComputer} from '../../utils';
 import {Check} from '../icons';
 import {HxLabel} from '../label';
-import {HxWithCheck, type HxWithCheckProps, HxWithCheckWithSingleFieldOptions} from '../with-check';
+import {HxWithCheckWithSupplyOn, type HxWithCheckProps, HxWithCheckWithSingleFieldOptions} from '../with-check';
 import {HxCheckboxDefaults} from './defaults';
 import type {HxCheckboxProps, HxCheckboxValuePair} from './types';
 
@@ -187,6 +187,6 @@ HxDataPropToAttrValueComputer.create('HxCheckbox').register();
 export type HxWithCheckCheckboxType = <T extends object>(
 	props: HxWithCheckProps<T, HxCheckboxProps<T>> & RefAttributes<HTMLDivElement>
 ) => ReactElement | null;
-export const HxWithCheckCheckbox = HxWithCheck(HxCheckbox, HxWithCheckWithSingleFieldOptions) as unknown as HxWithCheckCheckboxType;
+export const HxWithCheckCheckbox = HxWithCheckWithSupplyOn(HxCheckbox, HxWithCheckWithSingleFieldOptions) as unknown as HxWithCheckCheckboxType;
 // @ts-expect-error assign component name
 HxWithCheckCheckbox.displayName = 'HxWithCheckCheckbox';

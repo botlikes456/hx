@@ -5,7 +5,7 @@ import {useHxContext} from '../../contexts';
 import {useDataMonitor, usePropsToDomExpose} from '../../hooks';
 import {HxDataPropToAttrValueComputer} from '../../utils';
 import {HxSelectOptionsHolder, type HxSelectOptionsProps, HxSelectOptionsProvider} from '../select-options';
-import {HxWithCheck, type HxWithCheckProps, HxWithCheckWithSingleFieldOptions} from '../with-check';
+import {HxWithCheckWithSupplyOn, type HxWithCheckProps, HxWithCheckWithSingleFieldOptions} from '../with-check';
 import {HxMCheckboxDefaults} from './defaults';
 import {HxMCheckboxOptions} from './m-checkbox-options';
 import type {HxMCheckboxProps} from './types';
@@ -91,6 +91,6 @@ export type HxWithCheckMCheckboxType = <T extends object>(
  * HxMCheckbox component integrated with form validation capabilities
  * Automatically shows validation messages and error states
  */
-export const HxWithCheckMCheckbox = HxWithCheck(HxMCheckbox, HxWithCheckWithSingleFieldOptions) as unknown as HxWithCheckMCheckboxType;
+export const HxWithCheckMCheckbox = HxWithCheckWithSupplyOn(HxMCheckbox, HxWithCheckWithSingleFieldOptions) as unknown as HxWithCheckMCheckboxType;
 // @ts-expect-error assign component name
 HxWithCheckMCheckbox.displayName = 'HxWithCheckMCheckbox';

@@ -24,31 +24,31 @@ export const COMMON_FIELDS: Readonly<Record<string, NodeFieldSpec>> = {
 		name: '$field',
 		required: false,
 		type: 'string',
-		description: 'Path of the field to bind in the model; supports "a.b", "a.b.[0]" and "./" or "../" relative paths.'
+		description: 'Path of the field to bind in the model; supports "a.b", "a.b.[0]", "./" and "../" relative paths and "/abs" absolute paths.'
 	},
 	$visible: {
 		name: '$visible',
 		required: false,
-		type: 'boolean | (model, context) => boolean | {on, handle, default?}',
-		description: 'Whether the component is visible: a boolean, a function of the model, or {on, handle, default} monitoring the given paths.'
+		type: 'boolean | ((model) => boolean) | {on: string | string[], handle: (event, model, context) => boolean, default?: boolean | ((model) => boolean)}',
+		description: 'Whether the component is visible (default true). Accepts a boolean; a (model) => boolean function, evaluated at mount and when the function identity changes but not re-evaluated on model changes, whose returned boolean is the visibility (true visible, false hidden); or a monitor {on, handle, default?}. In a monitor, on is a model path or array of paths relative to $model ("a.b", "a.b.[0]", "./x", "../x", "/abs"), handle(event, model, context) runs when one of them changes and returns the new visibility: true shows the element, false hides it, and undefined is treated as true; default supplies the initial boolean or (model) => boolean without calling handle. Use the monitor form for model-driven visibility; false hides the element through data-hx-visible="no".'
 	},
 	$change: {
 		name: '$change',
 		required: false,
-		type: '{on, handle} | Array<{on, handle}>',
-		description: 'Runs when the bound paths change: {on, handle} or a list; handle may return "repaint" to repaint the page.'
+		type: '{on: string | string[], handle: (event, model, context) => "repaint" | null | undefined | void | Array<"repaint" | null | undefined | void>} | Array<{on: string | string[], handle: (event, model, context) => "repaint" | null | undefined | void | Array<"repaint" | null | undefined | void>}>',
+		description: 'Side-effect listener on model paths: {on, handle} or an array of those rules. on is a model path or array of paths relative to $model ("a.b", "a.b.[0]", "./x", "../x", "/abs"); handle(event, model, context) runs when one of those paths changes and its return value decides whether to repaint: return "repaint" (or a returned array containing "repaint") to request a repaint after the handlers run; return null, undefined, nothing or any other value for no repaint. $change changes no component state of its own and requires $model to resolve and subscribe to the paths.'
 	},
 	$disabled: {
 		name: '$disabled',
 		required: false,
-		type: 'boolean | (model, context) => boolean | {on, handle, default?}',
-		description: 'Whether the component is disabled: a boolean, a function of the model, or {on, handle, default} monitoring the given paths.'
+		type: 'boolean | ((model) => boolean) | {on: string | string[], handle: (event, model, context) => boolean, default?: boolean | ((model) => boolean)}',
+		description: 'Whether the component is disabled (default false). Accepts the same three forms as $visible: a boolean; a (model) => boolean function, evaluated at mount and when the function identity changes but not re-evaluated on model changes, whose returned boolean is the disabled state (true disabled, false enabled); or a monitor {on, handle, default?} whose handle(event, model, context) runs when a monitored path changes and returns the new disabled state: true disables the component, false enables it, and undefined is treated as false. Use the monitor form for model-driven disabling.'
 	},
 	$readonly: {
 		name: '$readonly',
 		required: false,
-		type: 'boolean | (model, context) => boolean | {on, handle, default?}',
-		description: 'Whether the component is read-only: a boolean, a function of the model, or {on, handle, default} monitoring the given paths.'
+		type: 'boolean | ((model) => boolean) | {on: string | string[], handle: (event, model, context) => boolean, default?: boolean | ((model) => boolean)}',
+		description: 'Whether the input is read-only (default false): the value stays visible and focusable and its text remains selectable/copyable, but it cannot be changed. Accepts the same three forms as $visible: a boolean; a (model) => boolean function, evaluated at mount and when the function identity changes but not re-evaluated on model changes, whose returned boolean is the read-only state (true read-only, false editable); or a monitor {on, handle, default?} whose handle(event, model, context) runs when a monitored path changes and returns the new read-only state: true makes the input read-only, false makes it editable, and undefined is treated as false. Use the monitor form for model-driven locking.'
 	},
 	minWidth: {name: 'minWidth', required: false, type: 'HxSize', description: 'Minimum width size token.'},
 	width: {name: 'width', required: false, type: 'HxSize', description: 'Width size token.'},
@@ -149,7 +149,7 @@ export const WITH_CHECK_FIELDS: readonly NodeFieldSpec[] = [
 		name: '$check',
 		optional: true,
 		type: '{on?: string | string[], handle: (event, model, context) => string | {level: \'warn\' | \'error\', message: ReactNode} | undefined, scopes?: string | string[]}',
-		description: 'Validation rule rendered through the HxWithCheckInput wrapper: handle returns an error message, a {level, message} result, or undefined to pass; on lists the model paths that trigger it (defaults to $field), and scopes limits manual dispatches.'
+		description: 'Validation rule of the input: with $check the input renders through HxWithCheckInput and shows the message under the field. handle(event, model, context) returns the validation result: undefined to pass (clearing any existing message), a string shown as an error-level message (same as {level: "error", message: string}), or {level: "warn" | "error", message: ReactNode} where "error" displays a red blocking message and "warn" a yellow warning; the returned message stays displayed until a later run returns a different result or undefined. on lists the model path(s) whose changes trigger validation and defaults to the input $field — list every field handle reads. $check is a single rule: run multiple checks inside handle and return the first failure. scopes limits which manual checks (context.checks.check) run the rule; value changes ignore scopes. Without $check, alwaysKeepMessageDOM, $checkBox and $checkMsg are ignored.'
 	},
 	{
 		name: 'alwaysKeepMessageDOM',

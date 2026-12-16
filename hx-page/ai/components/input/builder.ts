@@ -19,7 +19,7 @@ export const inputSpec: NodeSpec = {
 		examples: [
 			'input({$model: user, $field: \'name\'})',
 			'input.pwd({$model: user, $field: \'password\', placeholder: \'At least 8 characters\'})',
-			'input({$model: user, $field: \'site\', placeholder: \'example.com\', prefix: [\'https://\'], suffix: [label(\'.com\')], $box: {$attrs: {\'data-testid\': \'site-box\'}}, $readonly: {on: \'locked\', handle: (m) => m.locked}})',
+			'input({$model: user, $field: \'site\', placeholder: \'example.com\', prefix: [\'https://\'], suffix: [label(\'.com\')], $box: {$attrs: {\'data-testid\': \'site-box\'}}, $readonly: {on: \'locked\', handle: (_event, model) => model.locked}})',
 			'input({$model: user, $field: \'email\', $check: {handle: (event, model) => model.email?.includes(\'@\') ? undefined : \'Email must contain @\'}})'
 		]
 	}

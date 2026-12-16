@@ -1,6 +1,6 @@
 import {cleanup, fireEvent, render, screen, waitFor} from '@testing-library/react';
 import {ERO} from '@hxbl/data';
-import {isValidElement} from 'react';
+import {createElement, isValidElement} from 'react';
 import type {HxTooltipProps} from '@hxbl/components';
 import {afterEach, describe, expect, it} from 'vitest';
 import {button, component, flex, grid, input, label, page, renderRoot} from '../src';
@@ -179,6 +179,14 @@ describe('renderRoot', () => {
 		])));
 
 		expect(screen.getByText('Rich')).toBeTruthy();
+	});
+
+	it('renders a React element as label text', () => {
+		render(renderRoot(page.flex.vertical([
+			label(createElement('span', null, 'Element'))
+		])));
+
+		expect(screen.getByText('Element')).toBeTruthy();
 	});
 
 	it('renders an input bound to the model', () => {

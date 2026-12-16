@@ -6,11 +6,18 @@
 
 用校验包装任意响应式组件。内部通过 `ERO.on()` 订阅字段变化，在受监听字段变化时调用 `handle` 函数，并将结果显示为被包装组件下方的错误/警告消息。
 
-```tsx
-import { HxWithCheck } from '@hxbl/components';
+有两个入口：
 
-// Wrap a component; $supplyOn supplies the monitor path for rules that omit `on`
-const ValidatedInput = HxWithCheck(HxInput, {
+- `HxWithCheckWithSupplyOn(C, options)` 在创建时通过必填的 `options.$supplyOn` 提供监听路径。
+- `HxWithCheck(C)` 在每个实例上通过 props 传入 `$supplyOn`。
+
+两者同时存在时，创建时的 `options.$supplyOn` 优先于实例 props。
+
+```tsx
+import { HxWithCheckWithSupplyOn } from '@hxbl/components';
+
+// Creation-time $supplyOn supplies the monitor path for rules that omit `on`
+const ValidatedInput = HxWithCheckWithSupplyOn(HxInput, {
   $supplyOn: props => props.$field
 });
 
@@ -28,12 +35,28 @@ const ValidatedInput = HxWithCheck(HxInput, {
 />
 ```
 
+使用 `HxWithCheck(C)` 时，在实例上传入 `$supplyOn`：
+
+```tsx
+import { HxWithCheck } from '@hxbl/components';
+
+const ValidatedInput = HxWithCheck(HxInput);
+
+<ValidatedInput
+  $model={form}
+  $field="email"
+  $supplyOn={props => props.$field}
+  $check={{ handle: validateEmail }}
+/>
+```
+
 ### Props
 
 | 属性 | 类型 | 默认值 | 描述 |
 |------|------|---------|-------------|
 | `$model` | `HxObject<T>` | — | 响应式模型 |
 | `$check` | `DynamicCheck` | — | 校验检查（单条规则），见下文 DynamicCheck |
+| `$supplyOn` | `(props: P) => string \| string[]` | — | 返回要监听的字段路径；用作未指定自身 `on` 的检查的 `on`。由 `HxWithCheck` 接受；创建时的选项优先 |
 | `alwaysKeepMessageDOM` | `boolean` | `false` | 始终渲染消息 DOM 元素以防止布局偏移 |
 | `$domCheckBox` | HTML 属性 | — | 包装 `<div>` 上的额外属性 |
 | `$domCheckMsg` | HTML 属性 | — | 消息 `<span>` 上的额外属性 |
@@ -63,14 +86,14 @@ type HxCheckResult =
 
 `$check` 接受单条规则。在一个 `handle` 内对同一字段运行多个检查并返回第一个失败；当检查依赖其他字段时，将它们全部列在 `on` 中。
 
-- **`on`**：要监听的模型字段路径。省略时，HOC 使用其创建选项中的 `$supplyOn`（通常是被包装组件的 `$field`）。两者都没有时，该规则不会在值变化时运行：会记录一条警告，且该规则仅在[手动派发](#manual-check)时运行。只有预构建组件（使用 `HxWithCheckWithSingleFieldOptions` 创建）会自动提供 `$field`。
+- **`on`**：要监听的模型字段路径。省略时，HOC 使用 `$supplyOn`——即 `HxWithCheckWithSupplyOn` 的创建选项或 `HxWithCheck` 的 `$supplyOn` prop（通常是被包装组件的 `$field`）。两者都没有时，该规则不会在值变化时运行：会记录一条警告，且该规则仅在[手动派发](#manual-check)时运行。只有预构建组件（使用 `HxWithCheckWithSupplyOn(HxInput, HxWithCheckWithSingleFieldOptions)` 创建）会自动提供 `$field`。
 - **`handle`**：在受监听字段变化时以及规则被手动派发时调用。返回 `undefined` 表示通过，返回 `string` 表示错误消息，或返回 `{ level, message }` 表示警告/错误级别消息（warn=黄色，error=红色）。
 - **`scopes`**：将规则限制为指定这些作用域之一的手动派发；值变化会忽略它。见[手动检查](#manual-check)。
 
 ### 常见模式
 
 ```tsx
-// Single-field validation (omitting `on` — only works when the HOC was created with $supplyOn)
+// Single-field validation (omitting `on` — only works when $supplyOn is provided)
 <ValidatedInput
   $model={form}
   $field="email"
@@ -200,7 +223,7 @@ $check={{ scopes: ['save'], handle: (event, model) => model.agreed ? undefined :
 
 ## 预构建的校验组件
 
-每个都通过 `HxWithCheck(BaseComponent, HxWithCheckWithSingleFieldOptions)` 创建（textarea 和 upload 变体是手写包装器）。它们接受所有基础组件 props 外加 `$check`、`alwaysKeepMessageDOM`、`$domCheckBox`、`$domCheckMsg`：
+每个都通过 `HxWithCheckWithSupplyOn(BaseComponent, HxWithCheckWithSingleFieldOptions)` 创建（textarea 和 upload 变体是手写包装器）。它们接受所有基础组件 props 外加 `$check`、`alwaysKeepMessageDOM`、`$domCheckBox`、`$domCheckMsg`：
 
 | 组件 | 基础组件 |
 |-----------|------|
@@ -222,15 +245,19 @@ $check={{ scopes: ['save'], handle: (event, model) => model.agreed ? undefined :
 ## 创建自定义校验组件
 
 ```tsx
-import { HxWithCheck } from '@hxbl/components';
+import { HxWithCheck, HxWithCheckWithSupplyOn } from '@hxbl/components';
 
-// Optionally provide $supplyOn to tell the HOC which field(s) to monitor
-const ValidatedCustom = HxWithCheck(MyComponent, {
+// Creation-time $supplyOn (takes precedence over the instance prop)
+const ValidatedCustom = HxWithCheckWithSupplyOn(MyComponent, {
   $supplyOn: (props) => props.$field,  // monitors the component's own $field by default
 });
+
+// Per-instance $supplyOn through props
+const ValidatedCustomPerInstance = HxWithCheck(MyComponent);
+<ValidatedCustomPerInstance $supplyOn={(props) => props.$field} />
 ```
 
-提供 `$supplyOn` 时，任何省略 `on` 的 `DynamicCheck` 都会将其用作监听路径。`HxWithCheckInput` 就是这样工作的——`on` 从 `$field` 推断。
+提供 `$supplyOn` 时——无论是 `HxWithCheckWithSupplyOn` 的创建选项还是 `HxWithCheck` 的实例 prop——任何省略 `on` 的 `DynamicCheck` 都会将其用作监听路径。如果两者都提供，创建选项优先。`HxWithCheckInput` 就是这样工作的——`on` 从 `$field` 推断。
 
 ## 全局配置
 

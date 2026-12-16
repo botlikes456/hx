@@ -42,20 +42,20 @@ export const FIELDS: NodeFields = {
 		{
 			'name': 'placeholder',
 			'optional': true,
-			'type': 'ReactNode | PageContentNode',
-			'description': 'Text shown while the input is empty; strings keep the "~key" i18n semantics, page nodes render.'
+			'type': 'PageContentOrReactNode',
+			'description': 'Text shown while the input is empty; strings keep the "~key" i18n semantics, page nodes and React nodes render.'
 		},
 		{
 			'name': 'prefix',
 			'optional': true,
-			'type': '(ReactNode | PageContentNode)[]',
-			'description': 'Content shown before the input inside the box; strings pass through, page nodes render.'
+			'type': 'PageContentOrReactNode[]',
+			'description': 'Content shown before the input inside the box; strings pass through, page nodes and React nodes render.'
 		},
 		{
 			'name': 'suffix',
 			'optional': true,
-			'type': '(ReactNode | PageContentNode)[]',
-			'description': 'Content shown after the input inside the box; strings pass through, page nodes render.'
+			'type': 'PageContentOrReactNode[]',
+			'description': 'Content shown after the input inside the box; strings pass through, page nodes and React nodes render.'
 		},
 		{
 			'name': '$box',

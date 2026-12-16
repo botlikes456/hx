@@ -51,7 +51,7 @@ export const FIELDS: NodeFields = {
 			'name': 'text',
 			'optional': true,
 			'type': 'PageContentOrReactNode',
-			'description': 'Label text or a nested page node; the optional first constructor argument, ignored when $model and $field are both specified.'
+			'description': 'Label text, a nested page node or a React node; the optional first constructor argument, ignored when $model and $field are both specified.'
 		},
 		{
 			'name': 'format',

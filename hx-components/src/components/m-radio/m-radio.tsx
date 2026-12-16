@@ -5,7 +5,7 @@ import {useHxContext} from '../../contexts';
 import {useDataMonitor, usePropsToDomExpose} from '../../hooks';
 import {HxDataPropToAttrValueComputer} from '../../utils';
 import {HxSelectOptionsHolder, type HxSelectOptionsProps, HxSelectOptionsProvider} from '../select-options';
-import {HxWithCheck, type HxWithCheckProps, HxWithCheckWithSingleFieldOptions} from '../with-check';
+import {HxWithCheckWithSupplyOn, type HxWithCheckProps, HxWithCheckWithSingleFieldOptions} from '../with-check';
 import {HxMRadioDefaults} from './defaults';
 import {HxMRadioOptions} from './m-radio-options';
 import type {HxMRadioProps} from './types';
@@ -89,6 +89,6 @@ export type HxWithCheckMRadioType = <T extends object>(
  * HxMRadio component integrated with form validation capabilities
  * Automatically shows validation messages and error states
  */
-export const HxWithCheckMRadio = HxWithCheck(HxMRadio, HxWithCheckWithSingleFieldOptions) as unknown as HxWithCheckMRadioType;
+export const HxWithCheckMRadio = HxWithCheckWithSupplyOn(HxMRadio, HxWithCheckWithSingleFieldOptions) as unknown as HxWithCheckMRadioType;
 // @ts-expect-error assign component name
 HxWithCheckMRadio.displayName = 'HxWithCheckMRadio';
