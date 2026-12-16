@@ -32,14 +32,22 @@ type PageNodeAttrName<EA, O extends string> = Exclude<keyof EA, 'style' | 'child
 /**
  * Pass-through DOM attributes of a page node: ordinary HTML attributes plus
  * reactive `data-*` values. `style` and event handlers have their own groups.
+ * An object may also carry `emptyValued`, a list of attribute names set to the
+ * empty string, so flag attributes and valued attributes can be mixed in one
+ * object. An array of attribute names is shorthand when every attribute is
+ * set to the empty string (the DOM form of boolean/flag attributes).
  *
  * `EA` is the element's attribute interface (for example `ButtonHTMLAttributes`),
  * and `O` lists the attributes owned by the component (for example `title` on a
  * panel), so they are not offered here a second time.
  */
 export type PageContentNodeAttrs<E extends HTMLElement, EA extends HTMLAttributes<E>, T extends object, O extends string = never> =
-	{ [K in PageNodeAttrName<EA, O>]?: EA[K] }
-	& { [key in `data-${string}`]?: HxDataAttrValue | HxDataAttrFunc<T> };
+	| (
+		& { [K in PageNodeAttrName<EA, O>]?: EA[K] }
+		& { [key in `data-${string}`]?: HxDataAttrValue | HxDataAttrFunc<T> }
+		& { readonly emptyValued?: ReadonlyArray<string> }
+	)
+	| ReadonlyArray<string>;
 
 /** Inline CSS of a page node. */
 export type PageContentNodeStyle = CSSProperties;
@@ -50,7 +58,7 @@ export type PageContentNodeEvents<E extends HTMLElement, EA extends HTMLAttribut
 
 /** DOM groups of a rendered element (a page node or a wrapper element): `$attrs`, `$style` and `$events`. */
 export interface PageContentNodeDOMProps<E extends HTMLElement, EA extends HTMLAttributes<E>, T extends object = object, O extends string = never> {
-	/** Pass-through DOM attributes of the element, including `data-*`. */
+	/** Pass-through DOM attributes of the element, including `data-*`; `emptyValued` lists attributes written as empty strings, and an array of names is shorthand when every attribute is empty. */
 	readonly $attrs?: PageContentNodeAttrs<E, EA, T, O>;
 	/** Inline CSS of the element. */
 	readonly $style?: PageContentNodeStyle;

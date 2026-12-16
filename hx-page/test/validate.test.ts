@@ -95,7 +95,7 @@ describe('validatePage', () => {
 		}).result();
 		expect(valid).toBe(false);
 		expect(errors.map((error) => error.message)).toEqual([
-			'Property[$attrs] must be an object.',
+			'Property[$attrs] must be an object or an array of attribute names.',
 			'Property[$style] must be an object.',
 			'Property[$events.click] must be an "onXxx" function.'
 		]);
@@ -261,8 +261,8 @@ describe('validatePage', () => {
 			$nodeType: '$hx-flex',
 			paddingX: 'huge',
 			border: 'yes',
-			fGrow: 'x',
-			gCol: '1',
+			flexGrow: 'x',
+			gridColumn: '1',
 			$children: [
 				{$nodeType: '$hx-button', text: 'Save', uppercase: 'yes'},
 				{$nodeType: '$hx-label', text: 'Name', paddingX: 'huge', indent: 'yes'},
@@ -281,8 +281,8 @@ describe('validatePage', () => {
 		expect(errors.map((error) => error.message)).toEqual([
 			'Property[paddingX] must be one of none, xs, sm, md, lg, xl.',
 			'Property[border] must be a boolean.',
-			'Property[fGrow] must be a number.',
-			'Property[gCol] must be a number.',
+			'Property[flexGrow] must be a number.',
+			'Property[gridColumn] must be a number.',
 			'Property[uppercase] must be a boolean.',
 			'Property[indent] must be a boolean.',
 			'Property[paddingX] must be one of none, xs, sm, md, lg, xl, text-indent.',
@@ -383,7 +383,7 @@ describe('validatePage', () => {
 			$nodeType: '$hx-flex',
 			$model: {},
 			$children: [{
-				$nodeType: 'component',
+				$nodeType: 'rc',
 				component: 'div',
 				props: {},
 				$children: [{$nodeType: '$hx-input', $field: 'name'}]
@@ -420,7 +420,7 @@ describe('validatePage', () => {
 			'Property[prefix[0]] must be a non-empty string, a page node or a React element.',
 			'Property[prefix[1]] must be a non-empty string, a page node or a React element.',
 			'Property[suffix] must be an array of content values.',
-			'Property[$box.$attrs] must be an object.',
+			'Property[$box.$attrs] must be an object or an array of attribute names.',
 			'Property[$box.$style] must be an object.'
 		]);
 	});
@@ -484,7 +484,7 @@ describe('validatePage', () => {
 			'Property[$check.on] must be a string or an array of strings.',
 			'Property[$check.scopes] must be a string or an array of strings.',
 			'Property[alwaysKeepMessageDOM] must be a boolean.',
-			'Property[$checkBox.$attrs] must be an object.',
+			'Property[$checkBox.$attrs] must be an object or an array of attribute names.',
 			'Property[$checkBox.$events.click] must be an "onXxx" function.',
 			'Property[$checkMsg] must be an object.'
 		]);
@@ -675,5 +675,68 @@ describe('validatePage', () => {
 		const {valid, errors} = validatePage(null).result();
 		expect(valid).toBe(false);
 		expect(errors).toEqual([{path: 'root', message: 'Node must be an object.'}]);
+	});
+});
+
+describe('$attrs shorthand', () => {
+	it('accepts an array of attribute names as empty attributes', () => {
+		const result = validatePage({
+			$nodeType: '$hx-label',
+			text: 'x',
+			$attrs: ['data-hx-label-input-embed', 'data-hx-label-input-prefix']
+		}).result();
+		expect(result.valid).toBe(true);
+		const invalid = validatePage({
+			$nodeType: '$hx-label',
+			text: 'x',
+			$attrs: ['data-ok', 123, '']
+		}).result();
+		expect(invalid.valid).toBe(false);
+		expect(invalid.errors.map((error) => error.message)).toEqual([
+			'Property[$attrs[1]] must be a non-empty string.',
+			'Property[$attrs[2]] must be a non-empty string.'
+		]);
+	});
+
+	it('accepts an emptyValued list inside the attrs object', () => {
+		const result = validatePage({
+			$nodeType: '$hx-label',
+			text: 'x',
+			$attrs: {
+				emptyValued: ['data-hx-label-input-embed', 'data-hx-label-input-prefix'],
+				'data-abc': true,
+				'data-efg': 'abc'
+			}
+		}).result();
+		expect(result.valid).toBe(true);
+		const invalid = validatePage({
+			$nodeType: '$hx-label',
+			text: 'x',
+			$attrs: {emptyValued: ['data-ok', 123, '']}
+		}).result();
+		expect(invalid.valid).toBe(false);
+		expect(invalid.errors.map((error) => error.message)).toEqual([
+			'Property[$attrs.emptyValued[1]] must be a non-empty string.',
+			'Property[$attrs.emptyValued[2]] must be a non-empty string.'
+		]);
+		const invalidType = validatePage({
+			$nodeType: '$hx-label',
+			text: 'x',
+			$attrs: {emptyValued: 'data-ok'}
+		}).result();
+		expect(invalidType.valid).toBe(false);
+		expect(invalidType.errors.map((error) => error.message)).toEqual([
+			'Property[$attrs.emptyValued] must be an array of attribute names.'
+		]);
+		const invalidGroup = validatePage({
+			$nodeType: '$hx-input',
+			$model: {},
+			$field: 'x',
+			$box: {$attrs: {emptyValued: ['data-ok', 7]}}
+		}).result();
+		expect(invalidGroup.valid).toBe(false);
+		expect(invalidGroup.errors.map((error) => error.message)).toContain(
+			'Property[$box.$attrs.emptyValued[1]] must be a non-empty string.'
+		);
 	});
 });

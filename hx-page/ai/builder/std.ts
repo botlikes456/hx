@@ -7,7 +7,11 @@ import type {NodeFields, NodeFieldSpec} from '../types';
  * groups, the tooltip, any node-layer extras (with-check / with-label) and
  * finally $children.
  */
-export const composeFields = (table: NodeFields, extra: readonly NodeFieldSpec[] = []): readonly NodeFieldSpec[] => {
+export const composeFields = (
+	table: NodeFields,
+	extra: readonly NodeFieldSpec[] = [],
+	options: {readonly domGroups?: boolean; readonly tooltip?: boolean} = {}
+): readonly NodeFieldSpec[] => {
 	const custom = table.custom.map((field) => {
 		const required = field.required ?? false;
 		// say it once: required fields carry `required`, the rest carry `optional`
@@ -21,5 +25,22 @@ export const composeFields = (table: NodeFields, extra: readonly NodeFieldSpec[]
 		// every shared prop is declared optional on the component interfaces
 		return {...field, required: (void 0), optional: true};
 	});
-	return [...custom, ...common, ...DOM_GROUP_FIELDS, TOOLTIP_FIELD, ...extra];
+	const domGroups = options.domGroups === false ? [] : DOM_GROUP_FIELDS;
+	const tooltip = options.tooltip === false ? [] : [TOOLTIP_FIELD];
+	return [...custom, ...common, ...domGroups, ...tooltip, ...extra];
+};
+
+/** Promote the named composed fields to required (removing `optional`). */
+export const markRequired = (
+	fields: readonly NodeFieldSpec[],
+	names: readonly string[]
+): readonly NodeFieldSpec[] => {
+	return fields.map((field) => {
+		if (!names.includes(field.name)) {
+			return field;
+		}
+		const {optional: _optional, ...rest} = field;
+		void _optional;
+		return {...rest, required: true};
+	});
 };

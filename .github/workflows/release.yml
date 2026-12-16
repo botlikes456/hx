@@ -62,18 +62,18 @@ jobs:
             node -e '
               const fs = require("fs");
               const version = process.env.VERSION;
-              for (const file of ["package.json", "hx-data/package.json", "hx-components/package.json"]) {
+              for (const file of ["package.json", "hx-data/package.json", "hx-components/package.json", "hx-page/package.json"]) {
                 const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
                 manifest.version = version;
                 fs.writeFileSync(file, JSON.stringify(manifest, null, "\t") + "\n");
               }
             '
-            git add package.json hx-data/package.json hx-components/package.json
+            git add package.json hx-data/package.json hx-components/package.json hx-page/package.json
             if git diff --cached --quiet; then
               echo "Versions are already ${VERSION}; no bump commit needed"
             else
               git commit -m "chore(release): ${VERSION}" \
-                -m "- Bump the monorepo, @hxbl/data and @hxbl/components versions to ${VERSION}"
+                -m "- Bump the monorepo, @hxbl/data, @hxbl/components and @hxbl/page versions to ${VERSION}"
             fi
             git push origin "$PRERELEASE_BRANCH"
           fi
@@ -142,7 +142,7 @@ jobs:
             rm -f "$HOME/.npmrc"
           else
             echo "Publishing with OIDC trusted publishing"
-            for package in @hxbl/data @hxbl/components; do
+            for package in @hxbl/data @hxbl/components @hxbl/page; do
               if ! npm view "$package" version >/dev/null 2>&1; then
                 echo "::error::$package does not exist on npm yet. Trusted publishing needs an existing package; set NPM_TOKEN for the bootstrap release."
                 exit 1

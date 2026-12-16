@@ -1,4 +1,4 @@
-import type {PageContentOrReactNode} from '../runtime';
+import {HxPageRuntime, type PageContentOrReactNode} from '../runtime';
 import {
 	flex,
 	type FlexConstructors,
@@ -14,12 +14,12 @@ import {
 
 const markFlexPage = (node: FlexNode): FlexNode => ({
 	...node,
-	$attrs: {...node.$attrs, 'data-hx-page': ''}
+	$attrs: {...HxPageRuntime.resolveAttrs(node.$attrs), 'data-hx-page': ''}
 });
 
 const markGridPage = (node: GridNode): GridNode => ({
 	...node,
-	$attrs: {...node.$attrs, 'data-hx-page': ''}
+	$attrs: {...HxPageRuntime.resolveAttrs(node.$attrs), 'data-hx-page': ''}
 });
 
 const pageFlexFactory = (factory: FlexFactory): FlexFactory => {

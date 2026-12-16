@@ -155,6 +155,18 @@ describe('HxOverlay', () => {
 		expect(confirm).toHaveBeenCalledTimes(1);
 	});
 
+	it('honors a custom alert width', async () => {
+		renderWithProvider(
+			<>
+				<OpenButton id="wide-alert"/>
+				<HxAlert id="wide-alert" kind="info" message="Wide" width="lg"/>
+			</>
+		);
+		fireEvent.click(screen.getByText('open'));
+		await waitFor(() => expect(document.querySelector('[data-hx-alert]')).not.toBeNull());
+		expect(document.querySelector<HTMLElement>('[data-hx-alert]')!.getAttribute('data-hx-width')).toBe('lg');
+	});
+
 	it('renders a custom alert kind as the icon', async () => {
 		renderWithProvider(
 			<>

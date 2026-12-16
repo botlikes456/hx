@@ -49,13 +49,13 @@ export const FIELDS: NodeFields = {
 			name: 'prefix',
 			optional: true,
 			type: 'PageContentOrReactNode[]',
-			description: 'Content shown before the input inside the box; strings pass through, page nodes and React nodes render.'
+			description: 'Content shown before the input inside the box; strings pass through, page nodes and React nodes render. For embedded HxLabel text adornments set data-hx-label-input-embed and data-hx-label-input-prefix in the label $attrs; icon adornments use data-hx-label-input-embed and data-hx-label-svg-icon (no prefix marker). See the scenario-specific style hooks section in ai/README.md.'
 		},
 		{
 			name: 'suffix',
 			optional: true,
 			type: 'PageContentOrReactNode[]',
-			description: 'Content shown after the input inside the box; strings pass through, page nodes and React nodes render.'
+			description: 'Content shown after the input inside the box; strings pass through, page nodes and React nodes render. For embedded HxLabel text adornments set data-hx-label-input-embed and data-hx-label-input-suffix in the label $attrs; icon adornments use data-hx-label-input-embed and data-hx-label-svg-icon (no suffix marker). See the scenario-specific style hooks section in ai/README.md.'
 		},
 		{
 			name: '$box',
@@ -72,7 +72,7 @@ export const FIELDS: NodeFields = {
 				'password'
 			],
 			default: 'text',
-			description: 'Input kind; written by the input.pwd constructor, never by hand. The bare input factory leaves it to HxInput, which renders a text input.'
+			description: 'Input kind; written by the input.text/input.pwd constructors, never by hand. The bare input factory leaves it to HxInput, which renders a text input.'
 		}
 	],
 	common: [
@@ -100,14 +100,14 @@ export const FIELDS: NodeFields = {
 		'marginL',
 		'border',
 		'borderRadius',
-		'fGrow',
-		'fAlignSelf',
-		'gRow',
-		'gRows',
-		'gCol',
-		'gCols',
-		'gJustifySelf',
-		'gAlignSelf'
+		'flexGrow',
+		'flexAlignSelf',
+		'gridRow',
+		'gridRowSpan',
+		'gridColumn',
+		'gridColumnSpan',
+		'gridJustifySelf',
+		'gridAlignSelf'
 	],
 	base: 'InputHTMLAttributes<HTMLInputElement>'
 };

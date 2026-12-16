@@ -18,13 +18,13 @@ export const COMMON_FIELDS: Readonly<Record<string, NodeFieldSpec>> = {
 		name: '$model',
 		required: false,
 		type: 'HxObject',
-		description: 'Reactive model object the component reads and writes. Flex and grid containers propagate their model to their direct child components (resolving their own $field path first when set), and nested containers continue the propagation, so descendant nodes can omit $model and bind $field against the inherited model. An explicit $model on a child overrides the inherited model. Event handlers, $change monitors and other $-prop functions on the child receive this resolved model.'
+		description: 'Reactive model object the component reads and writes. Flex, grid, box, panel, tabs and basic containers propagate their model to their direct child components (resolving their own $field path first when set), and nested containers continue the propagation, so descendant nodes can omit $model and bind $field against the inherited model. An explicit $model on a child overrides the inherited model. Overlay templates receive the model passed to context.overlay.show(id, model). Event handlers, $change monitors and other $-prop functions on the child receive this resolved model.'
 	},
 	$field: {
 		name: '$field',
 		required: false,
 		type: 'string',
-		description: 'Path of the field to bind in the model, relative to the node\'s $model (explicit or inherited); supports "a.b", "a.b.[0]", "./" and "../" relative paths and "/abs" absolute paths.'
+		description: 'Path of the field to bind in the model, relative to the node\'s $model (explicit or inherited); supports "a.b", "a.b.[0]", "./" and "../" relative paths and "/abs" absolute paths. The rendered element exposes the resolved reactive path automatically as data-hx-model-path (for example "order.customer.name"); it is omitted when no reactive model is bound.'
 	},
 	$visible: {
 		name: '$visible',
@@ -73,25 +73,25 @@ export const COMMON_FIELDS: Readonly<Record<string, NodeFieldSpec>> = {
 		type: 'HxBorderRadius',
 		description: 'Border radius size token.'
 	},
-	fGrow: {name: 'fGrow', required: false, type: 'number', description: 'Flex cell grow factor inside a flex parent.'},
-	fAlignSelf: {
-		name: 'fAlignSelf',
+	flexGrow: {name: 'flexGrow', required: false, type: 'number', description: 'Flex cell grow factor inside a flex parent.'},
+	flexAlignSelf: {
+		name: 'flexAlignSelf',
 		required: false,
 		type: 'HxFlexCellAlignSelf',
 		description: 'Flex cell cross-axis alignment inside a flex parent.'
 	},
-	gCol: {name: 'gCol', required: false, type: 'number', description: 'Grid cell start column inside a grid parent.'},
-	gCols: {name: 'gCols', required: false, type: 'number', description: 'Grid cell column span inside a grid parent.'},
-	gRow: {name: 'gRow', required: false, type: 'number', description: 'Grid cell start row inside a grid parent.'},
-	gRows: {name: 'gRows', required: false, type: 'number', description: 'Grid cell row span inside a grid parent.'},
-	gJustifySelf: {
-		name: 'gJustifySelf',
+	gridColumn: {name: 'gridColumn', required: false, type: 'number', description: 'Grid cell start column inside a grid parent.'},
+	gridColumnSpan: {name: 'gridColumnSpan', required: false, type: 'number', description: 'Grid cell column span inside a grid parent.'},
+	gridRow: {name: 'gridRow', required: false, type: 'number', description: 'Grid cell start row inside a grid parent.'},
+	gridRowSpan: {name: 'gridRowSpan', required: false, type: 'number', description: 'Grid cell row span inside a grid parent.'},
+	gridJustifySelf: {
+		name: 'gridJustifySelf',
 		required: false,
 		type: 'HxGridCellJustifySelf',
 		description: 'Grid cell inline-axis alignment inside a grid parent.'
 	},
-	gAlignSelf: {
-		name: 'gAlignSelf',
+	gridAlignSelf: {
+		name: 'gridAlignSelf',
 		required: false,
 		type: 'HxGridCellAlignSelf',
 		description: 'Grid cell block-axis alignment inside a grid parent.'
@@ -109,8 +109,8 @@ export const DOM_GROUP_FIELDS: readonly NodeFieldSpec[] = [
 	{
 		name: '$attrs',
 		optional: true,
-		type: '{[htmlAttr]: value} & {[data-*]: value | (model, context) => value}',
-		description: 'Pass-through DOM attributes of the rendered element, kept apart from component props. Ordinary HTML attributes (id, className, role, aria-*, ...) take plain values; only data-* attributes additionally accept a (model, context) function recomputed from the model on every change. The available attribute names depend on the rendered element: see the node\'s element entry in the vocabulary bases.'
+		type: '({[htmlAttr]: value} & {[data-*]: value | (model, context) => value} & {emptyValued?: string[]}) | string[]',
+		description: 'Pass-through DOM attributes of the rendered element, kept apart from component props. An object maps ordinary HTML attributes (id, className, role, aria-*, ...) to plain values; only data-* attributes additionally accept a (model, context) function recomputed from the model on every change. For custom styling or locating components, prefer data-* attributes (any project-specific data-* name, not only data-hx-*) over className. Components also generate their own data-hx-* attributes automatically (data-hx-page, component type markers like data-hx-input, data-hx-model-path, data-hx-visible, data-hx-disabled, data-hx-readonly, data-hx-tooltip-podium, wrapper markers like data-hx-with-label-box, data-hx-checked and prop/state attributes); those are managed internally and do not belong in $attrs. For data-* attributes, boolean true renders as an empty attribute value and false/null/undefined omit the attribute; other values are stringified. The object form may also include an emptyValued array naming attributes to set to the empty string, so flags and valued attributes can be mixed in one object, e.g. $attrs: {emptyValued: [\'data-hx-label-input-embed\', \'data-hx-label-input-prefix\'], \'data-abc\': true, \'data-efg\': \'abc\'}; explicit properties take precedence over the same name in emptyValued. A string array is shorthand only when every attribute is an empty-string flag (for flag/boolean and data-hx-* attributes), e.g. $attrs: [\'data-hx-label-input-embed\', \'data-hx-label-input-prefix\']; it cannot carry values, so use the object form with emptyValued when any value is needed. The available attribute names depend on the rendered element: see the node\'s element entry in the vocabulary bases.'
 	},
 	{
 		name: '$style',
@@ -135,8 +135,8 @@ export const DOM_GROUP_FIELDS: readonly NodeFieldSpec[] = [
 export const TOOLTIP_FIELD: NodeFieldSpec = {
 	name: '$tooltip',
 	optional: true,
-	type: 'PageContentOrReactNode | {content: PageContentOrReactNode, position?, showDelay?, hideDelay?}',
-	description: 'Tooltip content and placement; content may be text or a page node. Kept apart from props.'
+	type: 'PageContentOrReactNode | {content: PageContentOrReactNode, position?, zIndex?, showDelay?, hideDelay?}',
+	description: 'Tooltip content and placement; content may be text or a page node. The object form accepts exactly content, position (a HxTooltipPosition value), zIndex, showDelay and hideDelay (numbers). Kept apart from props.'
 };
 
 /**
@@ -149,7 +149,7 @@ export const WITH_CHECK_FIELDS: readonly NodeFieldSpec[] = [
 		name: '$check',
 		optional: true,
 		type: '{on?: string | string[], handle: (event, model, context) => string | {level: \'warn\' | \'error\', message: ReactNode} | undefined, scopes?: string | string[]}',
-		description: 'Validation rule of the input: with $check the input renders through HxWithCheckInput and shows the message under the field. handle(event, model, context) returns the validation result: undefined to pass (clearing any existing message), a string shown as an error-level message (same as {level: "error", message: string}), or {level: "warn" | "error", message: ReactNode} where "error" displays a red blocking message and "warn" a yellow warning; the returned message stays displayed until a later run returns a different result or undefined. on lists the model path(s) whose changes trigger validation and defaults to the input $field — list every field handle reads. $check is a single rule: run multiple checks inside handle and return the first failure. scopes limits which manual checks (context.checks.check) run the rule; value changes ignore scopes. Without $check, alwaysKeepMessageDOM, $checkBox and $checkMsg are ignored.'
+		description: 'Validation rule of the field: with $check the node renders through its with-check wrapper (for example HxWithCheckInput) and shows the message under the field. handle(event, model, context) returns the validation result: undefined to pass (clearing any existing message), a string shown as an error-level message (same as {level: "error", message: string}), or {level: "warn" | "error", message: ReactNode} where "error" displays a red blocking message and "warn" a yellow warning; the returned message stays displayed until a later run returns a different result or undefined. on lists the model path(s) whose changes trigger validation and defaults to the node $field — list every field handle reads. $check is a single rule: run multiple checks inside handle and return the first failure. scopes limits which manual checks (context.checks.check) run the rule; value changes ignore scopes. Without $check, alwaysKeepMessageDOM, $checkBox and $checkMsg are ignored. Upload supports $check and $checkMsg but not $checkBox.'
 	},
 	{
 		name: 'alwaysKeepMessageDOM',

@@ -1,7 +1,7 @@
 import {ERO} from '@hxbl/data';
 import type {Meta, StoryObj} from '@storybook/react-vite';
 import {createElement} from 'react';
-import {button, component, flex, grid, label, page, renderPage} from '../src';
+import {button, rc, flex, grid, label, page, renderPage} from '../src';
 
 const meta: Meta = {
 	title: 'Page/Layout',
@@ -72,9 +72,9 @@ export const FlexLayout: Story = {
 			flex({gapY: 'xs', paddingT: 'xs', paddingB: 'xs', border: true}, [
 				label('Bare flex (defaults to dir-x) and cell props'),
 				flex.horizontal({gapX: 'sm', alignItems: 'stretch', border: true, borderRadius: 'sm'}, [
-					button('fGrow 1', {fGrow: 1, fAlignSelf: 'center'}),
-					button('fGrow 2', {fGrow: 2, fAlignSelf: 'stretch'}),
-					button('auto', {fAlignSelf: 'auto'})
+					button('flexGrow 1', {flexGrow: 1, flexAlignSelf: 'center'}),
+					button('flexGrow 2', {flexGrow: 2, flexAlignSelf: 'stretch'}),
+					button('auto', {flexAlignSelf: 'auto'})
 				]),
 				flex.vertical({gapY: 'sm', alignItems: 'center', justifyContent: 'center'}, [
 					label('Nested vertical group with centered children'),
@@ -87,7 +87,7 @@ export const FlexLayout: Story = {
 					}, [
 						label('~key-i18n-demo'),
 						label('Default i18n'),
-						component('span', {children: 'Page node inside flex'})
+						rc('span', {children: 'Page node inside flex'})
 					])
 				])
 			])
@@ -128,24 +128,24 @@ export const GridLayout: Story = {
 			$attrs: {'data-testid': 'grid-root'},
 			$style: {minHeight: '100vh'}
 		}, [
-			label('Grid page', {gCol: 1, gCols: 12}),
-			button('gCol 1 / gCols 4', {gCol: 1, gCols: 4, gJustifySelf: 'stretch'}),
-			button('gRow 2', {gCol: 5, gCols: 4, gRow: 2, gAlignSelf: 'center'}),
-			button('gRows 2', {gCol: 9, gCols: 4, gRow: 1, gRows: 2, gJustifySelf: 'end'}),
+			label('Grid page', {gridColumn: 1, gridColumnSpan: 12}),
+			button('gridColumn 1 / gridColumnSpan 4', {gridColumn: 1, gridColumnSpan: 4, gridJustifySelf: 'stretch'}),
+			button('gridRow 2', {gridColumn: 5, gridColumnSpan: 4, gridRow: 2, gridAlignSelf: 'center'}),
+			button('gridRowSpan 2', {gridColumn: 9, gridColumnSpan: 4, gridRow: 1, gridRowSpan: 2, gridJustifySelf: 'end'}),
 			grid({gapX: 'sm', gapY: 'xs'}, [
-				label('Bare grid with default 12 columns', {gCols: 12}),
-				button('Bare grid item', {gCol: 1, gCols: 6}),
-				button('Bare grid item 2', {gCol: 7, gCols: 6})
+				label('Bare grid with default 12 columns', {gridColumnSpan: 12}),
+				button('Bare grid item', {gridColumn: 1, gridColumnSpan: 6}),
+				button('Bare grid item 2', {gridColumn: 7, gridColumnSpan: 6})
 			]),
 			grid.c15({gapX: 'sm'}, [
-				label('grid.c15', {gCols: 15}),
-				button('15 col item', {gCol: 1, gCols: 5}),
-				button('15 col item 2', {gCol: 6, gCols: 10})
+				label('grid.c15', {gridColumnSpan: 15}),
+				button('15 col item', {gridColumn: 1, gridColumnSpan: 5}),
+				button('15 col item 2', {gridColumn: 6, gridColumnSpan: 10})
 			]),
 			grid.c16({gapX: 'sm'}, [
-				label('grid.c16', {gCols: 16}),
-				button('16 col item', {gCol: 1, gCols: 8}),
-				button('16 col item 2', {gCol: 9, gCols: 8})
+				label('grid.c16', {gridColumnSpan: 16}),
+				button('16 col item', {gridColumn: 1, gridColumnSpan: 8}),
+				button('16 col item 2', {gridColumn: 9, gridColumnSpan: 8})
 			])
 		])
 	)
@@ -154,10 +154,10 @@ export const GridLayout: Story = {
 export const GridRootVariants: Story = {
 	render: () => createElement('div', {style: {display: 'grid', gap: '24px'}},
 		renderPage(page.grid.c15({gapX: 'sm', $attrs: {'data-testid': 'grid-15-page'}}, [
-			label('page.grid.c15 root', {gCols: 15})
+			label('page.grid.c15 root', {gridColumnSpan: 15})
 		])),
 		renderPage(page.grid.c16({gapX: 'sm', $attrs: {'data-testid': 'grid-16-page'}}, [
-			label('page.grid.c16 root', {gCols: 16})
+			label('page.grid.c16 root', {gridColumnSpan: 16})
 		]))
 	)
 };
@@ -175,18 +175,18 @@ export const SpacingAndSizing: Story = {
 				label('maxHeight lg', {maxHeight: 'lg', borderRadius: 'md', border: true}),
 				label('height xl', {height: 'xl', paddingX: 'none', marginX: 'none', border: true, borderRadius: 'none'})
 			]),
-			label('Cell props inside flex: fGrow and fAlignSelf', {fGrow: 1, fAlignSelf: 'baseline'}),
+			label('Cell props inside flex: flexGrow and flexAlignSelf', {flexGrow: 1, flexAlignSelf: 'baseline'}),
 			grid.c12({
 				gapX: 'xs',
 				$attrs: {'data-testid': 'bare-grid-root'}
 			}, [
-				label('gRow / gRows / gCol / gCols / gJustifySelf / gAlignSelf', {
-					gRow: 1,
-					gRows: 2,
-					gCol: 1,
-					gCols: 12,
-					gJustifySelf: 'center',
-					gAlignSelf: 'stretch'
+				label('gridRow / gridRowSpan / gridColumn / gridColumnSpan / gridJustifySelf / gridAlignSelf', {
+					gridRow: 1,
+					gridRowSpan: 2,
+					gridColumn: 1,
+					gridColumnSpan: 12,
+					gridJustifySelf: 'center',
+					gridAlignSelf: 'stretch'
 				})
 			])
 		])
@@ -220,7 +220,7 @@ export const LayoutDomGroups: Story = {
 				}
 			],
 			$tooltip: {
-				content: component('span', {children: 'Page node tooltip'}),
+				content: rc('span', {children: 'Page node tooltip'}),
 				position: 'bottom-left'
 			}
 		}, [

@@ -3,7 +3,7 @@ import {ERO} from '@hxbl/data';
 import {createElement, isValidElement} from 'react';
 import type {HxTooltipProps} from '@hxbl/components';
 import {afterEach, describe, expect, it} from 'vitest';
-import {button, component, flex, grid, input, label, page, renderRoot} from '../src';
+import {button, rc, flex, grid, input, label, page, renderRoot} from '../src';
 import {HxPageRuntime} from '../src';
 
 afterEach(cleanup);
@@ -108,7 +108,7 @@ describe('renderRoot', () => {
 
 	it('renders a page node as button text', () => {
 		render(renderRoot(page.flex.vertical([
-			button(component('span', {children: 'Inner'}))
+			button(rc('span', {children: 'Inner'}))
 		])));
 
 		expect(screen.getByText('Inner')).toBeTruthy();
@@ -175,7 +175,7 @@ describe('renderRoot', () => {
 
 	it('renders a page node as label text', () => {
 		render(renderRoot(page.flex.vertical([
-			label(component('span', {children: 'Rich'}))
+			label(rc('span', {children: 'Rich'}))
 		])));
 
 		expect(screen.getByText('Rich')).toBeTruthy();

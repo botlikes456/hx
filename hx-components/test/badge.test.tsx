@@ -1,3 +1,4 @@
+import {reactive} from '@hxbl/data';
 import {screen} from '@testing-library/react';
 import {describe, expect, it} from 'vitest';
 import {HxBadge} from '../src';
@@ -42,6 +43,12 @@ describe('HxBadge', () => {
 	it('inherits label text and i18n behaviour', () => {
 		renderWithProvider(<HxBadge text="~badge.unknown"/>);
 		expect(screen.getByText('badge.unknown')).toBeTruthy();
+	});
+
+	it('renders model-bound text from $model/$field', () => {
+		const model = reactive({status: 'active'});
+		renderWithProvider(<HxBadge $model={model} $field="status" color="success"/>);
+		expect(screen.getByText('active')).toBeTruthy();
 	});
 
 	it('forwards ref to the underlying span', () => {

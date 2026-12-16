@@ -137,13 +137,13 @@ export type HxAlertProps =
  * @param props - Alert configuration properties
  */
 export const HxAlert = (props: HxAlertProps) => {
-	const {kind, message, leadingFooter, tailingFooter, ...rest} = props;
+	const {kind, message, leadingFooter, tailingFooter, width, ...rest} = props;
 
 	return <HxOverlay {...rest}
 	                  data-hx-alert=""
 	                  role="alert"
 	                  hideOnClickBackdrop={false} hideOnEscape={false}
-	                  width="sm">
+	                  width={width || 'sm'}>
 		{/* @ts-expect-error ignore the $model check */}
 		<HxAlertInner kind={kind} message={message}
 		              leadingFooter={leadingFooter} tailingFooter={tailingFooter}/>

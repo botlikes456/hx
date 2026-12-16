@@ -153,6 +153,26 @@ describe('HxInput', () => {
 		});
 	});
 
+	it('forwards embedded label prefix and suffix data attributes', () => {
+		const model = reactive({price: '42'});
+		const {container} = renderWithProvider(
+			<HxInput $model={model} $field="price"
+			         prefix={[
+				         <HxLabel key="p" text="$" data-hx-label-input-embed="" data-hx-label-input-prefix=""/>,
+				         <HxLabel key="p2" text="USD" data-hx-label-input-embed="" data-hx-label-input-prefix=""/>
+			         ]}
+			         suffix={[
+				         <HxLabel key="s" text="kg" data-hx-label-input-embed="" data-hx-label-input-suffix=""/>
+			         ]}/>
+		);
+		const prefixes = container.querySelectorAll('[data-hx-label-input-prefix]');
+		const suffixes = container.querySelectorAll('[data-hx-label-input-suffix]');
+		expect(prefixes).toHaveLength(2);
+		expect(suffixes).toHaveLength(1);
+		prefixes.forEach(label => expect(label.hasAttribute('data-hx-label-input-embed')).toBe(true));
+		expect(suffixes[0].hasAttribute('data-hx-label-input-embed')).toBe(true);
+	});
+
 	it('forwards ref to the native input', () => {
 		const ref = {current: null as HTMLInputElement | null};
 		renderWithProvider(<HxInput $model={reactive({v: ''})} $field="v" ref={ref}/>);

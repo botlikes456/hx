@@ -157,6 +157,24 @@ export const Icons: Story = {
 	}
 };
 
+export const EmbeddedLabelPrefixSuffix: Story = {
+	args: {
+		$model: ERO.reactive({amount: '42'}),
+		$field: 'amount',
+		placeholder: 'Amount',
+		prefix: [
+			<HxLabel key="repo-icon" text={<House marginT={3}/>} data-hx-label-input-embed=""
+			         data-hx-label-svg-icon=""/>,
+			<HxLabel key="currency" text="$" data-hx-label-input-embed="" data-hx-label-input-prefix=""/>
+		],
+		suffix: [
+			<HxLabel key="unit" text="USD" data-hx-label-input-embed="" data-hx-label-input-suffix=""/>,
+			<HxLabel key="unit-icon" text={<House marginT={3}/>} data-hx-label-input-embed=""
+			         data-hx-label-svg-icon=""/>
+		]
+	}
+};
+
 export const WithReactiveChangeDisplay: Story = {
 	render: (args) => {
 		const [displayText, setDisplayText] = useState('Initial value: Hello, Reactive!');

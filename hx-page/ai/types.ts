@@ -79,3 +79,16 @@ export interface ElementBase {
 
 /** Shared type names (HxGap, HxColor, ...) with their allowed values. */
 export type TypeValues = Record<string, ReadonlyArray<string | number>>;
+
+/** A recommended usage pattern showing how to combine nodes with native HX capabilities. */
+export interface UsagePattern {
+	readonly name: string;
+	/** When the pattern applies. */
+	readonly when: string;
+	/** How to build it with page nodes and HX runtime features. */
+	readonly how: string;
+	/** Node types involved in the pattern. */
+	readonly nodes: readonly string[];
+	/** A compact code example. */
+	readonly example: string;
+}

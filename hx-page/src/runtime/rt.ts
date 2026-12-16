@@ -112,7 +112,7 @@ export class HxPageRuntime {
 		} = options as PageContentNodeStdProps<HTMLElement, HTMLAttributes<HTMLElement>>;
 		const node: Record<string, unknown> = {
 			$nodeType: type,
-			...(moreOptions ?? {}),
+			...moreOptions,
 			...props,
 			...($attrs ? {$attrs} : {}),
 			...($style ? {$style} : {}),
@@ -187,30 +187,80 @@ export class HxPageRuntime {
 			errors.error(path, 'Property[$tooltip] must be a string, a page node, a React node or an object.');
 			return;
 		}
+		const TOOLTIP_POSITIONS = new Set([
+			'top', 'top-left', 'top-right',
+			'bottom', 'bottom-left', 'bottom-right',
+			'left', 'left-top', 'left-bottom',
+			'right', 'right-top', 'right-bottom'
+		]);
+		const TOOLTIP_KEYS = new Set(['content', 'position', 'zIndex', 'showDelay', 'hideDelay']);
+		Object.keys(tooltip).forEach((key) => {
+			if (!TOOLTIP_KEYS.has(key)) {
+				errors.error(path, `Property[$tooltip.${key}] is not allowed; valid properties are content, position, zIndex, showDelay and hideDelay.`);
+			}
+		});
 		const content = tooltip.content;
 		if (HxPageRuntime.isAbsent(content)) {
 			errors.error(path, 'Property[$tooltip.content] is required.');
-			return;
-		}
-		if (HxPageRuntime.isContentNode(content)) {
+		} else if (HxPageRuntime.isContentNode(content)) {
 			HxPageRuntime.validateNode(content, `${path} > $tooltip`, errors);
-			return;
-		}
-		if (!HxPageRuntime.isReactNode(content)) {
+		} else if (!HxPageRuntime.isReactNode(content)) {
 			errors.error(path, 'Property[$tooltip.content] must be a page node or a React node.');
 		}
+		if (!HxPageRuntime.isAbsent(tooltip.position)
+			&& !(typeof tooltip.position === 'string' && TOOLTIP_POSITIONS.has(tooltip.position))) {
+			errors.error(path, `Property[$tooltip.position] must be one of ${[...TOOLTIP_POSITIONS].join(', ')}.`);
+		}
+		(['zIndex', 'showDelay', 'hideDelay'] as const).forEach((name) => {
+			const value = tooltip[name];
+			if (!HxPageRuntime.isAbsent(value) && (typeof value !== 'number' || Number.isNaN(value))) {
+				errors.error(path, `Property[$tooltip.${name}] must be a number.`);
+			}
+		});
 	};
+
+	/**
+	 * Resolve the `$attrs` group: an object (optionally carrying an
+	 * `emptyValued` list of empty-string attribute names) or an array of
+	 * attribute names (all empty-string values). Explicit valued entries take
+	 * precedence over the same name listed in `emptyValued`.
+	 */
+	static resolveAttrs(attrs: unknown): Record<string, unknown> {
+		if (Array.isArray(attrs)) {
+			const result: Record<string, unknown> = {};
+			attrs.forEach((name) => {
+				if (typeof name === 'string' && name.trim().length > 0) {
+					result[name] = '';
+				}
+			});
+			return result;
+		}
+		if (!HxPageRuntime.isObject(attrs)) {
+			return {};
+		}
+		const {emptyValued, ...rest} = attrs;
+		const result: Record<string, unknown> = {...rest};
+		if (Array.isArray(emptyValued)) {
+			emptyValued.forEach((name) => {
+				if (typeof name === 'string' && name.trim().length > 0
+					&& !Object.prototype.hasOwnProperty.call(result, name)) {
+					result[name] = '';
+				}
+			});
+		}
+		return result;
+	}
 
 	/** Flatten a page DOM-groups object into component DOM props: attrs, style and events. */
 	static buildDomGroup<G extends {
-		readonly $attrs?: object;
+		readonly $attrs?: object | ReadonlyArray<string>;
 		readonly $style?: object;
 		readonly $events?: object
 	}>(groups: G): Record<string, unknown> {
 		return {
-			...(groups.$attrs ?? {}),
+			...HxPageRuntime.resolveAttrs(groups.$attrs),
 			...(groups.$style == null ? {} : {style: groups.$style}),
-			...(groups.$events ?? {})
+			...groups.$events
 		};
 	}
 
@@ -226,8 +276,25 @@ export class HxPageRuntime {
 			errors.error(path, `Property[${property}] must be an object.`);
 			return;
 		}
-		if (!HxPageRuntime.isAbsent(value.$attrs) && !HxPageRuntime.isObject(value.$attrs)) {
-			errors.error(path, `Property[${property}.$attrs] must be an object.`);
+		const attrs = value.$attrs;
+		if (!HxPageRuntime.isAbsent(attrs) && !HxPageRuntime.isObject(attrs) && !Array.isArray(attrs)) {
+			errors.error(path, `Property[${property}.$attrs] must be an object or an array of attribute names.`);
+		} else if (Array.isArray(attrs)) {
+			attrs.forEach((name: unknown, index: number) => {
+				if (typeof name !== 'string' || name.trim().length === 0) {
+					errors.error(path, `Property[${property}.$attrs[${index}]] must be a non-empty string.`);
+				}
+			});
+		} else if (HxPageRuntime.isObject(attrs) && !HxPageRuntime.isAbsent(attrs.emptyValued)) {
+			if (!Array.isArray(attrs.emptyValued)) {
+				errors.error(path, `Property[${property}.$attrs.emptyValued] must be an array of attribute names.`);
+			} else {
+				attrs.emptyValued.forEach((name: unknown, index: number) => {
+					if (typeof name !== 'string' || name.trim().length === 0) {
+						errors.error(path, `Property[${property}.$attrs.emptyValued[${index}]] must be a non-empty string.`);
+					}
+				});
+			}
 		}
 		if (!HxPageRuntime.isAbsent(value.$style) && !HxPageRuntime.isObject(value.$style)) {
 			errors.error(path, `Property[${property}.$style] must be an object.`);
@@ -257,14 +324,32 @@ export class HxPageRuntime {
 	 * `$events` keep their shapes, `$style` becomes `style` and `$tooltip`
 	 * becomes `tooltip` after the page content is rendered.
 	 */
-	static buildReactProps<P>(options: object): P {
+	static buildReactProps<P = Record<string, unknown>>(options: object): P {
 		const {
-			$attrs, $style, $events, $tooltip, ...props
-		} = options as PageContentNodeStdProps<HTMLElement, HTMLAttributes<HTMLElement>>;
+			$nodeType: _nodeType, $attrs, $style, $events, $tooltip, ...props
+		} = options as PageContentNodeStdProps<HTMLElement, HTMLAttributes<HTMLElement>> & {$nodeType?: unknown};
+		void _nodeType;
+		const ALLOWED_DOLLAR_PROPS = new Set(['$model', '$field', '$visible', '$change', '$disabled', '$readonly']);
+		const CELL_PROPS_TO_HX: Record<string, string> = {
+			flexGrow: 'fGrow',
+			flexAlignSelf: 'fAlignSelf',
+			gridRow: 'gRow',
+			gridRowSpan: 'gRows',
+			gridColumn: 'gCol',
+			gridColumnSpan: 'gCols',
+			gridJustifySelf: 'gJustifySelf',
+			gridAlignSelf: 'gAlignSelf'
+		};
+		const componentProps = Object.keys(props).reduce((acc, key) => {
+			if (!key.startsWith('$') || ALLOWED_DOLLAR_PROPS.has(key)) {
+				(acc as Record<string, unknown>)[CELL_PROPS_TO_HX[key] ?? key] = (props as Record<string, unknown>)[key];
+			}
+			return acc;
+		}, {} as Record<string, unknown>);
 
 		return {
-			...props,
-			...$attrs,
+			...componentProps,
+			...HxPageRuntime.resolveAttrs($attrs),
 			...$events,
 			...($style == null ? {} : {style: $style}),
 			...($tooltip == null ? {} : {tooltip: HxPageRuntime.renderTooltip($tooltip)})
@@ -345,6 +430,57 @@ export class HxPageRuntime {
 		registration.validate(node as unknown as PageContentNode, nodePath, errors, context);
 	}
 
+	private static readonly OVERLAY_NODE_TYPES = new Set([
+		'$hx-overlay', '$hx-dialog', '$hx-drawer', '$hx-alert', '$hx-toast'
+	]);
+
+	private static validateOverlayIds(node: unknown, errors: PageContentNodeValidationErrors): void {
+		const seen = new Map<string, string>();
+		const visited = new WeakSet<object>();
+		// data fields never contain page nodes; skipping them avoids walking large model graphs
+		const SKIPPED_KEYS = new Set(['$nodeType', '$model', '$attrs', '$style', '$events']);
+		const walk = (value: unknown, path: string): void => {
+			if (Array.isArray(value)) {
+				value.forEach((entry, index) => walk(entry, `${path}[${index}]`));
+				return;
+			}
+			if (!HxPageRuntime.isObject(value) || visited.has(value)) {
+				return;
+			}
+			visited.add(value);
+			// skip React elements; only page nodes and their plain content fields belong to the tree
+			if ('$$typeof' in value) {
+				return;
+			}
+			if (HxPageRuntime.isContentNode(value)) {
+				const nodeType = value.$nodeType;
+				const nodePath = path.length === 0 ? nodeType : `${path} > ${nodeType}`;
+				const record = value as Record<string, unknown>;
+				const id = record.id;
+				if (HxPageRuntime.OVERLAY_NODE_TYPES.has(nodeType) && typeof id === 'string' && id.trim().length > 0) {
+					const previous = seen.get(id);
+					if (previous != null) {
+						errors.error(nodePath, `Property[id] must be unique; duplicate overlay template id "${id}" (already declared at ${previous}).`);
+					} else {
+						seen.set(id, nodePath);
+					}
+				}
+				Object.entries(record).forEach(([key, child]) => {
+					if (!SKIPPED_KEYS.has(key)) {
+						walk(child, `${nodePath}.${key}`);
+					}
+				});
+				return;
+			}
+			Object.entries(value).forEach(([key, child]) => {
+				if (!SKIPPED_KEYS.has(key)) {
+					walk(child, path.length === 0 ? key : `${path}.${key}`);
+				}
+			});
+		};
+		walk(node, '');
+	}
+
 	/**
 	 * Validate a page tree produced by the constructors or written as plain data.
 	 * Returns every problem found instead of throwing, so callers can report them
@@ -353,6 +489,7 @@ export class HxPageRuntime {
 	static validatePage(node: unknown): PageContentNodeValidationErrors {
 		const errors = new PageContentNodeValidationErrorsImpl();
 		HxPageRuntime.validateNode(node, '', errors);
+		HxPageRuntime.validateOverlayIds(node, errors);
 		return errors;
 	};
 
@@ -370,6 +507,20 @@ export class HxPageRuntime {
 			throw new Error(`Unknown node type "${node.$nodeType}"`);
 		}
 		return registration.render(node);
+	}
+
+	/**
+	 * Render page content that may be a single value or an array: page nodes are
+	 * rendered through their registered renderer, arrays are mapped recursively.
+	 */
+	static renderContent(value: PageContentOrReactNode | readonly PageContentOrReactNode[] | undefined): ReactNode {
+		if (value == null) {
+			return value;
+		}
+		if (Array.isArray(value)) {
+			return value.map((entry) => HxPageRuntime.renderContent(entry));
+		}
+		return HxPageRuntime.renderNode(value as PageContentOrReactNode);
 	}
 
 	/**
@@ -395,6 +546,6 @@ export class HxPageRuntime {
 	};
 }
 
-export const validatePage = HxPageRuntime.validatePage;
-export const renderPage = HxPageRuntime.renderPage;
-export const renderRoot = HxPageRuntime.renderRoot;
+export const validatePage = (node: unknown) => HxPageRuntime.validatePage(node);
+export const renderPage = (node: PageContentNode) => HxPageRuntime.renderPage(node);
+export const renderRoot = (node: PageContentNode) => HxPageRuntime.renderRoot(node);

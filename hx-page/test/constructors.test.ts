@@ -1,7 +1,7 @@
 import {ERO} from '@hxbl/data';
 import {createElement} from 'react';
 import {describe, expect, it} from 'vitest';
-import {button, component, flex, grid, input, label, page} from '../src';
+import {button, rc, date, datetime, flex, grid, input, label, page, time} from '../src';
 
 describe('constructors', () => {
 	it('creates a vertical flex page', () => {
@@ -277,6 +277,64 @@ describe('constructors', () => {
 		});
 	});
 
+	it('creates a text input with input.text', () => {
+		const model = ERO.reactive({name: ''});
+		expect(input.text({$model: model, $field: 'name'})).toEqual({
+			$nodeType: '$hx-input',
+			type: 'text',
+			$model: model,
+			$field: 'name'
+		});
+	});
+
+	it('creates format inputs through pattern-specific input factories', () => {
+		const model = ERO.reactive({price: 1, createdAt: '2026/01/15 10:30:00'});
+		expect(input.number('@ngf2', {$model: model, $field: 'price'})).toEqual({
+			$nodeType: '$hx-format-input',
+			$model: model,
+			$field: 'price',
+			pattern: '@ngf2'
+		});
+		expect(input.integer({type: 'integer', min: 0, max: 9}, {$model: model, $field: 'price'})).toEqual({
+			$nodeType: '$hx-format-input',
+			$model: model,
+			$field: 'price',
+			pattern: {type: 'integer', min: 0, max: 9}
+		});
+		expect(input.datetime('@d/ymd :hns', {
+			$model: model,
+			$field: 'createdAt',
+			valueFormat: 'y/m/dTh:n:s',
+			charPlaceholderOnEmpty: true
+		})).toEqual({
+			$nodeType: '$hx-format-input',
+			$model: model,
+			$field: 'createdAt',
+			pattern: '@d/ymd :hns',
+			valueFormat: 'y/m/dTh:n:s',
+			charPlaceholderOnEmpty: true
+		});
+	});
+
+	it('creates datetime, date and time nodes with dedicated node types', () => {
+		const model = ERO.reactive({when: '2026/01/15 10:30:00'});
+		expect(datetime({$model: model, $field: 'when'})).toEqual({
+			$nodeType: '$hx-datetime',
+			$model: model,
+			$field: 'when'
+		});
+		expect(date({$model: model, $field: 'when'})).toEqual({
+			$nodeType: '$hx-date',
+			$model: model,
+			$field: 'when'
+		});
+		expect(time({$model: model, $field: 'when'})).toEqual({
+			$nodeType: '$hx-time',
+			$model: model,
+			$field: 'when'
+		});
+	});
+
 	it('keeps tooltip apart from props and accepts page data as content', () => {
 		const $tooltip = {content: button('Tip'), position: 'top'} as const;
 		expect(flex.vertical({$tooltip}, [button('Save')])).toEqual({
@@ -313,8 +371,8 @@ describe('constructors', () => {
 
 	it('creates an escape-hatch component node', () => {
 		const Tag = 'section';
-		expect(component(Tag, {}, [button('Hi')])).toEqual({
-			$nodeType: 'component',
+		expect(rc(Tag, {}, [button('Hi')])).toEqual({
+			$nodeType: 'rc',
 			component: Tag,
 			props: {},
 			$children: [{$nodeType: '$hx-button', text: 'Hi'}]

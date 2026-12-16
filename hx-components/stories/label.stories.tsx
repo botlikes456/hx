@@ -589,8 +589,8 @@ export const InputEmbedIcon: Story = {
 	render: (args) => {
 		return <div style={{display: 'flex', flexDirection: 'column', gap: '12px'}}>
 			<div style={{fontSize: '12px', color: '#888'}}>
-				embedded labels are used by HxInput, HxSelect and HxDatetimePicker for in-box icons,
-				height and padding follow the input box
+				embedded labels are used by HxInput, HxSelect and HxDatetimePicker for in-box icons and text
+				prefix/suffix; icon labels use data-hx-label-svg-icon, while text labels use data-hx-label-input-prefix/suffix for side padding
 			</div>
 			<div style={{
 				display: 'flex',
@@ -605,7 +605,7 @@ export const InputEmbedIcon: Story = {
 				<HxLabel {...args} text={<House marginT={3}/>} data-hx-label-input-embed=""
 				         data-hx-label-svg-icon=""/>
 				<HxLabel {...args} text="Icon label embedded in input box" data-hx-label-input-embed=""
-				         paddingX="sm"/>
+				         data-hx-label-input-prefix=""/>
 			</div>
 		</div>;
 	}

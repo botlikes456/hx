@@ -94,11 +94,40 @@ click while the handler is still running is ignored.
 | `page.flex.vertical(children)` or `(options, children)` | Flex page laid out top to bottom. |
 | `page.flex.horizontal(children)` or `(options, children)` | Flex page laid out left to right. |
 | `page.grid(children)` or `(options, children)` | Grid page; `page.grid.c12/c15/c16` fixes the column count. |
-| `flex.horizontal(children)` or `(options, children)` | Nested flex row. |
-| `flex.vertical(children)` or `(options, children)` | Nested flex column. |
-| `grid(children)` or `(options, children)` | Nested grid; `grid.c12/c15/c16` fixes the column count. |
-| `button(text, options?)` | Button; `text` is a string or a page node. Options hold component props plus `attrs`, `style`, `events` and `tooltip`. |
-| `component(type, props?, children?)` | Advanced escape hatch; prefer a semantic constructor when one exists. |
+| `flex` / `flex.horizontal` / `flex.vertical` | Nested flex container. |
+| `grid` / `grid.c12` / `grid.c15` / `grid.c16` | Nested grid container. |
+| `box` | Styled grouping container with model propagation. |
+| `panel` | Collapsible panel with header and grid body. |
+| `separator` | Horizontal/vertical divider. |
+| `basic(tag, options?, children?)` | Semantic basic element (`div`, `section`, `h1`-`h6`, lists, ...) or `fragment`. |
+| `icon(name, options?)` | Built-in SVG icon preset. |
+| `label(text?, options?)` / `badge(text?, options?)` | Text label and badge (model-bound, i18n/format capable). |
+| `callout({kind, message, ...})` / `callout.<kind>({message, ...})` | Icon + message callout banner; `callout.info/success/question/warn/error` supply preset kinds. |
+| `optionsLabel({options, $field, ...})` | Display text of the selected option(s). |
+| `button(text, options?)` | Button; `text` is a string, React node or page node. |
+| `actions({tailing, ...})` | Dropdown action menu with native popup/keyboard support. |
+| `buttonBar` / `buttonBar.compact` | Button bar with leading/tailing groups. |
+| `input(options)` / `input.text(options)` / `input.pwd(options)` | Text/password input bound to `$model`/`$field`. |
+| `input.number(pattern, options)` / `input.integer(pattern, options)` / `input.datetime(pattern, options)` | Number, integer or datetime formatted input; datetime patterns own `valueFormat`, `defaultValue` and `charPlaceholderOnEmpty`. |
+| `textarea(options)` | Multiline text input. |
+| `checkbox(text?, options?)` / `radio(text?, options?)` | Single checkbox/radio controls. |
+| `mCheckbox` / `mRadio` / `select` / `mSelect` | Option-based multi controls and dropdowns with static/sync/async options. |
+| `datetime({...})` / `date({...})` / `time({...})` | Date-time, date and time pickers with calendar/time popup; default display formats are `@d/ymd :hns`, `@d/ymd` and `@d:hns`. |
+| `upload({upload, download, ...})` | Button, drag-and-drop or gallery upload. |
+| `tabs({content, ...})` | Tabs with page content headers/bodies. |
+| `table({headers, columns, ...})` | Data table with sorting, filtering, fuzzy search, pagination and footer actions. |
+| `pagination(options)` | Pagination control with model binding and callbacks. |
+| `overlay`, `dialog`, `drawer`, `alert`, `toast` | Overlay templates with a unique id; named handle shorthands (`dialog.edit(...)`, `drawer.filters(...)`, `overlay.detail(...)`, `alert.<handle>(...)`, `toast.<handle>(...)`) fix the id to the method name, and presets use nested handles (`alert.question.deleteConfirm(...)`, `toast.info.infoToast(...)`) or an explicit `id` on direct calls. Trigger with `context.overlay.show(id, model)` from event handlers. |
+| `hxc(component, options?, children?)` | Escape hatch for an HX React component: supports `$model`/`$field`, HX common/shared props, reactive state, DOM groups, tooltip and children; component-specific props stay in `props`. |
+| `rc(type, props?, children?)` | Advanced escape hatch for standard React components/tags; prefer a semantic constructor or `hxc` for HX components. |
+
+Every node accepts component props at the top level plus the separated groups
+`$attrs`, `$style`, `$events` and `$tooltip` where the component supports them.
+Form fields also accept the native `$check` validation wrapper and the
+`$label`/`$labelTooltip` wrapper. Not every shared Hx prop applies to every
+component: check the node's field list in the vocabulary (for example
+`$disabled` is absent on `flex`/`grid`/`panel`/`tabs`/`table`/`pagination`,
+and overlay nodes do not take size/spacing tokens).
 
 ### Layout options
 
@@ -185,7 +214,8 @@ src/
       flex/            # types.ts, node.ts, render.ts, validate.ts
       grid/
       button/
-      component/
+      rc/
+      hxc/
       tooltip/         # tooltip helpers shared by multiple components
       utils/           # validation helpers shared by multiple components
       index.ts
@@ -235,14 +265,27 @@ every problem.
 
 ## Custom Components
 
-Use `component` only for a component that does not have a semantic constructor yet:
+Use `hxc` for an HX component that does not have a semantic constructor yet, and `rc` for standard React components or native tags:
 
 ```ts
-import {HxTable} from '@hxbl/components';
-import {component, page} from '@hxbl/page';
+import {HxInput} from '@hxbl/components';
+import {hxc, page} from '@hxbl/page';
 
-const tree = page.flex.vertical([component(HxTable, {columns, rows})]);
+const tree = page.flex.vertical({
+	$model: form
+}, [hxc(HxInput, {$field: 'name', paddingX: 'sm'})]);
 ```
+
+## Native capabilities and AI patterns
+
+Prefer the native HX features instead of reimplementing them with custom React
+state or markup: `ERO.reactive` models with container `$model` propagation and
+`$field` bindings, `$check` validation with `$label`/`$labelTooltip`, reactive
+`$visible`/`$disabled`/`$readonly`/`$change`, native `$tooltip`, overlay
+templates triggered via `context.overlay.show(id, model)` from the event-handler `context` using direct ids or named handles such as `dialog.edit(...)`, table criteria/pagination, dynamic option sources, and the DOM groups
+`$attrs`/`$style`/`$events`. The shipped vocabulary contains a `patterns` array
+with use cases, recommended scenarios and examples; `ai/README.md` documents
+the same guidance.
 
 ## License
 

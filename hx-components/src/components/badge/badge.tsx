@@ -29,7 +29,7 @@ export const HxBadge =
 
 		const hxDataAttrs = HxDataAttributesUtils.compute(props, $model, context, 'HxBadge', HxBadgeDefaults);
 
-		return <HxLabel {...rest}
+		return <HxLabel $model={$model} {...rest}
 		                data-hx-badge=""
 		                opaque={(variant ?? HxBadgeDefaults.variant) === 'solid' ? true : (void 0)}
 		                {...hxDataAttrs}

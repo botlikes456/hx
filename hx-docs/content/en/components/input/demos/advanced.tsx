@@ -25,14 +25,14 @@ export default () => (
 		         suffix={[
 			         <HxLabel key="kg" text="kg"
 			                  data-hx-label-input-embed=""
-			                  paddingX="sm"/>
+			                  data-hx-label-input-suffix=""/>
 		         ]}
 		         placeholder="Weight"/>
 		<HxInput $model={model} $field="handle"
 		         prefix={[
 			         <HxLabel key="at" text="@"
 			                  data-hx-label-input-embed=""
-			                  paddingX="sm"/>
+			                  data-hx-label-input-prefix=""/>
 		         ]}
 		         placeholder="Handle"/>
 	</div>

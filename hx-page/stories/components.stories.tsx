@@ -1,7 +1,8 @@
 import {ERO} from '@hxbl/data';
+import {HxBox, HxInput} from '@hxbl/components';
 import type {Meta, StoryObj} from '@storybook/react-vite';
-import {createElement, type ReactNode} from 'react';
-import {button, component, flex, input, label, page, renderPage} from '../src';
+import React, {createElement, type ReactNode} from 'react';
+import {button, rc, flex, hxc, input, label, page, renderPage} from '../src';
 
 const meta: Meta = {
 	title: 'Page/Components',
@@ -78,7 +79,7 @@ export const Buttons: Story = {
 				button('uppercase: false', {uppercase: false}),
 				button('valueUseI18N: true', {valueUseI18N: true}),
 				button('model-bound text', {$field: 'title', valueUseI18N: false}),
-				button(component('span', {children: 'Page node text'}), {color: 'info', variant: 'outline'}),
+				button(rc('span', {children: 'Page node text'}), {color: 'info', variant: 'outline'}),
 				button(createElement('strong', null, 'React node text'), {color: 'success', variant: 'ghost'})
 			]),
 			label('Button with reactive state, DOM groups, events and tooltip'),
@@ -157,7 +158,7 @@ export const Labels: Story = {
 				label('~i18n-key-demo'),
 				label('\\~escaped-tilde'),
 				label(createElement('em', null, 'React element text')),
-				label(component('span', {children: 'Page node text'})),
+				label(rc('span', {children: 'Page node text'})),
 				label('Label with options', {color: 'success', opaque: true, clickable: true})
 			]),
 			label('Model-bound labels', {paddingX: 'sm', border: true, borderRadius: 'sm'}),
@@ -200,7 +201,7 @@ export const Labels: Story = {
 					},
 					$style: {textDecoration: 'underline'},
 					$events: {onClick: bumpClicks},
-					$tooltip: component('span', {children: 'Label page node tooltip'})
+					$tooltip: rc('span', {children: 'Label page node tooltip'})
 				})
 			])
 		])
@@ -223,9 +224,9 @@ export const Inputs: Story = {
 				}),
 				input({
 					$field: 'price',
-					placeholder: component('span', {children: 'Page node placeholder'}),
+					placeholder: rc('span', {children: 'Page node placeholder'}),
 					prefix: ['$ ', createElement('span', null, 'USD ')],
-					suffix: [label(' cents')],
+					suffix: [label('cents', {$attrs: ['data-hx-label-input-embed', 'data-hx-label-input-suffix']})],
 					toModel: (value) => Number(value ?? 0),
 					fromModel: (value) => String(value ?? ''),
 					emitChangeOnBlur: false,
@@ -248,7 +249,7 @@ export const Inputs: Story = {
 					$field: 'title',
 					placeholder: createElement('span', null, 'React node placeholder'),
 					prefix: [createElement('span', null, 'T ')],
-					suffix: [component('span', {children: ' page'})]
+					suffix: [rc('span', {children: ' page'})]
 				})
 			]),
 			label('Model paths: relative and absolute', {paddingX: 'sm', border: true, borderRadius: 'sm'}),
@@ -418,21 +419,47 @@ const InfoBox = ({title, children}: InfoBoxProps) => createElement('div', {
 	}
 }, createElement('strong', null, title), children);
 
-export const ComponentEscapeHatch: Story = {
+export const RcEscapeHatch: Story = {
 	render: () => renderPage(
 		page.flex.vertical({gapY: 'sm', paddingX: 'md', paddingY: 'md'}, [
-			component('section', {
+			rc('section', {
 				className: 'native-tag-component',
 				style: {padding: '8px', border: '1px solid #ccc'}
 			}, [
 				label('Component node with a native tag'),
 				button('Nested page node button')
 			]),
-			component(InfoBox, {title: 'Custom React component', className: 'custom-component'}, [
+			rc(InfoBox, {title: 'Custom React component', className: 'custom-component'}, [
 				label('Children rendered as page nodes'),
-				component('span', {children: 'Nested native span component'})
+				rc('span', {children: 'Nested native span component'})
 			]),
-			component('span', {children: 'Component node using props.children'})
+			rc('span', {children: 'Component node using props.children'})
 		])
 	)
+};
+
+export const HxcEscapeHatch: Story = {
+	render: () => {
+		const [model] = React.useState(() => ERO.reactive({profile: {name: 'Ada Lovelace'}}));
+		return renderPage(
+			page.flex.vertical({gapY: 'sm', paddingX: 'md', paddingY: 'md', $model: model}, [
+				hxc(HxInput, {
+					$field: 'profile.name',
+					paddingX: 'sm',
+					$attrs: {'data-testid': 'story-hx-input'},
+					$tooltip: 'HX input through hxc'
+				}),
+				hxc(HxBox, {
+					$field: 'profile',
+					border: true,
+					borderRadius: 'md',
+					paddingX: 'sm',
+					$attrs: {'data-testid': 'story-hx-box'}
+				}, [
+					label('Model passed to child page nodes'),
+					input({$field: 'name'})
+				])
+			])
+		);
+	}
 };

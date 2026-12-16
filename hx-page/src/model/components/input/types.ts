@@ -9,6 +9,7 @@ import type {
 	PageContentOrReactNode
 } from '../../../runtime';
 import type {StripDataAttrs} from '../types';
+import type {FormatInputFactory} from '../format-input';
 
 /** DOM groups of the `HxInputBox` wrapper div, written through `$box`. */
 export type InputBoxProps = PageContentNodeDOMProps<HTMLDivElement, HTMLAttributes<HTMLDivElement>>;
@@ -56,7 +57,8 @@ export interface InputFactory {
 	(options: InputOptions): InputNode;
 }
 
-/** Callable input constructor with the password variant. */
-export interface InputConstructors extends InputFactory {
+/** Callable input constructor with text, password and format variants. */
+export interface InputConstructors extends InputFactory, FormatInputFactory {
+	readonly text: InputFactory;
 	readonly pwd: InputFactory;
 }

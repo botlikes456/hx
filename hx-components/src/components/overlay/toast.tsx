@@ -263,6 +263,10 @@ export const HxInfoToast = (props: Omit<HxDismissibleToastProps, 'type'>) => {
 export const HxSuccessToast = (props: Omit<HxDismissibleToastProps, 'type'>) => {
 	return <HxDismissibleToast {...props} type="success" dismissDelay={props.dismissDelay ?? true}/>;
 };
+/** Question toast variant with a question icon and Dismiss button, auto closes after default delay */
+export const HxQuestionToast = (props: Omit<HxDismissibleToastProps, 'type'>) => {
+	return <HxDismissibleToast {...props} type="question" dismissDelay={props.dismissDelay ?? true}/>;
+};
 /** Warning toast variant with orange warning icon and Dismiss button, auto closes after default delay */
 export const HxWarnToast = (props: Omit<HxDismissibleToastProps, 'type'>) => {
 	return <HxDismissibleToast {...props} type="warn" dismissDelay={props.dismissDelay ?? true}/>;

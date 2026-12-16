@@ -4,6 +4,35 @@ import {FIELDS as flexFields} from '../ai/components/flex/fields';
 import {FIELDS as gridFields} from '../ai/components/grid/fields';
 import {FIELDS as inputFields} from '../ai/components/input/fields';
 import {FIELDS as labelFields} from '../ai/components/label/fields';
+import {FIELDS as boxFields} from '../ai/components/box/fields';
+import {FIELDS as separatorFields} from '../ai/components/separator/fields';
+import {FIELDS as badgeFields} from '../ai/components/badge/fields';
+import {FIELDS as calloutFields} from '../ai/components/callout/fields';
+import {FIELDS as basicFields} from '../ai/components/basic/fields';
+import {FIELDS as iconFields} from '../ai/components/icon/fields';
+import {FIELDS as formatInputFields} from '../ai/components/format-input/fields';
+import {FIELDS as textareaFields} from '../ai/components/textarea/fields';
+import {FIELDS as checkboxFields} from '../ai/components/checkbox/fields';
+import {FIELDS as radioFields} from '../ai/components/radio/fields';
+import {FIELDS as mCheckboxFields} from '../ai/components/m-checkbox/fields';
+import {FIELDS as mRadioFields} from '../ai/components/m-radio/fields';
+import {FIELDS as selectFields} from '../ai/components/select/fields';
+import {FIELDS as mSelectFields} from '../ai/components/m-select/fields';
+import {FIELDS as optionsLabelFields} from '../ai/components/options-label/fields';
+import {FIELDS as datetimeFields} from '../ai/components/datetime/fields';
+import {FIELDS as uploadFields} from '../ai/components/upload/fields';
+import {FIELDS as actionsFields} from '../ai/components/actions/fields';
+import {FIELDS as buttonBarFields} from '../ai/components/button-bar/fields';
+import {FIELDS as paginationFields} from '../ai/components/pagination/fields';
+import {FIELDS as panelFields} from '../ai/components/panel/fields';
+import {FIELDS as tabsFields} from '../ai/components/tabs/fields';
+import {FIELDS as tableFields} from '../ai/components/table/fields';
+import {FIELDS as overlayFields} from '../ai/components/overlay/fields';
+import {FIELDS as dialogFields} from '../ai/components/dialog/fields';
+import {FIELDS as drawerFields} from '../ai/components/drawer/fields';
+import {FIELDS as alertFields} from '../ai/components/alert/fields';
+import {FIELDS as toastFields} from '../ai/components/toast/fields';
+import {FIELDS as hxcFields} from '../ai/components/hxc/fields';
 import {
 	CHILDREN_FIELD,
 	DOM_GROUP_FIELDS,
@@ -18,9 +47,73 @@ import {buildVocabulary, NODES} from '../ai/vocabulary';
 const NODE_FIELD_TABLES: Record<string, NodeFields> = {
 	'$hx-flex': flexFields,
 	'$hx-grid': gridFields,
+	'$hx-box': boxFields,
+	'$hx-separator': separatorFields,
+	'$hx-badge': badgeFields,
+	'$hx-callout': calloutFields,
+	'$hx-basic': basicFields,
+	'$hx-icon': iconFields,
 	'$hx-button': buttonFields,
 	'$hx-label': labelFields,
-	'$hx-input': inputFields
+	'$hx-input': inputFields,
+	'$hx-format-input': formatInputFields,
+	'$hx-textarea': textareaFields,
+	'$hx-checkbox': checkboxFields,
+	'$hx-radio': radioFields,
+	'$hx-m-checkbox': mCheckboxFields,
+	'$hx-m-radio': mRadioFields,
+	'$hx-select': selectFields,
+	'$hx-m-select': mSelectFields,
+	'$hx-options-label': optionsLabelFields,
+	'$hx-datetime': datetimeFields,
+	'$hx-date': datetimeFields,
+	'$hx-time': datetimeFields,
+	'$hx-upload': uploadFields,
+	'$hx-actions': actionsFields,
+	'$hx-button-bar': buttonBarFields,
+	'$hx-pagination': paginationFields,
+	'$hx-panel': panelFields,
+	'$hx-tabs': tabsFields,
+	'$hx-table': tableFields,
+	'$hx-overlay': overlayFields,
+	'$hx-dialog': dialogFields,
+	'$hx-drawer': drawerFields,
+	'$hx-alert': alertFields,
+	'$hx-toast': toastFields,
+	'hxc': hxcFields
+};
+
+const CONTAINER_FIELD_TYPES = new Set([
+	'$hx-flex', '$hx-grid', '$hx-box', '$hx-basic', '$hx-panel',
+	'$hx-overlay', '$hx-dialog', '$hx-drawer', 'hxc'
+]);
+const NO_TOOLTIP_TYPES = new Set(['$hx-basic', '$hx-icon']);
+const NO_DOM_GROUP_TYPES = new Set(['$hx-icon']);
+const CHECK_FIELD_TYPES = new Set([
+	'$hx-input', '$hx-format-input', '$hx-textarea', '$hx-checkbox', '$hx-radio',
+	'$hx-m-checkbox', '$hx-m-radio', '$hx-select', '$hx-m-select',
+	'$hx-datetime', '$hx-date', '$hx-time', '$hx-upload', '$hx-table'
+]);
+const LABEL_FIELD_TYPES = new Set([
+	'$hx-label', '$hx-input', '$hx-badge', '$hx-format-input', '$hx-textarea',
+	'$hx-checkbox', '$hx-radio', '$hx-m-checkbox', '$hx-m-radio', '$hx-select',
+	'$hx-m-select', '$hx-options-label', '$hx-datetime', '$hx-date', '$hx-time', '$hx-upload', '$hx-table'
+]);
+
+const expectedFieldsFor = (type: string, table: NodeFields): string[] => {
+	const checkFields = type === '$hx-upload'
+		? WITH_CHECK_FIELDS.filter((entry) => entry.name !== '$checkBox')
+		: CHECK_FIELD_TYPES.has(type) ? WITH_CHECK_FIELDS : [];
+	const labelFields = LABEL_FIELD_TYPES.has(type) ? WITH_LABEL_FIELDS : [];
+	return [
+		...table.custom.map((entry) => entry.name),
+		...table.common,
+		...(NO_DOM_GROUP_TYPES.has(type) ? [] : DOM_GROUP_FIELDS.map((entry) => entry.name)),
+		...(NO_TOOLTIP_TYPES.has(type) ? [] : [TOOLTIP_FIELD.name]),
+		...checkFields.map((entry) => entry.name),
+		...labelFields.map((entry) => entry.name),
+		...(CONTAINER_FIELD_TYPES.has(type) ? [CHILDREN_FIELD.name] : [])
+	].sort();
 };
 
 const specByName = new Map(NODES.map((spec) => [spec.type, spec]));
@@ -28,21 +121,13 @@ const vocabulary = buildVocabulary('0.0.0');
 
 describe('ai spec coverage', () => {
 	it('covers every field table entry, shared prop and DOM group exactly once', () => {
-		const containerTypes = ['$hx-flex', '$hx-grid'];
+		expect(Object.keys(NODE_FIELD_TABLES).sort()).toEqual(NODES.filter((spec) => spec.type !== 'rc').map((spec) => spec.type).sort());
 		for (const [type, table] of Object.entries(NODE_FIELD_TABLES)) {
 			const spec = specByName.get(type);
 			expect(spec, `missing spec for ${type}`).toBeDefined();
-			const expected = [
-				...table.custom.map((field) => field.name),
-				...table.common,
-				...DOM_GROUP_FIELDS.map((field) => field.name),
-				TOOLTIP_FIELD.name,
-				...(type === '$hx-input' ? WITH_CHECK_FIELDS.map((field) => field.name) : []),
-				...((type === '$hx-input' || type === '$hx-label') ? WITH_LABEL_FIELDS.map((field) => field.name) : []),
-				...(containerTypes.includes(type) ? [CHILDREN_FIELD.name] : [])
-			].sort();
+			const expected = expectedFieldsFor(type, table);
 			const actual = spec?.fields.map((field) => field.name).sort() ?? [];
-			expect(actual).toEqual(expected);
+			expect(actual, type).toEqual(expected);
 		}
 	});
 
@@ -195,7 +280,15 @@ describe('ai spec coverage', () => {
 			const base = vocabulary.bases[table.base];
 			expect(base, table.base).toBeDefined();
 			expect(base.attrs.length).toBeGreaterThan(0);
-			expect(base.events).toContain('onClick');
+			if (spec.fields.some((field) => field.name === '$events')) {
+				expect(base.events).toContain('onClick');
+			}
+		}
+		for (const spec of NODES) {
+			if (spec.element == null) {
+				continue;
+			}
+			expect(vocabulary.bases[spec.element], `${spec.type} -> ${spec.element}`).toBeDefined();
 		}
 	});
 
@@ -223,9 +316,42 @@ describe('ai spec coverage', () => {
 		expect(vocabulary.example).toContain('page.flex.vertical');
 	});
 
+	it('documents native capability usage patterns', () => {
+		expect(vocabulary.patterns.length).toBeGreaterThanOrEqual(10);
+		const knownNodes = new Set(NODES.map((spec) => spec.type));
+		const knownWraps = new Set(vocabulary.wrap_nodes.map((wrap) => wrap.name));
+		for (const pattern of vocabulary.patterns) {
+			expect(pattern.name.length, 'pattern name').toBeGreaterThan(0);
+			expect(pattern.when.length, pattern.name).toBeGreaterThan(0);
+			expect(pattern.how.length, pattern.name).toBeGreaterThan(0);
+			expect(pattern.example.length, pattern.name).toBeGreaterThan(0);
+			expect(pattern.nodes.length, pattern.name).toBeGreaterThan(0);
+			for (const node of pattern.nodes) {
+				expect(knownNodes.has(node) || knownWraps.has(node) || node === 'rc', `${pattern.name}: ${node}`).toBe(true);
+			}
+		}
+		const names = vocabulary.patterns.map((pattern) => pattern.name);
+		expect(names).toContain('native-check-validation-and-label-wrapper');
+		expect(names).toContain('overlay-templates-and-context');
+		expect(names).toContain('data-table-with-criteria');
+		expect(vocabulary.guide).toContain('patterns');
+		expect(vocabulary.guide).toContain('dialog.edit');
+		expect(vocabulary.guide).toContain('context.overlay.show');
+		const overlayPattern = vocabulary.patterns.find((pattern) => pattern.name === 'overlay-templates-and-context');
+		expect(overlayPattern?.how).toContain('dialog.edit');
+		expect(overlayPattern?.how).toContain('context.overlay.show');
+		expect(overlayPattern?.example).toContain('dialog.edit');
+		expect(overlayPattern?.example).toContain('context.overlay.show');
+	});
+
 	it('explains how to read the manifest', () => {
 		expect(vocabulary.guide).toContain('"bases"');
 		expect(vocabulary.guide).toContain('"types"');
 		expect(vocabulary.guide).toContain('$children');
+		expect(vocabulary.guide).toContain('omit the field');
+		expect(vocabulary.guide).toContain('cannot carry values');
+		expect(vocabulary.guide).toContain('emptyValued');
+		expect(vocabulary.guide).toContain('avoid className');
+		expect(vocabulary.guide).toContain('data-hx-model-path');
 	});
 });

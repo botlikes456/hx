@@ -1076,6 +1076,17 @@ export const BASES: Record<string, ElementBase> = {
 	}
 };
 
+const HTML_DIV_BASE = BASES['HTMLAttributes<HTMLDivElement>'];
+BASES['HTMLAttributes<HTMLElement>'] = HTML_DIV_BASE;
+BASES['TextareaHTMLAttributes<HTMLTextAreaElement>'] = {
+	attrs: [...HTML_DIV_BASE.attrs, 'autoComplete', 'dirName', 'form', 'name'],
+	events: HTML_DIV_BASE.events
+};
+BASES['SvgIconProps'] = {
+	attrs: ['data-hx-*'],
+	events: []
+};
+
 export const TYPE_VALUES: TypeValues = {
 	'HxColor': [
 		'primary',
@@ -1228,5 +1239,50 @@ export const TYPE_VALUES: TypeValues = {
 		'xl',
 		'none',
 		'text-indent'
+	],
+	'HxBadgeVariant': ['solid', 'outline', 'dashed'],
+	'HxBadgeSize': ['sm', 'std'],
+	'HxBadgeBorderRadius': ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'round'],
+	'HxCalloutKind': ['info', 'success', 'question', 'warn', 'error'],
+	'HxTextareaResize': ['none', 'both', 'dir-x', 'dir-y'],
+	'HxActionsVariant': ['solid', 'outline', 'ghost'],
+	'HxUploadVariant': ['solid', 'outline', 'ghost', 'link', 'dnd', 'gallery'],
+	'HxUploadColor': ['primary', 'success', 'warn', 'danger', 'info', 'waive'],
+	'HxDateTimePickerValueSyncMode': ['default', 'immediate'],
+	'HxDateFirstDayOfWeek': ['sun', 'mon', 'default'],
+	'HxDateWeekendDay': ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
+	'HxPaginationLoadingPosition': ['none', 'start', 'end'],
+	'HxTableFooterLayout': ['page-start', 'page-end'],
+	'HxTableFilterColumnType': ['words', 'select', 'm-select', 'range'],
+	'HxTableSortMethod': ['asc', 'desc'],
+	'HxTableFilterMethod': ['match', 'not-match', 'between', 'not-between'],
+	'HxTableFuzzyFilterMode': ['none', 'change', 'enter', 'enter+blur'],
+	'HxTabBodyContainerType': ['grid', 'flex', 'block'],
+	'HxAlertVariant': ['info', 'success', 'warn', 'error', 'question'],
+	'HxAlertKind': ['info', 'success', 'question', 'warn', 'error'],
+	'HxToastVariant': ['info', 'success', 'question', 'warn', 'error'],
+	'HxToastType': ['info', 'success', 'question', 'warn', 'error'],
+	'HxToastPosition': ['top-left', 'top-right', 'bottom-left', 'bottom-right'],
+	'HxDrawerPosition': ['top', 'right', 'bottom', 'left'],
+	'HxOverlayRole': [
+		'alert', 'dialog',
+		'drawer-top', 'drawer-left', 'drawer-right', 'drawer-bottom',
+		'toast-tl', 'toast-tr', 'toast-br', 'toast-bl'
+	],
+	'HxBasicTag': [
+		'main', 'header', 'footer', 'nav', 'aside', 'section', 'article', 'blockquote',
+		'div', 'span', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'pre', 'code',
+		'ul', 'ol', 'li', 'dl', 'dd', 'dt', 'fragment'
+	],
+	'HxIconName': [
+		'archive', 'magnifying-glass', 'sort', 'sort-asc', 'sort-desc', 'filter', 'house', 'calendar', 'clock',
+		'link2', 'link-break', 'file-text', 'dots-y', 'dots-x', 'check', 'clear', 'expand', 'collapse', 'upload',
+		'download', 'plus', 'minus', 'trash', 'eye-open', 'eye-none', 'eye-closed', 'update', 'zoom-in', 'zoom-out',
+		'cross-1', 'close', 'margin', 'info', 'success', 'question', 'exclamation', 'error', 'asterisk',
+		'arrow-bottom-left', 'arrow-bottom-right', 'arrow-down', 'arrow-left', 'arrow-right',
+		'arrow-top-left', 'arrow-top-right', 'arrow-up', 'double-arrow-down', 'double-arrow-up',
+		'double-arrow-left', 'double-arrow-right', 'caret-down', 'caret-up', 'caret-left', 'caret-right',
+		'triangle-down', 'triangle-up', 'triangle-left', 'triangle-right',
+		'chevron-down', 'chevron-up', 'chevron-left', 'chevron-right'
 	]
 };
