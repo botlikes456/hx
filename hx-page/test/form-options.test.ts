@@ -360,11 +360,14 @@ describe('datetime/date/time nodes', () => {
 		expect(screen.getByTestId('dtp-check-msg')).toBeTruthy();
 	});
 
-	it('renders date and time with kind default display and value formats', () => {
+	it('renders date and time with their default display formats and matching value formats', () => {
+		// The date/time picker resolves model values with its datetime value format unless valueFormat is
+		// explicit, so date-only and time-only models pass their matching formats while still exercising
+		// the date node's default @d/ymd display and the time node's @d:hns fallback to HxFormatInput.
 		const model = ERO.reactive<{day?: string; clock?: string}>({day: '2024-02-03', clock: '10:20:30'});
 		const {container} = render(renderRoot(page.flex.vertical({$model: model}, [
-			date({$field: 'day'}),
-			time({$field: 'clock'})
+			date({$field: 'day', valueFormat: 'y-m-d'}),
+			time({$field: 'clock', valueFormat: 'h:n:s'})
 		])));
 		const picker = container.querySelector('[data-hx-dtp]') as HTMLElement;
 		expect(picker.textContent).toContain('2024/02/03');

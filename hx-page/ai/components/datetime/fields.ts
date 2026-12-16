@@ -7,7 +7,7 @@ export const FIELDS: NodeFields = {
 		field('displayFormat', 'HxDateTimePickerDisplayFormat', 'Display format: Hx display pattern (@d...), dayjs format string, or a function returning ReactNode. Defaults by node kind: $hx-datetime "@d/ymd :hns", $hx-date "@d/ymd", $hx-time "@d:hns".'),
 		field('availableParts', 'HxDateTimeRelatedFormat', 'Available date/time parts when displayFormat is a format string or function.'),
 		field('defaultValue', 'HxDateTimeDefaultValuesInStr | HxDateTimeValue', 'Default parts used when the model value is missing and to complete partial values.'),
-		field('valueFormat', 'HxDateTimeRelatedFormat', 'Model value format; defaults to the configured datetime/date/time model format.'),
+		field('valueFormat', 'HxDateTimeRelatedFormat', 'Model value format; defaults to HxDateTimePickerDefaults.valueFormat || HxRootDefaults.datetimeValueFormat (y/m/dTh:n:s), not dateValueFormat/timeValueFormat. Pass explicit valueFormat matching date-only/time-only model values.'),
 		field('firstDayOfWeek', 'HxDateFirstDayOfWeek', 'First day of the week.', {default: 'default', defaultConfig: 'configHxDateTimePicker.firstDayOfWeek'}),
 		field('weekendDays', 'HxDateWeekendDays', 'Weekend days used for highlighting.', {default: 'default', defaultConfig: 'configHxDateTimePicker.weekendDays'}),
 		field('calendarLocale', '\'gregory\' | HxLanguageCode', 'Calendar locale; "gregory" forces the Gregorian calendar.'),

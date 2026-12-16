@@ -710,7 +710,10 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 					"Header grid auto 1fr auto auto 1fr auto; footer grid auto 1fr auto auto with 1px separator; days panel 7 columns; months 3 columns; years 5 columns.",
 					"valueSyncMode default is draft until day/OK; immediate writes every edit. clearable defaults false; placeholder true; space opens, enter false by default.",
 					"forceGregorian defaults true; locale calendar providers must be enabled (e.g. DateJapaneseUtils.enable()) or picker falls back to Gregorian; fixed range 0001-01-01..9999-12-31; no min/max/step props.",
-					"Incomplete date display formats (missing y/m/d) or inconsistent time parts degrade to HxFormatInput; valueFormat defaults y/m/dTh:n:s and page datetime/date/time default display formats are @d/ymd :hns, @d/ymd, @d:hns."
+					"displayFormat vs valueFormat: displayFormat controls visible text/popup parts (defaults @d/ymd :hns, @d/ymd, @d:hns); valueFormat controls model parsing/writing and the model string MUST match it. @d display patterns auto-detect availableParts (declared availableParts ignored); dayjs auto-detects only when availableParts omitted; function formats require availableParts.",
+					"Current value-format resolution: picker path uses valueFormat || HxDateTimePickerDefaults.valueFormat || HxRootDefaults.datetimeValueFormat (default y/m/dTh:n:s); degraded HxFormatInput uses explicit valueFormat only when passed, otherwise HxFormatInputDefaults.datetimeValueFormat || HxRootDefaults.datetimeValueFormat. The picker does NOT automatically choose dateValueFormat/timeValueFormat by node kind, so pass explicit valueFormat matching date-only/time-only models (e.g. y-m-d/y/m/d, h:n:s); mismatches render placeholderKey (HxCommon.DtpPlaceholder) or empty/incorrect format input.",
+					"Degradation: missing full ymd date or inconsistent time sequence (minutes without hour, seconds without minute) renders HxFormatInput instead of calendar popup; time({$field}) with default @d:hns always degrades (no picker popup). The degraded fallback forwards only $model/$field/pattern/options (explicit valueFormat/defaultValue) and intentionally drops picker rest props ($attrs, $style, $visible, $disabled, $change, visual/layout props, calendarIcon); do not rely on data-testid/data-hx-visible or shared picker props on $hx-time/degraded nodes.",
+					"defaultValue fills missing parts when availableParts does not cover valueFormat; format-input datetime patterns emit full valueFormat with missing parts from defaultValue/0."
 				]
 			},
 			{
@@ -1086,7 +1089,7 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 				"rules": [
 					"HxFmt.install(code, func, languageCode?) registers a custom format; HxFmt.uninstall removes it; label format supports built-in codes or registered functions/codes.",
 					"Format code resolution tries current language (@suffix cache/key), then parent languages, then global code without suffix; predefined number formats (ng/nf0-6) are English-grouped, so install localized variants per language when needed.",
-					"Built-in date/time display codes df/tf/dtf apply to model values; configured value formats default to datetime y/m/dTh:n:s, date y/m/d, time h:n:s via configHxRoot({datetimeValueFormat, dateValueFormat, timeValueFormat}) before root initialization.",
+					"Built-in date/time display codes df/tf/dtf apply to model values. configHxRoot({datetimeValueFormat, dateValueFormat, timeValueFormat}) settings are captured before root init, but current HxDateTimePicker uses datetimeValueFormat as its effective default (picker and HxFormatInput fallback), not dateValueFormat/timeValueFormat by node kind; pass explicit valueFormat for date-only/time-only models (see date-time-formats-and-calendars).",
 					"Label format takes precedence over valueUseI18N: when format is set, it formats the value with context language; otherwise static ~ keys and valueUseI18N translate text.",
 					"Date picker locale calendars (Japanese/ROC/Buddhist/Chinese/Korean) require enabling the corresponding locale providers; otherwise picker falls back to Gregorian."
 				]
@@ -1276,7 +1279,7 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 			},
 			{
 				"name": "format-inputs-and-datetime",
-				"summary": "input.number/integer/datetime(pattern, options); datetime/date/time display defaults @d/ymd :hns, @d/ymd, @d:hns; value formats follow root defaults; datetime factory owns valueFormat/defaultValue/charPlaceholderOnEmpty."
+				"summary": "input.number/integer/datetime(pattern, options); datetime/date/time display defaults @d/ymd :hns, @d/ymd, @d:hns; model values must match valueFormat and date/time-only models need explicit valueFormat (picker defaults to datetimeValueFormat; @d:hns degrades to HxFormatInput and drops picker rest props); datetime factory owns valueFormat/defaultValue/charPlaceholderOnEmpty."
 			},
 			{
 				"name": "callout-kind-factories",
@@ -1574,6 +1577,17 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 					"Tokens inherit: set custom properties on an ancestor wrapper via CSS or page node $style (e.g. --hx-color-primary, --hx-bg-color, --hx-text-color); --hx-bg-color paints the root canvas; avoid overriding at root accidentally when only a region should change.",
 					"Single element: set --hx-*-this slot variable (--hx-color-this, --hx-bg-color-this, --hx-border-color-this); disabled uses --hx-color-disabled-this; variants only assign -this-default.",
 					"Use unlayered CSS without !important over @layer hx; target data-hx-* for structure; avoid CSS-in-JS, className hooks and setting library-managed data-hx-* via $attrs."
+				]
+			},
+			{
+				"name": "date-time-formats-and-calendars",
+				"summary": "Display format and model valueFormat are independent; mismatched formats cause placeholders/blank inputs, time-only @d:hns degrades to HxFormatInput and drops picker rest props; pass explicit valueFormat for date-only/time-only models.",
+				"rules": [
+					"displayFormat controls visible format/popup parts (page defaults @d/ymd :hns, @d/ymd, @d:hns); valueFormat controls model parse/write and MUST match the model string. Use explicit valueFormat for date-only/time-only values (e.g. y-m-d/y/m/d, h:n:s); do not assume dateValueFormat/timeValueFormat are selected automatically by kind — current picker default is HxDateTimePickerDefaults.valueFormat || HxRootDefaults.datetimeValueFormat (y/m/dTh:n:s), fallback HxFormatInput defaults to datetimeValueFormat too.",
+					"Format mismatch symptoms: picker shows placeholderKey (HxCommon.DtpPlaceholder) or format input empty/incorrect; check valueFormat/model shape first, not missing data.",
+					"Degradation: displayFormat/availableParts without full ymd or with inconsistent time sequence (minutes without hour, seconds without minute) render HxFormatInput instead of the calendar popup; $hx-time with @d:hns always degrades (no picker popup).",
+					"Degraded fallback only receives $model/$field/pattern/options (explicit valueFormat/defaultValue); picker rest props ($attrs, $style, $visible, $disabled, $change, visual/layout props, calendarIcon) are intentionally not forwarded, so do not expect data-testid/data-hx-visible on $hx-time; wrap for attrs/layout or use a full ymd displayFormat for the popup.",
+					"defaultValue fills missing parts when availableParts does not cover valueFormat; format-input datetime patterns emit full valueFormat with defaultValue/0 fallback, have no range validation (2024/13/40 accepted), number patterns truncate; locale calendar providers must be enabled or fallback to Gregorian."
 				]
 			}
 		]

@@ -56,6 +56,12 @@ guess node names or props from this short guide or from memory.
   `$visible`/`$disabled`/`$readonly`; plain functions are render-time only.
 - Use `paddingT`/`paddingB` instead of `paddingY` where components define
   per-side padding defaults.
+- Date/time model values must match `valueFormat` (the picker defaults to
+  `datetimeValueFormat` `y/m/dTh:n:s`, not kind-specific root formats). Pass
+  explicit `valueFormat` for date-only/time-only fields; `@d:hns` time-only
+  nodes degrade to `HxFormatInput` and do not receive picker rest props
+  (`$attrs`/`$visible`/layout). See the `date-time-formats-and-calendars`
+  pattern/reference skill.
 - Never pass library-managed `data-hx-*` attributes through `$attrs`.
 - Install HX language packs before rendering; `~` strings are translation keys
   and model-bound label/button/badge values need `valueUseI18N: true`.
