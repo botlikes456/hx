@@ -12,7 +12,7 @@ const ALIGN_CONTENTS = new Set([
 	'normal', 'start', 'end', 'center', 'stretch', 'space-between', 'space-around', 'space-evenly'
 ]);
 
-export const validateGrid: PageContentNodeValidator<GridNode> = (node, path, errors): void => {
+export const validateGrid: PageContentNodeValidator<GridNode> = (node, path, errors, context): void => {
 	if (!HxPageRuntime.isAbsent(node.columns) && !GRID_COLUMNS.has(node.columns as number)) {
 		errors.error(path, 'Property[columns] must be 12, 15, or 16.');
 	}
@@ -33,5 +33,6 @@ export const validateGrid: PageContentNodeValidator<GridNode> = (node, path, err
 	validateCommonProps(node, path, errors);
 	validateDomGroups(node, path, errors);
 	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
-	HxPageRuntime.validateChildrenOfContainer(node, path, errors);
+	const childContext = {hasModel: context?.hasModel === true || !HxPageRuntime.isAbsent(node.$model)};
+	HxPageRuntime.validateChildrenOfContainer(node, path, errors, childContext);
 };

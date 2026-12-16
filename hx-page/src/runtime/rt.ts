@@ -8,6 +8,7 @@ import {
 	type PageContentNodeStdProps,
 	type PageContentNodeTooltip,
 	type PageContentNodeType,
+	type PageContentNodeValidationContext,
 	type PageContentNodeValidationError,
 	type PageContentNodeValidationErrors,
 	type PageContentNodeValidationResult,
@@ -237,7 +238,13 @@ export class HxPageRuntime {
 	}
 
 	/** One content value: a non-empty string, a page node or a React element. */
-	static validateContentValue(value: unknown, property: string, path: string, errors: PageContentNodeValidationErrors): void {
+	static validateContentValue(
+		value: unknown,
+		property: string,
+		path: string,
+		errors: PageContentNodeValidationErrors,
+		context?: PageContentNodeValidationContext
+	): void {
 		if (typeof value === 'string') {
 			if (value.trim().length === 0) {
 				errors.error(path, `Property[${property}] must be a non-empty string, a page node or a React element.`);
@@ -248,35 +255,40 @@ export class HxPageRuntime {
 			return;
 		}
 		if (HxPageRuntime.isContentNode(value)) {
-			HxPageRuntime.validateNode(value, path, errors);
+			HxPageRuntime.validateNode(value, path, errors, context);
 			return;
 		}
 		errors.error(path, `Property[${property}] must be a non-empty string, a page node or a React element.`);
 	}
 
-	static validateChildren(children: unknown, path: string, errors: PageContentNodeValidationErrors): void {
+	static validateChildren(children: unknown, path: string, errors: PageContentNodeValidationErrors, context?: PageContentNodeValidationContext): void {
 		if (!Array.isArray(children)) {
 			errors.error(path, 'Property[$children] must be an array.');
 			return;
 		}
 		children.forEach((child, index) => {
 			if (HxPageRuntime.isContentNode(child)) {
-				HxPageRuntime.validateNode(child, `${path}[${index}]`, errors);
+				HxPageRuntime.validateNode(child, `${path}[${index}]`, errors, context);
 				return;
 			}
-			HxPageRuntime.validateContentValue(child, `$children[${index}]`, path, errors);
+			HxPageRuntime.validateContentValue(child, `$children[${index}]`, path, errors, context);
 		});
 	}
 
-	static validateChildrenOfContainer(node: PageContainerNode, path: string, errors: PageContentNodeValidationErrors): void {
+	static validateChildrenOfContainer(
+		node: PageContainerNode,
+		path: string,
+		errors: PageContentNodeValidationErrors,
+		context?: PageContentNodeValidationContext
+	): void {
 		const children = node.$children;
 		// validate children when absent
 		if (!HxPageRuntime.isAbsent(children)) {
-			HxPageRuntime.validateChildren(children, path, errors);
+			HxPageRuntime.validateChildren(children, path, errors, context);
 		}
 	}
 
-	static validateNode(node: unknown, path: string, errors: PageContentNodeValidationErrors): void {
+	static validateNode(node: unknown, path: string, errors: PageContentNodeValidationErrors, context?: PageContentNodeValidationContext): void {
 		if (!HxPageRuntime.isObject(node)) {
 			errors.error(path || 'root', 'Node must be an object.');
 			return;
@@ -296,7 +308,7 @@ export class HxPageRuntime {
 			return;
 		}
 		// validate node
-		registration.validate(node as unknown as PageContentNode, nodePath, errors);
+		registration.validate(node as unknown as PageContentNode, nodePath, errors, context);
 	}
 
 	/**

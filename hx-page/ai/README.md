@@ -50,6 +50,21 @@ model. Their descriptions live once in `spec/common.ts`:
   message; `on` lists the paths that trigger validation (defaulting to the
   input's `$field`) and `scopes` limits manual checks.
 
+### Model propagation
+
+`$model` is inherited through the page tree. Flex and grid containers pass
+their model to their direct child components; if a container has its own
+`$field`, the nested model at that path is passed instead (`resolveChildModel`,
+materializing an empty object when the path has no value yet). Nested
+containers continue the propagation, so descendant nodes can omit `$model` and
+use a `$field` relative to the inherited model. An explicit `$model` on a child
+overrides the inherited one. Because the component receives the inherited
+model as its own `$model` prop, `$visible`/`$disabled`/`$readonly`/`$change`
+monitors, event handler `model` arguments and `$check` handlers all see that
+resolved model. The `component` escape-hatch node does not propagate `$model`
+to its children. Input nodes therefore require `$field`, but `$model` is only
+required when no ancestor flex/grid container provides one.
+
 ## Keeping it in sync
 
 The field tables are hand-maintained files (reviewed like any code, authored

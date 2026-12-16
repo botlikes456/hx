@@ -122,11 +122,25 @@ export interface PageContentNodeValidationErrors {
 }
 
 /**
+ * Validation context inherited from ancestor nodes, e.g. whether an ancestor
+ * container provides a `$model` to its descendants.
+ */
+export interface PageContentNodeValidationContext {
+	/** Whether an ancestor container provides a `$model` that children inherit. */
+	readonly hasModel?: boolean;
+}
+
+/**
  *
  * Uniform validator signature used by the node registry.
  * Push error to given {@link errors} if any.
  */
-export type PageContentNodeValidator<Node extends PageContentNode> = (node: Node, path: string, errors: PageContentNodeValidationErrors) => void;
+export type PageContentNodeValidator<Node extends PageContentNode> = (
+	node: Node,
+	path: string,
+	errors: PageContentNodeValidationErrors,
+	context?: PageContentNodeValidationContext
+) => void;
 
 export interface PageContentNodeRuntime<Node extends PageContentNode> {
 	readonly type: PageContentNodeType;

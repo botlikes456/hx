@@ -1,4 +1,4 @@
-import type {HxExtInputInnerProps, OmittedInputHTMLProps} from '@hxbl/components';
+import type {HxExtInputInnerProps, HxObject, OmittedInputHTMLProps} from '@hxbl/components';
 import type {HTMLAttributes, InputHTMLAttributes} from 'react';
 import type {
 	PageContentNode,
@@ -20,7 +20,11 @@ export type InputBoxProps = PageContentNodeDOMProps<HTMLDivElement, HTMLAttribut
  * `style` and event handlers live in the node's `$style` / `$events` groups.
  */
 export type InputProps =
-	& StripDataAttrs<Omit<HxExtInputInnerProps<object>, 'type' | 'tooltip'>>
+	& StripDataAttrs<Omit<HxExtInputInnerProps<object>, 'type' | 'tooltip' | '$model'>>
+	& {
+	/** Reactive model; may be omitted when an ancestor flex/grid container provides it. */
+	readonly $model?: HxObject<object>;
+}
 	& PageContentNodeWithCheckProps
 	& {
 	/** Text shown while the input is empty; strings keep the "~key" i18n semantics. */

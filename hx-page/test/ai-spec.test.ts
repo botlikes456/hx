@@ -116,6 +116,16 @@ describe('ai spec coverage', () => {
 		expect(readonly?.description.length).toBeGreaterThan(0);
 	});
 
+	it('allows input $model to be inherited while keeping $field required', () => {
+		const spec = specByName.get('$hx-input') as NodeSpec;
+		const model = spec.fields.find((field) => field.name === '$model');
+		const field = spec.fields.find((field) => field.name === '$field');
+		expect(model?.required).toBeUndefined();
+		expect(model?.optional).toBe(true);
+		expect(model?.description).toContain('propagate');
+		expect(field?.required).toBe(true);
+	});
+
 	it('documents how each node is authored', () => {
 		for (const spec of NODES) {
 			expect(spec.authoring?.factories.length, spec.type).toBeGreaterThan(0);

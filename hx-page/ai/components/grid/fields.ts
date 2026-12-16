@@ -2,63 +2,63 @@
 import type {NodeFields} from '../../types';
 
 export const FIELDS: NodeFields = {
-	'custom': [
+	custom: [
 		{
-			'name': 'columns',
-			'type': 'HxGridColumns',
-			'optional': true,
-			'description': 'Column count; written by the grid.c12 / grid.c15 / grid.c16 factories, never by hand. The bare grid factory leaves it to HxGrid, which defaults to 12 columns.',
-			'default': 12,
-			'defaultConfig': 'configHxGrid.columns'
+			name: 'columns',
+			type: 'HxGridColumns',
+			optional: true,
+			description: 'Column count; written by the grid.c12 / grid.c15 / grid.c16 factories, never by hand. The bare grid factory leaves it to HxGrid, which defaults to 12 columns.',
+			default: 12,
+			defaultConfig: 'configHxGrid.columns'
 		},
 		{
-			'name': 'justifyItems',
-			'type': 'HxGridJustifyItems',
-			'optional': true,
-			'description': 'Inline axis alignment of a grid item inside its own cell (CSS justify-items)',
-			'default': 'normal',
-			'defaultConfig': 'configHxGrid.justifyItems'
+			name: 'justifyItems',
+			type: 'HxGridJustifyItems',
+			optional: true,
+			description: 'Inline axis alignment of a grid item inside its own cell (CSS justify-items)',
+			default: 'normal',
+			defaultConfig: 'configHxGrid.justifyItems'
 		},
 		{
-			'name': 'justifyContent',
-			'type': 'HxGridJustifyContent',
-			'optional': true,
-			'description': 'Inline axis distribution of the grid tracks themselves (CSS justify-content)',
-			'default': 'normal',
-			'defaultConfig': 'configHxGrid.justifyContent'
+			name: 'justifyContent',
+			type: 'HxGridJustifyContent',
+			optional: true,
+			description: 'Inline axis distribution of the grid tracks themselves (CSS justify-content)',
+			default: 'normal',
+			defaultConfig: 'configHxGrid.justifyContent'
 		},
 		{
-			'name': 'alignItems',
-			'type': 'HxGridAlignItems',
-			'optional': true,
-			'description': 'Block axis alignment of a grid item inside its own row (CSS align-items)',
-			'default': 'normal',
-			'defaultConfig': 'configHxGrid.alignItems'
+			name: 'alignItems',
+			type: 'HxGridAlignItems',
+			optional: true,
+			description: 'Block axis alignment of a grid item inside its own row (CSS align-items)',
+			default: 'normal',
+			defaultConfig: 'configHxGrid.alignItems'
 		},
 		{
-			'name': 'alignContent',
-			'type': 'HxGridAlignContent',
-			'optional': true,
-			'description': 'Block axis distribution of the grid rows, when the grid is taller than its rows (CSS align-content)',
-			'default': 'normal',
-			'defaultConfig': 'configHxGrid.alignContent'
+			name: 'alignContent',
+			type: 'HxGridAlignContent',
+			optional: true,
+			description: 'Block axis distribution of the grid rows, when the grid is taller than its rows (CSS align-content)',
+			default: 'normal',
+			defaultConfig: 'configHxGrid.alignContent'
 		},
 		{
-			'name': 'gapX',
-			'type': 'HxGap',
-			'optional': true,
-			'description': 'Horizontal gap size between grid columns',
-			'default': 'md',
-			'defaultConfig': 'configHxGrid.gapX'
+			name: 'gapX',
+			type: 'HxGap',
+			optional: true,
+			description: 'Horizontal gap size between grid columns',
+			default: 'md',
+			defaultConfig: 'configHxGrid.gapX'
 		},
 		{
-			'name': 'gapY',
-			'type': 'HxGap',
-			'optional': true,
-			'description': 'Vertical gap size between grid rows'
+			name: 'gapY',
+			type: 'HxGap',
+			optional: true,
+			description: 'Vertical gap size between grid rows'
 		}
 	],
-	'common': [
+	common: [
 		'$visible',
 		'$change',
 		'minWidth',
@@ -90,5 +90,5 @@ export const FIELDS: NodeFields = {
 		'$model',
 		'$field'
 	],
-	'base': 'HTMLAttributes<HTMLDivElement>'
+	base: 'HTMLAttributes<HTMLDivElement>'
 };

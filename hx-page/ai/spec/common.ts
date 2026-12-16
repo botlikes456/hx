@@ -18,13 +18,13 @@ export const COMMON_FIELDS: Readonly<Record<string, NodeFieldSpec>> = {
 		name: '$model',
 		required: false,
 		type: 'HxObject',
-		description: 'Reactive model object the component reads and writes.'
+		description: 'Reactive model object the component reads and writes. Flex and grid containers propagate their model to their direct child components (resolving their own $field path first when set), and nested containers continue the propagation, so descendant nodes can omit $model and bind $field against the inherited model. An explicit $model on a child overrides the inherited model. Event handlers, $change monitors and other $-prop functions on the child receive this resolved model.'
 	},
 	$field: {
 		name: '$field',
 		required: false,
 		type: 'string',
-		description: 'Path of the field to bind in the model; supports "a.b", "a.b.[0]", "./" and "../" relative paths and "/abs" absolute paths.'
+		description: 'Path of the field to bind in the model, relative to the node\'s $model (explicit or inherited); supports "a.b", "a.b.[0]", "./" and "../" relative paths and "/abs" absolute paths.'
 	},
 	$visible: {
 		name: '$visible',

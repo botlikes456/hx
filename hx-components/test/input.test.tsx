@@ -63,6 +63,35 @@ describe('HxInput', () => {
 		expect(onChange).toHaveBeenCalledTimes(1);
 	});
 
+	it('emits a normalized change event for absolute and relative paths in blur mode', () => {
+		const model = reactive({user: {name: 'a'}});
+		const onChange = vi.fn();
+		ERO.on(model, 'user.name', onChange);
+		const {container} = renderWithProvider(<HxInput $model={model} $field="/user.name" emitChangeOnBlur/>);
+		const input = queryByDataAttr(container, 'data-hx-input') as HTMLInputElement;
+		fireEvent.change(input, {target: {value: 'b'}});
+		fireEvent.blur(input);
+		expect(onChange).toHaveBeenCalledTimes(1);
+		expect(onChange.mock.calls[0][0].pathToRoot).toBe('user.name');
+		expect(onChange.mock.calls[0][0].newValue).toBe('b');
+	});
+
+	it('emits a normalized change event for relative paths in delayed mode', async () => {
+		const model = reactive({user: {name: 'a'}});
+		const onChange = vi.fn();
+		ERO.on(model, 'user.name', onChange);
+		const {container} = renderWithProvider(
+			<HxInput $model={model.user} $field="./name" emitChangeDelay={1}/>
+		);
+		const input = queryByDataAttr(container, 'data-hx-input') as HTMLInputElement;
+		fireEvent.change(input, {target: {value: 'c'}});
+		await vi.waitFor(() => {
+			expect(onChange).toHaveBeenCalledTimes(1);
+		});
+		expect(onChange.mock.calls[0][0].pathToRoot).toBe('user.name');
+		expect(onChange.mock.calls[0][0].newValue).toBe('c');
+	});
+
 	it('marks disabled and readonly states', () => {
 		const {container} = renderWithProvider(<HxInput $model={reactive({v: ''})} $field="v" $disabled $readonly/>);
 		const input = queryByDataAttr(container, 'data-hx-input') as HTMLInputElement;

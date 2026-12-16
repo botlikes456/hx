@@ -7,15 +7,15 @@ import {FIELDS} from './fields';
 export const inputSpec: NodeSpec = {
 	type: '$hx-input',
 	description: 'Text input: the value is always read from and written to the model through $model/$field.',
-	// the shared $model/$field descriptions stay optional, but an input cannot render without them
+	// $field is always required; $model may be inherited from an ancestor flex/grid container
 	fields: composeFields(FIELDS, WITH_CHECK_FIELDS).map((field) =>
-		field.name === '$model' || field.name === '$field' ? {...field, required: true, optional: (void 0)} : field
+		field.name === '$field' ? {...field, required: true, optional: (void 0)} : field
 	),
 	element: FIELDS.base,
 	authoring: {
 		factories: ['input', 'input.pwd'],
-		call: 'input(options) / input.pwd(options) — $model and $field are required and bind the value to the reactive model; there is no text argument.',
-		notes: 'input.pwd writes the password input type; the bare input constructor leaves it to HxInput. DOM events go in the events group; handlers use the (event, model, context) signature and onClick is protected by the repeated-event (AEMT) guard. With $check the input renders through the pre-built HxWithCheckInput wrapper.',
+		call: 'input(options) / input.pwd(options) — $field is required and binds the value to the reactive model; $model is required unless inherited from an ancestor flex/grid container; there is no text argument.',
+		notes: 'input.pwd writes the password input type; the bare input constructor leaves it to HxInput. $model can be omitted inside a flex/grid container that provides it (the model is inherited from the parent); set it only when the input needs a different model than the inherited one. DOM events go in the events group; handlers use the (event, model, context) signature and onClick is protected by the repeated-event (AEMT) guard. With $check the input renders through the pre-built HxWithCheckInput wrapper.',
 		examples: [
 			'input({$model: user, $field: \'name\'})',
 			'input.pwd({$model: user, $field: \'password\', placeholder: \'At least 8 characters\'})',

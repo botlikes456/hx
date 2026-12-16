@@ -5,8 +5,9 @@ import type {ButtonNode} from './types';
 const BUTTON_VARIANTS = new Set(['solid', 'outline', 'ghost', 'link']);
 const BUTTON_COLORS = new Set(['primary', 'success', 'warn', 'danger', 'info', 'waive']);
 
-export const validateButton: PageContentNodeValidator<ButtonNode> = (node, path, errors): void => {
-	HxPageRuntime.validateContentValue(node.text, 'text', path, errors);
+export const validateButton: PageContentNodeValidator<ButtonNode> = (node, path, errors, context): void => {
+	const childContext = context?.hasModel === true || !HxPageRuntime.isAbsent(node.$model) ? {hasModel: true} : context;
+	HxPageRuntime.validateContentValue(node.text, 'text', path, errors, childContext);
 	if (!HxPageRuntime.isAbsent(node.variant) && !BUTTON_VARIANTS.has(node.variant as string)) {
 		errors.error(path, `Property[variant] must be one of ${[...BUTTON_VARIANTS].join(', ')}.`);
 	}

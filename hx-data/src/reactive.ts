@@ -586,19 +586,25 @@ const asReactiveRoot = <T extends object>(root: T, _options?: ReactiveOptions): 
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Change events support any old/new value types
 	const buildChangeEvent = (parent: ReactiveObject, key: string, oldValue: any, newValue: any): ValueChangedEvent => {
 		let pathToParent: PathToParent;
-		if (Array.isArray(parent)) {
-			// for array, key is index (numeric), wrapped with "[]"
-			pathToParent = `[${key}]`;
-		} else {
-			pathToParent = key;
-		}
-
 		let pathToRoot: PathToRoot;
-		const objPathToRoot = parent[FUNC_PATH_TO_ROOT]();
-		if (objPathToRoot !== '') {
-			pathToRoot = `${objPathToRoot}.${pathToParent}`;
+		if (key.startsWith('/') || key.startsWith('./') || key.startsWith('../')) {
+			// absolute or relative path: resolve it from the root instead of appending it to parent's path
+			pathToRoot = ExposedReactiveObject.pathOf(parent, key);
+			const lastDot = pathToRoot.lastIndexOf('.');
+			pathToParent = lastDot < 0 ? pathToRoot : pathToRoot.substring(lastDot + 1);
 		} else {
-			pathToRoot = pathToParent;
+			if (Array.isArray(parent)) {
+				// for array, key is index (numeric), wrapped with "[]"
+				pathToParent = `[${key}]`;
+			} else {
+				pathToParent = key;
+			}
+			const objPathToRoot = parent[FUNC_PATH_TO_ROOT]();
+			if (objPathToRoot !== '') {
+				pathToRoot = `${objPathToRoot}.${pathToParent}`;
+			} else {
+				pathToRoot = pathToParent;
+			}
 		}
 		return {
 			root: proxiedRoot, parent,

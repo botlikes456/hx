@@ -1,4 +1,9 @@
-import {HxPageRuntime, type PageContentNodeValidationErrors, type PageContentNodeValidator} from '../../../runtime';
+import {
+	HxPageRuntime,
+	type PageContentNodeValidationContext,
+	type PageContentNodeValidationErrors,
+	type PageContentNodeValidator
+} from '../../../runtime';
 import {
 	isStringOrStringList,
 	validateBooleanProps,
@@ -12,7 +17,7 @@ import type {InputNode} from './types';
 const INPUT_TYPES = new Set(['text', 'password']);
 
 /** The prefix / suffix content lists. */
-const validateContentList = (node: InputNode, name: 'prefix' | 'suffix', path: string, errors: PageContentNodeValidationErrors): void => {
+const validateContentList = (node: InputNode, name: 'prefix' | 'suffix', path: string, errors: PageContentNodeValidationErrors, context?: PageContentNodeValidationContext): void => {
 	const list = node[name];
 	if (HxPageRuntime.isAbsent(list)) {
 		return;
@@ -22,7 +27,7 @@ const validateContentList = (node: InputNode, name: 'prefix' | 'suffix', path: s
 		return;
 	}
 	list.forEach((entry: unknown, index: number) => {
-		HxPageRuntime.validateContentValue(entry, `${name}[${index}]`, path, errors);
+		HxPageRuntime.validateContentValue(entry, `${name}[${index}]`, path, errors, context);
 	});
 };
 
@@ -53,9 +58,9 @@ const validateCheck = (node: InputNode, path: string, errors: PageContentNodeVal
 	HxPageRuntime.validateDomGroup($checkMsg, '$checkMsg', path, errors);
 };
 
-export const validateInput: PageContentNodeValidator<InputNode> = (node, path, errors): void => {
-	// an unbound input cannot render: HxInput requires the model binding
-	if (HxPageRuntime.isAbsent(node.$model)) {
+export const validateInput: PageContentNodeValidator<InputNode> = (node, path, errors, context): void => {
+	// an unbound input cannot render: HxInput requires the model binding, either own or inherited
+	if (HxPageRuntime.isAbsent(node.$model) && context?.hasModel !== true) {
 		errors.error(path, 'Property[$model] is required.');
 	}
 	if (HxPageRuntime.isAbsent(node.$field)) {
@@ -64,11 +69,12 @@ export const validateInput: PageContentNodeValidator<InputNode> = (node, path, e
 	if (!HxPageRuntime.isAbsent(node.type) && !INPUT_TYPES.has(node.type as string)) {
 		errors.error(path, `Property[type] must be one of ${[...INPUT_TYPES].join(', ')}.`);
 	}
+	const childContext = context?.hasModel === true || !HxPageRuntime.isAbsent(node.$model) ? {hasModel: true} : context;
 	if (!HxPageRuntime.isAbsent(node.placeholder)) {
-		HxPageRuntime.validateContentValue(node.placeholder, 'placeholder', path, errors);
+		HxPageRuntime.validateContentValue(node.placeholder, 'placeholder', path, errors, childContext);
 	}
-	validateContentList(node, 'prefix', path, errors);
-	validateContentList(node, 'suffix', path, errors);
+	validateContentList(node, 'prefix', path, errors, childContext);
+	validateContentList(node, 'suffix', path, errors, childContext);
 	HxPageRuntime.validateDomGroup(node.$box, '$box', path, errors);
 	validateBooleanProps(node, ['selectAll', 'emitChangeOnBlur'], path, errors);
 	if (!HxPageRuntime.isAbsent(node.emitChangeDelay) && typeof node.emitChangeDelay !== 'number') {

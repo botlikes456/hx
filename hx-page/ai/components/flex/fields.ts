@@ -2,61 +2,61 @@
 import type {NodeFields} from '../../types';
 
 export const FIELDS: NodeFields = {
-	'custom': [
+	custom: [
 		{
-			'name': 'direction',
-			'type': 'HxDirection',
-			'optional': true,
-			'description': 'Container direction; written by the flex.horizontal / flex.vertical factories, never by hand. The bare flex factory leaves it to HxFlex, which defaults to dir-x.',
-			'default': 'dir-x',
-			'defaultConfig': 'configHxFlex.direction'
+			name: 'direction',
+			type: 'HxDirection',
+			optional: true,
+			description: 'Container direction; written by the flex.horizontal / flex.vertical factories, never by hand. The bare flex factory leaves it to HxFlex, which defaults to dir-x.',
+			default: 'dir-x',
+			defaultConfig: 'configHxFlex.direction'
 		},
 		{
-			'name': 'wrap',
-			'type': 'boolean',
-			'optional': true,
-			'description': 'Whether child items wrap onto multiple lines',
-			'default': true,
-			'defaultConfig': 'configHxFlex.wrap'
+			name: 'wrap',
+			type: 'boolean',
+			optional: true,
+			description: 'Whether child items wrap onto multiple lines',
+			default: true,
+			defaultConfig: 'configHxFlex.wrap'
 		},
 		{
-			'name': 'justifyContent',
-			'type': 'HxFlexJustifyContent',
-			'optional': true,
-			'description': 'Main axis alignment of the child items',
-			'default': 'normal',
-			'defaultConfig': 'configHxFlex.justifyContent'
+			name: 'justifyContent',
+			type: 'HxFlexJustifyContent',
+			optional: true,
+			description: 'Main axis alignment of the child items',
+			default: 'normal',
+			defaultConfig: 'configHxFlex.justifyContent'
 		},
 		{
-			'name': 'alignItems',
-			'type': 'HxFlexAlignItems',
-			'optional': true,
-			'description': 'Cross axis alignment of the child items within a line',
-			'default': 'normal',
-			'defaultConfig': 'configHxFlex.alignItems'
+			name: 'alignItems',
+			type: 'HxFlexAlignItems',
+			optional: true,
+			description: 'Cross axis alignment of the child items within a line',
+			default: 'normal',
+			defaultConfig: 'configHxFlex.alignItems'
 		},
 		{
-			'name': 'alignContent',
-			'type': 'HxFlexAlignContent',
-			'optional': true,
-			'description': 'Cross axis alignment of the wrapped lines',
-			'default': 'normal',
-			'defaultConfig': 'configHxFlex.alignContent'
+			name: 'alignContent',
+			type: 'HxFlexAlignContent',
+			optional: true,
+			description: 'Cross axis alignment of the wrapped lines',
+			default: 'normal',
+			defaultConfig: 'configHxFlex.alignContent'
 		},
 		{
-			'name': 'gapX',
-			'type': 'HxGap',
-			'optional': true,
-			'description': 'Horizontal gap size between child items'
+			name: 'gapX',
+			type: 'HxGap',
+			optional: true,
+			description: 'Horizontal gap size between child items'
 		},
 		{
-			'name': 'gapY',
-			'type': 'HxGap',
-			'optional': true,
-			'description': 'Vertical gap size between child items'
+			name: 'gapY',
+			type: 'HxGap',
+			optional: true,
+			description: 'Vertical gap size between child items'
 		}
 	],
-	'common': [
+	common: [
 		'$visible',
 		'$change',
 		'minWidth',
@@ -88,5 +88,5 @@ export const FIELDS: NodeFields = {
 		'$model',
 		'$field'
 	],
-	'base': 'HTMLAttributes<HTMLDivElement>'
+	base: 'HTMLAttributes<HTMLDivElement>'
 };

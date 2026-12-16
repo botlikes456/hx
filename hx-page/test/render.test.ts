@@ -189,6 +189,20 @@ describe('renderRoot', () => {
 		expect(screen.getByText('Element')).toBeTruthy();
 	});
 
+	it('inherits $model from a parent flex container for child inputs and labels', () => {
+		const model = ERO.reactive({user: {name: 'Ada'}});
+		const {container} = render(renderRoot(page.flex.vertical({$model: model}, [
+			flex.vertical({$field: 'user'}, [
+				input({$field: 'name'}),
+				label({$field: 'name'})
+			])
+		])));
+
+		const target = container.querySelector('input') as HTMLInputElement;
+		expect(target.value).toBe('Ada');
+		expect(screen.getByText('Ada')).toBeTruthy();
+	});
+
 	it('renders an input bound to the model', () => {
 		const {container} = render(renderRoot(page.flex.vertical([
 			input({$model: ERO.reactive({name: 'Ada'}), $field: 'name', placeholder: 'Type a name'})

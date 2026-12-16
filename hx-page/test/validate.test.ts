@@ -198,20 +198,20 @@ describe('validatePage', () => {
 				{
 					$nodeType: '$hx-button',
 					text: 'Save',
-					$disabled: (model) => Boolean((model as {valid?: boolean}).valid),
+					$disabled: (model: unknown) => Boolean((model as {valid?: boolean}).valid),
 					$visible: true
 				},
 				{
 					$nodeType: '$hx-label',
 					text: 'Name',
-					$disabled: {on: 'locked', handle: () => true, default: (model) => Boolean(model)}
+					$disabled: {on: 'locked', handle: () => true, default: (model: unknown) => Boolean(model)}
 				},
 				{
 					$nodeType: '$hx-input',
 					$model: {},
 					$field: 'a',
 					$disabled: {on: 'locked', handle},
-					$readonly: (model) => Boolean(model),
+					$readonly: (model: unknown) => Boolean(model),
 					$change: {on: 'a', handle: () => 'repaint'}
 				}
 			]
@@ -357,6 +357,40 @@ describe('validatePage', () => {
 		}).result();
 		expect(valid).toBe(true);
 		expect(errors).toEqual([]);
+	});
+
+	it('accepts an input whose $model is inherited from an ancestor flex/grid container', () => {
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			$model: {},
+			$children: [
+				{$nodeType: '$hx-input', $field: 'email'},
+				{
+					$nodeType: '$hx-grid',
+					$field: 'user',
+					$children: [
+						{$nodeType: '$hx-input', $field: 'name'}
+					]
+				}
+			]
+		}).result();
+		expect(valid).toBe(true);
+		expect(errors).toEqual([]);
+	});
+
+	it('does not propagate the model through the component escape hatch', () => {
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			$model: {},
+			$children: [{
+				$nodeType: 'component',
+				component: 'div',
+				props: {},
+				$children: [{$nodeType: '$hx-input', $field: 'name'}]
+			}]
+		}).result();
+		expect(valid).toBe(false);
+		expect(errors.map((error) => error.message)).toEqual(['Property[$model] is required.']);
 	});
 
 	it('reports a missing model binding on input', () => {

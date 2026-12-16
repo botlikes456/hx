@@ -166,3 +166,6 @@ vite.config.ts.timestamp-*
 
 # Generated from git history at docs build time
 hx-docs/content/*/changelog/overview/sections/01-changelog.mdx
+
+# Storybook static build output
+storybook-static

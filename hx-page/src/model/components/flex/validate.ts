@@ -7,7 +7,7 @@ const JUSTIFY_CONTENTS = new Set(['normal', 'start', 'end', 'center', 'space-bet
 const ALIGN_ITEMS = new Set(['normal', 'start', 'end', 'center', 'stretch', 'baseline']);
 const ALIGN_CONTENTS = new Set(['normal', 'start', 'end', 'center', 'stretch', 'space-between', 'space-around']);
 
-export const validateFlex: PageContentNodeValidator<FlexNode> = (node, path, errors): void => {
+export const validateFlex: PageContentNodeValidator<FlexNode> = (node, path, errors, context): void => {
 	if (!HxPageRuntime.isAbsent(node.direction) && !DIRECTIONS.has(node.direction)) {
 		errors.error(path, 'Property[direction] must be "dir-x" or "dir-y".');
 	}
@@ -28,5 +28,6 @@ export const validateFlex: PageContentNodeValidator<FlexNode> = (node, path, err
 	validateCommonProps(node, path, errors);
 	validateDomGroups(node, path, errors);
 	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
-	HxPageRuntime.validateChildrenOfContainer(node, path, errors);
+	const childContext = {hasModel: context?.hasModel === true || !HxPageRuntime.isAbsent(node.$model)};
+	HxPageRuntime.validateChildrenOfContainer(node, path, errors, childContext);
 };

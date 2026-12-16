@@ -209,6 +209,38 @@ describe('ERO utility methods', () => {
 			}));
 		});
 
+		it('resolves relative and absolute paths from the emitting object', () => {
+			const obj = reactive({user: {name: 'John', profile: {title: 'Engineer'}}, items: [1, 2, 3]});
+			const user = obj.user;
+			const profile = user.profile;
+			const items = obj.items;
+			const nameListener = vi.fn();
+			const titleListener = vi.fn();
+			const itemListener = vi.fn();
+			ERO.on(obj, 'user.name', nameListener);
+			ERO.on(obj, 'user.profile.title', titleListener);
+			ERO.on(obj, 'items.[1]', itemListener);
+
+			ERO.emit(user, './name', 'John', 'Jane');
+			expect(nameListener).toHaveBeenCalledTimes(1);
+			expect(nameListener.mock.calls[0][0].pathToRoot).toBe('user.name');
+			expect(nameListener.mock.calls[0][0].pathToParent).toBe('name');
+
+			ERO.emit(profile, '../name', 'Jane', 'Janet');
+			expect(nameListener).toHaveBeenCalledTimes(2);
+			expect(nameListener.mock.calls[1][0].pathToRoot).toBe('user.name');
+
+			ERO.emit(user, '/user.profile.title', 'Engineer', 'Staff');
+			expect(titleListener).toHaveBeenCalledTimes(1);
+			expect(titleListener.mock.calls[0][0].pathToRoot).toBe('user.profile.title');
+			expect(titleListener.mock.calls[0][0].pathToParent).toBe('title');
+
+			ERO.emit(items, '/items.[1]', 2, 20);
+			expect(itemListener).toHaveBeenCalledTimes(1);
+			expect(itemListener.mock.calls[0][0].pathToRoot).toBe('items.[1]');
+			expect(itemListener.mock.calls[0][0].pathToParent).toBe('[1]');
+		});
+
 		it('triggers appropriate listeners for emitted events', () => {
 			const obj = reactive({user: {name: 'John'}});
 			const globalListener = vi.fn();
@@ -264,6 +296,22 @@ describe('ERO utility methods', () => {
 			expect(item.newValue).toBe(30);
 			expect(item.pathToRoot).toBe('items.[2]');
 			expect(item.pathToParent).toBe('[2]');
+		});
+
+		it('resolves relative and absolute paths like emit does', () => {
+			const obj = reactive({user: {name: 'John', profile: {title: 'Engineer'}}});
+			const user = obj.user;
+			const profile = user.profile;
+
+			const relative = ERO.changeEventOf(user, './name', 'John', 'Jane');
+			expect(relative.pathToRoot).toBe('user.name');
+			expect(relative.pathToParent).toBe('name');
+
+			const parentRelative = ERO.changeEventOf(profile, '../name', 'John', 'Jane');
+			expect(parentRelative.pathToRoot).toBe('user.name');
+
+			const absolute = ERO.changeEventOf(profile, '/user.name', 'John', 'Jane');
+			expect(absolute.pathToRoot).toBe('user.name');
 		});
 
 		it('throws for a non-reactive object', () => {
