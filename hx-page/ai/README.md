@@ -49,6 +49,15 @@ model. Their descriptions live once in `spec/common.ts`:
   message string, or `{level, message}` (`warn` or `error`) to display that
   message; `on` lists the paths that trigger validation (defaulting to the
   input's `$field`) and `scopes` limits manual checks.
+- `$label`, `$labelTooltip` and `$labelBox` (label and input only) render the
+  node through the `HxWithLabel` wrapper. `$label` is the label row content,
+  rendered with `HxLabel`; `$labelTooltip` configures the tooltip attached to
+  the icon next to the label, whose `content` is page data and whose `icon`
+  is a preset (`required` / `info` / `question`) or page content; `$labelBox`
+  carries the DOM groups of the wrapper div. Without `$label` or
+  `$labelTooltip` the node renders the plain component and `$labelBox` is
+  ignored. On input, `$check` and `$label` compose: the label wrapper wraps
+  the validation wrapper.
 
 ### Model propagation
 

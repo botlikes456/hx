@@ -506,6 +506,122 @@ describe('validatePage', () => {
 		expect(errors).toEqual([]);
 	});
 
+	it('accepts with-label options on input and label', () => {
+		const handle = () => (void 0);
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			$children: [
+				{
+					$nodeType: '$hx-input',
+					$model: {},
+					$field: 'email',
+					$label: 'Email',
+					$labelTooltip: {content: 'Required', icon: 'required', position: 'top', showDelay: 100},
+					$labelBox: {$attrs: {'data-testid': 'box'}, $style: {minWidth: '10px'}, $events: {onClick: handle}}
+				},
+				{
+					$nodeType: '$hx-label',
+					text: 'Name',
+					$label: 'Contact',
+					$labelTooltip: {content: {$nodeType: '$hx-label', text: '?'}, icon: 'question'}
+				}
+			]
+		}).result();
+		expect(valid).toBe(true);
+		expect(errors).toEqual([]);
+	});
+
+	it('reports invalid with-label options', () => {
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			$children: [
+				{$nodeType: '$hx-input', $model: {}, $field: 'a', $label: '', $labelTooltip: 'nope', $labelBox: 'nope'},
+				{$nodeType: '$hx-input', $model: {}, $field: 'b', $labelTooltip: {}, $labelBox: {attrs: {id: 'legacy'}}},
+				{$nodeType: '$hx-input', $model: {}, $field: 'c', $labelTooltip: {content: 'Help', icon: ''}}
+			]
+		}).result();
+		expect(valid).toBe(false);
+		expect(errors.map((error) => error.message)).toEqual([
+			'Property[$label] must be a non-empty string, a page node or a React element.',
+			'Property[$labelTooltip] must be an object.',
+			'Property[$labelBox] must be an object.',
+			'Property[$labelTooltip.content] is required.',
+			'Property[$labelBox.attrs] is not allowed; valid properties are $attrs, $style and $events.',
+			'Property[$labelTooltip.icon] must be a non-empty string, a page node or a React element.'
+		]);
+	});
+
+	it('reports invalid $labelTooltip options', () => {
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			$children: [{
+				$nodeType: '$hx-input',
+				$model: {},
+				$field: 'a',
+				$label: 'Email',
+				$labelTooltip: {
+					content: 'Help',
+					position: 'middle',
+					zIndex: 'top',
+					showDelay: 'fast',
+					hideDelay: 'slow',
+					extra: true
+				}
+			}]
+		}).result();
+		expect(valid).toBe(false);
+		expect(errors.map((error) => error.message)).toEqual([
+			'Property[$labelTooltip.extra] is not allowed; valid properties are content, icon, position, zIndex, showDelay and hideDelay.',
+			'Property[$labelTooltip.position] must be one of top, top-left, top-right, bottom, bottom-left, bottom-right, left, left-top, left-bottom, right, right-top, right-bottom.',
+			'Property[$labelTooltip.zIndex] must be a number.',
+			'Property[$labelTooltip.showDelay] must be a number.',
+			'Property[$labelTooltip.hideDelay] must be a number.'
+		]);
+	});
+
+	it('passes the inherited model context to with-label content validation', () => {
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			$model: {},
+			$children: [
+				{
+					$nodeType: '$hx-input',
+					$field: 'a',
+					$label: {$nodeType: '$hx-input', $field: 'b'},
+					$labelTooltip: {
+						content: {$nodeType: '$hx-input', $field: 'c'},
+						icon: {$nodeType: '$hx-input', $field: 'd'}
+					}
+				},
+				{
+					$nodeType: '$hx-label',
+					text: 'Name',
+					$label: {$nodeType: '$hx-input', $field: 'e'},
+					$labelTooltip: {
+						content: {$nodeType: '$hx-input', $field: 'f'},
+						icon: {$nodeType: '$hx-input', $field: 'g'}
+					}
+				}
+			]
+		}).result();
+		expect(valid).toBe(true);
+		expect(errors).toEqual([]);
+	});
+
+	it('ignores with-label wrapper options when $label and $labelTooltip are absent', () => {
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			$children: [{
+				$nodeType: '$hx-input',
+				$model: {},
+				$field: 'a',
+				$labelBox: 'nope'
+			}]
+		}).result();
+		expect(valid).toBe(true);
+		expect(errors).toEqual([]);
+	});
+
 	it('reports unknown keys inside DOM groups', () => {
 		const {valid, errors} = validatePage({
 			$nodeType: '$hx-flex',

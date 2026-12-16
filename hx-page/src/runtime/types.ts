@@ -1,4 +1,4 @@
-import type {CheckProps, HxDataAttrFunc, HxDataAttrValue, HxTooltipProps, HxWrappedReactEvents} from '@hxbl/components';
+import type {CheckProps, HxDataAttrFunc, HxDataAttrValue, HxTooltipProps, HxWithLabelTooltipProps, HxWrappedReactEvents} from '@hxbl/components';
 import type {CSSProperties, HTMLAttributes, ReactElement, ReactNode} from 'react';
 
 export type PageContentNodeType = string;
@@ -72,6 +72,34 @@ export interface PageContentNodeWithCheckProps<T extends object = object> extend
 	/** DOM groups of the validation message element; maps to the component's `$domCheckMsg`. */
 	readonly $checkMsg?: PageContentNodeDOMProps<HTMLSpanElement, HTMLAttributes<HTMLSpanElement>, T>;
 }
+
+/**
+ * With-label props of the `HxWithLabel` wrapper: the label row above the
+ * component, its tooltip and the DOM groups of the wrapper div (`$labelBox`,
+ * component prop `$domLabelBox`).
+ */
+export interface PageContentNodeWithLabelProps<T extends object = object> {
+	/** Label rendered above the component through `HxLabel`; with `$label` or `$labelTooltip` the node renders through `HxWithLabel`. */
+	readonly $label?: PageContentOrReactNode;
+	/** Tooltip shown on the label icon; `content` and `icon` accept page content. */
+	readonly $labelTooltip?: PageContentNodeWithLabelTooltip;
+	/** DOM groups of the label wrapper div; maps to the component's `$domLabelBox`. */
+	readonly $labelBox?: PageContentNodeDOMProps<HTMLDivElement, HTMLAttributes<HTMLDivElement>, T>;
+}
+
+/** Icon of the label tooltip: one of the built-in presets or page content. */
+export type PageContentNodeWithLabelIcon = 'required' | 'info' | 'question' | PageContentOrReactNode;
+
+/**
+ * Label tooltip configuration: the shared with-label tooltip options with
+ * page content and page icon, so the tree stays serializable.
+ */
+export type PageContentNodeWithLabelTooltip =
+	& Readonly<Omit<HxWithLabelTooltipProps, 'content' | 'icon'>>
+	& {
+		readonly content: PageContentOrReactNode;
+		readonly icon?: PageContentNodeWithLabelIcon;
+	};
 
 /** Tooltip content: text or a nested page node. */
 export type PageContentNodeTooltipContent = PageContentOrReactNode;

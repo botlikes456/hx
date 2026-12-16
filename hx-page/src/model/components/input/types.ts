@@ -5,6 +5,7 @@ import type {
 	PageContentNodeDOMProps,
 	PageContentNodeStdProps,
 	PageContentNodeWithCheckProps,
+	PageContentNodeWithLabelProps,
 	PageContentOrReactNode
 } from '../../../runtime';
 import type {StripDataAttrs} from '../types';
@@ -26,6 +27,7 @@ export type InputProps =
 	readonly $model?: HxObject<object>;
 }
 	& PageContentNodeWithCheckProps
+	& PageContentNodeWithLabelProps
 	& {
 	/** Text shown while the input is empty; strings keep the "~key" i18n semantics. */
 	readonly placeholder?: PageContentOrReactNode;

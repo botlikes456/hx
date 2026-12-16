@@ -1,4 +1,4 @@
-import {HxRoot, type HxTooltipProps} from '@hxbl/components';
+import {HxRoot, type HxTooltipProps, type HxWithLabelTooltipProps} from '@hxbl/components';
 import {createElement, type HTMLAttributes, isValidElement, type ReactElement, type ReactNode} from 'react';
 import {
 	type PageContainerNode,
@@ -13,6 +13,8 @@ import {
 	type PageContentNodeValidationErrors,
 	type PageContentNodeValidationResult,
 	type PageContentNodeValidator,
+	type PageContentNodeWithLabelProps,
+	type PageContentNodeWithLabelTooltip,
 	type PageContentOrReactNode
 } from './types';
 
@@ -136,6 +138,38 @@ export class HxPageRuntime {
 			return {...tooltip, content: HxPageRuntime.renderNode(tooltip.content)};
 		}
 	};
+
+	/** Convert a page label tooltip into the value HxWithLabel consumes. */
+	static renderWithLabelTooltip(tooltip: PageContentNodeWithLabelTooltip): HxWithLabelTooltipProps {
+		const {content, icon, ...rest} = tooltip;
+		const rendered: HxWithLabelTooltipProps = {
+			...rest,
+			content: HxPageRuntime.renderNode(content)
+		};
+		if (icon === 'required' || icon === 'info' || icon === 'question') {
+			rendered.icon = icon;
+		} else if (!HxPageRuntime.isAbsent(icon)) {
+			rendered.icon = HxPageRuntime.renderNode(icon);
+		}
+		return rendered;
+	}
+
+	/**
+	 * Build the HxWithLabel props from the page fields. Returns an empty object
+	 * when neither `$label` nor `$labelTooltip` is set, so the node renders the
+	 * plain component and drops `$labelBox`.
+	 */
+	static buildWithLabelProps(node: PageContentNodeWithLabelProps): Record<string, unknown> {
+		const {$label, $labelTooltip, $labelBox} = node;
+		if (HxPageRuntime.isAbsent($label) && HxPageRuntime.isAbsent($labelTooltip)) {
+			return {};
+		}
+		return {
+			...($label == null ? {} : {$label: HxPageRuntime.renderNode($label)}),
+			...($labelTooltip == null ? {} : {$labelTooltip: HxPageRuntime.renderWithLabelTooltip($labelTooltip)}),
+			...($labelBox == null ? {} : {$domLabelBox: HxPageRuntime.buildDomGroup($labelBox)})
+		};
+	}
 
 	/** Validate a page tooltip without throwing. */
 	static validateTooltip(tooltip: unknown, path: string, errors: PageContentNodeValidationErrors): void {

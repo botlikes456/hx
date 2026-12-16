@@ -75,10 +75,11 @@ const HxWithLabelInner =
 			{hasLabelRow
 				? <div data-hx-with-label-row="">
 					{$label != null
-						? <HxLabel text={$label} data-hx-with-label-text=""/>
+						? <HxLabel $model={$model} text={$label} data-hx-with-label-text=""/>
 						: (void 0)}
 					{$labelTooltip != null
-						? <HxLabel text={labelIcon}
+						? <HxLabel $model={$model}
+						           text={labelIcon}
 						           color={labelIconColor}
 						           tooltip={tooltip}
 						           data-hx-with-label-icon=""

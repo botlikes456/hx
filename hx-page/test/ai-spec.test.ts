@@ -9,7 +9,8 @@ import {
 	DOM_GROUP_FIELDS,
 	TOOLTIP_FIELD,
 	TYPE_VALUES,
-	WITH_CHECK_FIELDS
+	WITH_CHECK_FIELDS,
+	WITH_LABEL_FIELDS
 } from '../ai/spec';
 import type {NodeFields, NodeSpec} from '../ai/types';
 import {buildVocabulary, NODES} from '../ai/vocabulary';
@@ -37,6 +38,7 @@ describe('ai spec coverage', () => {
 				...DOM_GROUP_FIELDS.map((field) => field.name),
 				TOOLTIP_FIELD.name,
 				...(type === '$hx-input' ? WITH_CHECK_FIELDS.map((field) => field.name) : []),
+				...((type === '$hx-input' || type === '$hx-label') ? WITH_LABEL_FIELDS.map((field) => field.name) : []),
 				...(containerTypes.includes(type) ? [CHILDREN_FIELD.name] : [])
 			].sort();
 			const actual = spec?.fields.map((field) => field.name).sort() ?? [];
@@ -114,6 +116,22 @@ describe('ai spec coverage', () => {
 		expect(placeholder?.description.length).toBeGreaterThan(0);
 		const readonly = spec.fields.find((field) => field.name === '$readonly');
 		expect(readonly?.description.length).toBeGreaterThan(0);
+	});
+
+	it('exposes the with-label fields on label and input only', () => {
+		const names = WITH_LABEL_FIELDS.map((field) => field.name);
+		for (const type of ['$hx-input', '$hx-label']) {
+			const spec = specByName.get(type) as NodeSpec;
+			for (const name of names) {
+				expect(spec.fields.find((field) => field.name === name), `${type}.${name}`).toBeDefined();
+			}
+		}
+		for (const type of ['$hx-button', '$hx-flex', '$hx-grid']) {
+			const spec = specByName.get(type) as NodeSpec;
+			for (const name of names) {
+				expect(spec.fields.find((field) => field.name === name), `${type}.${name}`).toBeUndefined();
+			}
+		}
 	});
 
 	it('allows input $model to be inherited while keeping $field required', () => {

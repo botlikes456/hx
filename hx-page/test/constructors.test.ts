@@ -292,6 +292,25 @@ describe('constructors', () => {
 		});
 	});
 
+	it('keeps with-label options on label and input', () => {
+		const model = ERO.reactive({name: ''});
+		const $labelTooltip = {content: 'Required', icon: 'required' as const};
+		expect(label('Name', {$label: 'Contact', $labelTooltip, $labelBox: {$attrs: {id: 'label-box'}}})).toEqual({
+			$nodeType: '$hx-label',
+			text: 'Name',
+			$label: 'Contact',
+			$labelTooltip,
+			$labelBox: {$attrs: {id: 'label-box'}}
+		});
+		expect(input({$model: model, $field: 'name', $label: 'Name', $labelTooltip})).toEqual({
+			$nodeType: '$hx-input',
+			$model: model,
+			$field: 'name',
+			$label: 'Name',
+			$labelTooltip
+		});
+	});
+
 	it('creates an escape-hatch component node', () => {
 		const Tag = 'section';
 		expect(component(Tag, {}, [button('Hi')])).toEqual({

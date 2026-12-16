@@ -10,7 +10,8 @@ import {
 	validateCommonProps,
 	validateDomGroups,
 	validateFunctionProps,
-	validateReactiveProps
+	validateReactiveProps,
+	validateWithLabelProps
 } from '../utils';
 import type {InputNode} from './types';
 
@@ -84,6 +85,7 @@ export const validateInput: PageContentNodeValidator<InputNode> = (node, path, e
 	validateReactiveProps(node, path, errors, ['$visible', '$disabled', '$readonly']);
 	validateCommonProps(node, path, errors);
 	validateCheck(node, path, errors);
+	validateWithLabelProps(node, path, errors, childContext);
 	validateDomGroups(node, path, errors);
 	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
 };

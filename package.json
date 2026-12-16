@@ -19,8 +19,8 @@
 		"test:page": "vp run --filter @hxbl/page test",
 		"docs": "vp run --filter @hxbl/docs dev",
 		"build:docs": "vp run --filter @hxbl/docs build",
-		"build:all": "vp run build:data && vp run build:components",
-		"test:all": "vp run test:data && vp run test:components"
+		"build:all": "vp run build:data && vp run build:components && vp run build:page",
+		"test:all": "vp run test:data && vp run test:components && vp run test:page"
 	},
 	"devDependencies": {
 		"vite-plus": "catalog:"

@@ -287,6 +287,69 @@ describe('renderRoot', () => {
 		expect(screen.queryByTestId('ignored-check-msg')).toBeNull();
 	});
 
+	it('renders an input with a with-label row and tooltip icon', () => {
+		const model = ERO.reactive({email: ''});
+		const {container} = render(renderRoot(page.flex.vertical([
+			input({
+				$model: model,
+				$field: 'email',
+				$label: 'Email',
+				$labelTooltip: {content: 'Required field', icon: 'info'},
+				$labelBox: {$attrs: {'data-testid': 'label-box'}}
+			})
+		])));
+
+		const box = screen.getByTestId('label-box');
+		expect(box.hasAttribute('data-hx-with-label-box')).toBe(true);
+		expect(container.querySelector('[data-hx-with-label-text]')?.textContent).toBe('Email');
+		const icon = container.querySelector('[data-hx-with-label-icon]');
+		expect(icon?.querySelector('svg[data-hx-svg-icon-name="info"]')).not.toBeNull();
+		expect(icon?.getAttribute('data-hx-color')).toBe('info');
+		expect(container.querySelector('input')).not.toBeNull();
+	});
+
+	it('renders a label through the with-label wrapper when $label is set', () => {
+		const {container} = render(renderRoot(page.flex.vertical([
+			label('Name', {$label: 'Contact', $labelTooltip: {content: 'Help'}})
+		])));
+
+		expect(container.querySelector('[data-hx-with-label-box]')).not.toBeNull();
+		expect(container.querySelector('[data-hx-with-label-text]')?.textContent).toBe('Contact');
+		expect(container.querySelector('[data-hx-with-label-icon] svg[data-hx-svg-icon-name="asterisk"]')).not.toBeNull();
+		expect(screen.getByText('Name')).toBeTruthy();
+	});
+
+	it('composes with-label and with-check wrappers on input', () => {
+		const {container} = render(renderRoot(page.flex.vertical([
+			input({
+				$model: ERO.reactive({email: ''}),
+				$field: 'email',
+				$label: 'Email',
+				$labelTooltip: {content: 'Required'},
+				$check: {handle: () => (void 0)}
+			})
+		])));
+
+		const labelBox = container.querySelector('[data-hx-with-label-box]');
+		expect(labelBox).not.toBeNull();
+		expect(labelBox?.querySelector('[data-hx-with-check-box]')).not.toBeNull();
+		expect(labelBox?.querySelector('[data-hx-with-check]')).not.toBeNull();
+		expect(container.querySelector('input')).not.toBeNull();
+	});
+
+	it('drops with-label wrapper options when $label and $labelTooltip are absent', () => {
+		const {container} = render(renderRoot(page.flex.vertical([
+			input({
+				$model: ERO.reactive({name: 'Ada'}),
+				$field: 'name',
+				$labelBox: {$attrs: {'data-testid': 'ignored-label-box'}}
+			})
+		])));
+
+		expect(container.querySelector('[data-hx-with-label-box]')).toBeNull();
+		expect(screen.queryByTestId('ignored-label-box')).toBeNull();
+	});
+
 	it('throws when the tree is invalid', () => {
 		const invalid = {
 			$nodeType: '$hx-flex',

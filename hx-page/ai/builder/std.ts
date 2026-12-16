@@ -4,7 +4,8 @@ import type {NodeFields, NodeFieldSpec} from '../types';
 /**
  * Assemble the field list of one node: component-declared props from the
  * node's field table, then the shared Hx props it inherits, then the DOM
- * groups, the with-check layer, the tooltip and finally $children.
+ * groups, the tooltip, any node-layer extras (with-check / with-label) and
+ * finally $children.
  */
 export const composeFields = (table: NodeFields, extra: readonly NodeFieldSpec[] = []): readonly NodeFieldSpec[] => {
 	const custom = table.custom.map((field) => {

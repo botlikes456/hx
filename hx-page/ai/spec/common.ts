@@ -173,6 +173,32 @@ export const WITH_CHECK_FIELDS: readonly NodeFieldSpec[] = [
 	}
 ];
 
+/**
+ * The with-label props of the `HxWithLabel` wrapper: the label row rendered
+ * above the component, the tooltip on its icon and the DOM groups of the
+ * wrapper div (mapped to `$domLabelBox`). Exposed on the label and input nodes.
+ */
+export const WITH_LABEL_FIELDS: readonly NodeFieldSpec[] = [
+	{
+		name: '$label',
+		optional: true,
+		type: 'PageContentOrReactNode',
+		description: 'Label rendered above the component through the HxWithLabel wrapper, using HxLabel (strings starting with "~" are i18n keys). Content may be text, a page node or a React node. With $label or $labelTooltip the node renders through HxWithLabel; without both it renders the plain component and the other with-label options are ignored.'
+	},
+	{
+		name: '$labelTooltip',
+		optional: true,
+		type: '{content: PageContentOrReactNode, icon?: \'required\' | \'info\' | \'question\' | PageContentOrReactNode, position?, zIndex?, showDelay?, hideDelay?}',
+		description: 'Tooltip shown on the icon next to the label row. content is page data: text, a page node or a React node. icon selects the trigger: "required" (asterisk, danger color), "info" (info icon, info color) or "question" (question icon, primary color), defaulting to "required"; any other page content or React node is rendered as a custom icon without a preset color. The remaining fields are the shared tooltip options. Requires $labelTooltip.content.'
+	},
+	{
+		name: '$labelBox',
+		optional: true,
+		type: '{$attrs?, $style?, $events?}',
+		description: 'DOM groups of the HxWithLabel wrapper div: pass-through attributes, inline CSS and event handlers, applied through the component $domLabelBox. Only used when $label or $labelTooltip is set.'
+	}
+];
+
 /** Children field of a container node, written after the parent options. */
 export const CHILDREN_FIELD: NodeFieldSpec = {
 	name: '$children',

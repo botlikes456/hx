@@ -1,4 +1,4 @@
-import {HxPageRuntime, type PageContentNodeValidationErrors} from '../../../runtime';
+import {HxPageRuntime, type PageContentNodeValidationContext, type PageContentNodeValidationErrors} from '../../../runtime';
 
 export const GAPS = new Set(['none', 'xs', 'sm', 'md', 'lg', 'xl']);
 
@@ -205,4 +205,65 @@ export const validateDomGroups = (node: object, path: string, errors: PageConten
 			errors.error(path, `Property[$events.${name}] must be an "onXxx" function.`);
 		}
 	});
+};
+
+const WITH_LABEL_ICONS = new Set(['required', 'info', 'question']);
+const WITH_LABEL_TOOLTIP_POSITIONS = new Set([
+	'top', 'top-left', 'top-right',
+	'bottom', 'bottom-left', 'bottom-right',
+	'left', 'left-top', 'left-bottom',
+	'right', 'right-top', 'right-bottom'
+]);
+const WITH_LABEL_TOOLTIP_KEYS = new Set(['content', 'icon', 'position', 'zIndex', 'showDelay', 'hideDelay']);
+const WITH_LABEL_TOOLTIP_NUMBER_KEYS = ['zIndex', 'showDelay', 'hideDelay'] as const;
+
+/**
+ * Validate the shared with-label fields: `$label`, `$labelTooltip` and
+ * `$labelBox`. Without `$label` and `$labelTooltip` the wrapper is not
+ * rendered, so the other with-label options are ignored.
+ */
+export const validateWithLabelProps = (
+	node: object,
+	path: string,
+	errors: PageContentNodeValidationErrors,
+	context?: PageContentNodeValidationContext
+): void => {
+	const record = node as Record<string, unknown>;
+	const {$label, $labelTooltip, $labelBox} = record;
+	if (HxPageRuntime.isAbsent($label) && HxPageRuntime.isAbsent($labelTooltip)) {
+		return;
+	}
+	if (!HxPageRuntime.isAbsent($label)) {
+		HxPageRuntime.validateContentValue($label, '$label', path, errors, context);
+	}
+	if (!HxPageRuntime.isAbsent($labelTooltip)) {
+		if (!HxPageRuntime.isObject($labelTooltip)) {
+			errors.error(path, 'Property[$labelTooltip] must be an object.');
+		} else {
+			if (HxPageRuntime.isAbsent($labelTooltip.content)) {
+				errors.error(path, 'Property[$labelTooltip.content] is required.');
+			} else {
+				HxPageRuntime.validateContentValue($labelTooltip.content, '$labelTooltip.content', path, errors, context);
+			}
+			if (!HxPageRuntime.isAbsent($labelTooltip.icon)
+				&& !(typeof $labelTooltip.icon === 'string' && WITH_LABEL_ICONS.has($labelTooltip.icon))) {
+				HxPageRuntime.validateContentValue($labelTooltip.icon, '$labelTooltip.icon', path, errors, context);
+			}
+			Object.keys($labelTooltip).forEach((key) => {
+				if (!WITH_LABEL_TOOLTIP_KEYS.has(key)) {
+					errors.error(path, `Property[$labelTooltip.${key}] is not allowed; valid properties are content, icon, position, zIndex, showDelay and hideDelay.`);
+				}
+			});
+			if (!HxPageRuntime.isAbsent($labelTooltip.position)
+				&& !(typeof $labelTooltip.position === 'string' && WITH_LABEL_TOOLTIP_POSITIONS.has($labelTooltip.position))) {
+				errors.error(path, `Property[$labelTooltip.position] must be one of ${[...WITH_LABEL_TOOLTIP_POSITIONS].join(', ')}.`);
+			}
+			WITH_LABEL_TOOLTIP_NUMBER_KEYS.forEach((name) => {
+				if (!HxPageRuntime.isAbsent($labelTooltip[name]) && typeof $labelTooltip[name] !== 'number') {
+					errors.error(path, `Property[$labelTooltip.${name}] must be a number.`);
+				}
+			});
+		}
+	}
+	HxPageRuntime.validateDomGroup($labelBox, '$labelBox', path, errors);
 };
