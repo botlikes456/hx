@@ -37,6 +37,17 @@ const BASE_AREAS: NavArea[] = [
 		]
 	},
 	{
+		area: 'page', label: '@hxbl/page', groups: [
+			{label: 'Overview', slugs: ['overview', 'concepts', 'complete-sample']},
+			{label: 'Layout', slugs: ['layout']},
+			{label: 'Display', slugs: ['display']},
+			{label: 'Form', slugs: ['form-inputs', 'form-options']},
+			{label: 'Structure', slugs: ['actions-structure']},
+			{label: 'Overlay', slugs: ['overlays']},
+			{label: 'Development', slugs: ['escape-hatch', 'runtime', 'ai-vocabulary']}
+		]
+	},
+	{
 		area: 'changelog', label: 'Changelog', groups: [
 			{label: 'Releases', slugs: ['overview']}
 		]
@@ -50,7 +61,7 @@ interface NavTranslations {
 
 const NAV_TRANSLATIONS: Record<string, NavTranslations> = {
 	en: {
-		areas: {concepts: 'Concepts', data: '@hxbl/data', components: '@hxbl/components', changelog: 'Changelog'},
+		areas: {concepts: 'Concepts', data: '@hxbl/data', page: '@hxbl/page', components: '@hxbl/components', changelog: 'Changelog'},
 		groups: {
 			Concepts: 'Concepts',
 			'@hxbl/data': '@hxbl/data',
@@ -68,7 +79,7 @@ const NAV_TRANSLATIONS: Record<string, NavTranslations> = {
 		}
 	},
 	fr: {
-		areas: {concepts: 'Concepts', data: '@hxbl/data', components: '@hxbl/components', changelog: 'Journal des modifications'},
+		areas: {concepts: 'Concepts', data: '@hxbl/data', page: '@hxbl/page', components: '@hxbl/components', changelog: 'Journal des modifications'},
 		groups: {
 			Concepts: 'Concepts',
 			'@hxbl/data': '@hxbl/data',
@@ -86,7 +97,7 @@ const NAV_TRANSLATIONS: Record<string, NavTranslations> = {
 		}
 	},
 	'zh-CN': {
-		areas: {concepts: '概念', data: '@hxbl/data', components: '@hxbl/components', changelog: '更新日志'},
+		areas: {concepts: '概念', data: '@hxbl/data', page: '@hxbl/page', components: '@hxbl/components', changelog: '更新日志'},
 		groups: {
 			Concepts: '概念',
 			'@hxbl/data': '@hxbl/data',
@@ -104,7 +115,7 @@ const NAV_TRANSLATIONS: Record<string, NavTranslations> = {
 		}
 	},
 	lzh: {
-		areas: {concepts: '义理', data: '@hxbl/data', components: '@hxbl/components', changelog: '更定录'},
+		areas: {concepts: '义理', data: '@hxbl/data', page: '@hxbl/page', components: '@hxbl/components', changelog: '更定录'},
 		groups: {
 			Concepts: '义理',
 			'@hxbl/data': '@hxbl/data',

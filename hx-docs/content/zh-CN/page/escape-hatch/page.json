@@ -1,0 +1,4 @@
+{
+  "title": "扩展入口",
+  "description": "使用 hxc 和 rc 渲染 HX 组件与任意 React 组件。"
+}

@@ -1,6 +1,8 @@
 # @hxbl/docs
 
-The hx documentation site: a client-rendered React app (React 18, no SSR) built with Vite+ and MDX, styled after radix-ui.com. It documents both `@hxbl/components` and `@hxbl/data` and is built from the same source tree as the libraries, using `@hxbl/components` itself for the UI (search dialog, buttons, theming).
+> This project is written by AI.
+
+The hx documentation site: a client-rendered React app (React 18, no SSR) built with Vite+ and MDX, styled after radix-ui.com. It documents `@hxbl/components`, `@hxbl/data` and `@hxbl/page` and is built from the same source tree as the libraries, using `@hxbl/components` itself for the UI (search dialog, buttons, theming).
 
 ## Content layout
 

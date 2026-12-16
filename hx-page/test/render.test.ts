@@ -357,6 +357,7 @@ describe('renderRoot', () => {
 			$children: [{$nodeType: '$hx-button', text: ''}]
 		} as unknown as Parameters<typeof renderRoot>[0];
 		expect(() => renderRoot(invalid)).toThrow(/Invalid page/);
+		expect(() => renderRoot(invalid)).toThrow(/@hxbl\/page\/ai\/vocabulary\.json/);
 	});
 });
 

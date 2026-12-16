@@ -1,0 +1,1625 @@
+import type {
+	CompositionEntry,
+	NodeCatalogEntry,
+	ReferenceTopic,
+	SkillMaterializationGuide
+} from './types';
+
+/** Node catalog rows for the vocabulary manifest. */
+export const NODE_CATALOG: readonly NodeCatalogEntry[] = [
+	{
+		"area": "Layout",
+		"node": "$hx-flex",
+		"role": "HxFlex; page root or nested rows/columns."
+	},
+	{
+		"area": "Layout",
+		"node": "$hx-grid",
+		"role": "HxGrid; page root or nested 12/15/16-column grids."
+	},
+	{
+		"area": "Layout",
+		"node": "$hx-box",
+		"role": "HxBox; styled grouping container with model propagation."
+	},
+	{
+		"area": "Layout",
+		"node": "$hx-panel",
+		"role": "HxPanel; collapsible header + grid body."
+	},
+	{
+		"area": "Layout",
+		"node": "$hx-separator",
+		"role": "HxSeparator; horizontal or vertical divider."
+	},
+	{
+		"area": "Layout",
+		"node": "$hx-basic",
+		"role": "HxMain, HxHeader, HxFooter, HxNav, HxAside, HxSection, HxArticle, HxBlockquote, HxDiv, HxSpan, HxH1-HxH6, HxP, HxPre, HxCode, HxUl, HxOl, HxLi, HxDl, HxDd, HxDt and HxFragment."
+	},
+	{
+		"area": "Display",
+		"node": "$hx-label",
+		"role": "HxLabel; static/i18n/formatted/model-bound text."
+	},
+	{
+		"area": "Display",
+		"node": "$hx-badge",
+		"role": "HxBadge; status tags, counts and annotations."
+	},
+	{
+		"area": "Display",
+		"node": "$hx-callout",
+		"role": "HxCallout; icon + message banner."
+	},
+	{
+		"area": "Display",
+		"node": "$hx-options-label",
+		"role": "HxOptionsLabel; option display text for a model value."
+	},
+	{
+		"area": "Display",
+		"node": "$hx-icon",
+		"role": "All built-in SVG icon components by preset name."
+	},
+	{
+		"area": "Action",
+		"node": "$hx-button",
+		"role": "HxButton."
+	},
+	{
+		"area": "Action",
+		"node": "$hx-actions",
+		"role": "HxActions; dropdown action menu."
+	},
+	{
+		"area": "Action",
+		"node": "$hx-button-bar",
+		"role": "HxButtonBar and HxCompactButtonBar (via buttonBar.compact)."
+	},
+	{
+		"area": "Form",
+		"node": "$hx-input",
+		"role": "HxInput / HxWithCheckInput; input.pwd writes password type."
+	},
+	{
+		"area": "Form",
+		"node": "$hx-format-input",
+		"role": "HxFormatInput / HxWithCheckFormatInput via input.number/integer/datetime(pattern, options)."
+	},
+	{
+		"area": "Form",
+		"node": "$hx-textarea",
+		"role": "HxTextarea / HxWithCheckTextarea."
+	},
+	{
+		"area": "Form",
+		"node": "$hx-checkbox",
+		"role": "HxCheckbox / HxWithCheckCheckbox."
+	},
+	{
+		"area": "Form",
+		"node": "$hx-radio",
+		"role": "HxRadio / HxWithCheckRadio."
+	},
+	{
+		"area": "Form",
+		"node": "$hx-m-checkbox",
+		"role": "HxMCheckbox / HxWithCheckMCheckbox."
+	},
+	{
+		"area": "Form",
+		"node": "$hx-m-radio",
+		"role": "HxMRadio / HxWithCheckMRadio."
+	},
+	{
+		"area": "Form",
+		"node": "$hx-select",
+		"role": "HxSelect / HxWithCheckSelect."
+	},
+	{
+		"area": "Form",
+		"node": "$hx-m-select",
+		"role": "HxMSelect / HxWithCheckMSelect."
+	},
+	{
+		"area": "Form",
+		"node": "$hx-datetime",
+		"role": "HxDateTimePicker / HxWithCheckDateTimePicker via datetime(...); defaults to @d/ymd :hns."
+	},
+	{
+		"area": "Form",
+		"node": "$hx-date",
+		"role": "HxDateTimePicker / HxWithCheckDateTimePicker via date(...); defaults to @d/ymd."
+	},
+	{
+		"area": "Form",
+		"node": "$hx-time",
+		"role": "HxDateTimePicker / HxWithCheckDateTimePicker via time(...); defaults to @d:hns."
+	},
+	{
+		"area": "Form",
+		"node": "$hx-upload",
+		"role": "HxUpload / HxWithCheckUpload (no $checkBox)."
+	},
+	{
+		"area": "Structure",
+		"node": "$hx-tabs",
+		"role": "HxTabs; tab descriptors with page content headers/bodies."
+	},
+	{
+		"area": "Structure",
+		"node": "$hx-table",
+		"role": "HxTable (with-check composed through HxWithCheckWithSupplyOn)."
+	},
+	{
+		"area": "Structure",
+		"node": "$hx-pagination",
+		"role": "HxPagination."
+	},
+	{
+		"area": "Overlay",
+		"node": "$hx-overlay",
+		"role": "HxOverlay; base template with explicit role."
+	},
+	{
+		"area": "Overlay",
+		"node": "$hx-dialog",
+		"role": "HxDialog."
+	},
+	{
+		"area": "Overlay",
+		"node": "$hx-drawer",
+		"role": "HxDrawer with position."
+	},
+	{
+		"area": "Overlay",
+		"node": "$hx-alert",
+		"role": "HxAlert, HxInfoAlert, HxSuccessAlert, HxWarnAlert, HxErrorAlert, HxQuestionAlert via alert.* factories."
+	},
+	{
+		"area": "Overlay",
+		"node": "$hx-toast",
+		"role": "HxToast, HxInfoToast, HxSuccessToast, HxQuestionToast, HxWarnToast, HxErrorToast via toast.* factories."
+	},
+	{
+		"area": "Escape hatch",
+		"node": "hxc",
+		"role": "hxc(component, options?, children?) for HX components: supports $model/$field, shared HX props, reactive state, DOM groups, tooltip and children."
+	},
+	{
+		"area": "Escape hatch",
+		"node": "rc",
+		"role": "Arbitrary standard React component or tag without HX prop handling."
+	}
+];
+
+/** Composition-only exports and their owning page nodes. */
+export const COMPOSITION: readonly CompositionEntry[] = [
+	{
+		"name": "HxInputBox",
+		"description": "Represented by $box on input/format-input and the textarea box."
+	},
+	{
+		"name": "HxWithCheck / HxWithCheck*",
+		"description": "Represented by $check + $checkBox/$checkMsg."
+	},
+	{
+		"name": "HxWithLabel",
+		"description": "Represented by $label/$labelTooltip/$labelBox."
+	},
+	{
+		"name": "Select options providers",
+		"description": "Represented by options/optionsDependsOn/onOptionsChange."
+	},
+	{
+		"name": "Popup infrastructure",
+		"description": "Represented by popup-backed select/actions/date-time controls."
+	},
+	{
+		"name": "Overlay portal/backdrop internals",
+		"description": "Represented by the overlay nodes."
+	},
+	{
+		"name": "Table/tabs/panel/upload providers",
+		"description": "Represented by their owning nodes."
+	},
+	{
+		"name": "tree",
+		"description": "TODO with no implementation in @hxbl/components."
+	}
+];
+
+/** Structured AI-facing reference topics: tokens, containers, components, data model, styling, hooks, fields, capabilities, skills, manifest. */
+export const REFERENCE: readonly ReferenceTopic[] = [
+	{
+		"name": "tokens",
+		"title": "Design tokens and shared visual scales",
+		"summary": "All tokens are declared on div[data-hx-root], div[data-hx-portal-root] and can be overridden as CSS custom properties.",
+		"entries": [
+			{
+				"name": "heights",
+				"summary": "Standard component and header heights.",
+				"metrics": {
+					"--hx-height-100": "32px (standard single-line control, label min-height, table body cell, calendar day, badge std)",
+					"--hx-height-header-100": "44px (panel header, tab header, table single-row header, table footer, no-data row)",
+					"--hx-height-080": "25.6px (80% of 32; badge sm)",
+					"--hx-height-075": "24px",
+					"--hx-height-060": "19.2px",
+					"--hx-height-050": "16px",
+					"--hx-height-embed-badge-100": "26px (mSelect chips)",
+					"--hx-height-embed-badge-080": "20px"
+				},
+				"rules": [
+					"Line heights: --hx-line-height-100 = 22px, --hx-line-height-080 = 17px, --hx-line-height-075 = 16px."
+				]
+			},
+			{
+				"name": "size-props",
+				"summary": "width/height/min/max props use HxSize tokens, not arbitrary pixels.",
+				"metrics": {
+					"xs": "100px",
+					"sm": "120px",
+					"md": "150px",
+					"lg": "200px",
+					"xl": "300px"
+				},
+				"rules": [
+					"These size tokens apply to width/height/minWidth/minHeight/maxWidth/maxHeight props; raw CSS lengths must go through $style or CSS rules.",
+					"Overlay/dialog/alert/toast/drawer width and maxHeight use separate viewport-percentage mappings, not these pixel tokens."
+				]
+			},
+			{
+				"name": "gaps",
+				"summary": "gapX and gapY share token names but have different pixel scales.",
+				"metrics": {
+					"none": "gapX 0 / gapY 0",
+					"xs": "gapX 8px / gapY 4px",
+					"sm": "gapX 16px / gapY 8px",
+					"md": "gapX 24px / gapY 12px",
+					"lg": "gapX 32px / gapY 16px",
+					"xl": "gapX 40px / gapY 20px"
+				},
+				"rules": [
+					"HxFlex and HxGrid default to gapX = 24px (md) and gapY = 0.",
+					"HxButtonBar defaults gapX/gapY = xs (8px/4px); HxMCheckbox/HxMRadio default gapX = 8px and gapY = 0.",
+					"Do not assume gapY md equals gapX md; md is 12px vertical vs 24px horizontal."
+				]
+			},
+			{
+				"name": "padding-margin",
+				"summary": "Padding and margin tokens are 4/8/12/16/20px for xs..xl.",
+				"metrics": {
+					"none": "0",
+					"xs": "4px",
+					"sm": "8px",
+					"md": "12px",
+					"lg": "16px",
+					"xl": "20px",
+					"--hx-padding-x-text / --hx-text-indent": "8px",
+					"--hx-padding-y-text-100-border": "4px",
+					"--hx-padding-y-text-no-border": "5px"
+				},
+				"rules": [
+					"paddingX/paddingT/paddingB work; paddingY is accepted and validated but shadowed on components that define per-side top/bottom defaults (HxFlex, HxGrid, HxBox, HxPanel header/body, HxActions and others). Use paddingT + paddingB explicitly.",
+					"marginY has the same shortcut caveat where a component declares top/bottom margin defaults; prefer marginT/marginB for exact side spacing.",
+					"Vertical container spacing is usually better expressed with gapY than margins."
+				],
+				"examples": [
+					"box({border: true, borderRadius: 'md', paddingX: 'md', paddingT: 'md', paddingB: 'md'}, [label('Card content')])"
+				]
+			},
+			{
+				"name": "radius-border",
+				"summary": "Border radius and border width tokens.",
+				"metrics": {
+					"none": "0",
+					"xs": "2px",
+					"sm": "4px",
+					"md": "6px",
+					"lg": "8px",
+					"xl": "10px",
+					"atomic": "4px (buttons/inputs/selects/checkboxes/radio)",
+					"container": "6px (panels/tabs/cards/dialogs)",
+					"border-width": "0 or 1px"
+				},
+				"rules": [
+					"Badge default radius is round; border color atomic/container tokens are separate."
+				]
+			},
+			{
+				"name": "typography",
+				"summary": "Font size, weight and line-height tokens.",
+				"metrics": {
+					"--hx-font-size-sm": "16px (normal/control text)",
+					"--hx-font-size-xs": "14px (badge sm, validation messages, secondary text)",
+					"--hx-font-size-xxs": "12px (table row index)",
+					"--hx-font-weight": "400 normal",
+					"--hx-font-weight-semi-bold": "500 (table headers, tabs, calendar weekdays)",
+					"--hx-font-weight-bold": "600",
+					"--hx-line-height-100": "22px",
+					"--hx-line-height-080": "17px",
+					"--hx-line-height-075": "16px"
+				}
+			},
+			{
+				"name": "reset-scope",
+				"summary": "The library resets only its own roots; html/body reset is opt-in via HxRoot flags.",
+				"rules": [
+					"box-sizing: border-box and position: relative apply only inside [data-hx-root] and [data-hx-portal-root].",
+					"HxRoot resetHtmlStyles / resetBodyStyles default true and set data-hx-reset-styles on html/body to reset margin/padding/box-sizing; opt out per provider or via configHxRoot.",
+					"All positioning uses logical properties, so dir=rtl mirrors automatically."
+				]
+			}
+		]
+	},
+	{
+		"name": "containers",
+		"title": "Layout containers and page roots",
+		"summary": "Container-specific layout defaults, heights, gaps and child placement rules.",
+		"entries": [
+			{
+				"name": "flex",
+				"summary": "HxFlex: direction dir-x, wrap true, normal alignment, default gapX 24px / gapY 0.",
+				"nodes": [
+					"$hx-flex"
+				],
+				"rules": [
+					"direction defaults to dir-x; flex.horizontal sets dir-x and flex.vertical sets dir-y.",
+					"wrap defaults to true — set wrap: false for single-line toolbars/headers that must not wrap.",
+					"alignItems/justifyContent/alignContent default to normal; normal behaves as stretch for flex items.",
+					"Default gapX is 24px (md) and gapY is 0 unless specified; gapX/gapY token values differ by axis.",
+					"Children use flexGrow (fGrow) and flexAlignSelf (fAlignSelf); grid placement props on children do nothing.",
+					"A flex node as a block child fills its parent width; inside a flex parent it shrinks to content.",
+					"paddingY is shadowed by per-side defaults; use paddingT/paddingB."
+				]
+			},
+			{
+				"name": "grid",
+				"summary": "HxGrid: 12/15/16 columns, default gapX 24px / gapY 0, default child span 3/3/4.",
+				"nodes": [
+					"$hx-grid"
+				],
+				"rules": [
+					"columns defaults to 12; grid.c12/c15/c16 fix it. gapX defaults to 24px; gapY defaults to 0.",
+					"Children without gridColumnSpan default to span 3 in 12/15-column grids and span 4 in 16-column grids.",
+					"overflow is hidden and grid-auto-columns is 0: implicity out-of-bounds columns have zero width.",
+					"Grid placement props (gridColumn, gridColumnSpan, gridRow, gridRowSpan, gridJustifySelf, gridAlignSelf; 1-based) only apply to direct children of an HxGrid (div[data-hx-grid] > *).",
+					"A nested grid needs its own gridColumnSpan (usually 12) in the parent grid in addition to spans on its children; without it a 3-span cell can squeeze 12 tracks to 0 when gaps exceed cell width.",
+					"Grid rows size to the tallest cell; alignItems normal stretches cells; use gapY for vertical spacing; paddingY is shadowed (use paddingT/paddingB).",
+					"basic() has no HxCommonProps and cannot take gridColumnSpan; wrap it in box({gridColumnSpan: ...}) or flex/grid."
+				],
+				"examples": [
+					"grid.c12({gapX: 'md', gapY: 'sm'}, [input({$field: 'name', gridColumnSpan: 6, $label: 'Name'}), button('Save', {gridColumnSpan: 12})])"
+				]
+			},
+			{
+				"name": "box",
+				"summary": "HxBox: display block, border false, radius none, padding none, overflow hidden.",
+				"nodes": [
+					"$hx-box"
+				],
+				"rules": [
+					"Not a flex or grid container: children flow as blocks and take full width unless constrained.",
+					"Supports shared size/spacing/border/cell props for itself and resolves/propagates $field to direct children.",
+					"paddingY is shadowed; use paddingT + paddingB for vertical padding.",
+					"Commonly used to wrap basic() content when a gridColumnSpan is needed."
+				]
+			},
+			{
+				"name": "panel",
+				"summary": "HxPanel: header flex 44px + body HxGrid; border true and radius md by default.",
+				"nodes": [
+					"$hx-panel"
+				],
+				"rules": [
+					"Root is an internal CSS grid (1fr, rows auto 1fr) with overflow hidden; border defaults true, borderRadius md.",
+					"Header is an HxFlex with min-height 44px, justify-content space-between, align-items start by default; padding top/bottom 6px ((44-32)/2), horizontal padding 12px when bordered (0 otherwise); title is a 32px HxLabel and collapse button is 32x32 ghost.",
+					"Title should be a plain string or i18n key; passing label(...) nests HxLabel and grows header to about 55px.",
+					"Body is an HxGrid with bodyColumns 12 (12/15/16), default bodyPaddingX 12px when bordered, bodyPaddingT none, bodyPaddingB 0, default gapX 24px and gapY 0. Set bodyPaddingT/B for inner spacing.",
+					"Every direct child is a body grid cell; give it gridColumnSpan (usually 12 for full-width blocks). gridColumnSpan on the panel node itself only places the panel in its parent grid.",
+					"Collapse sets grid-template-rows auto 0fr and keeps the body mounted; restoreScroll defaults true; title is not clickable — only the dedicated collapse button toggles."
+				]
+			},
+			{
+				"name": "tabs",
+				"summary": "HxTabs: header flex, tabs-body grid, default grid tab bodies with 12 columns.",
+				"nodes": [
+					"$hx-tabs"
+				],
+				"rules": [
+					"Root is an internal CSS grid (1fr, rows auto 1fr) with overflow hidden; header is a nowrap flex with hidden horizontal scrolling; tab headers are 44px high, min-width 80px, padding 12px, 1px overlap margin between headers.",
+					"border false (default) shows a 2px sliding active indicator; border true hides the indicator and fills the active header with primary + contrast text.",
+					"Tab headers are wrapped in HxLabel only when given strings; active/hover/disabled CSS targets the direct child span[data-hx-label], so use plain string headers (custom React headers must style themselves).",
+					"tabs-body default padding is 12px X/Y only when neither contentPaddingX nor contentPaddingT/B is set; setting only contentPaddingX leaves top/bottom 0 — set the sides explicitly.",
+					"contentContainerType defaults to 'grid': each tab body is wrapped in a 12-column HxGrid (default gapX 24px, gapY 0), so the rendered body of each tab is a direct grid child and needs gridColumnSpan 12 for a full-width root; use 'block' (HxDiv) or 'flex' (HxFlex) to avoid the per-tab grid.",
+					"Inactive tab bodies stay mounted with display:none; hidden/disabled active tabs auto-advance; overflowing headers collapse into a more select pinned to the inline end.",
+					"gridColumnSpan on the tabs node places the whole tabs node in its parent grid."
+				],
+				"examples": [
+					"tabs({gridColumnSpan: 12, content: [{mark: 'a', header: 'Overview', body: grid.c12({gridColumnSpan: 12, gapX: 'md'}, [input({$field: 'name', gridColumnSpan: 12})])}]})"
+				]
+			},
+			{
+				"name": "table",
+				"summary": "HxTable: toolbar, CSS grid content, 32px body cells, 44px header/footer, criteria pipeline and footer rules.",
+				"nodes": [
+					"$hx-table"
+				],
+				"rules": [
+					"Root is a column flex with overflow hidden; defaults border true, borderRadius md, stripeRow true, columnGridLines/rowGridLines false, headerCellIndent/bodyCellIndent sm (8px).",
+					"Toolbar renders only when sortColumns/filterColumns/fuzzyFilter are declared: criteria row flex nowrap padding 8px 12px with fuzzy input width 50% min-width 150px and 32px ghost sort/filter buttons; applied criteria row wraps with padding 8px 12px, gaps 8px/4px and top border; clear button aligns right.",
+					"Content is an internal CSS grid whose tracks come from headers; overflow-x auto; overflow-y hidden unless scrollHeight is set (then header sticks while scrolling); fixedStartColumns/fixedEndColumns pin columns by grid column count including rowIndex; rowIndex column minmax(40px,48px); nested operator column 32px with 19.2px icon.",
+					"Header cells min-height 32px generally; single-row headers get 44px; flex align center, font-weight 500; header title uses HxLabel semibold. Width number becomes minmax(npx,auto), CSS function/fr/auto string as-is, other string minmax(width,auto); minWidth/maxWidth are declared in type but NOT applied (use width). Headers must form a complete matrix; missing cells are auto-filled with assist empty cells; overlaps log an error.",
+					"Body cells min-height 32px, flex align center, horizontal indent 8px, no vertical padding; rowGridLines adds 1px row border (~33px standard row). Cell content receives the row as $model and is rendered directly (not auto HxLabel); use label(...) or page nodes for styled/i18n cell text. Row actions/buttons are 32px high and need paddingT/paddingB xs (~41px row with row line); table has no rowHeight prop.",
+					"Cell merging uses col/row/cols/rows on header/column entries; gridColumnSpan on cell content does nothing. Put gridColumnSpan on the table node when the table is a grid child.",
+					"Footer is CSS grid auto 1fr auto with min-height 44px, paddingX 8px, top border; default footerLayout page-end puts pagination at col 3 and buttons at col 1; page-start swaps; footer is not rendered when neither pagination nor buttons exist; predefined buttons use HxCompactButtonBar (gap 8px, no padding); buttons.custom is direct content and needs label(...)/page nodes for aligned styled text (raw strings sit high).",
+					"Table width with all explicit column widths equals the sum of widths (does not stretch to container); setting a fixed table width lets data columns grow to fill the remainder (row index stays capped).",
+					"Client-side pagination model needs pageNumber, pageSize, totalPages, totalItems before render. renderPrepare($model, criteria, context) returns the full filtered/sorted row list (do not slice it yourself) and may mutate criteria.pagination totals/pageNumber; the table slices returned rows by pagination and writes corrected totals back. renderPrepare first argument is the table's bound model object (the parent containing the $field row array), not the row array: e.g. $field 'orders' -> read $model.orders. Omit onCriteriaChanged for pure client-side; server-side writes rows into model and fixes snapshot totals, rejection rolls back; overlapping criteria requests are rejected.",
+					"Fuzzy 'change' and Enter commits debounce 200ms; 'enter+blur' blur commits only when text changed; criteria props changes reconcile via 'props-change'.",
+					"All table text props (headers[].title, sort/filter text, options labels, fuzzy/filter placeholders, noData/popup/button/pagination *Key names) are plain strings or ~i18n keys rendered through HxLabel. Do not attach ERO.on listeners to pagination data fields; use pagination callbacks."
+				]
+			},
+			{
+				"name": "other-internal-grids",
+				"summary": "Component-managed CSS grids that are not HxGrid cell systems.",
+				"rules": [
+					"HxTabs root (1fr, auto 1fr) and tabs-body (1fr grid) wrappers.",
+					"HxPanel root (1fr, auto 1fr).",
+					"HxTable content grid and footer grid (auto 1fr auto).",
+					"HxTextarea wrapper grid (1fr auto).",
+					"HxMCheckbox/HxMRadio with direction dir-x and lanes 1..10 use repeat(lanes, auto).",
+					"HxDateTimePicker popup panels (days 7 columns, months 3 columns, years 5 columns, time/header/footer grids).",
+					"HxUpload file rows use auto 1fr auto.",
+					"Only HxGrid, panel body and tab bodies (when contentContainerType is grid) make page tree nodes grid cells configurable with gridColumnSpan."
+				]
+			}
+		]
+	},
+	{
+		"name": "components",
+		"title": "Component metrics, alignment and behavior",
+		"summary": "Per-component heights, widths, paddings, gaps, alignment and behavioral defaults gathered from source, styles, tests, stories and docs.",
+		"entries": [
+			{
+				"name": "button",
+				"summary": "HxButton: 32px high, paddingX 16px, inner label 30px, uppercase true by default.",
+				"nodes": [
+					"$hx-button"
+				],
+				"metrics": {
+					"height": "32px",
+					"paddingX": "16px",
+					"paddingY": "4px",
+					"border": "1px",
+					"radius": "4px",
+					"inner-label-height": "30px",
+					"icon-button": "32x32px",
+					"min-width-hook": "100px via data-hx-button-min-width"
+				},
+				"rules": [
+					"uppercase defaults to true (data-hx-button-text-uppercase); set uppercase: false for sentence case; model-bound text ignores uppercase.",
+					"Disabled keeps box size; disabled/hover/focus use slot tokens; ghost/link/outline/solid variants change colors not dimensions.",
+					"Text static strings are wrapped in HxLabel internally for i18n/styling; pass strings not label(...) nodes; icons/icon+text React nodes are content."
+				]
+			},
+			{
+				"name": "button-bar",
+				"summary": "HxButtonBar: auto justification and default gaps/padding; compact removes padding.",
+				"nodes": [
+					"$hx-button-bar"
+				],
+				"metrics": {
+					"gapX": "xs (8px)",
+					"gapY": "xs (4px)",
+					"paddingX": "lg (16px)",
+					"paddingT": "md (12px)",
+					"paddingB": "md (12px)",
+					"compact-padding": "none"
+				},
+				"rules": [
+					"Justification auto: both leading and tailing => space-between; leading only => start; tailing only => end.",
+					"Total bar height is paddingT+B + 32px button height (~56px standard).",
+					"Compact variant sets paddingX/T/B to none while keeping gaps."
+				]
+			},
+			{
+				"name": "actions",
+				"summary": "HxActions: dropdown trigger/popup sizing and width rules.",
+				"nodes": [
+					"$hx-actions"
+				],
+				"rules": [
+					"Root is a block-level HxFlex: as a block child it stretches to the container width, and popup sameWidthAtMinimum makes popup at least trigger/root width. Use $style: {width: 'fit-content'} or a flex row to avoid a full-card popup.",
+					"Popup buttons are forced ghost, full width, left-aligned, separated by 2px divider margins; grouped trigger buttons overlap borders by -1px.",
+					"String leading trigger label has an 8px trailing gap before the dots icon.",
+					"leading also accepts HxLabel (custom trigger) or a button group; tailing accepts only HxButton elements (flat or nested arrays); popup zIndex default 2000 and gapToEdge 5."
+				]
+			},
+			{
+				"name": "pagination",
+				"summary": "HxPagination: 32px controls, 258px popup, callback and rollback semantics.",
+				"nodes": [
+					"$hx-pagination"
+				],
+				"metrics": {
+					"control-height": "32px",
+					"gapX": "xs (8px)",
+					"prev-next": "32x32px",
+					"embedded-icon": "24px",
+					"popup-max-height": "258px (8*32+2)",
+					"slash-spacing": "1ch"
+				},
+				"rules": [
+					"Page number slash has 1ch spacing; total items use nf0 format; previous disabled on page 1; next omitted on last page; total comma only renders when page size exists.",
+					"Single page size with showPageSize renders read-only text; multiple sizes render selector.",
+					"Default allowedPageSizes [20], showPageSize false, loading none, gapX xs.",
+					"While any change callback is in flight interactions are blocked in all loading modes; loading only toggles spinner (start/end reserves height-080 + 8px padding).",
+					"onPageNumberChange/onPageSizeChange rejection rolls back; onPageChanged rejection does not roll back and is logged. Do not attach ERO.on listeners to pagination data fields; use callbacks."
+				]
+			},
+			{
+				"name": "label",
+				"summary": "HxLabel: 32px min-height, line-height 22px, paddingY 5px, ellipsis and i18n rules.",
+				"nodes": [
+					"$hx-label"
+				],
+				"metrics": {
+					"display": "inline-flex",
+					"min-height": "32px",
+					"line-height": "22px",
+					"paddingY": "5px",
+					"text-indent": "8px"
+				},
+				"rules": [
+					"overflow hidden + text-overflow ellipsis; paddingX accepts HxPadding or 'text-indent' (8px); indent is same as paddingX:'text-indent'.",
+					"color changes text color; opaque adds solid color background + contrast text; as a flex-column child opaque label stretches full width (use badge or horizontal flex for chips; do not use opaque labels as section headings).",
+					"Text starting with ~ is i18n key; \\~ displays literal ~; model values are not i18n-translated unless valueUseI18N:true; format supports built-in or registered codes/functions."
+				]
+			},
+			{
+				"name": "badge",
+				"summary": "HxBadge: sm 25.6px / std 32px, paddingX 12px, radius round.",
+				"nodes": [
+					"$hx-badge"
+				],
+				"metrics": {
+					"sm-height": "25.6px",
+					"sm-line-height": "17px",
+					"sm-font": "14px",
+					"std-height": "32px",
+					"std-line-height": "22px",
+					"std-font": "16px",
+					"paddingX": "md (12px)",
+					"radius": "round"
+				},
+				"rules": [
+					"Defaults color primary, variant solid (opaque background), size sm, borderRadius round, paddingX md.",
+					"Built directly on HxLabel: same i18n/string rules; use $field for model text rather than nesting label nodes."
+				]
+			},
+			{
+				"name": "callout",
+				"summary": "HxCallout: padding 20px, radius 8px, content gap 16px, icon 22px.",
+				"nodes": [
+					"$hx-callout"
+				],
+				"metrics": {
+					"paddingX/T/B": "xl (20px)",
+					"borderRadius": "lg (8px)",
+					"content-gapX": "sm (16px)",
+					"icon": "22x22px"
+				},
+				"rules": [
+					"Defaults border false; outer vertical flex with a 5%-opacity color background layer; content row aligns start.",
+					"Icon exclamation is 90% size with 2px top offset; message is a 32px HxLabel.",
+					"kind presets info/success/question/warn/error map icons/colors; callout.info/success/question/warn/error factories avoid repeating kind."
+				]
+			},
+			{
+				"name": "separator",
+				"summary": "HxSeparator: 1px line, directional size tokens, none margins by default.",
+				"nodes": [
+					"$hx-separator"
+				],
+				"metrics": {
+					"thickness": "1px",
+					"horizontal": "width 100%, height 1px",
+					"vertical": "width 1px, height 100%",
+					"size-xs..xl": "1em, 2em, 3em, 4em, 5em"
+				},
+				"rules": [
+					"direction defaults dir-x (horizontal line); dir-y is vertical.",
+					"size sets horizontal length or vertical height; thickness is fixed 1px; marginX/marginY default none."
+				]
+			},
+			{
+				"name": "input-and-format-input",
+				"summary": "HxInput/HxFormatInput: 32px control, overlay placeholder, emit delay, empty value semantics.",
+				"nodes": [
+					"$hx-input",
+					"$hx-format-input"
+				],
+				"metrics": {
+					"height": "32px",
+					"paddingX": "8px",
+					"paddingY": "4px",
+					"border": "1px",
+					"radius": "4px"
+				},
+				"rules": [
+					"Placeholder is an absolutely positioned HxLabel overlay measured by ResizeObserver; hidden when disabled or readonly.",
+					"prefix/suffix arrays are direct children; embedded labels require data-hx-label-input-embed; text labels also need -prefix/-suffix (8px padding, 4px icon-facing side, duplicate left padding removed); icon labels need data-hx-label-svg-icon and no prefix/suffix marker.",
+					"Empty input commits undefined (never empty string); model value '' is normalized to undefined.",
+					"emitChangeDelay defaults 150ms: model is written silently on every change while the change event is delayed (0 = synchronous; external writes during delay can make event payload stale). emitChangeOnBlur writes silently and emits on blur/Enter. selectAll default true.",
+					"FormatInput: no range validation (2024/13/40 accepted), number formatting truncates not rounds, datetime emits full valueFormat with missing parts from defaultValue/0, unknown patterns downgrade to HxInput, excluded native type/disabled/readonly/value attributes."
+				]
+			},
+			{
+				"name": "textarea",
+				"summary": "HxTextarea: rows 5 default (~120px min-height), overlay placeholder, grid wrapper.",
+				"nodes": [
+					"$hx-textarea"
+				],
+				"rules": [
+					"Wrapper is CSS grid 1fr auto; rows default 5 (min-height = border*2 + vertical padding*2 + 22px*rows ≈ 120px for 5 rows); resize defaults none; selectAll true; emitChangeDelay 150ms.",
+					"autoRows activates only when numeric cap > rows; placeholder overlay is shown even disabled/readonly while empty; charLimit shows <count> / <limit> display-only and hides disabled/readonly; $box wrapper props; $label adds label row."
+				]
+			},
+			{
+				"name": "select-and-m-select",
+				"summary": "Select/MSelect: 32px control, 258px popup, filter threshold 8, MSelect chips 26px.",
+				"nodes": [
+					"$hx-select",
+					"$hx-m-select"
+				],
+				"metrics": {
+					"height": "32px",
+					"paddingX": "8px",
+					"paddingY": "4px",
+					"popup-max-height": "258px (8 rows*32+2)",
+					"chip-height": "26px",
+					"chip-paddingX": "8px",
+					"chip-radius": "4px",
+					"chip-container-paddingY": "2px"
+				},
+				"rules": [
+					"Popup defaults sameWidthAtMinimum true (at least trigger width), maxPopupHeight 258px (config min 200), filterWhenOptionExceed 8 (config min 8), enterToOpenPopup false, spaceToOpenPopup true, showSelectedOnPopupOpen true.",
+					"Filter is client-side substring on loaded labels (does not re-query); filter text survives options reload; when options shrink below threshold filter clears and restores hidden options.",
+					"Selected label truncates with ellipsis; clearable shows only with value; popup has no focus trap; Tab from trigger enters filter then next tabbable.",
+					"MSelect: clearable defaults true; selected options are chips height 26px, paddingX 8px, radius 4px, flex-wrap container paddingY 2px, gaps 8px/4px; compact true keeps one line and collapses overflow into +N chip and sorts selected to top; empty selection writes undefined; Delete/Backspace clears all only when clearable, per-chip delete works unless disabled."
+				]
+			},
+			{
+				"name": "datetime-picker",
+				"summary": "HxDateTimePicker: 32px input, independent-width popup, calendar grids, formats and bounds.",
+				"nodes": [
+					"$hx-datetime",
+					"$hx-date",
+					"$hx-time"
+				],
+				"metrics": {
+					"control-height": "32px",
+					"panel-padding": "8px Y / 12px X",
+					"days-grid": "7 columns, day cell min-width 48px height 32px",
+					"months-grid": "3 columns",
+					"years-grid": "5 columns (25 years per page)"
+				},
+				"rules": [
+					"Popup width is NOT forced to trigger width (sameWidthAtMinimum false); popup panel padding 8px Y/12px X.",
+					"Header grid auto 1fr auto auto 1fr auto; footer grid auto 1fr auto auto with 1px separator; days panel 7 columns; months 3 columns; years 5 columns.",
+					"valueSyncMode default is draft until day/OK; immediate writes every edit. clearable defaults false; placeholder true; space opens, enter false by default.",
+					"forceGregorian defaults true; locale calendar providers must be enabled (e.g. DateJapaneseUtils.enable()) or picker falls back to Gregorian; fixed range 0001-01-01..9999-12-31; no min/max/step props.",
+					"Incomplete date display formats (missing y/m/d) or inconsistent time parts degrade to HxFormatInput; valueFormat defaults y/m/dTh:n:s and page datetime/date/time default display formats are @d/ymd :hns, @d/ymd, @d:hns."
+				]
+			},
+			{
+				"name": "checkbox-and-radio",
+				"summary": "HxCheckbox/HxRadio: 32px rows, 22px icon area, ARIA spans, toggle keys.",
+				"nodes": [
+					"$hx-checkbox",
+					"$hx-radio"
+				],
+				"metrics": {
+					"row-height": "32px",
+					"paddingY": "4px",
+					"paddingRight": "8px",
+					"control": "22x22px",
+					"checkbox-mark": "17.6px",
+					"radio-dot": "13.2px",
+					"label-padding-left": "10px"
+				},
+				"rules": [
+					"Controls are ARIA span role=checkbox/radio, not native inputs; no native change event — use model/onClick.",
+					"values default [true, false]; third element can be a custom check predicate; checkbox and radio ignore Enter by default (enterToSwitchValue false) and Space toggles (spaceToSwitchValue true).",
+					"Radio allowUnchecked defaults false; disabled removes tab stop; text/$label are HxLabel strings."
+				]
+			},
+			{
+				"name": "m-checkbox-and-m-radio",
+				"summary": "HxMCheckbox/HxMRadio: vertical default, 8/0 gaps, lanes grid.",
+				"nodes": [
+					"$hx-m-checkbox",
+					"$hx-m-radio"
+				],
+				"metrics": {
+					"default-direction": "dir-y",
+					"default-gapX": "8px",
+					"default-gapY": "0",
+					"option-row-height": "32px"
+				},
+				"rules": [
+					"direction defaults dir-y; dir-x + lanes (1..10) switches to internal CSS grid repeat(lanes, auto); lanes ignored when vertical.",
+					"Options are 32px rows; individual option $disabled supported; optionsOnLoadKey/noOptionsKey default i18n keys.",
+					"MCheckbox supports maxChecked, toModel/fromModel, loose equality, empty writes undefined; MRadio strict equality, no toModel/fromModel, no group allowUnchecked."
+				]
+			},
+			{
+				"name": "upload",
+				"summary": "HxUpload: variants, sizes, IO contract and validation rules.",
+				"nodes": [
+					"$hx-upload"
+				],
+				"metrics": {
+					"default-variant": "solid",
+					"gallery-tile": "100x100px",
+					"gallery-gap": "12px",
+					"gallery-padding": "8px",
+					"file-row": "grid auto 1fr auto, gap 8px",
+					"action-button": "22x22px",
+					"progress-bar": "2px",
+					"dnd-icon": "40px"
+				},
+				"rules": [
+					"variant accepts button variants solid/outline/ghost/link plus dnd and gallery; color defaults primary.",
+					"upload and download are required; upload receives File[] and resolves HxUploadingFile[]; each item has details + upload callback; percentageSupport true enables progress; abort aborts when deleting in-flight or replacing single file.",
+					"maxFileSize is per file: oversized files stay in list with error and never upload; retry rechecks; single-file replacement selecting oversized leaves empty model; exceeding maxFileCount rejects the whole selection; upload promise rejection clears selection and raises read error.",
+					"gallery tiles and trigger 100x100px, tile/trigger flex-wrap gaps 12px, hover/focus reveals action overlay, gallery warns when accept is not image like; dnd zone has bordered/radius container and 40px icon; button trigger aligns start.",
+					"Keys buttonUploadKey/galleryUploadKey/dndUploadKey/dndDescKey are plain strings/HxLabel; read/write transform model; model stores HxUploadFile array."
+				]
+			},
+			{
+				"name": "with-label",
+				"summary": "HxWithLabel: vertical wrapper, 4px gaps, layout props lifted, full-width control.",
+				"rules": [
+					"Wrapper is vertical flex with row-gap 4px; label row flex align center column-gap 4px; wrapped component forced width 100%; a label row adds ~36px (32px label + 4px gap).",
+					"Preset icons: required = asterisk danger, info = info icon, question = question icon; info/question get extra inline-start 4px margin; icons have 2px top offset.",
+					"$visible/$disabled/$readonly resolved by wrapper and passed down; cell placement props (gRow/gCols/etc.) are consumed by wrapper; $label is HxLabel text (plain string)."
+				]
+			},
+			{
+				"name": "with-check",
+				"summary": "HxWithCheck: validation wrapper, message metrics, timing and manual dispatch.",
+				"rules": [
+					"Wrapper is vertical flex; first child width 100%; message HxLabel 14px font, 17px line-height, min-height 25.6px, 4px vertical padding; data-hx-checked warn/error.",
+					"alwaysKeepMessageDOM defaults false and causes layout shift when message appears/disappears; set true for stable forms (only effective when a $check rule is declared).",
+					"DynamicCheck is a single rule: on defaults to $supplyOn when omitted, otherwise no value-change monitoring (only manual dispatch); scopes limit manual dispatch; handle returns undefined pass, string error, or {level:'warn'|'error', message}.",
+					"Manual dispatch via context.checks.check(callback, {scopes, autofocus, ignoreWarn}); async callback; invocation budget default 100ms (min 100); throws/timeouts fail closed {hasError:true, errors:[]}.",
+					"Upload supports $check/$checkMsg but no $checkBox; wrapper consumes layout props and writes resolved state/data attrs."
+				]
+			},
+			{
+				"name": "overlay-dialog-drawer",
+				"summary": "Overlay templates: portal, padding, viewport widths, focus/tab trap and lifecycle.",
+				"nodes": [
+					"$hx-overlay",
+					"$hx-dialog",
+					"$hx-drawer"
+				],
+				"rules": [
+					"Overlay roots are templates rendered to document.body via portal only when shown; content padding is none by default — dialog/drawer content must add its own padding/flex layout; 6px container radius and box shadow.",
+					"Defaults: zIndex 1000 (per-instance used as-is; config min 10), autoGrabFocus true, tabTrap true, hideOnClickBackdrop false, hideOnEscape false.",
+					"Dialog/overlay/drawer width tokens xs..xl = 30/40/60/80/90vw; maxHeight xl = 30/40/60/80/90vh; alert width mapping differs; toast width mapping differs.",
+					"Drawer side roles height 100vh width by vw tokens (maxHeight ignored for side roles); top/bottom drawer width 100vw height by vh tokens; default drawer position right.",
+					"Focus: on open focus [data-hx-first-element] or first focusable then content container; on close restore focus to previous element if connected; portal root traps Tab/Shift+Tab; Escape closes when enabled anywhere inside; backdrop/content focusable.",
+					"Show callback runs once after mount before animation; hide during mounting frame is rejected with console warning; both backdrop and content accept only data-attribute props, not DOM handlers; toast opts out of focus/tab trap and restore; role list includes alert/dialog/drawer-*/toast-*."
+				]
+			},
+			{
+				"name": "alert-and-toast",
+				"summary": "Alert/Toast sizing, padding and dismissal semantics.",
+				"nodes": [
+					"$hx-alert",
+					"$hx-toast"
+				],
+				"rules": [
+					"Alert default width sm = 40vw; alert width xs..xl = 30/40/50/60/70vw; alert ignores backdrop/Escape dismissal.",
+					"Toast default width md = 30vw; toast width xs..xl = 20/25/30/35/40vw; corner edge gap 24px; toast disables focus/tab trap and focus restore.",
+					"Alert/Toast inner container padding 20px X/T/B; content row align start gap 8px margin-bottom 16px; icon 22px; footer buttons justify space-between when both groups, else end/start.",
+					"Toast auto-dismiss default 5000ms (number clamped min 2000ms; false/undefined disables manual bar? false = manual no bar; true uses global default); onDismissed fires at most once through accepted hide; dismiss bar 4px high (32/8) patterned progress.",
+					"Alert question takes yes required and no optional; ok alerts take confirm; alert/toast presets render icons/colors; toast defaults corner top-right."
+				]
+			},
+			{
+				"name": "popup",
+				"summary": "HxPopupProvider: anchoring, sameWidthAtMinimum, z-index and lifecycle.",
+				"nodes": [
+					"$hx-actions",
+					"$hx-select",
+					"$hx-m-select",
+					"$hx-datetime",
+					"$hx-date",
+					"$hx-time"
+				],
+				"rules": [
+					"HxPopupProvider requires sameWidthAtMinimum; popup width is at least trigger width when true, and minWidth render option is ignored when false.",
+					"Defaults zIndex 2000 (min 20), gapToEdge 5px (min 2), show/close fallback animation 200ms/50ms; auto placement prefers bottom then top, align logical left/right mirrors in RTL.",
+					"Popup portal DOM exists only while shown; hidden→prepare→prepared→active→hide→hidden lifecycle; nested popups count as inside (clicking nested option does not close outer); sibling popups close each other.",
+					"Custom triggers must use usePopupVisibleRef for outside-click/scroll/resize relayout; popup itself does not install those listeners."
+				]
+			},
+			{
+				"name": "tooltip",
+				"summary": "HxTooltip: placement, delays, padding, flip and content rules.",
+				"rules": [
+					"Tooltip is an accessory via shared tooltip prop/$tooltip on common-prop nodes; hover only (no focus trigger).",
+					"Defaults zIndex 1500 (min 15), showDelay 300ms (min 100), hideDelay 5000ms (min 1000), paddingX sm=8px, paddingY xs=4px, arrow 8px, minTriggerSize 40px, animationGapSize 16px, gapToEdge 0.",
+					"12 positions: top/top-left/top-right, bottom/bottom-left/bottom-right, left/left-top/left-bottom, right/right-top/right-bottom; flips once to opposite when no room (top↔bottom, left↔right); RTL mirrors.",
+					"Content string is i18n-translated, ReactNode rendered as node; tooltip hides after hideDelay and on ancestor scroll/resize; content container has no HxLabel wrapper."
+				]
+			}
+		]
+	},
+	{
+		"name": "data-model",
+		"title": "@hxbl/data and reactive model semantics",
+		"summary": "ERO proxy behavior, path syntax, events, array mutations and React subscription boundaries.",
+		"entries": [
+			{
+				"name": "reactive-root",
+				"summary": "reactive() accepts an object root (never an array), shares the target and creates independent roots for reactive inputs.",
+				"rules": [
+					"reactive()/ERO.reactive() accepts a plain object; passing an array throws 'Root cannot be an array' — wrap arrays as {rows: [...]}.",
+					"The proxy shares the original target object; wrapping an existing reactive object creates an independent root sharing the underlying plain object with separate listeners.",
+					"Assigning a reactive proxy/object into another reactive tree unwraps it to the plain object before storing.",
+					"Only root objects manage listeners; nested objects/arrays delegate events to the root; root path is empty string.",
+					"ERO.get/set support absolute paths starting with / and relative paths starting with ./ or ../."
+				]
+			},
+			{
+				"name": "paths-and-wildcards",
+				"summary": "Dot paths, bracket array segments, wildcard matching rules and reserved characters.",
+				"rules": [
+					"Path notation uses dots; array indices are bracket segments: items.[0].name (not items.0.name); '.' and '*' are reserved and cannot be literal property names.",
+					"Exact path matches only that path; '*' matches every change in the tree; 'path.*' matches descendants at any depth but NOT replacement of 'path' itself; 'a.*.b' matches one segment (including array indices); there is no '**'.",
+					"The same handler registered twice on the same path is added once; ERO.off requires the same path and handler; listener exceptions are caught and console.error logged, remaining listeners still run.",
+					"ERO.pathOf/rootOf require a reactive object and throw for plain objects; loosePathOf used by components preserves empty paths."
+				]
+			},
+			{
+				"name": "writes-and-events",
+				"summary": "Assignment/delete events, setValue null deletion, intermediate creation and silent modes.",
+				"rules": [
+					"Direct property assignment emits an event only when old !== new; deleting an existing property emits with newValue undefined; deleting a missing property or writing symbol properties emits nothing.",
+					"ERO.setValue(obj, path, value) assigns and auto-creates intermediate objects/arrays; path.set with null/undefined DELETES the final property (and can extend arrays with nulls when setting out-of-range indices).",
+					"ERO.setValueSilent modes: mute-all (default, no events), mute-leaf (suppress leaf change event but emit intermediate creation events), loud (same as setValue).",
+					"ERO.emit manually triggers a change event without mutation and accepts relative/absolute paths; old/new payloads are arbitrarily supplied.",
+					"Event shape: {root, parent, oldValue, newValue, pathToRoot, pathToParent}."
+				]
+			},
+			{
+				"name": "arrays",
+				"summary": "Array mutation event path and index event semantics.",
+				"rules": [
+					"push/pop/shift/unshift/splice/sort/reverse/fill/copyWithin are wrapped: one event is emitted on the ARRAY property path with shallow-copied oldValue/newValue arrays; length updates are suppressed during mutation to avoid duplicate events.",
+					"Array element assignment emits path items.[i]; replacing the array emits path items; nested object writes inside array elements emit items.[i].field.",
+					"indexOf/lastIndexOf/includes compare by underlying revoked objects so reactive proxies and plain objects match; fromIndex handling preserved.",
+					"Wildcard items.* receives index/descendant changes; ERO arrays cannot be the reactive root."
+				]
+			},
+			{
+				"name": "revoke-and-identity",
+				"summary": "revoke exposes plain objects without events; proxy identity is path-based and fresh wrappers are normal.",
+				"rules": [
+					"ERO.revoke(obj) returns the underlying plain object (or the input if not reactive); mutations through the revoked object do not emit events, while the proxy remains reactive and keeps working.",
+					"Arrays of len >0 revoke to a plain array; nested object proxies are recreated on access; rely on properties/paths not proxy identity.",
+					"Wrapping a reactive object in reactive() shares data but does not share listeners."
+				]
+			},
+			{
+				"name": "react-rendering-boundary",
+				"summary": "ERO events are not React state: subscriptions and ancestor repaint are required.",
+				"rules": [
+					"Native subscriptions: HxLabel $model/$field bindings, monitor-object $visible/$disabled/$readonly, $change monitors, optionsDependsOn.",
+					"Components that only read model values during render do not subscribe (optionsLabel, externally changed checkbox/radio, derived custom labels); add $change {on: paths, handle: () => 'repaint'} on the nearest common ancestor (grid/box/panel/root).",
+					"context.forceUpdate re-renders only the component subtree that called it, never parents or siblings.",
+					"Plain boolean/function $visible/$disabled/$readonly values are evaluated at mount/parent re-render and are not registered as monitors; use {on, handle, default} for model-driven changes.",
+					"Refs/identities: HxLabel subscribes to ERO field paths itself; checkbox/radio switchValue calls context.forceUpdate after setValue."
+				]
+			},
+			{
+				"name": "model-propagation",
+				"summary": "Container model propagation and silent object materialization.",
+				"rules": [
+					"flex, grid, box, panel, tabs and basic containers resolve their own $field as a child model and propagate the model to direct children; explicit child $model overrides.",
+					"If a container $field resolves to null/undefined, resolveChildModel writes {} silently (mute-all) during render so children receive a writable object; clearing with ERO.setValue(parent, field, null) deletes it and it re-materializes next render.",
+					"Only objects are materialized — arrays cannot be inferred; containers propagate object models only; leaf components such as MCheckbox bind array values directly.",
+					"Overlay templates receive the model passed to context.overlay.show(id, model); the component escape hatch hxc does not propagate model to children."
+				]
+			},
+			{
+				"name": "input-and-format-caveats",
+				"summary": "Value commit, delayed event, formatting and pagination listener caveats.",
+				"rules": [
+					"HxInput/HxFormatInput empty input commits undefined, never ''; model value '' normalizes to undefined; selectAll defaults true.",
+					"emitChangeDelay defaults 150ms: model is written silently on each change and the change event fires after delay; external model writes during delay can make event old/new payloads stale — model is source of truth; emitChangeOnBlur writes silently and emits on blur/Enter.",
+					"HxFormatInput has no range validation and datetime patterns write full valueFormat with missing parts defaulted from defaultValue or 0; number formatting truncates rather than rounds; unknown patterns downgrade to HxInput.",
+					"Do not attach ERO.on listeners to pagination data fields because HxPagination syncs internal state and model in multiple steps; use onPageNumberChange/onPageSizeChange/onPageChanged callbacks (rejecting change callbacks rolls back; onPageChanged rejection only logs)."
+				]
+			}
+		]
+	},
+	{
+		"name": "styling",
+		"title": "Styling, tokens, slots, cascade and RTL",
+		"summary": "How to style or override HX components safely.",
+		"entries": [
+			{
+				"name": "cascade-layer",
+				"summary": "All HX CSS is imported in @layer hx; unlayered application CSS wins without !important.",
+				"rules": [
+					"Styles are split into variables/, common/ slot rules, components/<name>/ modules and reset/ scoped roots; do not rely on internal class names or nesting depth.",
+					"Only elements inside [data-hx-root] and [data-hx-portal-root] are styled; portals inherit theme/language and mirror direction.",
+					"Do not use !important; add unlayered CSS matching data attributes when token/slot overrides are insufficient."
+				]
+			},
+			{
+				"name": "slot-variables",
+				"summary": "Slot resolution: --hx-*-this (override) → --hx-*-this-default (component) → fallback.",
+				"rules": [
+					"Set --hx-*-this on an element (inline or class) to override one element regardless of variant; set theme tokens on an ancestor wrapper to retint a subtree.",
+					"Variants are just rules that assign --hx-*-this-default; disabled state uses separate --hx-color-disabled-this pair so enabled colors are preserved.",
+					"Props compile to data-hx-* attributes; CSS keys on attributes and pseudo-classes rather than class names."
+				]
+			},
+			{
+				"name": "data-attributes",
+				"summary": "User data-* vs auto-generated data-hx-* separation.",
+				"rules": [
+					"For custom styling/locating use project-specific data-* via $attrs (any data-* name, not only data-hx-*); avoid className for styling hooks/selectors.",
+					"$attrs accepts string[] only for empty-string flags; for mixed flags and valued attributes use an object with emptyValued; explicit properties override emptyValued entries.",
+					"In object form, data-* boolean true becomes empty attribute value, false/null/undefined omit it, functions receive (model, context) and recompute on model changes; string array cannot carry values.",
+					"Never pass library-generated data-hx-* attributes through $attrs; components manage them."
+				]
+			},
+			{
+				"name": "rtl-logical-properties",
+				"summary": "All spacing/positioning is logical; direction comes from document dir and mirrors portals/tabs/drawers/toasts.",
+				"rules": [
+					"Use logical concepts (inline-start/end, block-start/end) in mental model; data attributes and CSS variables are logical.",
+					"Tabs active indicator/overflow more tab, drawers, toasts, tooltip arrow and upload gallery preview mirror in RTL."
+				]
+			},
+			{
+				"name": "global-config",
+				"summary": "configHx* and HxSettings defaults; component defaults read at render time, configHxRoot captured at HxRoot initialization; explicit props win.",
+				"rules": [
+					"Each component group exports configHx* and HxSettings.setup({group:{...}}) dispatches the same functions; component defaults are read at render time not captured in closures.",
+					"configHxRoot() settings (languageCode, themeCode, datetime/date/time value formats, reset flags) are captured when HxRoot/HxLanguageProvider/HxThemeProvider initialize, so they must be configured before the root mounts; changing them later does not update an initialized root.",
+					"Effective default = documented default overridden by host configHx*/HxSettings; omit props equal to effective defaults when generating concise node trees.",
+					"Use tokens/slots for visual values, configHx* for project-wide conventions, configHxRoot for app-wide language/theme/value-format defaults."
+				]
+			},
+			{
+				"name": "theme-switching-and-built-in-skins",
+				"summary": "Themes are data-hx-theme token blocks on root and portal roots; built-in light/dark/fresh/system switch through HxThemeContext with localStorage persistence.",
+				"rules": [
+					"Built-in codes: light (default base palette), dark (Graphite), fresh (Mint), system (follows prefers-color-scheme and resolves to light/dark while monitoring OS changes).",
+					"Switch via HxThemeContext.switchTo('dark' | 'fresh' | customCode), dark(), light(), system(), clear() (configured default), or useHxTheme() in React; HxThemeContext.current() reads the code and currentForDOM() the resolved code.",
+					"Switching updates data-hx-theme on every div[data-hx-root] and div[data-hx-portal-root] in the document (portals included) without re-rendering page nodes; CSS slots re-tint from tokens.",
+					"Persists to localStorage key HX-THEME; HxThemeProvider listens to storage events to sync across tabs. Clear with HxThemeContext.clear() or restore config in tests.",
+					"Set the default before HxRoot mounts with configHxRoot({themeCode:'dark' | 'fresh' | customCode}); HxRoot already nests HxThemeProvider.",
+					"Dark skin overrides contrast tokens for dark ink on bright accents, raises --hx-opacity-muted, and deepens backdrop/shadow; check per-role contrast.",
+					"Do not pass data-hx-theme through $attrs; manage themes with HxThemeContext/configHxRoot and CSS themes."
+				]
+			},
+			{
+				"name": "custom-themes-and-skins",
+				"summary": "Custom themes are CSS token blocks gated by data-hx-theme='<code>'; override leaf tokens on root and portal roots, plus subtree and slot overrides.",
+				"rules": [
+					"Custom theme CSS selector must include both: div[data-hx-root][data-hx-theme='my-brand'] and div[data-hx-portal-root][data-hx-theme='my-brand']; import after HX component styles, activate with HxThemeContext.switchTo('my-brand') or configHxRoot({themeCode:'my-brand'}).",
+					"Theme files live in unlayered CSS and win over @layer hx without !important; do not rely on internal class names, use data-hx-* selectors for structural rules and tokens/slots for visuals.",
+					"Override only changed leaf tokens (theme color roles ×6 with color/hover/focus/contrast/border variants, --hx-bg-color surfaces, --hx-text-color ramp, --hx-border-color/-light/-fix, --hx-opacity-muted, --hx-bg-color-backdrop, --hx-color-box-shadow); derived border/disabled/readonly/shadow tokens follow automatically.",
+					"Define each role contrast token for its own fill (e.g. warn uses dark ink on amber); bright accents need dark contrast ink; lift --hx-opacity-muted on dark surfaces so dimmed clear icons stay legible.",
+					"Subtree re-skin: tokens inherit, so set custom properties on an ancestor wrapper via CSS or page node $style (e.g. {'--hx-color-primary':'#7c5cff','--hx-bg-color':'#ffffff','--hx-text-color':'#4a5560'}); --hx-bg-color paints the root canvas, so root-level override re-tints the whole surface.",
+					"Single-element override: set the slot variable --hx-*-this (e.g. --hx-color-this, --hx-bg-color-this, --hx-border-color-this) on the element; disabled uses separate --hx-color-disabled-this; variants only assign --hx-*-this-default.",
+					"Keep custom themes in plain CSS files; avoid CSS-in-JS/runtime style generation and avoid overriding generated data-hx-* attributes through $attrs."
+				]
+			}
+		]
+	},
+	{
+		"name": "i18n",
+		"title": "Internationalization, translation keys and language switching",
+		"summary": "How HX language packs, ~ keys, model value translation, fallbacks, formats and runtime language switching work.",
+		"entries": [
+			{
+				"name": "setup-and-language-packs",
+				"summary": "Language registry starts empty; install or merge language packs before rendering and rely on HxRoot/HxLanguageProvider for initialization.",
+				"rules": [
+					"The library ships no default installed language pack: built-in labels render their key until a pack is installed. Install bundled English labels with StdHxLanguages.install('en', HxI18NDefaults).",
+					"StdHxLanguages.create({en: {...}, 'zh-CN': {...}}) installs several packs at once; StdHxLanguages.install(code, pack) replaces a pack; StdHxLanguages.merge(code, subset) deep-merges keys into an existing pack (install custom keys via merge when keeping HxCommon defaults); all mutators return void (not chainable).",
+					"StdHxLanguages.uninstall(code) removes a pack; StdHxLanguages.switchTo(languages) replaces all packs.",
+					"HxRoot already nests HxLanguageProvider; when building outside HxRoot use HxLanguageProvider. Provider initialization reads localStorage HX-LANGUAGE then falls back to configHxRoot({languageCode}) (default 'en'); call configHxRoot before HxRoot mounts.",
+					"Install at least the default language pack and any switchable language packs before rendering; custom React nodes (rc) that read translations need useHxLanguage/context.language themselves."
+				]
+			},
+			{
+				"name": "key-syntax-and-translation-scope",
+				"summary": "Static strings use ~ prefix for translation; model values require valueUseI18N; component *Key props and option labels render through HxLabel.",
+				"rules": [
+					"A string prefixed with ~ is a translation key resolved from the language pack, e.g. label('~pages.orders.title') or button('~HxCommon.SaveButton'); nested keys use dot paths (Common.Save).",
+					"Escape a literal leading tilde with a double backslash in source (\\~) so HxLabel displays ~text without translating; plain strings without ~ display literally.",
+					"I18NUtils.isI18NKey returns [isKey, keyOrText]; I18NUtils.addI18NPrefix / delI18NPrefix manage the prefix.",
+					"Static text props rendered through HxLabel (button.text, label text, badge text, panel title, tab headers, callout/alert/toast messages, placeholders, table headers/sort/filter/noData/fuzzyPlaceholder, pagination/upload/datetime/select/mSelect/mCheckbox/mRadio *Key props, input placeholder, option label/selectedLabel, $label, $labelTooltip.content, $check messages) resolve ~ strings automatically; pass plain strings, not label(...) nodes.",
+					"Model-bound $field values on label/button/badge are NOT translated by default (valueUseI18N false; configurable via configHxLabel/Button/Badge.valueUseI18N); set valueUseI18N: true when the model stores translation keys. Button value-bound text also ignores uppercase.",
+					"label format overrides i18n translation when specified (format applies to any value including static text); custom format functions receive the value and context; HxLabel with format enables language listener.",
+					"Direct content slots (table columns[].content, buttons.custom, tabs body, overlay children, input prefix/suffix, rich tooltips, actions custom content) are not auto-translated: wrap with label('~key') or page nodes.",
+					"Built-in component keys (HxCommon.* such as SaveButton, CancelButton, SelectPlaceholder, TableNoData, UploadError, PerPage, TotalItems1/2, DtpPlaceholder, etc.) can be overridden in a language pack or passed as a plain string/~Key prop."
+				]
+			},
+			{
+				"name": "language-switching-and-persistence",
+				"summary": "Switch runtime language with HxLanguageContext.switchTo or useHxLanguage; persists to HX-LANGUAGE, updates root/portal attributes and notifies labels.",
+				"rules": [
+					"Programmatic switch: HxLanguageContext.switchTo('zh-CN'); inside React use useHxLanguage().switchTo(code); read current code with current(); translate keys manually with get(key).",
+					"Switching updates data-hx-language on every div[data-hx-root] and div[data-hx-portal-root] (portals included), persists to localStorage key HX-LANGUAGE, and notifies listeners with (languageCode, 'language-code-change').",
+					"Language-aware HxLabels (static ~ keys, valueUseI18N, format) subscribe to context.language.on and re-render on change; HxLanguageProvider also listens to window storage events so tabs stay in sync.",
+					"Manual listeners use HxLanguageContext.on(listener) / off(listener); listener second argument is 'language-code-change' or 'languages-change'.",
+					"HxLanguageContext.initialize() re-runs saved preference -> configured default; HxLanguageContext.clear/setting default is via configHxRoot({languageCode}) before root initialization.",
+					"Build language switchers with button, buttonBar/actions or select in the page header; use button $events onClick: () => HxLanguageContext.switchTo('...') for explicit choices (the language switcher itself should use literal language names, not ~ keys, or keys present in all packs)."
+				]
+			},
+			{
+				"name": "fallback-chain",
+				"summary": "Missing translation keys fall back from exact code to parent language, then configured default language, then the key itself.",
+				"rules": [
+					"Resolution order: exact language code (e.g. zh-CN) -> parent language (zh; separators '-', '_' and '.' are recognized) -> configured default language (HxRootDefaults.languageCode) -> the key string itself as visible fallback.",
+					"StdHxLanguages.get(code) falls back to parent when exact pack missing; fallbackLanguage(code) returns parent or configured default; returns undefined when already at default.",
+					"Language pack lookup uses nested dot path via ERO.getValue; missing nested keys display the key, which makes untranslated labels easy to spot.",
+					"Language codes follow BCP-47 conventions (en, zh-CN, fr, etc.); install packs for codes you switch to and include HxCommon defaults where needed."
+				]
+			},
+			{
+				"name": "localized-formats-and-model-values",
+				"summary": "Localized format functions use HxFmt.install with optional languageCode; date/time value formats are configured by configHxRoot before root init.",
+				"rules": [
+					"HxFmt.install(code, func, languageCode?) registers a custom format; HxFmt.uninstall removes it; label format supports built-in codes or registered functions/codes.",
+					"Format code resolution tries current language (@suffix cache/key), then parent languages, then global code without suffix; predefined number formats (ng/nf0-6) are English-grouped, so install localized variants per language when needed.",
+					"Built-in date/time display codes df/tf/dtf apply to model values; configured value formats default to datetime y/m/dTh:n:s, date y/m/d, time h:n:s via configHxRoot({datetimeValueFormat, dateValueFormat, timeValueFormat}) before root initialization.",
+					"Label format takes precedence over valueUseI18N: when format is set, it formats the value with context language; otherwise static ~ keys and valueUseI18N translate text.",
+					"Date picker locale calendars (Japanese/ROC/Buddhist/Chinese/Korean) require enabling the corresponding locale providers; otherwise picker falls back to Gregorian."
+				]
+			},
+			{
+				"name": "language-data-attributes",
+				"summary": "data-hx-language on root and portal roots exposes the active language for language-specific CSS and testing.",
+				"rules": [
+					"data-hx-language is set on div[data-hx-root] and div[data-hx-portal-root] with the active language code (e.g. 'zh-CN'); updated automatically by HxLanguageContext.",
+					"Use [data-hx-language='zh-CN'] selectors for language-specific layout/typography tweaks; portals carry the attribute too.",
+					"Do not pass data-hx-language through $attrs; manage via language context/config."
+				]
+			}
+		]
+	},
+	{
+		"name": "styling-hooks",
+		"title": "Scenario-specific opt-in data-hx-* hooks",
+		"summary": "Hooks not added automatically; pass through $attrs and wrap text/icon prefix/suffix content in label(...) because plain strings cannot carry attributes.",
+		"entries": [
+			{
+				"name": "attrs-semantics",
+				"summary": "$attrs flag/object forms and data-* rules.",
+				"rules": [
+					"$attrs array shorthand sets each listed attribute to ''; use only when every attribute is an empty-string flag.",
+					"Object form {emptyValued: [...], 'data-x': value} mixes flags and valued attributes; explicit properties take precedence over emptyValued.",
+					"data-* true -> empty value, false/null/undefined -> omitted, functions receive (model, context)."
+				],
+				"examples": [
+					"$attrs: ['data-hx-label-input-embed', 'data-hx-label-input-prefix']",
+					"$attrs: {emptyValued: ['data-hx-label-input-embed', 'data-hx-label-input-prefix'], 'data-testid': 'price-prefix'}"
+				]
+			},
+			{
+				"name": "data-hx-label-input-embed",
+				"summary": "HxLabel inside input prefix/suffix: full-height sizing and input state color linkage.",
+				"rules": [
+					"Marks label embedded in input box: full-height sizing, focus/hover/disabled/readonly color linkage, and input padding/border-radius adjustment around the adornment."
+				]
+			},
+			{
+				"name": "data-hx-label-input-prefix/suffix",
+				"summary": "Text embedded labels: 8px horizontal padding, deduplicated spacing, never on icon labels.",
+				"rules": [
+					"Requires data-hx-label-input-embed; put marker on every text HxLabel of that side; adds standard 8px horizontal padding, narrows icon-facing side to 4px next to icon label, removes duplicated left padding between subsequent text labels; do not put on icon labels."
+				]
+			},
+			{
+				"name": "data-hx-label-svg-icon",
+				"summary": "Icon-only embedded label: square sizing and centered SVG.",
+				"rules": [
+					"Sizes the label as a square and centers the SVG icon; combine with data-hx-label-input-embed only, not prefix/suffix markers."
+				]
+			},
+			{
+				"name": "data-hx-label-single-line-ellipsis",
+				"summary": "Text-only label single-line ellipsis.",
+				"rules": [
+					"Single-line ellipsis for overflowing text; element children keep flex layout."
+				]
+			},
+			{
+				"name": "data-hx-label-check-msg",
+				"summary": "Custom validation message styling hook.",
+				"rules": [
+					"Marks check-message HxLabel text styling hook."
+				]
+			},
+			{
+				"name": "data-hx-button-input-embed + data-hx-button-svg-icon",
+				"summary": "Compact icon button embedded in input/select/datetime controls.",
+				"rules": [
+					"Used internally by selects/date-time pickers; custom controls can pass through $attrs."
+				]
+			},
+			{
+				"name": "data-hx-svg-icon-animation",
+				"summary": "Icon animation control.",
+				"rules": [
+					"Icon animation control on HxIcon/icon element."
+				]
+			},
+			{
+				"name": "data-hx-button-min-width",
+				"summary": "Overrides minimum button width to 100px.",
+				"rules": [
+					"Button min-width hook."
+				]
+			},
+			{
+				"name": "data-hx-first-element",
+				"summary": "Overlay content focus target on open.",
+				"rules": [
+					"Marks the element that receives focus when the overlay opens instead of first focusable/content."
+				]
+			},
+			{
+				"name": "input-prefix-example",
+				"summary": "Icon + text prefix and text suffix on an input.number.",
+				"examples": [
+					"input.number('@ngd8f2x', {$model: form, $field: 'price', prefix: [label(icon('house'), {$attrs: ['data-hx-label-input-embed', 'data-hx-label-svg-icon']}), label('$', {$attrs: ['data-hx-label-input-embed', 'data-hx-label-input-prefix']})], suffix: [label('USD', {$attrs: ['data-hx-label-input-embed', 'data-hx-label-input-suffix']})]})"
+				],
+				"nodes": [
+					"$hx-input",
+					"$hx-format-input",
+					"$hx-label"
+				]
+			}
+		]
+	},
+	{
+		"name": "field-semantics",
+		"title": "Fields, wrappers, shared props and generated attributes",
+		"summary": "Applicability of shared props, wrapper semantics, defaults and reactive fields.",
+		"entries": [
+			{
+				"name": "shared-props",
+				"summary": "Which open Hx prop blocks each node accepts.",
+				"rules": [
+					"HxStdProps adds $visible + $change; HxEditProps adds $disabled; ReadonlyProps adds $readonly; single-field form components add $model/$field ($field required; $model inherited allowed).",
+					"HxCommonProps adds size/width/height, padding, margin, border, border radius, flex/grid cell placement and tooltip (lifted to $tooltip); nodes list only blocks they accept.",
+					"$model propagates through flex, grid, box, panel, tabs and basic; overlay templates receive show() model.",
+					"With-label fields ($label/$labelTooltip/$labelBox) exist on label/badge and supported form nodes; with-check fields ($check/alwaysKeepMessageDOM/$checkBox/$checkMsg) exist on supported form nodes (upload omits $checkBox).",
+					"Overlay nodes do not inherit HxCommonProps size/spacing tokens; expose width/maxHeight/zIndex etc. plus $model/DOM groups/tooltip where rendered content accepts.",
+					"Basic elements accept only DOM groups and optional $model; icons accept marginT/R/B/L, $style and data-hx-* $attrs only (other data attrs ignored)."
+				]
+			},
+			{
+				"name": "auto-generated-attributes",
+				"summary": "Library-managed data-hx-* attributes not for user $attrs.",
+				"rules": [
+					"data-hx-model-path: resolved reactive path from $model/$field (example order.customer.name), omitted when unbound.",
+					"Component type markers: data-hx-flex/grid/box/panel/label/input/select/button/table/overlay; page roots also data-hx-page.",
+					"Reactive state: data-hx-visible ('' visible, 'no' hidden), data-hx-disabled, data-hx-readonly ('' when active, omitted otherwise).",
+					"Tooltip: data-hx-tooltip-podium on elements with $tooltip.",
+					"Wrappers/validation: data-hx-with-label-box/-row/-text/-icon; data-hx-with-check and data-hx-with-check-box; check messages carry data-hx-checked (warn/error) and data-hx-label-check-msg.",
+					"Reflected state/props: data-hx-checkbox-checked, data-hx-radio-checked, data-hx-label-text, data-hx-input-box, token attrs data-hx-color/border/border-radius/padding-x/cell-gap-x/width; app roots/portals add data-hx-root/data-hx-portal-root/data-hx-theme/data-hx-language.",
+					"Complete generated-attribute table lives in hx-docs data-hx-* Attributes page."
+				]
+			},
+			{
+				"name": "defaults-and-omission",
+				"summary": "How to omit props equal to effective defaults.",
+				"rules": [
+					"Field default is used when omitted; defaultConfig names configHx*/HxSettings key overriding it.",
+					"Effective default = documented default overridden by host configHx*/HxSettings; scan host app for configHx*/HxSettings and omit fields equal to effective default.",
+					"Only write fields whose value intentionally differs; keeps nodes concise and real overrides obvious."
+				]
+			},
+			{
+				"name": "reactive-fields",
+				"summary": "Dollar-prefixed reactive binding fields and overlay ids.",
+				"rules": [
+					"$visible/$disabled/$readonly accept boolean, (model)=>boolean function, or monitor {on, handle, default?}; use monitor for model-driven changes.",
+					"$change takes {on, handle} or arrays of rules; returning 'repaint' (or array containing it) requests subtree repaint.",
+					"$check (supported form fields) is one DynamicCheck: handle returns undefined pass, string error, or {level,message}; on defaults to node $field; scopes limits manual dispatch; invocation budget 100ms min, fail closed.",
+					"$label/$labelTooltip/$labelBox render through HxWithLabel; without $label or $labelTooltip plain component renders and $labelBox ignored.",
+					"Overlay nodes are templates registered by unique id (direct id, named handle shorthand e.g. dialog.edit(...), toast.info.infoToast(...), or direct preset explicit id); content can omit $model because show(id, model) interposes it."
+				]
+			}
+		]
+	},
+	{
+		"name": "native-capabilities",
+		"title": "Native capabilities and known component nuances",
+		"summary": "Recommended native HX capabilities and non-obvious component details.",
+		"entries": [
+			{
+				"name": "reactive-model-and-binding",
+				"summary": "ERO reactive model, $model propagation, $field binding and $change rules."
+			},
+			{
+				"name": "validation-and-label-wrapper",
+				"summary": "Use $label/$labelTooltip/$check/$checkBox/$checkMsg/alwaysKeepMessageDOM instead of custom validation markup; upload lacks $checkBox."
+			},
+			{
+				"name": "reactive-state-monitors",
+				"summary": "Monitor objects {on, handle, default} subscribe and update; plain functions/booleans are render-time only. $readonly exists only on input/format-input/textarea; $disabled absent on flex/grid/panel/tabs/table/pagination."
+			},
+			{
+				"name": "tooltips-and-label-tooltips",
+				"summary": "Use $tooltip on tooltip-capable nodes and $labelTooltip with required/info/question icons; do not build ad-hoc positioned tooltip elements."
+			},
+			{
+				"name": "overlay-templates-and-handles",
+				"summary": "Overlay templates by unique id; named handle shorthands; preset variants; context.overlay.show/hide; findClosestHxOverlayInstance only inside overlay content; alert no backdrop/Escape; toasts warn/error defaults; alert.question yes required/no optional."
+			},
+			{
+				"name": "format-inputs-and-datetime",
+				"summary": "input.number/integer/datetime(pattern, options); datetime/date/time display defaults @d/ymd :hns, @d/ymd, @d:hns; value formats follow root defaults; datetime factory owns valueFormat/defaultValue/charPlaceholderOnEmpty."
+			},
+			{
+				"name": "callout-kind-factories",
+				"summary": "callout.info/success/question/warn/error factories; callout({kind: icon(...), message}) for custom icon/kind."
+			},
+			{
+				"name": "tables-with-criteria",
+				"summary": "Bind $field to row array; cell content nodes get row model; renderPrepare client-side / onCriteriaChanged server-side; pagination nested config; toolbar/footer keys page-level props."
+			},
+			{
+				"name": "dynamic-option-controls",
+				"summary": "select/m-select/m-checkbox/m-radio/options-label share options model: static array or sync/async function; optionsDependsOn reload; onOptionsChange 'none'/'clear'/mapper; option labels accept page content but prefer plain strings."
+			},
+			{
+				"name": "layout-composition",
+				"summary": "Use flex/grid cell placement props, box, panel, tabs, buttonBar/compact, basic semantic elements and icon presets instead of raw HTML wrappers."
+			},
+			{
+				"name": "known-nuances",
+				"summary": "Special component implementation details.",
+				"rules": [
+					"$hx-icon only honors data-hx-* attributes in $attrs.",
+					"HxUpload accepts $check/$checkMsg but not $checkBox.",
+					"$hx-table composes with-check through HxWithCheckWithSupplyOn because no pre-built HxWithCheckTable export exists.",
+					"HxTable minWidth/maxWidth fields are in types but not applied by layout; HxFormatInput has no range validation; HxDateTimePicker popup width is independent from trigger."
+				]
+			},
+			{
+				"name": "native-dom-groups-and-events",
+				"summary": "$attrs/$style/$events keep DOM concerns apart; handlers receive (event, model, context); avoid className hooks; use hxc() for HX components without page constructor and rc() only for non-HX React components/tags.",
+				"rules": [
+					"$events handler model argument is resolved model: container inherited model normally, row object inside table cells, model passed to overlay.show inside overlay content.",
+					"Writing model in event handler does not auto-re-render all components; use monitor objects or ancestor $change repaint."
+				]
+			},
+			{
+				"name": "realistic-showcase-stories",
+				"summary": "Combine ERO model, page layout, validation/labels/tooltips, reactive state, dynamic options, tables/tabs, overlays via named handles and context.overlay.show, and toast feedback; avoid custom React controls duplicating HX features."
+			}
+		]
+	},
+	{
+		"name": "skills",
+		"title": "Detailed skill rules and content-slot exceptions",
+		"summary": "Condensed rules backing the pattern names; patterns are the primary machine-readable skill entries.",
+		"entries": [
+			{
+				"name": "grid-layout-containers-and-spans",
+				"summary": "Only direct children of HxGrid are grid cells; panel body and default tab body are HxGrid; nested grids need their own span 12; basic() needs box wrapper.",
+				"rules": [
+					"Grid placement props: gridColumn, gridColumnSpan, gridRow, gridRowSpan, gridJustifySelf, gridAlignSelf (1-based; mapped to gCol/gCols/gRow/gRows/data-hx-grid-cell-*).",
+					"Containers creating grid cells: grid/page.grid (columns 12/15/16), panel body (bodyColumns default 12), tab body when contentContainerType grid (default, 12 cols, gapX md).",
+					"Containers not creating grid cells: box (block), flex (flex), table (internal CSS grid, cells use col/row/cols/rows, content gridColumnSpan no effect), basic (no HxCommonProps), overlays (portal templates, no HxCommonProps).",
+					"Nested grid needs own gridColumnSpan:12 plus spans on its children; unspanned nested grid defaults span 3 and with 24px gaps 12 tracks can collapse to 0px.",
+					"Other internal CSS grid components are component-managed and not configured via gridColumnSpan: Tabs root/body, Panel root, Table content/footer, Textarea wrapper, MCheckbox/MRadio lanes, DateTime popup grids, Upload rows."
+				]
+			},
+			{
+				"name": "text-props-vs-label-nodes",
+				"summary": "Most text props are internally HxLabel-wrapped for i18n and adapted CSS; pass plain strings/~i18n keys there, reserve label(...) nodes for content slots, dynamic bindings and label options.",
+				"rules": [
+					"Pass plain strings/~i18n keys to: button.text; badge text (or use $field); panel title; tabs content[].header; callout/alert/toast message; pagination ofTotalPagesKey/perPageKey/totalItemsKey1/totalItemsKey2/totalCommaKey; optionsLabel optionsOnLoadKey/noOptionsKey/optionNotFoundKey and option label/selectedLabel; input/format-input/textarea placeholder; select/mSelect placeholderKey/filterPlaceholderKey/optionsOnLoadKey/noOptionsKey and option label/selectedLabel; datetime/date/time placeholderKey/startOfDayKey/noonOfDayKey/endOfDayKey/todayKey/clearKey/confirmKey; checkbox/radio text; mCheckbox/mRadio optionsOnLoadKey/noOptionsKey and option label; upload buttonUploadKey/galleryUploadKey/dndUploadKey/dndDescKey; table headers[].title, sortColumns[].text, filterColumns[].text, filterColumns[].options[].label, fuzzyPlaceholderKey, noDataKey, all sort/filter popup *Key props, buttons *Key props and nested pagination.*Key props; actions leading string; shared $label on with-label nodes/fields; $check returned message strings.",
+					"Exceptions rendered directly without automatic HxLabel: table columns[].content and buttons.custom, tabs body, overlay children, actions.tailing/leading custom label, input prefix/suffix, rich tooltips. Use label(...)/page nodes there for styled/i18n text (raw string buttons.custom misaligns vertically).",
+					"Use label(...) for: direct children of layout containers, dynamic model bindings label({$field, format}), label options/$attrs (e.g. input prefix/suffix embedded labels), and direct content slots.",
+					"Double-label nesting symptoms: placeholder loses placeholder color/position, panel title grows taller (~55px), pagination stretches/misaligns, callout/upload/alert/toast gains spacing, active tab/disabled contrast breaks."
+				]
+			},
+			{
+				"name": "table-row-actions-and-footer-content",
+				"summary": "Table cells have 32px min-height and no vertical padding; buttons/actions are 32px; add paddingT/paddingB xs; buttons.custom must be label/page node.",
+				"rules": [
+					"Put paddingT:'xs', paddingB:'xs' on actions/button node in a cell (or wrap in box with padding) to raise whole row to ~41px; use explicit paddingT/paddingB not paddingY.",
+					"buttons.custom is direct content rendered in footer flex/grid cell; raw string is not HxLabel wrapped and sits high — use label('...') or page node for alignment.",
+					"Table pagination keys are strings; custom text content slots ignore HxLabel."
+				]
+			},
+			{
+				"name": "tabs-header-plain-text",
+				"summary": "HxTabs active/hover/disabled colors target direct child span[data-hx-label]; plain string headers required.",
+				"rules": [
+					"A header built with flex.horizontal([icon(...), label(...)]) puts label one level deeper and active tab background turns primary while label/icon keep normal colors; use plain string headers and move icons/extra text into body; custom headers must style themselves."
+				]
+			},
+			{
+				"name": "reactive-reads-and-monitors",
+				"summary": "ERO mutations need subscriptions or ancestor repaint; use monitor object form for cross-field reactive state.",
+				"rules": [
+					"Use monitor objects {on, handle, default} for model-driven $visible/$disabled/$readonly; plain functions/booleans are render-time and not monitored.",
+					"Add $change: {on: [paths], handle: () => 'repaint'} on nearest common ancestor for render-only readers (optionsLabel, externally changed checkbox/radio, derived labels); forceUpdate only subtree.",
+					"Example: grid $change on ['filterStatus','locked'] refreshes select/optionsLabel/checkbox after lock button mutation."
+				]
+			},
+			{
+				"name": "explicit-vertical-padding",
+				"summary": "Use paddingT/paddingB; paddingY shortcut is shadowed on flex/grid/box/panel/actions.",
+				"rules": [
+					"Shared padding CSS resolves --hx-padding-t/b-this-default before --hx-padding-y-this; HxFlex/HxGrid/HxBox/HxPanel header/body set per-side defaults, shadowing paddingY.",
+					"paddingX works; set all required sides explicitly for exact spacing; same for marginT/marginB where margin defaults exist."
+				]
+			},
+			{
+				"name": "table-data-flow-and-footer",
+				"summary": "Client-side table pagination/data contract and direct content slots.",
+				"rules": [
+					"Bind $field to row array; columns[].content receives row as $model.",
+					"Client-side initial pagination model needs pageNumber, pageSize, totalPages, totalItems.",
+					"renderPrepare($model, data, context) returns full filtered/sorted rows (do not slice) and mutates data.pagination totals/pageNumber in place; table slices returned rows by pagination and writes corrected totals back. $model is the table's bound model object that contains the $field row array (read $model.<field>), not the rows array.",
+					"Pure client-side omits onCriteriaChanged; server-side fetch writes rows and fixes snapshot totals, reject rolls back; overlapping requests rejected.",
+					"Headers/sort/filter/option/table/pagination text keys are strings; columns[].content and buttons.custom direct content; table cell merging uses col/row/cols/rows; gridColumnSpan belongs on table node in outer grid.",
+					"Do not attach ERO.on listeners to pagination data fields; use callbacks."
+				]
+			},
+			{
+				"name": "visual-composition",
+				"summary": "Make realistic pages look like product screens, not test harnesses.",
+				"rules": [
+					"Use real domain copy/states, no implementation notes ($check, renderPrepare, wrapper/rendered-by text).",
+					"Plain label text with color (no opaque) or basic headings for section titles; opaque colored labels in flex column stretch full width into solid bars — use badge for compact chips and reserve opaque labels for inline horizontal chips.",
+					"Group controls in bordered box/panel with explicit paddingT/B, gridColumnSpan on every grid child, callouts for info/warn, realistic tables/actions/overlays; review browser alignment/contrast/empty/loading states."
+				]
+			},
+			{
+				"name": "actions-popup-width",
+				"summary": "HxActions root fills block containers making popup same width at minimum.",
+				"rules": [
+					"Root is block-level HxFlex and popup uses sameWidthAtMinimum true; block child stretches to container width and popup min-width follows trigger/root width.",
+					"Put actions in flex row or set $style:{width:'fit-content'} / explicit width."
+				]
+			},
+			{
+				"name": "enterprise-page-shell-and-breadcrumbs",
+				"summary": "Compose a consistent internal-page shell from flex/box: breadcrumb row above title row, header actions on the right, flexible content region below.",
+				"rules": [
+					"There is no dedicated page/header/breadcrumb node; use flex.vertical root with $style:{minHeight:'100vh'} and gapY none.",
+					"Header: box/flex with paddingX xl, paddingT lg, paddingB md; breadcrumb row flex.horizontal gapX sm alignItems center with labels (current crumb color primary); title row justifyContent space-between with title label color primary on left and compact secondary actions (Refresh etc.) on right.",
+					"Keep header actions secondary (outline/ghost/buttonBar.compact) so the page title is the visual anchor; page-level Save/Cancel belongs in a sticky bottom bar, not the header.",
+					"Breadcrumbs come from route/spec data; make earlier crumbs interactive with $events or link/ghost buttons and keep the current crumb non-interactive.",
+					"List-page filters go in a panel/toolbar above the table, not in the page header."
+				]
+			},
+			{
+				"name": "enterprise-layout-columns-and-panels",
+				"summary": "Enterprise pages use 12-column grids mapped to 3- or 4-column fields and task-grouped panels; spans must be explicit.",
+				"rules": [
+					"Span mapping on a 12-column grid/panel body: 4-column field row => span 3 each; 3-column => span 4 each; 2-column => span 6 each; 2/3+1/3 split => 8+4; 3/4+1/4 => 9+3; 4-up metric cards => span 3 each; full-width panel/section => span 12.",
+					"Panels are the grouping unit: full-width panel gridColumnSpan 12; main+side row 8+4 or 9+3. Every child in panel body is an HxGrid cell (bodyColumns default 12) and needs gridColumnSpan; set bodyGapX/bodyGapY/bodyPaddingT/bodyPaddingB explicitly as needed.",
+					"Set grid/panel gapY explicitly (default 0); use paddingT/paddingB not paddingY.",
+					"Group panels by user task (Basic info, Assignment, Schedule, Attachments, Notes), not by database table; prefer 1-3 panels above the fold and reserve full width for tables.",
+					"Tabs default contentContainerType grid: each tab body root needs gridColumnSpan 12 or choose contentContainerType flex/block.",
+					"No responsive breakpoint props exist in the DSL; choose desktop 3/4-column layouts and explicitly reduce columns/spans for narrow hosts."
+				]
+			},
+			{
+				"name": "sticky-bottom-action-bar",
+				"summary": "Pin form/detail actions to the bottom with a flex.vertical 100vh shell, flexGrow content and a sticky background-backed buttonBar box.",
+				"rules": [
+					"Root flex.vertical with $style:{minHeight:'100vh'} (or host scroll height) and gapY none; content region flexGrow 1; action bar last child.",
+					"Bar: box with $style:{position:'sticky', bottom:0, zIndex:1, background:'var(--hx-bg-color)'} wrapping buttonBar; buttonBar default padding (16px X, 12px Y) yields a ~56px bar — do not duplicate padding.",
+					"Use buttonBar leading/tailing (space-between) for Cancel left + primary Save right, or tailing only for right-aligned actions; primary solid, secondary outline/ghost.",
+					"Dialogs/drawers have no default content padding: use flex.vertical content root with maxHeight, scrollable flexGrow 1 middle and pinned footer.",
+					"Prefer sticky over position fixed; fixed bars require offsetting fixed sidebars and bottom padding so content is not covered.",
+					"On list pages keep table pagination/buttons in the table footer; page-level Create/Save goes in header or sticky bar."
+				]
+			},
+			{
+				"name": "audience-and-background-calibration",
+				"summary": "Before asking design questions, confirm the user's role and technical background, then adapt terminology, question depth, explanations and recommendations.",
+				"rules": [
+					"Ask briefly and without judgement early: role (business/product/operations, designer, QA, developer/engineer, mixed team) and familiarity with the page/component system; allow skipping and infer from context when obvious, confirming lightly.",
+					"Non-technical users: use plain product language and visible outcomes; avoid jargon such as ERO, reactive model, $field, monitor, renderPrepare, optionsDependsOn, HX node names, API/schema terms; explain why each question matters, give concrete examples/analogies, offer options with a recommended default, and describe the proposed screen section by section before technical details.",
+					"Technical users: concise node/prop/API wording, data shape, validation timing, events and state questions are fine.",
+					"Recommendations: default to standard conservative enterprise patterns for non-technical users and mention extension points to developers; for mixed audiences aim questions at the least technical person and add technical notes separately.",
+					"State the communication approach once (e.g. plain-language description of the page with default technical choices) and never use an unexplained technical term with a non-technical user."
+				]
+			},
+			{
+				"name": "spec-to-design-json-first",
+				"summary": "Turn the spec into a structured design JSON/TS object first (page, layout, model, fields, table, actions, permissions, assumptions), then derive nodes, ERO model and props from it.",
+				"rules": [
+					"Design object keys: page (title, breadcrumbs, route, pageType list/detail/form/dashboard); layout (columns 3/4, panels with names/spans, stickyFooter); model (entities, defaults, field paths, types, required/optional, readonly); fields (input type, label, placeholder, options source/values, validation, visibility/disabled conditions); table (source, columns, sort/filter/fuzzy, pagination client/server + pageSize, addRow inline/dialog/none, rowActions, bulkSelection, footer buttons); actions (label, kind, placement header/footer/row, confirmation/overlay); permissions/states (edit/delete rules, loading/empty/error, i18n); assumptions/open questions.",
+					"Validate before coding: every spec field appears once; option sources and defaults are explicit; table actions/permissions match the actions list.",
+					"Derivation map: model -> ERO.reactive(defaults) + $model/$field; options -> options/optionsDependsOn; validation -> $check; permissions/derived state -> monitor objects or $change repaint; layout -> grid/panel spans; table -> headers/columns/pagination/renderPrepare/onCriteriaChanged; actions -> header/buttonBar/sticky bar/row actions; labels -> plain strings/~keys.",
+					"Keep the design object as an intermediate artifact and update it when answers arrive; never emit raw JSON as page DSL."
+				]
+			},
+			{
+				"name": "design-discovery-qa",
+				"summary": "After audience calibration, ask a small batch of Q&A questions with concrete defaults; word questions for the user's background; proceed with defaults for unanswered items and state assumptions.",
+				"rules": [
+					"Step 0: run audience-and-background-calibration first and adapt wording/depth to the user's role and technical background.",
+					"Ask 3-5 questions at a time grouped by topic; offer a concrete default per question so the user can say 'use defaults'.",
+					"For non-technical users: explain each question in plain product language with visible behavior, concrete examples and why it matters; avoid technical terms. Example phrasings: status source -> '订单有哪些状态？这些状态是固定的，还是会在别的系统里新增或修改？'; table add-row -> '用户需要在这个列表里直接新增一行吗？还是点上方的“新建”按钮打开表单？'; page size -> '每页大概想看到多少条记录？翻页时是从当前列表里分，还是每次重新加载？'; filters -> '用户最常按什么条件找记录？需要关键字搜索吗？'; footer -> '保存/取消按钮希望固定在底部还是跟着内容走？保存成功后要提示什么？'.",
+					"For technical users: concise API/data-shape wording is fine (static enum/API/optionsDependsOn, pagination client/server + pageSize, filterColumns, fuzzyFilter, addRow, sticky footer); ask about API payloads, validation timing and events directly.",
+					"Must-ask topics: purpose/page type; title/breadcrumbs/back target and 3/4-column panel layout; entity fields, API payload sample, required/optional/defaults/readonly; status/enum option source (static enum, API/config, async, dependsOn) and empty label; table behavior (client/server pagination + pageSize, default sort, filter fields, fuzzy search, add-row inline/dialog/none, row actions, bulk selection, export/custom footer); validation/submission (required/cross-field, save draft vs submit, button placement header/sticky/table footer, success toast or overlay close); permissions and disabled/readonly conditions; loading/empty/error/no-permission states; i18n; files/overlays/special flows.",
+					"Ask only what changes the design; infer obvious defaults and state assumptions explicitly.",
+					"Default fallbacks: static options, 3-4 columns, 20 rows/page, no add-row unless asked, sticky bottom Save/Cancel on edit forms, toast on success; summarize assumptions in wording suited to the user's background."
+				]
+			},
+			{
+				"name": "loading-empty-error-no-permission-states",
+				"summary": "Design explicit loading, empty, error and no-permission states instead of only the happy path.",
+				"rules": [
+					"Loading: stable layout, loading label/callout, monitor-based $disabled on triggering actions, table pagination loading mode; never show empty while loading.",
+					"Empty: table noDataKey and/or callout.info or box with explanation + next-step primary action; say why empty and what to do.",
+					"Error: callout.error or toast.error with retry action; keep previous data/form values; criteria rejections roll back, server failures need visible messages; clear stale errors on retry.",
+					"No permission: hide with monitor-based $visible when not discoverable, or disable with $disabled + $tooltip explaining why; whole restricted area uses callout.warn with contact/role guidance.",
+					"Drive flags from reactive model fields with monitor objects {on, handle, default} or ancestor $change repaint; always reset loading on both success and failure."
+				]
+			},
+			{
+				"name": "responsive-narrow-layout-without-breakpoints",
+				"summary": "Handle narrow/embedded hosts without breakpoint props by choosing spans for the host width and using wrapping flex/button bars, table scrolling and drawer/dialog sizes.",
+				"rules": [
+					"No responsive/breakpoint props exist: gridColumnSpan/widths are code-chosen, not CSS media queries. Wide 4-col (span 3)/3-col (span 4) -> medium 2-col (span 6) -> narrow 1-col (span 12); side panels 8+4 or 9+3 stack to 12+12; 4-up cards -> 6+6 -> 12.",
+					"Flex wrap defaults true and buttonBar wraps; put toolbars/actions in flex.horizontal or buttonBar, use flexBasis/width tokens or $style min widths instead of fixed single-line px rows.",
+					"Tables: scrollHeight + fixedStartColumns for horizontal scroll; drop low-priority columns on narrow layouts; keep primary actions/identifiers visible.",
+					"Overlays: dialog width xs/sm (viewport % tokens) for modest forms or drawer bottom/left/right for narrow hosts; avoid fixed px widths.",
+					"For adaptive spans, choose/construct the page definition from ResizeObserver/matchMedia in the host shell; do not rely on CSS overrides of grid spans. Verify widths like 360/768/1280px."
+				]
+			},
+			{
+				"name": "accessibility-labels-focus-keyboard",
+				"summary": "Use visible labels, accessible names, native interactive components, logical focus order and sufficient contrast; verify keyboard operation.",
+				"rules": [
+					"Every control needs a visible $label string (placeholders are hints, not labels); use $labelTooltip for extra help; icon-only buttons need $attrs {'aria-label': '...'}.",
+					"Use native HX interactive components (button/select/checkbox/radio/tabs/actions/pagination/overlay/dialog/drawer) instead of clickable labels/boxes; keep built-in keyboard behavior and focus outlines.",
+					"Overlays: keep autoGrabFocus/tabTrap true; initial focus target can use $attrs {'data-hx-first-element': true}; close/cancel must be keyboard reachable; alerts/toasts are not form input.",
+					"Keep DOM/focus order logical (header -> content -> sticky footer); don't reorder interactive controls with CSS order.",
+					"Use palette colors with sufficient contrast; avoid opaque labels in flex columns; use basic headings wrapped in box inside grids for document structure.",
+					"Set alwaysKeepMessageDOM true on forms so validation messages don't cause layout jumps; test Tab/Shift+Tab/Enter/Space/Escape/arrow keys on popups/selects/tabs/overlays."
+				]
+			},
+			{
+				"name": "destructive-confirmation-and-feedback",
+				"summary": "Use alert.question confirmation with explicit yes/no and item-naming message for destructive actions; use toast.success/toast.error for subsequent feedback.",
+				"rules": [
+					"Mark destructive triggers color danger and trigger alert.question.<handle> via context.overlay.show('handle', row); message names the affected item; yes performs the change and shows success feedback, no leaves state.",
+					"Alerts ignore backdrop/Escape and are blocking for consequential confirmation; use alert.info for simple acknowledgement, dialog/drawer for forms, toast for non-blocking success/error feedback.",
+					"Error toasts explain what failed and optionally offer retry; destructive confirmation stays blocking until answered.",
+					"Never put an unconfirmed destructive primary action in sticky footer/header; avoid confirmation for harmless reversible actions (consider Undo toast); bulk destructive confirmations include affected count.",
+					"After deletion clear selection/related errors and stay on the list page."
+				]
+			},
+			{
+				"name": "list-page-toolbar-filters-and-bulk-actions",
+				"summary": "Standardize enterprise list pages: header Create action, filter panel, table sort/filter/fuzzy/pagination in footer, row actions and safe bulk removal.",
+				"rules": [
+					"Page structure: header breadcrumbs/title + primary Create action (dialog or navigate); optional status/view tabs; filter panel above table (3-4 columns select/date/input spans) with Clear/Search; full-width table below.",
+					"Use table sortColumns/filterColumns/fuzzyFilter defaults instead of custom filter bars; fuzzyFilter change is immediate, enter+blur commits on Enter/blur; filter labels plain strings.",
+					"Pagination in table footer; configure allowedPageSizes/showPageSize when needed; renderPrepare handles client-side filtering/sorting/pagination without slicing rows.",
+					"Row actions in actions menu at row end with paddingT/paddingB xs; keep frequent primary action visible.",
+					"Built-in bulk removal: buttons.removeSelectedRows (row checkbox queue), optional removeRenderedRows/removeAllRows and acrossPagesRemoveQueue; confirm bulk deletion with affected count; custom bulk operations keep selection explicit in model/row field.",
+					"Long tables set scrollHeight so header stays visible; do not mix inline add-row and dialog create unless both are required; states follow loading-empty-error-no-permission-states."
+				]
+			},
+			{
+				"name": "visual-verification-loop",
+				"summary": "After generating/editing a page, render it in a real browser/Storybook, inspect layout/metrics/states and exercise interactions before finishing.",
+				"rules": [
+					"Check layout: no collapsed grid spans, horizontal overflow or sticky footer overlap; panels/fields align on the 12-column grid; long text truncates/wraps acceptably.",
+					"Check metrics: headers ~44px, controls 32px, labels min 32px, table rows ~33px or ~41px with padded actions, footers 44px, buttons 32px, popup widths fit trigger; padding/gaps even; placeholder/active tab/disabled/readonly/selected/hover visuals right.",
+					"Check states: empty/no-data, loading, error, no-permission, validation messages (alwaysKeepMessageDOM) render with readable contrast and no layout jump.",
+					"Exercise interactions: mouse/keyboard popups (select/date/actions), table filter/sort/fuzzy/paginate, add/remove rows if enabled, validation submit, reactive $visible/$disabled/$readonly, overlays focus trap/close and toast feedback, upload validation.",
+					"Measure DOM boxes with getBoundingClientRect when uncertain, use data-* attrs to locate nodes, test narrow+wide hosts and dark/RTL when relevant; fix and re-render; if no browser/Storybook is available, state what remains unverified."
+				]
+			},
+			{
+				"name": "i18n-setup-and-language-switching",
+				"summary": "Install language packs before rendering, use ~ keys and *Key props, translate model values with valueUseI18N, and switch runtime language with HxLanguageContext.",
+				"rules": [
+					"Registry starts empty: StdHxLanguages.install('en', HxI18NDefaults) or create({...}); merge(code, subset) for custom keys; install replaces a pack; mutators return void.",
+					"HxRoot/HxLanguageProvider initializes from HX-LANGUAGE then configHxRoot({languageCode}) (must be set before root mounts); install all needed language packs before rendering.",
+					"Static strings use ~keys (nested dot paths); escape literal ~ with \\~; component *Key props and option labels resolve ~ automatically; pass plain strings not label(...) nodes; direct slots need label('~key').",
+					"Model $field values on label/button/badge need valueUseI18N: true (default false); format overrides i18n; format translation resolves current language then parent then global.",
+					"Switch via HxLanguageContext.switchTo(code) or useHxLanguage().switchTo; persists HX-LANGUAGE, updates data-hx-language on roots/portals, notifies labels/listeners; fallback exact -> parent -> default -> key."
+				]
+			},
+			{
+				"name": "theme-switching-and-built-in-skins",
+				"summary": "Switch built-in light/dark/fresh/system skins through HxThemeContext; theme is a token block on data-hx-theme applied to root and portal roots without re-render.",
+				"rules": [
+					"Built-ins: light, dark (Graphite), fresh (Mint), system (prefers-color-scheme monitor); codes select CSS token blocks on root and portal roots.",
+					"HxThemeContext.switchTo/dark/light/system/clear or useHxTheme(); current()/currentForDOM(); switching updates all root/portal data-hx-theme attrs without re-rendering nodes.",
+					"Persists to localStorage HX-THEME; HxThemeProvider storage listener syncs tabs; HxRoot already nests HxThemeProvider; configHxRoot({themeCode}) default must be set before root init.",
+					"Theme switchers in page headers use buttons/buttonBar with $events calling HxThemeContext; restore with clear() in tests.",
+					"Dark skin overrides contrast tokens and --hx-opacity-muted; verify contrast per role; portals update automatically."
+				]
+			},
+			{
+				"name": "custom-skin-token-overrides",
+				"summary": "Custom skins are plain CSS token overrides gated by data-hx-theme selectors on root and portal roots; subtree overrides use inherited tokens and single elements use --hx-*-this slots.",
+				"rules": [
+					"Custom theme CSS must target both div[data-hx-root][data-hx-theme='code'] and div[data-hx-portal-root][data-hx-theme='code']; import after component styles; activate via HxThemeContext.switchTo('code') or configHxRoot({themeCode:'code'}).",
+					"Override only changed leaf tokens (colors/roles + hover/focus/contrast/border variants, bg surfaces, text ramp, borders, opacity-muted, backdrop, box-shadow); derived tokens follow; define contrast per role and raise opacity-muted on dark surfaces.",
+					"Tokens inherit: set custom properties on an ancestor wrapper via CSS or page node $style (e.g. --hx-color-primary, --hx-bg-color, --hx-text-color); --hx-bg-color paints the root canvas; avoid overriding at root accidentally when only a region should change.",
+					"Single element: set --hx-*-this slot variable (--hx-color-this, --hx-bg-color-this, --hx-border-color-this); disabled uses --hx-color-disabled-this; variants only assign -this-default.",
+					"Use unlayered CSS without !important over @layer hx; target data-hx-* for structure; avoid CSS-in-JS, className hooks and setting library-managed data-hx-* via $attrs."
+				]
+			}
+		]
+	},
+	{
+		"name": "manifest",
+		"title": "Reading and maintaining this vocabulary manifest",
+		"summary": "How the static JSON asset is structured, kept in sync and consumed by AI assistants.",
+		"entries": [
+			{
+				"name": "manifest-fields",
+				"summary": "Top-level fields of dist/ai/vocabulary.json.",
+				"rules": [
+					"version: package version; description: one-paragraph DSL summary; guide: how to read tree/fields/groups/bases/types/defaults/patterns/reference.",
+					"example: complete valid page expression; nodes: one entry per node type; wrap_nodes: page.flex/page.grid wrappers; types: shared type values; bases: pass-through attrs/events per element; patterns: usage patterns with kind (page-dsl/runtime/workflow) and exampleFormat (dsl/typescript/questions); catalog: node catalog rows; composition: composition-only exports; reference: structured tokens/containers/components/data-model/styling/i18n/styling-hooks/field-semantics/capabilities/skills/manifest topics; page_examples: four complete design JSON + DSL pairs (list, detail/edit, form, dashboard); skill_materialization: advice for turning patterns into host-project skills."
+				]
+			},
+			{
+				"name": "node-entry-shape",
+				"summary": "Node entries contain fields with required/optional type/default/defaultConfig and authoring details.",
+				"rules": [
+					"Each node entry has type, description, element key into bases, fields (each exactly one of required true or optional true with type, optional values/default/defaultConfig and description) and authoring (factories, call, optional notes, wraps, ordered examples from minimal to fully loaded).",
+					"Page root is simply the outermost $hx-flex or $hx-grid node; there is no separate page node type."
+				]
+			},
+			{
+				"name": "keeping-in-sync",
+				"summary": "Field tables are hand-maintained and checked by tests.",
+				"rules": [
+					"Update components/<name>/fields.ts when a component prop changes; no build-time generation.",
+					"test/ai-spec.test.ts asserts node fields match field tables + shared/DOM/wrapper fields, required/optional exclusivity, element bases exist, usage patterns are well-formed.",
+					"test/acceptance.test.ts asserts every node has constructor/render fixtures, every field rejects invalid values with field-named error, and shared visual/reactive props render data attributes.",
+					"A static JSON asset survives tree-shaking, needs no runtime import and is read directly from @hxbl/page/ai/vocabulary.json."
+				]
+			}
+		]
+	}
+];
+
+/** Advice for materializing patterns/reference into host-project skills. */
+export const SKILL_MATERIALIZATION: SkillMaterializationGuide = {
+	"recommendation": "If you are an AI assistant working in a project that depends on @hxbl/page and the host supports skill/instruction files, materialize the relevant patterns and reference entries into local project skills whenever possible; keep them in sync with this manifest instead of relying on a one-time read of the JSON. Include an audience-calibration interaction rule (confirm role/technical background before questions; use plain language and examples for non-technical users), keep the workflow patterns (discovery, design JSON, visual verification) alongside the DSL patterns, and materialize the i18n and theme/custom-skin rules (language packs and switching, ~ keys/valueUseI18N, HxThemeContext built-ins, custom data-hx-theme token CSS, subtree/slot overrides).",
+	"steps": [
+		"Use pattern names (and reference topic/entry names) as skill names or anchors; keep when/how/example and key rules concise.",
+		"Add project-specific conventions not in this manifest: data-* naming, theme tokens, host configHx*/HxSettings overrides, local page components, API conventions.",
+		"Split or group by task when a single skill is too broad: layout/grid, text and content slots, forms/validation, tables, overlays/popups, reactive model/data.",
+		"Keep materialized skills aligned with @hxbl/page/ai/vocabulary.json when dependencies upgrade; do not rely only on a cached copy."
+	]
+};

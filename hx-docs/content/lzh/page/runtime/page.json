@@ -1,0 +1,4 @@
+{
+  "title": "行时与校验",
+  "description": "validatePage、renderRoot、renderPage 及所出之页面运行时。"
+}

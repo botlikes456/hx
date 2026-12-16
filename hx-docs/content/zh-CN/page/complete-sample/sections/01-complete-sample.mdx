@@ -1,0 +1,17 @@
+# 完整示例
+
+本页是一个完整、可运行的 `@hxbl/page` 示例，在一个页面中综合展示 DSL 的核心能力：绑定在根节点上的 `ERO.reactive` 模型、布局容器、带标签和校验的输入控件、标签页、数据表格、操作菜单、按钮栏、浮层模板以及 toast 反馈。点击演示下方的 **Source** 按钮可查看完整代码。
+
+<Demo id="complete"/>
+
+## 本示例展示的内容
+
+- 使用 `$model` 绑定在根节点上的响应式订单模型；后代节点相对该模型绑定字段。
+- 使用 `page.flex.vertical`、`flex.horizontal`、`grid.c12`、`panel`、`tabs`、`callout` 和 `badge` 组合布局。
+- 通过 `$label`、`$labelTooltip`、`$check` 和 `alwaysKeepMessageDOM` 使用原生标签和校验。
+- 带内嵌前缀标签的格式化输入（`input.number` 和 `data-hx-label-input-*` 属性）。
+- 由模型 `locked` 标志驱动的响应式 `$readonly`、`$disabled` 和 `$visible` 状态。
+- 绑定到行数组的数据表格，支持页面内容单元格、行索引和格式化。
+- 操作菜单和按钮栏，可直接变更响应式状态。
+- 通过命名句柄注册的浮层模板（`dialog.previewOrder`、`alert.question.discardConfirm`、`toast.success.savedToast`），并通过 `context.overlay.show` 触发。
+- 浮层中的原生页面内容，自动接收打开浮层时传入的模型。

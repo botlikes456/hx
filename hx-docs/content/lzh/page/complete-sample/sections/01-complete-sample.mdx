@@ -1,0 +1,17 @@
+# 全例
+
+此页乃一完整可行之 `@hxbl/page` 示例，合 DSL 之要于一页：以 `ERO.reactive` 模型系于根，兼布陈之器、附标签校验之输入、标签页、表、动作菜单、按钮栏、浮层模板与 toast 之报。点演示下之 **Source** 按钮，可览全码。
+
+<Demo id="complete"/>
+
+## 此例所明
+
+- 以 `$model` 系响应式订单模型于根；后裔节点相对之而系字段。
+- 以 `page.flex.vertical`、`flex.horizontal`、`grid.c12`、`panel`、`tabs`、`callout` 与 `badge` 合布陈。
+- 借 `$label`、`$labelTooltip`、`$check` 与 `alwaysKeepMessageDOM` 用原生标签校验。
+- 以 `input.number` 及 `data-hx-label-input-*` 属性作带内嵌前缀标签之格式化输入。
+- 由模型 `locked` 标志驱动之响应式 `$readonly`、`$disabled` 与 `$visible` 状态。
+- 系于行数组之数据表，具页面内容之格、行索引与格式化。
+- 操作菜单与按钮栏，可直接变响应式状态。
+- 以命名句柄注册之浮层模板（`dialog.previewOrder`、`alert.question.discardConfirm`、`toast.success.savedToast`），由 `context.overlay.show` 触发。
+- 浮层内之原生页面内容，自受开启浮层时所传之模型。

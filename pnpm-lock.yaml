@@ -287,6 +287,9 @@ importers:
       '@hxbl/data':
         specifier: workspace:*
         version: link:../hx-data
+      '@hxbl/page':
+        specifier: workspace:*
+        version: link:../hx-page
       minisearch:
         specifier: ^7.2.0
         version: 7.2.0

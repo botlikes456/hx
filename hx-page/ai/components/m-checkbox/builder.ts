@@ -12,7 +12,7 @@ export const mCheckboxSpec: NodeSpec = {
 	authoring: {
 		factories: ['mCheckbox'],
 		call: 'mCheckbox({options, $model?, $field, ...options}) — options and $field are required; $model may be inherited.',
-		notes: 'Options may be a static array or a (possibly async) function; option labels accept page nodes and selected labels. Supports maxChecked, toModel/fromModel, $check and $label.',
+		notes: 'Options may be a static array or a (possibly async) function; option labels accept page nodes and selected labels. Supports maxChecked, toModel/fromModel, $check and $label. direction dir-x with lanes lays options out in an internal CSS grid of that many columns; options are generated, not page children, so gridColumnSpan does not apply to them. optionsOnLoadKey, noOptionsKey, option label and $label are rendered through HxLabel; pass plain strings or ~i18n keys, not label(...) nodes. Layout: default direction dir-y; default gaps 8px X and 0 Y; each option is a 32px row; dir-x with lanes 1..10 uses an internal CSS grid of that many auto columns.',
 		examples: [
 			'mCheckbox({$model: form, $field: \'tags\', options: [{value: \'a\', label: \'Alpha\'}, {value: \'b\', label: \'Beta\'}]})',
 			'mCheckbox({$model: form, $field: \'features\', options: loadFeatures, optionsDependsOn: \'plan\', direction: \'dir-x\', lanes: 2, gapX: \'sm\'})',

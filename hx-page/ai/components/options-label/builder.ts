@@ -12,7 +12,7 @@ export const optionsLabelSpec: NodeSpec = {
 	authoring: {
 		factories: ['optionsLabel'],
 		call: 'optionsLabel({options, $model?, $field, ...options}) — options and $field are required; $model may be inherited.',
-		notes: 'Reads the value at $field and maps it through the option labels (or selectedLabel); handles loading, empty, not-found and array values. Supports $label wrapping.',
+		notes: 'Reads the value at $field and maps it through the option labels (or selectedLabel); handles loading, empty, not-found and array values. Supports $label wrapping. optionsOnLoadKey, noOptionsKey, optionNotFoundKey and option label/selectedLabel are rendered through HxLabel; pass plain strings or ~i18n keys, not label(...) nodes.',
 		examples: [
 			'optionsLabel({$model: form, $field: \'tier\', options: tiers})',
 			'optionsLabel({$model: form, $field: \'tags\', options: loadTags, optionsDependsOn: \'tenant\', optionNotFoundKey: \'Unknown tag\'})',

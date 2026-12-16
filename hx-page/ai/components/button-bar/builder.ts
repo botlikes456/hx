@@ -11,7 +11,7 @@ export const buttonBarSpec: NodeSpec = {
 	authoring: {
 		factories: ['buttonBar', 'buttonBar.compact'],
 		call: 'buttonBar(options?) / buttonBar.compact(options?) — leading/tailing accept page content or arrays of page content.',
-		notes: 'Justify-content is managed automatically: space-between when both groups exist, start for leading only and end for tailing only. buttonBar.compact sets compact true and renders HxCompactButtonBar.',
+		notes: 'Justify-content is managed automatically: space-between when both groups exist, start for leading only and end for tailing only. buttonBar.compact sets compact true and renders HxCompactButtonBar. Layout: horizontal flex with automatic justify space-between/start/end; defaults gapX/gapY xs (8px/4px), paddingX lg (16px), paddingT/B md (12px); compact sets all padding to none.',
 		examples: [
 			'buttonBar({leading: button(\'Back\')})',
 			'buttonBar({leading: [button(\'Cancel\', {variant: \'ghost\'})], tailing: [button(\'Save\', {color: \'primary\'})]})',

@@ -1,7 +1,22 @@
 # @hxbl/page
 
+> This project is written by AI.
+
 A small, readable page DSL for the HX design system. A page is written as a tree,
 so the code on screen has the same shape as the page on screen.
+
+## For AI agents
+
+**Before writing, reviewing or fixing any page code, read
+`@hxbl/page/ai/vocabulary.json`** (installed as
+`node_modules/@hxbl/page/ai/vocabulary.json`; in this monorepo build/read
+`hx-page/dist/ai/vocabulary.json`). It is the single source of truth for nodes,
+fields, defaults, layout metrics, i18n/theming rules, complete page examples and
+the required page-design workflow. Also read [`AGENTS.md`](./AGENTS.md) for the
+short workflow checklist.
+
+Do not guess node names or props from memory and do not rely only on runtime
+exports. Validation and render errors include a pointer back to the vocabulary.
 
 ## Install
 
@@ -166,46 +181,63 @@ asset, `ai/vocabulary.json`.
 
 ## For AI
 
-The vocabulary is shipped as a plain JSON asset, so it is available without
-running the library and without relying on runtime exports:
+The vocabulary is shipped as a plain JSON asset, available without running the
+library:
 
 ```
 @hxbl/page/ai/vocabulary.json
 ```
 
-It contains the node types, their fields (`required`, `type`, `values`,
-`description`), how each node is authored (`authoring.factories`,
-`authoring.call`), the shared type values (`types`) and the per-element
-attribute and event lists (`bases`), a complete example, and a `guide` field
-that explains how to read the file. The JSON is the single AI artifact: nothing
-about the vocabulary is exported at runtime.
+It is the single AI artifact: the library's runtime API is the DSL constructors
+and render/validate functions, while all AI-facing guidance ships as JSON and
+`AGENTS.md`. The file contains:
+
+- `guide` — how to read the file: tree rules, DOM groups, `$model` propagation,
+  default omission, overlay templates, patterns and references.
+- `nodes` / `wrap_nodes` / `types` / `bases` — node types, fields
+  (`required`/`optional`, `type`, `values`, `default`, `defaultConfig`),
+  authoring factories, shared types and per-element attrs/events.
+- `patterns` — 47 scenario/workflow recipes with `kind` (`page-dsl`, `runtime`,
+  `workflow`), `exampleFormat` (`dsl`, `typescript`, `questions`), `when`, `how`,
+  `nodes` and `example`.
+- `reference` — structured topics: `tokens`, `containers`, `components`,
+  `data-model`, `styling`, `i18n`, `styling-hooks`, `field-semantics`,
+  `native-capabilities`, `skills`, `manifest`.
+- `catalog` / `composition` — node/component inventory and composition-only
+  exports.
+- `page_examples` — four complete `design` JSON -> `dsl` pages (list,
+  detail/edit, create form, dashboard).
+- `skill_materialization` — guidance for materializing patterns/reference into
+  host-project skills.
+
+When validation fails, `renderPage` / `renderRoot` throw an error with every
+problem and a pointer to the vocabulary. Page validation is enabled by default
+outside production and skipped in production (`NODE_ENV=production` or
+`import.meta.env.PROD`/`MODE=production`); override with
+`configHxPageValidation({enabled: true | false})` (`enabled: undefined` restores
+the default). On the first validation or render the runtime also logs a one-time
+`[hx-page]` AI guidance message pointing to the vocabulary and `AGENTS.md`,
+regardless of whether validation succeeds. AI guidance (console message and the
+hint appended to validation errors) follows the same dev-on/prod-off default and
+`configHxPageAiGuidance({enabled: true | false})`. Start with `guide`, then the
+relevant `patterns`, then `reference`/`nodes` detail; use `page_examples` as
+complete references.
 
 ### Where the vocabulary comes from
 
-Each component node accepts three kinds of fields, and the vocabulary is
-assembled accordingly:
+Each node is described in its own directory under `ai/components/<name>/`:
+`fields.ts` lists the node's component fields, shared prop groups, DOM groups
+and defaults; `builder.ts` documents the node (description, factories, call
+syntax, examples) and registers its `NodeSpec`. Shared prop descriptions live in
+`ai/spec/common.ts`, shared type values and element bases in `ai/spec/`, and
+`ai/builder/std.ts` composes the final field list. Structured reference data,
+page examples and skill materialization live in `ai/reference.ts`,
+`ai/page-examples.ts` and `ai/vocabulary.ts`; the build writes everything to
+`dist/ai/vocabulary.json`.
 
-- **Component props** — generated at build time by
-  `ai/generate-fields.ts` from the component prop types
-  (`HxExtFlexProps`, ...): names, type text and the JSDoc descriptions of the
-  source interfaces, plus per-node corrections (button's required `text`).
-  The result is committed as one file per node under `ai/spec/`
-  (`flex.ts`, `grid.ts`, `button.ts`), alongside the generated `bases.ts`
-  (per-element attrs and events) and `types.ts` (shared type names like
-  `HxGap` with their allowed values, resolved once instead of per field);
-  a build refreshes them, so a prop change without a regeneration shows up
-  as a git diff.
-- **Shared Hx props and DOM groups** — described once in
-  `ai/spec/common.ts`: `$model` / `$field` / `$visible` / `$change` /
-  `$disabled`, size and spacing tokens, cell position props, and the
-  `attrs` / `style` / `events` / `tooltip` groups. The generator lists which
-  shared props each node inherits.
-- **Authoring semantics** — written per node in `ai/builder/<node>.ts`:
-  description, element reference, factory list, call syntax and variant notes
-  (for example `flex.horizontal` fixing `direction`).
-
-`test/ai-spec.test.ts` asserts that every node's field list covers exactly its
-generated fields plus the shared entries — nothing missing, nothing extra.
+`test/ai-spec.test.ts` asserts every node's field list covers its field table
+and shared entries exactly, that pattern examples parse, and that every page
+example DSL validates and renders.
 
 ## Project Layout
 
@@ -229,13 +261,15 @@ src/
     rt.ts           # HxPageRuntime, validatePage, renderPage, renderRoot
     index.ts
   index.ts
-ai/               # AI vocabulary: spec content + builder -> dist/ai/vocabulary.json
-  spec/           # spec content: per-node fields, bases, shared types, common fields
-  builder/        # composes the spec content into one NodeSpec per node
+ai/               # AI vocabulary: node fields/builders + reference + examples -> dist/ai/vocabulary.json
+  components/     # one directory per node: fields.ts, builder.ts, index.ts
+  spec/           # shared field descriptions, element bases, shared types
+  builder/        # composeFields helper
+  reference.ts    # structured reference topics, catalog and composition data
+  page-examples.ts # complete design JSON -> DSL examples
   types.ts        # the contract of the ai tree
-  vocabulary.ts   # assembles NODES / the vocabulary from the specs
+  vocabulary.ts   # assembles NODES, guide, patterns and the vocabulary
   write.ts        # writes dist/ai/vocabulary.json
-  generate-fields.ts  # derives the generated content from the component prop types
   tsconfig.json   # type-checks the ai tree (it lives outside src)
   README.md
 ```

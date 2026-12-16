@@ -8,6 +8,7 @@ Lightweight, design-system driven React component library for enterprise applica
 |---|---|
 | [@hxbl/data](./hx-data) | Proxy-based reactive data model with path-addressed change events and no runtime dependencies |
 | [@hxbl/components](./hx-components) | React component library: form controls, layout, overlays, table, tabs, upload, and a multi-calendar date-time picker |
+| [@hxbl/page](./hx-page) | Readable, tree-shaped page DSL for building HX pages from plain data |
 
 ## Requirements
 

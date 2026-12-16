@@ -1,5 +1,5 @@
 import react from '@vitejs/plugin-react';
-import {copyFileSync, readFileSync, writeFileSync} from 'fs';
+import {readFileSync, writeFileSync} from 'fs';
 import {resolve} from 'path';
 import {defineConfig, lazyPlugins} from 'vite-plus';
 import {generateBarrelJsPlugin} from '../scripts/generate-barrel-index-js-plugin';
@@ -31,7 +31,6 @@ export default defineConfig({
 			name: 'write-ai-vocabulary',
 			closeBundle() {
 				writeVocabulary(resolve(__dirname, 'dist/ai'), pkg.version);
-				copyFileSync(resolve(__dirname, 'ai/README.md'), resolve(__dirname, 'dist/ai/README.md'));
 			}
 		}
 	]),

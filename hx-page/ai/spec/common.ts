@@ -57,7 +57,7 @@ export const COMMON_FIELDS: Readonly<Record<string, NodeFieldSpec>> = {
 	height: {name: 'height', required: false, type: 'HxSize', description: 'Height size token.'},
 	maxHeight: {name: 'maxHeight', required: false, type: 'HxSize', description: 'Maximum height size token.'},
 	paddingX: {name: 'paddingX', required: false, type: 'HxPadding', description: 'Horizontal padding size token.'},
-	paddingY: {name: 'paddingY', required: false, type: 'HxPadding', description: 'Vertical padding size token.'},
+	paddingY: {name: 'paddingY', required: false, type: 'HxPadding', description: 'Vertical padding size token. Prefer explicit paddingT and paddingB on flex/grid/box/panel/actions nodes: component per-side padding defaults shadow paddingY in the shared padding CSS.'},
 	paddingT: {name: 'paddingT', required: false, type: 'HxPadding', description: 'Top padding size token.'},
 	paddingB: {name: 'paddingB', required: false, type: 'HxPadding', description: 'Bottom padding size token.'},
 	marginX: {name: 'marginX', required: false, type: 'HxMargin', description: 'Horizontal margin size token.'},

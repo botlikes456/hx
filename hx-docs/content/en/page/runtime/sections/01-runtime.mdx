@@ -1,0 +1,93 @@
+# Runtime and Validation
+
+Constructors only build plain data. The runtime validates the tree and renders it into HX React elements. The public entry points are exported from the package root along with the node types and the `HxPageRuntime` class.
+
+## Rendering
+
+### `renderRoot(node)`
+
+Validates the tree, renders it, and wraps the result in `HxRoot`, so the returned element can be mounted directly without additional provider setup. The root node must be a `$hx-flex` or `$hx-grid` node (use `page.flex` or `page.grid` to mark it as the page root).
+
+```tsx
+import {page, button, renderRoot} from '@hxbl/page';
+import {createRoot} from 'react-dom/client';
+
+const element = renderRoot(page.flex.vertical({gapY: 'md'}, [button('Save')]));
+createRoot(document.getElementById('root')!).render(element);
+```
+
+### `renderPage(node)`
+
+Validates the tree and renders it without wrapping in `HxRoot`. Use it when the application already provides an `HxRoot` (for example inside an app shell or the docs demos). Both `renderRoot` and `renderPage` throw one `Error` listing every validation problem when the tree is invalid:
+
+```text
+Invalid page:
+- $hx-flex[0] > $hx-button: Property[text] must be a non-empty string, a page node or a React element.
+```
+
+Rendering walks the tree recursively: page nodes dispatch to the registered renderer for their `$nodeType`, arrays and content slots are rendered recursively, and React nodes pass through unchanged.
+
+## Validation
+
+### `validatePage(tree)`
+
+Validates any tree produced by constructors or written as plain data and collects every problem instead of throwing. The returned collector has `result()`:
+
+```ts
+import {validatePage} from '@hxbl/page';
+
+const {valid, errors} = validatePage({
+	$nodeType: '$hx-flex',
+	direction: 'dir-y',
+	$children: [{$nodeType: '$hx-button'}]
+}).result();
+
+// valid === false
+// errors === [{
+//   path: '$hx-flex[0] > $hx-button',
+//   message: 'Property[text] must be a non-empty string, a page node or a React element.'
+// }]
+```
+
+A node without a `$nodeType` reports the node path itself:
+
+```ts
+validatePage({
+	$nodeType: '$hx-flex',
+	direction: 'dir-y',
+	$children: [{type: '$hx-button'}]
+}).result();
+// errors[0] === {path: '$hx-flex[0]', message: 'Node.$nodeType must be a non-empty string.'}
+```
+
+The result shape is:
+
+```ts
+interface PageContentNodeValidationResult {
+	readonly valid: boolean;
+	readonly errors: readonly {readonly path: string; readonly message: string;}[];
+}
+```
+
+Paths identify the failing node and field: the root path is the root `$nodeType`; children are addressed as `parent[index] > $hx-child`; nested fields use `parent.field` or `parent > $tooltip > $hx-child`.
+
+Validation checks:
+
+- Node shape and `$nodeType` presence and registration; unknown node types report `Unknown node type "..."`.
+- Required fields, field types, enum values, literal values and content values (non-empty strings, page nodes, React nodes, arrays).
+- Reactive state, change rules, validation rules, tooltip keys/positions/delays, DOM groups (`$attrs`/`$style`/`$events`) and with-label/with-check fields.
+- Model binding: `$model` is required unless an ancestor container provides it through model propagation; `$field` is required on single-field form nodes.
+- Overlay template ids: ids must be unique across the whole page tree (unless the same node object is referenced twice, which is still rejected as a duplicate), ignoring model data and React elements during the walk.
+
+## Exports and Types
+
+The package root (`@hxbl/page`) exports:
+
+- Constructors: `page`, `flex`, `grid`, `box`, `separator`, `badge`, `callout`, `basic`, `icon`, `button`, `label`, `input`, `textarea`, `checkbox`, `radio`, `mCheckbox`, `mRadio`, `select`, `mSelect`, `optionsLabel`, `datetime`, `date`, `time`, `upload`, `actions`, `buttonBar`, `pagination`, `panel`, `tabs`, `table`, `overlay`, `dialog`, `drawer`, `alert`, `toast`, `rc`, `hxc`.
+- Constants: `ICON_NAMES`.
+- Runtime: `renderRoot`, `renderPage`, `validatePage`, `HxPageRuntime`.
+- Types: node and option types such as `PageContentNode`, `PageContentOrReactNode`, `PageContentNodeValidationResult`, `PageContentNodeValidationError`, `FlexNode`, `GridNode`, `InputNode`, `TableNode`, and the component-specific node/options types.
+
+`HxPageRuntime` is the class behind the exported runtime helpers. It holds the node registry (`register(type, render, validate)`), the `validatePage` / `renderPage` / `renderRoot` / `renderContent` / `renderNode` methods, and shared helpers (`resolveAttrs`, `resolveDomAttrs`, `buildDomGroup`, `buildReactProps`, `renderTooltip`, `renderWithLabelTooltip`, `buildWithLabelProps`, `validateDomGroup`, `validateTooltip`, `validateContentValue`, `validateChildren`, ...). Standard pages do not need to call it directly; it is public for advanced integrations and custom node work.
+
+<Demo id="validation"/>

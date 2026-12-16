@@ -40,7 +40,8 @@
 	"files": [
 		"dist",
 		"src",
-		"ai"
+		"ai",
+		"AGENTS.md"
 	],
 	"scripts": {
 		"dts": "tsgo -p tsconfig.json --declaration --emitDeclarationOnly --noEmit false --rootDir src --outDir dist/esm",

@@ -18,6 +18,63 @@ import {
 	type PageContentOrReactNode
 } from './types';
 
+const AI_VOCABULARY_HINT = 'AI guidance: @hxbl/page is in use — read @hxbl/page/ai/vocabulary.json (or node_modules/@hxbl/page/dist/ai/vocabulary.json) before writing, reviewing or fixing pages. Start with its "guide", then "patterns" (audience-and-background-calibration, design-discovery-qa, spec-to-design-json-first, enterprise-page-shell-and-breadcrumbs, enterprise-layout-columns-and-panels, i18n-setup-and-language-switching, theme-switching-and-built-in-skins, custom-skin-token-overrides, visual-verification-loop) and "reference"; use "nodes" for exact fields and "page_examples" for complete design-JSON-to-DSL examples. See also @hxbl/page/AGENTS.md.';
+
+export interface HxPageAiGuidanceSettings {
+	/** `true` enables the AI guidance message and error hints, `false` disables both; omit/undefined restores the environment default. */
+	readonly enabled?: boolean;
+}
+
+export interface HxPageValidationSettings {
+	/** `true` enables page validation, `false` skips validation in validatePage/renderPage/renderRoot; omit/undefined restores the environment default. */
+	readonly enabled?: boolean;
+}
+
+const isProductionEnvironment = (): boolean => {
+	if (typeof process !== 'undefined' && process.env.NODE_ENV === 'production') {
+		return true;
+	}
+	const meta = import.meta as unknown as {env?: {PROD?: boolean; MODE?: string}};
+	return meta.env?.PROD === true || meta.env?.MODE === 'production';
+};
+
+let aiGuidanceOverride: boolean | undefined = (void 0);
+let validationOverride: boolean | undefined = (void 0);
+let aiGuidanceNotified = false;
+
+/** Override the runtime AI guidance switch. By default it is enabled outside production and disabled when NODE_ENV is production. */
+export const configHxPageAiGuidance = (settings: HxPageAiGuidanceSettings): void => {
+	aiGuidanceOverride = settings.enabled;
+};
+
+/** Override page validation. By default validation is enabled outside production and skipped when NODE_ENV is production. */
+export const configHxPageValidation = (settings: HxPageValidationSettings): void => {
+	validationOverride = settings.enabled;
+};
+
+const isAiGuidanceEnabled = (): boolean => {
+	return aiGuidanceOverride ?? !isProductionEnvironment();
+};
+
+const isValidationEnabled = (): boolean => {
+	return validationOverride ?? !isProductionEnvironment();
+};
+
+/** Emit the AI vocabulary guidance once per runtime, regardless of validation outcome, unless disabled. */
+const notifyAiGuidance = (): void => {
+	if (aiGuidanceNotified || !isAiGuidanceEnabled()) {
+		return;
+	}
+	aiGuidanceNotified = true;
+	console.info(`[hx-page] ${AI_VOCABULARY_HINT}`);
+};
+
+const invalidPageError = (errors: ReadonlyArray<PageContentNodeValidationError>): Error => {
+	const details = errors.map((error) => `- ${error.path}: ${error.message}`).join('\n');
+	const hint = isAiGuidanceEnabled() ? `\n\n${AI_VOCABULARY_HINT}` : '';
+	return new Error(`Invalid page:\n${details}${hint}`);
+};
+
 export class PageContentNodeValidationErrorsImpl implements PageContentNodeValidationErrors {
 	private errors: Array<PageContentNodeValidationError> = [];
 
@@ -537,7 +594,11 @@ export class HxPageRuntime {
 	 * in one pass — useful when an AI generated the tree.
 	 */
 	static validatePage(node: unknown): PageContentNodeValidationErrors {
+		notifyAiGuidance();
 		const errors = new PageContentNodeValidationErrorsImpl();
+		if (!isValidationEnabled()) {
+			return errors;
+		}
 		HxPageRuntime.validateNode(node, '', errors);
 		HxPageRuntime.validateOverlayIds(node, errors);
 		return errors;
@@ -579,18 +640,24 @@ export class HxPageRuntime {
 	 * {@link HxRoot}, so the page can be mounted without additional provider setup.
 	 */
 	static renderRoot = (node: PageContentNode): ReactElement => {
-		const {valid, errors} = HxPageRuntime.validatePage(node).result();
-		if (!valid) {
-			throw new Error(`Invalid page:\n${errors.map((error) => `- ${error.path}: ${error.message}`).join('\n')}`);
+		notifyAiGuidance();
+		if (isValidationEnabled()) {
+			const {valid, errors} = HxPageRuntime.validatePage(node).result();
+			if (!valid) {
+				throw invalidPageError(errors);
+			}
 		}
 		// the root passed validation, so rendering it yields an element
 		return createElement(HxRoot, {children: HxPageRuntime.renderNode(node) as ReactElement});
 	};
 
 	static renderPage = (node: PageContentNode): ReactElement => {
-		const {valid, errors} = HxPageRuntime.validatePage(node).result();
-		if (!valid) {
-			throw new Error(`Invalid page:\n${errors.map((error) => `- ${error.path}: ${error.message}`).join('\n')}`);
+		notifyAiGuidance();
+		if (isValidationEnabled()) {
+			const {valid, errors} = HxPageRuntime.validatePage(node).result();
+			if (!valid) {
+				throw invalidPageError(errors);
+			}
 		}
 		return HxPageRuntime.renderNode(node) as ReactElement;
 	};

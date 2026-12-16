@@ -1,0 +1,93 @@
+# Exécution et validation
+
+Les constructeurs ne construisent que des données simples. Le runtime valide l'arbre et le rend en éléments React HX. Les points d'entrée publics sont exportés depuis la racine du paquet avec les types de nœuds et la classe `HxPageRuntime`.
+
+## Rendu
+
+### `renderRoot(node)`
+
+Valide l'arbre, le rend et enveloppe le résultat dans `HxRoot`, afin que l'élément retourné puisse être monté directement sans configuration supplémentaire de fournisseur. Le nœud racine doit être un nœud `$hx-flex` ou `$hx-grid` (utilisez `page.flex` ou `page.grid` pour le marquer comme racine de page).
+
+```tsx
+import {page, button, renderRoot} from '@hxbl/page';
+import {createRoot} from 'react-dom/client';
+
+const element = renderRoot(page.flex.vertical({gapY: 'md'}, [button('Save')]));
+createRoot(document.getElementById('root')!).render(element);
+```
+
+### `renderPage(node)`
+
+Valide l'arbre et le rend sans l'envelopper dans `HxRoot`. L'utiliser lorsque l'application fournit déjà un `HxRoot` (par exemple dans une coque d'application ou les démos de documentation). `renderRoot` et `renderPage` lèvent tous deux une `Error` unique listant chaque problème de validation lorsque l'arbre est invalide :
+
+```text
+Invalid page:
+- $hx-flex[0] > $hx-button: Property[text] must be a non-empty string, a page node or a React element.
+```
+
+Le rendu parcourt l'arbre de façon récursive : les nœuds de page sont distribués au moteur de rendu enregistré pour leur `$nodeType`, les tableaux et les emplacements de contenu sont rendus récursivement, et les nœuds React passent inchangés.
+
+## Validation
+
+### `validatePage(tree)`
+
+Valide tout arbre produit par les constructeurs ou écrit en données simples et collecte chaque problème au lieu de lever une exception. Le collecteur retourné dispose de `result()` :
+
+```ts
+import {validatePage} from '@hxbl/page';
+
+const {valid, errors} = validatePage({
+	$nodeType: '$hx-flex',
+	direction: 'dir-y',
+	$children: [{$nodeType: '$hx-button'}]
+}).result();
+
+// valid === false
+// errors === [{
+//   path: '$hx-flex[0] > $hx-button',
+//   message: 'Property[text] must be a non-empty string, a page node or a React element.'
+// }]
+```
+
+Un nœud sans `$nodeType` signale le chemin du nœud lui-même :
+
+```ts
+validatePage({
+	$nodeType: '$hx-flex',
+	direction: 'dir-y',
+	$children: [{type: '$hx-button'}]
+}).result();
+// errors[0] === {path: '$hx-flex[0]', message: 'Node.$nodeType must be a non-empty string.'}
+```
+
+La forme du résultat est :
+
+```ts
+interface PageContentNodeValidationResult {
+	readonly valid: boolean;
+	readonly errors: readonly {readonly path: string; readonly message: string;}[];
+}
+```
+
+Les chemins identifient le nœud et le champ en échec : le chemin racine est le `$nodeType` racine ; les enfants sont adressés par `parent[index] > $hx-child` ; les champs imbriqués utilisent `parent.field` ou `parent > $tooltip > $hx-child`.
+
+Vérifications de validation :
+
+- Forme du nœud et présence/enregistrement de `$nodeType` ; les types de nœuds inconnus signalent `Unknown node type "..."`.
+- Champs requis, types de champs, valeurs d'énumération, valeurs littérales et valeurs de contenu (chaînes non vides, nœuds de page, nœuds React, tableaux).
+- État réactif, règles de changement, règles de validation, clés/positions/délais d'infobulle, groupes DOM (`$attrs`/`$style`/`$events`) et champs with-label/with-check.
+- Liaison au modèle : `$model` est requis sauf si un conteneur ancêtre le fournit via la propagation du modèle ; `$field` est requis sur les nœuds de formulaire à champ unique.
+- Ids des modèles de superposition : les ids doivent être uniques dans tout l'arbre de page (sauf si le même objet de nœud est référencé deux fois, ce qui est tout de même rejeté comme doublon), en ignorant les données du modèle et les éléments React pendant le parcours.
+
+## Exports et types
+
+La racine du paquet (`@hxbl/page`) exporte :
+
+- Constructeurs : `page`, `flex`, `grid`, `box`, `separator`, `badge`, `callout`, `basic`, `icon`, `button`, `label`, `input`, `textarea`, `checkbox`, `radio`, `mCheckbox`, `mRadio`, `select`, `mSelect`, `optionsLabel`, `datetime`, `date`, `time`, `upload`, `actions`, `buttonBar`, `pagination`, `panel`, `tabs`, `table`, `overlay`, `dialog`, `drawer`, `alert`, `toast`, `rc`, `hxc`.
+- Constantes : `ICON_NAMES`.
+- Runtime : `renderRoot`, `renderPage`, `validatePage`, `HxPageRuntime`.
+- Types : types de nœuds et d'options tels que `PageContentNode`, `PageContentOrReactNode`, `PageContentNodeValidationResult`, `PageContentNodeValidationError`, `FlexNode`, `GridNode`, `InputNode`, `TableNode`, et les types de nœuds/options propres aux composants.
+
+`HxPageRuntime` est la classe derrière les assistants de runtime exportés. Elle contient le registre de nœuds (`register(type, render, validate)`), les méthodes `validatePage` / `renderPage` / `renderRoot` / `renderContent` / `renderNode`, et des assistants partagés (`resolveAttrs`, `resolveDomAttrs`, `buildDomGroup`, `buildReactProps`, `renderTooltip`, `renderWithLabelTooltip`, `buildWithLabelProps`, `validateDomGroup`, `validateTooltip`, `validateContentValue`, `validateChildren`, ...). Les pages standard n'ont pas besoin de l'appeler directement ; elle est publique pour les intégrations avancées et le travail sur des nœuds personnalisés.
+
+<Demo id="validation"/>

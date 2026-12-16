@@ -80,15 +80,139 @@ export interface ElementBase {
 /** Shared type names (HxGap, HxColor, ...) with their allowed values. */
 export type TypeValues = Record<string, ReadonlyArray<string | number>>;
 
+/** What kind of guidance a pattern carries. */
+export type UsagePatternKind = 'page-dsl' | 'runtime' | 'workflow';
+
+/** How the pattern example should be parsed and consumed. */
+export type UsagePatternExampleFormat = 'dsl' | 'typescript' | 'questions';
+
 /** A recommended usage pattern showing how to combine nodes with native HX capabilities. */
 export interface UsagePattern {
 	readonly name: string;
+	/** `page-dsl` for page expressions, `runtime` for ERO/data snippets, `workflow` for design process guidance. */
+	readonly kind: UsagePatternKind;
+	/** `dsl` is a standalone page expression, `typescript` is a code snippet, `questions` is a question/answer checklist snippet. */
+	readonly exampleFormat: UsagePatternExampleFormat;
 	/** When the pattern applies. */
 	readonly when: string;
 	/** How to build it with page nodes and HX runtime features. */
 	readonly how: string;
 	/** Node types involved in the pattern. */
 	readonly nodes: readonly string[];
-	/** A compact code example. */
+	/** A compact code or workflow example matching `exampleFormat`. */
 	readonly example: string;
+}
+
+/** One distinct rule/fact entry inside a reference topic (tokens, component metrics, data rules, ...). */
+export interface ReferenceEntry {
+	readonly name: string;
+	/** Short one-line description of the entry. */
+	readonly summary: string;
+	/** Detailed rules or facts; each string is one rule. */
+	readonly rules?: readonly string[];
+	/** Machine-readable token/metric values when the entry is tabular. */
+	readonly metrics?: Readonly<Record<string, string | number>>;
+	/** Inline page DSL examples for this entry. */
+	readonly examples?: readonly string[];
+	/** Node types involved, matching `nodes[].type`. */
+	readonly nodes?: readonly string[];
+}
+
+/** A named group of reference entries (design tokens, containers, components, data model, styling, ...). */
+export interface ReferenceTopic {
+	readonly name: string;
+	readonly title: string;
+	readonly summary: string;
+	readonly entries: readonly ReferenceEntry[];
+}
+
+/** A row of the node catalog (area + node type + component/role description). */
+export interface NodeCatalogEntry {
+	readonly area: string;
+	readonly node: string;
+	readonly role: string;
+}
+
+/** Guidance for AI assistants that materialize these patterns into host-project skills. */
+export interface SkillMaterializationGuide {
+	readonly recommendation: string;
+	readonly steps: readonly string[];
+}
+
+/** How a component/node maps to its page node or composition role (composition-only exports and nuances). */
+export interface CompositionEntry {
+	readonly name: string;
+	readonly description: string;
+}
+
+/** Structured field description in a page design spec. */
+export interface PageDesignField {
+	readonly name: string;
+	readonly label: string;
+	readonly type: string;
+	readonly required?: boolean;
+	readonly readonly?: boolean;
+	readonly options?: {
+		readonly source: 'static' | 'api' | 'function';
+		readonly values?: readonly string[];
+		readonly note?: string;
+	};
+	readonly validation?: string;
+	readonly note?: string;
+}
+
+/** Structured table description in a page design spec. */
+export interface PageDesignTable {
+	readonly enabled: boolean;
+	readonly columns?: ReadonlyArray<{readonly name: string; readonly label?: string; readonly width?: number | string}>;
+	readonly pagination?: {readonly mode: 'client' | 'server'; readonly pageSize: number} | false;
+	readonly filter?: boolean;
+	readonly sort?: boolean;
+	readonly fuzzySearch?: boolean;
+	readonly addRow?: 'none' | 'inline' | 'dialog';
+	readonly rowActions?: readonly string[];
+	readonly bulkSelection?: boolean;
+	readonly note?: string;
+}
+
+/** Structured action description in a page design spec. */
+export interface PageDesignAction {
+	readonly label: string;
+	readonly kind: 'primary' | 'secondary' | 'danger';
+	readonly placement: 'header' | 'sticky-footer' | 'table-footer' | 'row' | 'dialog-footer';
+	readonly note?: string;
+}
+
+/** Intermediate design artifact produced before writing page DSL from a product spec. */
+export interface PageDesignSpec {
+	readonly page: {
+		readonly title: string;
+		readonly pageType: string;
+		readonly breadcrumbs: readonly string[];
+		readonly summary?: string;
+	};
+	readonly layout: {
+		readonly columns: number;
+		readonly panels: ReadonlyArray<{readonly name: string; readonly span: number; readonly purpose?: string}>;
+		readonly stickyFooter?: boolean;
+	};
+	readonly model: Readonly<Record<string, unknown>>;
+	readonly fields?: readonly PageDesignField[];
+	readonly table?: PageDesignTable | null;
+	readonly actions?: readonly PageDesignAction[];
+	readonly states?: {
+		readonly loading?: string;
+		readonly empty?: string;
+		readonly error?: string;
+	};
+	readonly assumptions?: readonly string[];
+}
+
+/** A complete page example pairing the design artifact with the resulting page DSL expression. */
+export interface PageExample {
+	readonly name: string;
+	readonly title: string;
+	readonly summary: string;
+	readonly design: PageDesignSpec;
+	readonly dsl: string;
 }

@@ -1,0 +1,17 @@
+# Exemple complet
+
+Cette page est un exemple `@hxbl/page` complet et exécutable qui combine les principales fonctionnalités du DSL dans une seule page : un modèle `ERO.reactive` lié à la racine, des conteneurs de mise en page, des champs avec libellé et validation, des onglets, un tableau, des actions, une barre de boutons, des modèles de superposition et des retours par toast. Utilisez le bouton **Source** sous la démo pour voir le code complet.
+
+<Demo id="complete"/>
+
+## Ce que cet exemple démontre
+
+- Un modèle de commande réactif lié à la racine avec `$model` ; les nœuds descendants lient leurs champs relativement à ce modèle.
+- La composition de mise en page avec `page.flex.vertical`, `flex.horizontal`, `grid.c12`, `panel`, `tabs`, `callout` et `badge`.
+- Les libellés et la validation natifs via `$label`, `$labelTooltip`, `$check` et `alwaysKeepMessageDOM`.
+- Une saisie formatée avec un libellé de préfixe intégré (`input.number` et les attributs `data-hx-label-input-*`).
+- Les états réactifs `$readonly`, `$disabled` et `$visible` pilotés par l'indicateur `locked` du modèle.
+- Un tableau de données lié à un tableau de lignes, avec des cellules en contenu de page, un index de ligne et le formatage.
+- Un menu d'actions et une barre de boutons avec des mutations d'état réactives.
+- Des modèles de superposition enregistrés par des handles nommés (`dialog.previewOrder`, `alert.question.discardConfirm`, `toast.success.savedToast`) et déclenchés via `context.overlay.show`.
+- Du contenu de page natif à l'intérieur des superpositions, recevant le modèle transmis à l'ouverture.

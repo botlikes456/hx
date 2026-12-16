@@ -1,0 +1,113 @@
+# AI Vocabulary
+
+**AI agents: read `@hxbl/page/ai/vocabulary.json` (installed at
+`node_modules/@hxbl/page/ai/vocabulary.json`) before writing, reviewing or fixing
+page code, and follow the package `AGENTS.md` workflow checklist.** Validation
+and render errors also point back to the vocabulary.
+
+The page vocabulary ships as a plain JSON asset:
+
+```
+@hxbl/page/ai/vocabulary.json
+```
+
+It is available without running the library and without relying on runtime exports. The JSON is the single AI artifact: nothing about the vocabulary is exported at runtime.
+
+## Manifest Shape
+
+| Field | Contents |
+| --- | --- |
+| `version` | Package version that produced the manifest. |
+| `description` | One-paragraph summary of the DSL. |
+| `guide` | How to read the file: tree rules, node spelling, DOM groups and tooltip, element handling, types lookup, shared-prop applicability, default omission, overlay templates and the `patterns` array. |
+| `example` | A complete, valid page expression. |
+| `nodes` | One entry per node type, in registration order. |
+| `wrap_nodes` | Page-level wrappers (`page.flex`, `page.grid`) and their factories. |
+| `types` | Shared type names (`HxGap`, `HxColor`, `HxGridColumns`, ...) with their allowed values. |
+| `bases` | Per rendered element type: pass-through `attrs` names and `events` handler names. |
+| `patterns` | Recommended scenario and workflow patterns, each with `name`, `kind` (`page-dsl`/`runtime`/`workflow`), `exampleFormat` (`dsl`/`typescript`/`questions`), `when`, `how`, `nodes` and `example`. |
+| `catalog` | Node catalog rows (`area`, `node`, `role`). |
+| `composition` | Composition-only exports and their roles. |
+| `reference` | Structured reference topics (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, skills, manifest). |
+| `page_examples` | Four complete `design` JSON -> `dsl` page examples (list, detail/edit, create form, dashboard). |
+| `skill_materialization` | Guidance for materializing patterns/reference into host-project skills. |
+
+Each entry in `nodes` has:
+
+- `type` — the `$nodeType` discriminator (`$hx-flex`, `$hx-button`, `hxc`, `rc`, ...).
+- `description` — one-sentence role of the node.
+- `element` — key into `bases` naming the rendered element's attributes and events; nodes that render arbitrary components (such as `rc`) omit it and document their own fields.
+- `fields` — the node's field list. Every field carries exactly one of `required: true` or `optional: true`, plus `type`, optional `values` (literal allowed values), `default`, `defaultConfig` and `description`.
+- `authoring` — how the node is authored in code:
+  - `factories` — constructor/factory names (`flex`, `flex.horizontal`, `callout.info`, ...).
+  - `call` — calling convention and required arguments.
+  - `notes` — variant rules and component nuances.
+  - `wraps` — name of the `wrap_nodes` entry that applies to this node, when any.
+  - `examples` — the same node from a minimal call to a fully loaded one, in order.
+
+Fields without a listed `type` use the string described by `type`; when `type` matches a key under `types`, that entry lists the allowed values. A `default` is the value used when the field is omitted, and `defaultConfig` names the `configHx*` / `HxSettings` entry that can override that default. Omit fields whose effective value equals the default.
+
+## Reading Rules
+
+Key rules in the `guide` field:
+
+- A page is one root node: `$hx-flex` or `$hx-grid`. Nodes are objects with `$nodeType` and the fields listed under `nodes`; children nest through `$children`, always written last. Containers are `flex`, `grid`, `box`, `panel`, `basic`, `overlay`, `dialog` and `drawer`; `tabs` and `table` carry nested page content in their fields instead.
+- Component props sit at the top level. `$attrs`, `$style`, `$events` and `$tooltip` are kept apart. `$attrs` accepts an object (including reactive `data-*` functions and the `emptyValued` array) or a string array of empty-string flag names; the available attribute and event names come from `bases[element]`. Components generate their own `data-hx-*` attributes; those are managed internally and must not be written through `$attrs`.
+- `$`-prefixed fields bind to the reactive model: `$model` is the object, `$field` the path; `$visible`, `$disabled` and `$readonly` accept boolean, function or monitor forms; `$change` accepts rules that return `'repaint'`; `$check` is a validation rule with `on`, `handle` and optional `scopes`; `$label`/`$labelTooltip`/`$labelBox` render through `HxWithLabel`.
+- `$model` propagates through `flex`, `grid`, `box`, `panel`, `tabs` and `basic` containers (resolving the container's own `$field` first); descendant nodes can omit `$model`. An explicit child `$model` overrides inheritance. Overlay content receives the model passed to `context.overlay.show(id, model)`.
+- Shared props are applied selectively per node. Check the node's own `fields`; do not assume a common prop exists on every node.
+- Overlay nodes are templates registered by a unique `id`. Named handle shorthands use the method name as id (`dialog.edit(...)`, `alert.question.deleteConfirm(...)`, `toast.info.infoToast(...)`); direct preset calls require an explicit `id`. Trigger with `context.overlay.show(id, model)`; hide with `context.overlay.hide(instanceHandle, callback?)` or `findClosestHxOverlayInstance(context)?.hide(...)` inside overlay content.
+- Event handlers and `$`-prop functions are code, not JSON. Handlers receive `(event, model, context)`.
+- Scenario-specific styles are opt-in `data-hx-*` hooks passed through `$attrs` (for example `data-hx-label-input-embed` with `data-hx-label-input-prefix`/`-suffix` and `data-hx-label-svg-icon`); see the `scenario-specific-style-hooks` pattern.
+- Do not invent fields that are not listed. In code, build nodes with one of `authoring.factories` using `authoring.call`; as plain JSON, emit node objects directly with `$nodeType`.
+
+## Recommended Patterns
+
+`patterns` lists native HX capabilities with concrete examples. The entries are:
+
+| Pattern | When to use |
+| --- | --- |
+| `reactive-model-and-inherited-binding` | Forms and editable pages; bind `$model` on the root and `$field` on descendants, use `$change` for repaint/side effects. |
+| `native-check-validation-and-label-wrapper` | Fields that need labels, required markers/tooltips and inline validation; use `$label`/`$labelTooltip`, `$check`, `alwaysKeepMessageDOM`, `$checkBox`/`$checkMsg`. |
+| `reactive-visibility-disabled-readonly` | Conditional fields/actions driven by model values; prefer monitor forms over custom React state. |
+| `native-tooltip-and-label-tooltip` | Hover explanations; use `$tooltip` or `$labelTooltip` instead of absolute-positioned tooltips. |
+| `overlay-templates-and-context` | Dialogs, drawers, alerts and toasts; overlay templates with named handles and `context.overlay.show`/`hide`. |
+| `data-table-with-criteria` | Tables with sorting, filtering, fuzzy search, pagination or footer actions; `renderPrepare` for client-side or `onCriteriaChanged` for server-side. |
+| `dynamic-option-controls` | Selects, multi-selects, option groups and option labels with static, async or dependent option sources. |
+| `layout-containers-and-model-propagation` | Composing cards, sections, grids and tabbed forms with `flex`/`grid`/`box`/`panel`/`tabs`/`buttonBar`/`basic`. |
+| `native-dom-groups-and-events` | HTML attributes, inline CSS, DOM events and reactive `data-*` attributes; prefer `$attrs`/`$style`/`$events` over wrapper nodes or `rc`/`hxc`. |
+| `scenario-specific-style-hooks` | Embedded input prefix/suffix labels and other opt-in `data-hx-*` hooks through `$attrs`. |
+| `upload-format-and-datetime-fields` | File upload, formatted number/integer/datetime inputs and date-time pickers. |
+| `realistic-showcase-story` | Demos or Storybook scenarios combining model binding, validation, dynamic options, tables/tabs, overlays and toasts. |
+
+The `example` of each pattern is a compact code string showing the recommended combination.
+
+## Where the Vocabulary Comes From
+
+The `ai/` directory is the AI-facing layer of `@hxbl/page`. It lives outside `src` because it is not package runtime; the build writes it to `dist/ai/vocabulary.json` (only `vocabulary.json` is published under `dist/ai/`). The package root also ships `AGENTS.md` and a README `For AI agents` section pointing to the vocabulary.
+
+| Path | Purpose |
+| --- | --- |
+| `ai/types.ts` | Contract of the manifest: `NodeSpec`, `NodeFieldSpec`, `NodeAuthoring`, `FieldEntry`, `NodeFields`, `ElementBase`, `TypeValues`, `UsagePattern`. |
+| `ai/field.ts` | Helpers for optional and required field-table entries. |
+| `ai/registry.ts` | Spec registry (`registerNodeSpec`, `nodeSpecs`) mirroring the runtime node registry. |
+| `ai/vocabulary.ts` | Assembles nodes, wrap nodes, guide, example, patterns and imports catalog/composition/reference/page_examples/skill_materialization. |
+| `ai/reference.ts` | Structured reference topics, node catalog, composition and skill materialization data. |
+| `ai/page-examples.ts` | Four complete design JSON -> DSL page examples. |
+| `ai/spec/base.ts` | Element bases and shared type values (`HxColor`, `HxGap`, ...). |
+| `ai/spec/common.ts` | Shared field descriptions (`$model`, `$field`, `$visible`, `$change`, `$disabled`, `$readonly`, size/spacing/cell props, DOM groups, tooltip, with-check and with-label fields). |
+| `ai/spec/groups.ts` | Shared common-field name groups so every node declares exactly the shared block its component accepts. |
+| `ai/builder/std.ts` | `composeFields` and `markRequired` assemble a node's field list. |
+| `ai/components/<name>/` | One directory per node: `fields.ts` is the hand-maintained field table; `builder.ts` documents and registers its `NodeSpec`; `index.ts` re-exports both. |
+| `ai/components/index.ts` | One namespace per node in vocabulary registration order. |
+| `ai/write.ts` | Writes `dist/ai/vocabulary.json` (called by the build). |
+| `ai/README.md` | Authoring notes for the AI layer (not copied into `dist/`). |
+| `AGENTS.md` | Package-root AI agent entry guide shipped with the package. |
+
+Each node accepts three kinds of fields:
+
+- **Component props** — hand-maintained field tables reviewed like code, kept in sync with the component prop types. When a component prop changes, update its `fields.ts` in the same change.
+- **Shared Hx props and DOM groups** — described once in `ai/spec/common.ts`; the node's field table lists which shared names it inherits via groups.
+- **Authoring semantics** — written per node in `ai/components/<name>/builder.ts`: description, element reference, factory list, call signature, notes and ordered examples.
+
+`test/ai-spec.test.ts` asserts that every node's field list covers exactly its fields plus shared entries — nothing missing, nothing extra — and that required/optional stay mutually exclusive, every element base exists and every usage pattern is well-formed. `test/acceptance.test.ts` asserts that every node has constructor/render fixtures, that every field rejects an invalid value with a field-named error and that shared visual/reactive props render their data attributes.

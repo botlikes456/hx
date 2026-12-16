@@ -1,0 +1,100 @@
+# Vocabulaire IA
+
+Le vocabulaire de page est fourni sous forme d'actif JSON simple :
+
+```
+@hxbl/page/ai/vocabulary.json
+```
+
+Il est disponible sans exécuter la bibliothèque et sans dépendre des exports d'exécution. Le JSON est l'unique artefact IA : rien du vocabulaire n'est exporté au runtime.
+
+## Forme du manifeste
+
+| Champ | Contenu |
+| --- | --- |
+| `version` | Version du paquet qui a produit le manifeste. |
+| `description` | Résumé en un paragraphe du DSL. |
+| `guide` | Comment lire le fichier : règles d'arbre, orthographe des nœuds, groupes DOM et infobulle, gestion des éléments, recherche des types, applicabilité des props partagées, omission des valeurs par défaut, modèles de superposition et tableau `patterns`. |
+| `example` | Une expression de page complète et valide. |
+| `nodes` | Une entrée par type de nœud, dans l'ordre d'enregistrement. |
+| `wrap_nodes` | Enveloppes au niveau de la page (`page.flex`, `page.grid`) et leurs fabriques. |
+| `types` | Noms de types partagés (`HxGap`, `HxColor`, `HxGridColumns`, ...) avec leurs valeurs autorisées. |
+| `bases` | Par type d'élément rendu : noms d'`attrs` transmis tels quels et noms de gestionnaires `events`. |
+| `patterns` | Motifs d'utilisation recommandés des capacités natives, chacun avec `name`, `when`, `how`, `nodes` et `example`. |
+
+Chaque entrée de `nodes` possède :
+
+- `type` — le discriminateur `$nodeType` (`$hx-flex`, `$hx-button`, `hxc`, `rc`, ...).
+- `description` — le rôle du nœud en une phrase.
+- `element` — clé dans `bases` nommant les attributs et événements de l'élément rendu ; les nœuds qui rendent des composants arbitraires (tels que `rc`) l'omettent et documentent leurs propres champs.
+- `fields` — la liste des champs du nœud. Chaque champ porte exactement un de `required: true` ou `optional: true`, plus `type`, éventuellement `values` (valeurs littérales autorisées), `default`, `defaultConfig` et `description`.
+- `authoring` — comment le nœud est rédigé dans le code :
+  - `factories` — noms de constructeurs/fabriques (`flex`, `flex.horizontal`, `callout.info`, ...).
+  - `call` — convention d'appel et arguments requis.
+  - `notes` — règles de variantes et nuances des composants.
+  - `wraps` — nom de l'entrée `wrap_nodes` qui s'applique à ce nœud, le cas échéant.
+  - `examples` — le même nœud, de l'appel minimal à l'appel complet, dans l'ordre.
+
+Les champs sans `type` répertorié utilisent la chaîne décrite par `type` ; lorsque `type` correspond à une clé de `types`, cette entrée liste les valeurs autorisées. Un `default` est la valeur utilisée lorsque le champ est omis, et `defaultConfig` nomme l'entrée `configHx*` / `HxSettings` qui peut remplacer cette valeur par défaut. Omettez les champs dont la valeur effective égale la valeur par défaut.
+
+## Règles de lecture
+
+Règles clés du champ `guide` :
+
+- Une page est un nœud racine unique : `$hx-flex` ou `$hx-grid`. Les nœuds sont des objets avec `$nodeType` et les champs listés sous `nodes` ; les enfants s'imbriquent via `$children`, toujours écrit en dernier. Les conteneurs sont `flex`, `grid`, `box`, `panel`, `basic`, `overlay`, `dialog` et `drawer` ; `tabs` et `table` portent à la place le contenu de page imbriqué dans leurs champs.
+- Les props de composant se trouvent au niveau supérieur. `$attrs`, `$style`, `$events` et `$tooltip` sont séparés. `$attrs` accepte un objet (y compris les fonctions `data-*` réactives et le tableau `emptyValued`) ou un tableau de chaînes de noms d'indicateurs à chaîne vide ; les noms d'attributs et d'événements disponibles viennent de `bases[element]`. Les composants génèrent leurs propres attributs `data-hx-*` ; ceux-ci sont gérés en interne et ne doivent pas être écrits via `$attrs`.
+- Les champs préfixés par `$` se lient au modèle réactif : `$model` est l'objet, `$field` le chemin ; `$visible`, `$disabled` et `$readonly` acceptent les formes booléenne, fonction ou moniteur ; `$change` accepte des règles renvoyant `'repaint'` ; `$check` est une règle de validation avec `on`, `handle` et `scopes` optionnel ; `$label`/`$labelTooltip`/`$labelBox` sont rendus via `HxWithLabel`.
+- `$model` se propage à travers les conteneurs `flex`, `grid`, `box`, `panel`, `tabs` et `basic` (en résolvant d'abord le `$field` propre au conteneur) ; les nœuds descendants peuvent omettre `$model`. Un `$model` enfant explicite remplace l'héritage. Le contenu de superposition reçoit le modèle transmis à `context.overlay.show(id, model)`.
+- Les props partagées sont appliquées sélectivement par nœud. Consultez les `fields` propres au nœud ; ne supposez pas qu'une prop commune existe sur tous les nœuds.
+- Les nœuds de superposition sont des modèles enregistrés par un `id` unique. Les raccourcis de handle nommés utilisent le nom de la méthode comme id (`dialog.edit(...)`, `alert.question.deleteConfirm(...)`, `toast.info.infoToast(...)`) ; les appels directs aux préréglages exigent un `id` explicite. Déclenchez avec `context.overlay.show(id, model)` ; masquez avec `context.overlay.hide(instanceHandle, callback?)` ou `findClosestHxOverlayInstance(context)?.hide(...)` dans le contenu de superposition.
+- Les gestionnaires d'événements et les fonctions des props `$` sont du code, pas du JSON. Les gestionnaires reçoivent `(event, model, context)`.
+- Les styles propres à un scénario sont des crochets `data-hx-*` à activer explicitement et transmis via `$attrs` (par exemple `data-hx-label-input-embed` avec `data-hx-label-input-prefix`/`-suffix` et `data-hx-label-svg-icon`) ; voir le motif `scenario-specific-style-hooks`.
+- N'inventez pas de champs non répertoriés. Dans le code, construisez les nœuds avec l'une des `authoring.factories` en utilisant `authoring.call` ; en JSON simple, émettez directement les objets de nœud avec `$nodeType`.
+
+## Motifs recommandés
+
+`patterns` liste les capacités natives HX avec des exemples concrets. Les entrées sont :
+
+| Motif | Quand l'utiliser |
+| --- | --- |
+| `reactive-model-and-inherited-binding` | Formulaires et pages modifiables ; liez `$model` sur la racine et `$field` sur les descendants, utilisez `$change` pour le repaint/les effets de bord. |
+| `native-check-validation-and-label-wrapper` | Champs nécessitant des libellés, des marqueurs/infobulles obligatoires et une validation en ligne ; utilisez `$label`/`$labelTooltip`, `$check`, `alwaysKeepMessageDOM`, `$checkBox`/`$checkMsg`. |
+| `reactive-visibility-disabled-readonly` | Champs/actions conditionnels pilotés par les valeurs du modèle ; préférez les formes moniteur à un état React personnalisé. |
+| `native-tooltip-and-label-tooltip` | Explications au survol ; utilisez `$tooltip` ou `$labelTooltip` au lieu d'infobulles positionnées en absolu. |
+| `overlay-templates-and-context` | Dialogues, tiroirs, alertes et toasts ; modèles de superposition avec handles nommés et `context.overlay.show`/`hide`. |
+| `data-table-with-criteria` | Tableaux avec tri, filtrage, recherche floue, pagination ou actions de pied de page ; `renderPrepare` pour le côté client ou `onCriteriaChanged` pour le côté serveur. |
+| `dynamic-option-controls` | Listes déroulantes, listes multi-sélection, groupes d'options et libellés d'options avec des sources d'options statiques, asynchrones ou dépendantes. |
+| `layout-containers-and-model-propagation` | Composition de cartes, sections, grilles et formulaires à onglets avec `flex`/`grid`/`box`/`panel`/`tabs`/`buttonBar`/`basic`. |
+| `native-dom-groups-and-events` | Attributs HTML, CSS en ligne, événements DOM et attributs `data-*` réactifs ; préférez `$attrs`/`$style`/`$events` aux nœuds d'enveloppe ou à `rc`/`hxc`. |
+| `scenario-specific-style-hooks` | Libellés de préfixe/suffixe de saisie intégrés et autres crochets `data-hx-*` à activer explicitement via `$attrs`. |
+| `upload-format-and-datetime-fields` | Téléversement de fichiers, saisies formatées nombre/entier/date-heure et sélecteurs de date-heure. |
+| `realistic-showcase-story` | Démos ou scénarios Storybook combinant liaison au modèle, validation, options dynamiques, tableaux/onglets, superpositions et toasts. |
+
+L'`example` de chaque motif est une chaîne de code compacte montrant la combinaison recommandée.
+
+## Origine du vocabulaire
+
+Le répertoire `ai/` est la couche orientée IA de `@hxbl/page`. Il vit en dehors de `src` car il ne fait pas partie du runtime du paquet ; la compilation l'écrit dans `dist/ai/vocabulary.json` et copie `ai/README.md` dans `dist/ai/README.md`.
+
+| Chemin | Rôle |
+| --- | --- |
+| `ai/types.ts` | Contrat du manifeste : `NodeSpec`, `NodeFieldSpec`, `NodeAuthoring`, `FieldEntry`, `NodeFields`, `ElementBase`, `TypeValues`, `UsagePattern`. |
+| `ai/field.ts` | Assistants pour les entrées de table de champs optionnelles et requises. |
+| `ai/registry.ts` | Registre des spécifications (`registerNodeSpec`, `nodeSpecs`) reflétant le registre de nœuds du runtime. |
+| `ai/vocabulary.ts` | Assemble les nœuds, les nœuds d'enveloppe, le guide, l'exemple et les motifs. |
+| `ai/spec/base.ts` | Bases d'éléments et valeurs de types partagés (`HxColor`, `HxGap`, ...). |
+| `ai/spec/common.ts` | Descriptions de champs partagés (`$model`, `$field`, `$visible`, `$change`, `$disabled`, `$readonly`, props de taille/espacement/cellule, groupes DOM, infobulle, champs with-check et with-label). |
+| `ai/spec/groups.ts` | Groupes partagés de noms de champs communs afin que chaque nœud déclare exactement le bloc partagé accepté par son composant. |
+| `ai/builder/std.ts` | `composeFields` et `markRequired` assemblent la liste de champs d'un nœud. |
+| `ai/components/<name>/` | Un répertoire par nœud : `fields.ts` est la table de champs maintenue à la main ; `builder.ts` documente et enregistre son `NodeSpec` ; `index.ts` réexporte les deux. |
+| `ai/components/index.ts` | Un espace de noms par nœud dans l'ordre d'enregistrement du vocabulaire. |
+| `ai/write.ts` | Écrit `dist/ai/vocabulary.json` (appelé par la compilation). |
+| `ai/README.md` | Les mêmes conseils que cette page dans le dépôt. |
+
+Chaque nœud accepte trois sortes de champs :
+
+- **Props de composant** — tables de champs maintenues à la main et relues comme du code, tenues synchronisées avec les types de props des composants. Lorsqu'une prop de composant change, mettez à jour son `fields.ts` dans le même changement.
+- **Props Hx partagées et groupes DOM** — décrits une fois dans `ai/spec/common.ts` ; la table de champs du nœud liste quels noms partagés il hérite via des groupes.
+- **Sémantique de rédaction** — écrite par nœud dans `ai/components/<name>/builder.ts` : description, référence d'élément, liste de fabriques, signature d'appel, notes et exemples ordonnés.
+
+`test/ai-spec.test.ts` vérifie que la liste de champs de chaque nœud couvre exactement ses champs plus les entrées partagées — rien de manquant, rien d'en trop — et que requis/optionnel restent mutuellement exclusifs, que chaque base d'élément existe et que chaque motif d'utilisation est bien formé. `test/acceptance.test.ts` vérifie que chaque nœud dispose de fixtures de construction/rendu, que chaque champ rejette une valeur invalide avec une erreur nommant le champ et que les props visuelles/réactives partagées rendent leurs attributs de données.

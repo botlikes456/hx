@@ -43,6 +43,10 @@ import {
 } from '../ai/spec';
 import type {NodeFields, NodeSpec} from '../ai/types';
 import {buildVocabulary, NODES} from '../ai/vocabulary';
+import {ERO} from '@hxbl/data';
+import {createSourceFile, ScriptKind, ScriptTarget} from 'typescript';
+import * as pageDsl from '../src';
+import {validatePage} from '../src';
 
 const NODE_FIELD_TABLES: Record<string, NodeFields> = {
 	'$hx-flex': flexFields,
@@ -353,5 +357,71 @@ describe('ai spec coverage', () => {
 		expect(vocabulary.guide).toContain('emptyValued');
 		expect(vocabulary.guide).toContain('avoid className');
 		expect(vocabulary.guide).toContain('data-hx-model-path');
+		expect(vocabulary.guide).toContain('audience-and-background-calibration');
+		expect(vocabulary.guide).toContain('page_examples');
+		expect(vocabulary.guide).toContain('visual-verification-loop');
+	});
+
+	it('classifies every pattern and parses every example', () => {
+		const allowedPairs: Record<string, readonly string[]> = {
+			'page-dsl': ['dsl'],
+			runtime: ['typescript'],
+			workflow: ['typescript', 'questions']
+		};
+		const parse = (source: string, name: string): string[] => {
+			const file = createSourceFile(name, source, ScriptTarget.Latest, true, ScriptKind.TS) as unknown as {
+				parseDiagnostics?: ReadonlyArray<{messageText?: unknown}>;
+			};
+			return (file.parseDiagnostics ?? []).map((diagnostic) => String(diagnostic.messageText));
+		};
+		for (const pattern of vocabulary.patterns) {
+			expect(pattern.kind, pattern.name).toBeDefined();
+			expect(pattern.exampleFormat, pattern.name).toBeDefined();
+			expect(allowedPairs[pattern.kind], `${pattern.name}: ${pattern.kind}`).toContain(pattern.exampleFormat);
+			const source = pattern.exampleFormat === 'dsl'
+				? `const __example = (${pattern.example});`
+				: pattern.example;
+			expect(parse(source, `${pattern.name}.ts`), pattern.name).toEqual([]);
+			if (pattern.exampleFormat === 'dsl') {
+				expect(pattern.kind, pattern.name).toBe('page-dsl');
+			}
+		}
+		expect(vocabulary.patterns.filter((pattern) => pattern.kind === 'workflow').length).toBeGreaterThanOrEqual(3);
+		expect(vocabulary.patterns.some((pattern) => pattern.exampleFormat === 'questions')).toBe(true);
+	});
+
+	it('ships complete page examples whose DSL validates as a page', () => {
+		expect(vocabulary.page_examples.length).toBeGreaterThanOrEqual(4);
+		const pageTypes = new Set(vocabulary.page_examples.map((example) => example.design.page.pageType));
+		for (const expectedType of ['list', 'detail', 'form', 'dashboard']) {
+			expect(pageTypes, expectedType).toContain(expectedType);
+		}
+		const scope: Record<string, unknown> = {
+			...pageDsl,
+			ERO,
+			orderModel: ERO.reactive({orders: [], filter: {status: '', customer: ''}, paging: {pageNumber: 1, pageSize: 20, totalPages: 1, totalItems: 0}, draft: {customer: '', status: 'pending'}}),
+			customerModel: ERO.reactive({name: '', tier: '', renewalDate: '', notes: '', status: 'active'}),
+			newOrderModel: ERO.reactive({customer: {name: '', email: '', region: '', tier: ''}, delivery: {date: '', address: ''}, notes: ''}),
+			opsModel: ERO.reactive({metrics: {openOrders: 0, pendingApprovals: 0, overdueTasks: 0, completedToday: 0}, approvals: [], approvalPaging: {pageNumber: 1, pageSize: 10, totalPages: 1, totalItems: 0}, activity: {latest: ''}})
+		};
+		const evaluate = (dsl: string): unknown => {
+			const factory = new Function('scope', `with (scope) { return (${dsl}); }`) as (scope: Record<string, unknown>) => unknown;
+			return factory(scope);
+		};
+		for (const example of vocabulary.page_examples) {
+			expect(example.name.length, 'example name').toBeGreaterThan(0);
+			expect(example.title.length, example.name).toBeGreaterThan(0);
+			expect(example.summary.length, example.name).toBeGreaterThan(0);
+			expect(example.dsl.length, example.name).toBeGreaterThan(0);
+			expect(example.design.page.title.length, example.name).toBeGreaterThan(0);
+			expect(example.design.page.breadcrumbs.length, example.name).toBeGreaterThan(0);
+			expect(example.design.layout.columns, example.name).toBeGreaterThanOrEqual(3);
+			expect(example.design.layout.panels.length, example.name).toBeGreaterThan(0);
+			expect(example.design.model, example.name).toBeDefined();
+			const node = evaluate(example.dsl);
+			const {valid, errors} = validatePage(node).result();
+			expect(valid, `${example.name}: ${JSON.stringify(errors.slice(0, 5))}`).toBe(true);
+			expect(errors, example.name).toEqual([]);
+		}
 	});
 });

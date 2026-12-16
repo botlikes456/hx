@@ -11,7 +11,7 @@ export const separatorSpec: NodeSpec = {
 	authoring: {
 		factories: ['separator'],
 		call: 'separator(options?)',
-		notes: 'A leaf node with no children. Spacing uses marginX/marginY; size controls line length or vertical height.',
+		notes: 'A leaf node with no children. Spacing uses marginX/marginY; size controls line length or vertical height. Layout: thickness fixed at 1px; dir-x is horizontal with length 100% and height 1px; dir-y is vertical with width 1px and height 100%; size token xs..xl maps to 1em..5em length/height; margins default none.',
 		examples: [
 			'separator()',
 			'separator({direction: \'dir-y\', marginX: \'md\', size: \'lg\'})',
