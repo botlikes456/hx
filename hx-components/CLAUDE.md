@@ -80,7 +80,7 @@ src/components/[component-name]/
 - `HxPopup`: anchored popup positioned relative to a trigger (`HxPopupProvider` context)
 
 ### Infrastructure
-- `HxContextProvider` (contexts), `HxInputBox` / `HxWithCheck` / `HxSelectOptions` (HOCs / shared bases), hooks (`useDataMonitor`, `useDualRef`, `useDelayedFunc`, `useForceUpdate`), `HxDataUtils` / `DOMUtils` / `HxDataPropToAttrValueComputer` (utils)
+- `HxContextProvider` (contexts), `HxInputBox` / `HxWithCheck` / `HxWithLabel` / `HxSelectOptions` (HOCs / shared bases), hooks (`useDataMonitor`, `useDualRef`, `useDelayedFunc`, `useForceUpdate`), `HxDataUtils` / `DOMUtils` / `HxDataPropToAttrValueComputer` (utils)
 
 ## CSS Variables System
 The design system uses a comprehensive set of CSS variables, split into per-category modules under `src/styles/variables/` and aggregated by `src/styles/variables/index.css`:

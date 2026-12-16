@@ -44,6 +44,11 @@
 | `data-hx-popup`        | `HxPopup`                              | `<div data-hx-popup="">`          |
 | `data-hx-with-check`   | `HxWithCheck` (HOC), `HxTextarea`, `HxUpload` | `<div data-hx-with-check="">` — 仅在声明了 `$check` 规则（`handle` 非空）时写入 |
 | `data-hx-with-check-box` | `HxWithCheck` (HOC) | `<div data-hx-with-check-box="">` — HOC 的布局包装器，无论规则如何都会写入 |
+| `data-hx-with-label-box` | `HxWithLabel` (HOC) | `<div data-hx-with-label-box="">` — HOC 的布局包装器 |
+| `data-hx-with-label-row` | `HxWithLabel` (HOC) | `<div data-hx-with-label-row="">` — 第一行，包含标签和图标 |
+| `data-hx-with-label-text` | `HxWithLabel` (HOC) | `<span data-hx-label="" data-hx-with-label-text="">` — 标签文字 span |
+| `data-hx-with-label-icon` | `HxWithLabel` (HOC) | `<span data-hx-label="" data-hx-with-label-icon="">` — tooltip 图标 span |
+| `data-hx-with-label-icon-kind` | `HxWithLabel` (HOC) | 预设图标类型 `required` / `info` / `question`；自定义图标时不存在 |
 
 ### 根 / Portal / 主题 / 语言
 
@@ -105,7 +110,7 @@
 
 | 属性               | 组件                                            | 用法                                                      |
 |-------------------------|------------------------------------------------------|------------------------------------------------------------|
-| `data-hx-svg-icon-name` | `src/components/icons/` 下的全部 61 个图标组件 | `<svg data-hx-svg-icon-name="calendar">` — 图标标识符 |
+| `data-hx-svg-icon-name` | `src/components/icons/` 下的全部 62 个图标组件 | `<svg data-hx-svg-icon-name="calendar">` — 图标标识符 |
 
 ### Label
 

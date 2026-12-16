@@ -63,3 +63,4 @@ export * from './success';
 export * from './question';
 export * from './exclamation';
 export * from './error';
+export * from './asterisk';

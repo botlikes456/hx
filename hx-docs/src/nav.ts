@@ -27,7 +27,7 @@ const BASE_AREAS: NavArea[] = [
 			{label: 'Overview', slugs: ['overview', 'i18n']},
 			{label: 'Patterns', slugs: ['common', 'design']},
 			{label: 'Styling', slugs: ['styling', 'theming', 'data-attributes']},
-			{label: 'Form', slugs: ['button', 'input', 'format-input', 'textarea', 'checkbox', 'radio', 'mcheckbox', 'mradio', 'select', 'mselect', 'date-time-picker', 'upload', 'table', 'actions', 'button-bar', 'with-check']},
+			{label: 'Form', slugs: ['button', 'input', 'format-input', 'textarea', 'checkbox', 'radio', 'mcheckbox', 'mradio', 'select', 'mselect', 'date-time-picker', 'upload', 'table', 'actions', 'button-bar', 'with-check', 'with-label']},
 			{label: 'Layout', slugs: ['box', 'flex', 'grid', 'separator', 'penetrable-basic']},
 			{label: 'Display', slugs: ['badge', 'label', 'options-label', 'callout', 'icons']},
 			{label: 'Overlay', slugs: ['overlay', 'alert', 'toast', 'popup']},

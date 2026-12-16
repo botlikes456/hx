@@ -1,0 +1,28 @@
+div[data-hx-root] div[data-hx-with-label-box],
+div[data-hx-portal-root] div[data-hx-with-label-box] {
+    --hx-display-this-default: flex;
+    flex-direction: column;
+    row-gap: var(--hx-gap-y-4);
+
+    > *:last-child {
+        --hx-width-this-default: 100%;
+    }
+}
+
+div[data-hx-root] div[data-hx-with-label-row],
+div[data-hx-portal-root] div[data-hx-with-label-row] {
+    --hx-display-this-default: flex;
+    --hx-align-items-this-default: center;
+    column-gap: var(--hx-gap-x-4);
+
+    > span[data-hx-label][data-hx-with-label-icon-kind="required"],
+    > span[data-hx-label][data-hx-with-label-icon-kind="info"],
+    > span[data-hx-label][data-hx-with-label-icon-kind="question"] {
+        margin-block-start: calc(var(--hx-gap-x-4) / 2);
+    }
+
+    > span[data-hx-label][data-hx-with-label-icon-kind="info"],
+    > span[data-hx-label][data-hx-with-label-icon-kind="question"] {
+        margin-inline-start: var(--hx-gap-x-4);
+    }
+}

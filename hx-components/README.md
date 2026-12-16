@@ -71,6 +71,10 @@ Certain icons used in this project are sourced from:
 - License: MIT
 - Usage: Direct copy of SVG source code
 
+#### [Unicons Line Icons](https://www.svgrepo.com/collection/unicons-line-icons/)
+
+- Usage: `Asterisk` icon path (see the collection page for license terms)
+
 ### Codes
 
 #### [Body Scroll Lock](https://github.com/willmcpo/body-scroll-lock)

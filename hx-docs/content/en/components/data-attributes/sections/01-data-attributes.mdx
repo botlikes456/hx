@@ -46,6 +46,11 @@ Each component writes its own type marker on the root DOM element as `<div data-
 | `data-hx-popup`        | `HxPopup`                              | `<div data-hx-popup="">`          |
 | `data-hx-with-check`   | `HxWithCheck` (HOC), `HxTextarea`, `HxUpload` | `<div data-hx-with-check="">` — written only when a `$check` rule (a non-null `handle`) is declared |
 | `data-hx-with-check-box` | `HxWithCheck` (HOC) | `<div data-hx-with-check-box="">` — the layout wrapper of the HOC, written regardless of the rule |
+| `data-hx-with-label-box` | `HxWithLabel` (HOC) | `<div data-hx-with-label-box="">` — the layout wrapper of the HOC |
+| `data-hx-with-label-row` | `HxWithLabel` (HOC) | `<div data-hx-with-label-row="">` — first row holding the label and icon |
+| `data-hx-with-label-text` | `HxWithLabel` (HOC) | `<span data-hx-label="" data-hx-with-label-text="">` — label text span |
+| `data-hx-with-label-icon` | `HxWithLabel` (HOC) | `<span data-hx-label="" data-hx-with-label-icon="">` — tooltip icon span |
+| `data-hx-with-label-icon-kind` | `HxWithLabel` (HOC) | preset icon kind `required` / `info` / `question`; absent for a custom icon |
 
 ### Root / Portal / Theme / Language
 
@@ -109,7 +114,7 @@ and written to every component's root DOM element via `DOMUtils.exposePropsToDOM
 
 | Attribute               | Component                                            | Usage                                                      |
 |-------------------------|------------------------------------------------------|------------------------------------------------------------|
-| `data-hx-svg-icon-name` | All 61 icon components under `src/components/icons/` | `<svg data-hx-svg-icon-name="calendar">` — icon identifier |
+| `data-hx-svg-icon-name` | All 62 icon components under `src/components/icons/` | `<svg data-hx-svg-icon-name="calendar">` — icon identifier |
 
 ### Label
 

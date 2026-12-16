@@ -48,6 +48,11 @@ Chaque composant écrit son propre marqueur de type sur l'élément DOM racine s
 | `data-hx-popup`        | `HxPopup`                              | `<div data-hx-popup="">`          |
 | `data-hx-with-check`   | `HxWithCheck` (HOC), `HxTextarea`, `HxUpload` | `<div data-hx-with-check="">` — écrit uniquement lorsqu'une règle `$check` (un `handle` non nul) est déclarée |
 | `data-hx-with-check-box` | `HxWithCheck` (HOC) | `<div data-hx-with-check-box="">` — le conteneur de mise en page du HOC, écrit indépendamment de la règle |
+| `data-hx-with-label-box` | `HxWithLabel` (HOC) | `<div data-hx-with-label-box="">` — le conteneur de mise en page du HOC |
+| `data-hx-with-label-row` | `HxWithLabel` (HOC) | `<div data-hx-with-label-row="">` — première ligne contenant le libellé et l'icône |
+| `data-hx-with-label-text` | `HxWithLabel` (HOC) | `<span data-hx-label="" data-hx-with-label-text="">` — span du texte du libellé |
+| `data-hx-with-label-icon` | `HxWithLabel` (HOC) | `<span data-hx-label="" data-hx-with-label-icon="">` — span de l'icône d'infobulle |
+| `data-hx-with-label-icon-kind` | `HxWithLabel` (HOC) | type d'icône prédéfinie `required` / `info` / `question` ; absent pour une icône personnalisée |
 
 ### Racine / Portail / Thème / Langue
 
@@ -111,7 +116,7 @@ et écrits sur l'élément DOM racine de chaque composant via `DOMUtils.exposePr
 
 | Attribut                | Composant                                            | Utilisation                                                |
 |-------------------------|------------------------------------------------------|------------------------------------------------------------|
-| `data-hx-svg-icon-name` | Tous les 61 composants d'icône sous `src/components/icons/` | `<svg data-hx-svg-icon-name="calendar">` — identifiant de l'icône |
+| `data-hx-svg-icon-name` | Tous les 62 composants d'icône sous `src/components/icons/` | `<svg data-hx-svg-icon-name="calendar">` — identifiant de l'icône |
 
 ### Label
 
