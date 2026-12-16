@@ -464,15 +464,17 @@
 
 ## 用户可设置的属性
 
-这些属性**没有任何组件会自行设置**。将它们作为 props 传给你想影响的元素；共享数据属性计算器会原样转发到 DOM。
+你自己传给元素以启用共享样式或行为的属性。其中一些（例如下面的嵌入式标签属性）也会被组件内部用于自身标记，但共享数据属性计算器不会把它们加到用户内容上。将它们作为 props 传给你想影响的元素，共享数据属性计算器会原样转发到 DOM。
 
 | 属性                        | 用法                                    |
 |----------------------------------|------------------------------------------|
 | `data-hx-svg-icon-animation`     | 图标动画控制                   |
 | `data-hx-button-min-width`       | 自定义按钮最小宽度              |
 | `data-hx-label-check-msg`        | 校验检查消息文本            |
-| `data-hx-label-svg-icon`         | 标签图标指示器                     |
-| `data-hx-label-input-embed`      | 将标签嵌入输入框（前缀 / 后缀） |
+| `data-hx-label-svg-icon`         | 标签图标指示器；用于输入框内图标标签时与 `data-hx-label-input-embed` 组合（不要给图标标签添加 prefix/suffix 标记） |
+| `data-hx-label-input-embed`      | 将 `HxLabel` 嵌入输入框的 `prefix`/`suffix`；与 `data-hx-label-svg-icon` 及下方侧边标记配合使用 |
+| `data-hx-label-input-prefix`     | 将文本嵌入式标签标记为输入框 `prefix` 的一部分（需同时设置 `data-hx-label-input-embed`）；添加默认 8px 水平 padding，邻近图标标签时朝向图标一侧为 4px，并移除后续文本 prefix 标签重复的左侧 padding |
+| `data-hx-label-input-suffix`     | 将文本嵌入式标签标记为输入框 `suffix` 的一部分（需同时设置 `data-hx-label-input-embed`）；添加默认 8px 水平 padding，邻近图标标签时朝向图标一侧为 4px，并移除后续文本 suffix 标签重复的左侧 padding |
 | `data-hx-margin-t`               | 自定义上边距                        |
 | `data-hx-margin-r`               | 自定义右边距                      |
 | `data-hx-margin-b`               | 自定义下边距                     |

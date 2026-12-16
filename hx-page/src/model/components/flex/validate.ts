@@ -27,7 +27,7 @@ export const validateFlex: PageContentNodeValidator<FlexNode> = (node, path, err
 	validateReactiveProps(node, path, errors);
 	validateCommonProps(node, path, errors);
 	validateDomGroups(node, path, errors);
-	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
 	const childContext = {hasModel: context?.hasModel === true || !HxPageRuntime.isAbsent(node.$model)};
+	HxPageRuntime.validateTooltip(node.$tooltip, path, errors, childContext);
 	HxPageRuntime.validateChildrenOfContainer(node, path, errors, childContext);
 };

@@ -34,7 +34,7 @@ export const validateOverlayDisplayProps = (node: object, path: string, errors: 
 
 export const validateOverlayDom = (node: object, path: string, errors: PageContentNodeValidationErrors): void => {
 	validateDomGroups(node, path, errors);
-	HxPageRuntime.validateTooltip((node as {readonly $tooltip?: unknown}).$tooltip, path, errors);
+	HxPageRuntime.validateTooltip((node as {readonly $tooltip?: unknown}).$tooltip, path, errors, {hasModel: true});
 };
 
 export const validateOverlay: PageContentNodeValidator<OverlayNode> = (node, path, errors): void => {

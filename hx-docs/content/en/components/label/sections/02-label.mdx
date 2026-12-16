@@ -30,9 +30,9 @@ Styled text label with hover/active states and optional model binding. Renders `
 | `paddingY` | `HxPadding` | — | Vertical padding |
 | `indent` | `boolean` | — | Keep the content inline-indented on both sides, same as `paddingX="text-indent"` |
 | `singleLineEllipsis` *(data attr)* | — | — | Not a prop; inputs set `data-hx-label-single-line-ellipsis` on text-only labels so they render single-line with an ellipsis when overflowing (element children keep the default flex layout) |
-| `data-hx-label-input-embed` *(data attr)* | — | — | User-set marker for a label embedded inside an input box prefix/suffix; links height, padding and state colors to the surrounding input box |
-| `data-hx-label-input-prefix` / `data-hx-label-input-suffix` *(data attr)* | — | — | User-set marker for text embedded labels on the leading/trailing side of an input; adds the standard horizontal padding and removes duplicated left padding between adjacent text labels on the same side. Do not use on icon labels |
-| `data-hx-label-svg-icon` *(data attr)* | — | — | User-set marker for an icon-only embedded label; sizes the label as a square and centers the icon. Combine with `data-hx-label-input-embed` only, not with the prefix/suffix markers |
+| `data-hx-label-input-embed` *(data attr)* | — | — | User-set marker for a label embedded inside an input box prefix/suffix; links height, padding and state colors to the surrounding input box (components also set it internally for their own embedded labels) |
+| `data-hx-label-input-prefix` / `data-hx-label-input-suffix` *(data attr)* | — | — | User-set marker for text embedded labels on the leading/trailing side of an input; requires `data-hx-label-input-embed`, adds the standard horizontal padding (narrowed to 4px on the icon-facing side next to an icon label) and removes duplicated left padding between subsequent text labels on the same side. Do not use on icon labels |
+| `data-hx-label-svg-icon` *(data attr)* | — | — | User-set marker for an icon-only embedded label; sizes the label as a square and centers the icon. Requires `data-hx-label-input-embed` and must not be combined with the prefix/suffix markers |
 | `$model` | `HxObject<T>` | — | Reactive model |
 | `$field` | `ModelPath<T> \| HxDataPath` | — | When bound, displays the model field value instead of `text` |
 

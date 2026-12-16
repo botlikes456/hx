@@ -46,8 +46,8 @@ Text and password input. Created via `HxInputBox(HxInputInner)` — a HOC that w
 To place text or icon labels inside the input box, render `HxLabel` nodes in `prefix` or `suffix`
 and mark them with the user-settable data attributes:
 
-- `data-hx-label-input-embed=""` — makes the label participate in input-box sizing, focus/hover/disabled/readonly colors and the adjacent input padding/border-radius adjustments.
-- `data-hx-label-input-prefix=""` / `data-hx-label-input-suffix=""` — marks a text label as a leading/trailing embedded label, giving it the standard horizontal padding (`8px`) and removing the duplicated left padding on consecutive text labels on the same side. Apply it to every text `HxLabel` in the corresponding prefix/suffix array; do not put it on icon labels (`data-hx-label-svg-icon`).
+- `data-hx-label-input-embed=""` — makes the label participate in input-box sizing, hover/disabled/readonly colors (text and icon labels) and focus colors (icon labels only), plus the adjacent input padding/border-radius adjustments.
+- `data-hx-label-input-prefix=""` / `data-hx-label-input-suffix=""` — marks a text label as a leading/trailing embedded label (it only takes effect together with `data-hx-label-input-embed`). It gives the label the standard horizontal padding (`8px`), narrows the icon-facing side to `4px` when the label is next to an icon label (`data-hx-label-svg-icon`), and removes the duplicated left padding from every subsequent text label on the same side. Apply it to every text `HxLabel` in the corresponding prefix/suffix array; do not put it on icon labels (`data-hx-label-svg-icon`).
 - `data-hx-label-svg-icon=""` — sizes and centers an icon-only embedded label (see [Label](/components/label)); combine it only with `data-hx-label-input-embed`, not with the prefix/suffix markers.
 
 Plain strings and arbitrary React nodes are not styled as embedded labels; wrap them in `HxLabel` when using these hooks.

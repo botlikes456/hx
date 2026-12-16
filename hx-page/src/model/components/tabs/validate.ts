@@ -62,5 +62,5 @@ export const validateTabs: PageContentNodeValidator<TabsNode> = (node, path, err
 	validateReactiveProps(node, path, errors);
 	validateCommonProps(node, path, errors);
 	validateDomGroups(node, path, errors);
-	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
+	HxPageRuntime.validateTooltip(node.$tooltip, path, errors, childContext);
 };

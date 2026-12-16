@@ -42,6 +42,8 @@
 
 `onClick` 是 Button 的主要事件。其他所有标准 `<button>` 事件会被转发，但很少需要：
 
+`onClick` 受重复事件（AEMT）机制保护：处理器仍在执行时，同一按钮上的第二次 `click` 会被忽略。同步处理器在返回时释放保护；返回 Promise 的处理器会保持保护直到该 Promise 落定。保护规则见 [Utilities](/components/utilities#repeated-event-guard)。
+
 **常用**：`onClick`。
 
 **可用但通常不需要**（组件内部会处理）：通过 `$model`/`$disabled` 处理值与禁用状态。

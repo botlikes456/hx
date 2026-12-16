@@ -23,5 +23,5 @@ export const validateRadio: PageContentNodeValidator<RadioNode> = (node, path, e
 	validateWithCheckProps(node, path, errors);
 	validateWithLabelProps(node, path, errors, childContext);
 	validateDomGroups(node, path, errors);
-	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
+	HxPageRuntime.validateTooltip(node.$tooltip, path, errors, childContext);
 };

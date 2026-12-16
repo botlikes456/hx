@@ -30,6 +30,9 @@
 | `paddingY` | `HxPadding` | — | 垂直内边距 |
 | `indent` | `boolean` | — | 保持内容两侧行内缩进，等同于 `paddingX="text-indent"` |
 | `singleLineEllipsis` *(data attr)* | — | — | 不是 prop；输入框会在纯文本标签上设置 `data-hx-label-single-line-ellipsis`，使其在溢出时以单行省略号渲染（元素子级保持默认 flex 布局） |
+| `data-hx-label-input-embed` *(data attr)* | — | — | 用户设置的标记，用于嵌入输入框 prefix/suffix 内的标签；将高度、padding 和状态颜色关联到周围输入框（组件也会在内部为自身嵌入式标签设置它） |
+| `data-hx-label-input-prefix` / `data-hx-label-input-suffix` *(data attr)* | — | — | 用户设置的标记，用于输入框前/后侧的文本嵌入式标签；需配合 `data-hx-label-input-embed`，添加标准水平 padding（紧邻图标标签时朝向图标一侧缩为 4px），并移除同一侧后续文本标签重复的左侧 padding。不要用于图标标签 |
+| `data-hx-label-svg-icon` *(data attr)* | — | — | 用户设置的标记，用于纯图标嵌入式标签；将标签尺寸设为正方形并居中图标。需配合 `data-hx-label-input-embed`，且不得与 prefix/suffix 标记组合 |
 | `$model` | `HxObject<T>` | — | 响应式模型 |
 | `$field` | `ModelPath<T> \| HxDataPath` | — | 绑定时显示模型字段值而非 `text` |
 

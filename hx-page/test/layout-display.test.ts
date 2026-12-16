@@ -465,3 +465,28 @@ describe('icon node', () => {
 		expect(badName.errors[0].message).toContain('name');
 	});
 });
+
+describe('basic, icon and array content rendering', () => {
+	it('normalizes data-* attributes for basic and icon nodes', () => {
+		const {container} = render(renderRoot(page.flex.vertical([
+			basic('div', {$attrs: {'data-testid': 'attrs', 'data-on': true, 'data-off': false, 'data-count': 3}} as never),
+			icon(ICON_NAMES[0], {$attrs: {'data-hx-flag': true, 'data-hx-off': false, 'data-hx-count': 2}} as never)
+		])));
+		const div = screen.getByTestId('attrs');
+		expect(div.getAttribute('data-on')).toBe('');
+		expect(div.hasAttribute('data-off')).toBe(false);
+		expect(div.getAttribute('data-count')).toBe('3');
+		const svg = container.querySelector('svg[data-hx-flag]');
+		expect(svg?.getAttribute('data-hx-flag')).toBe('');
+		expect(svg?.hasAttribute('data-hx-off')).toBe(false);
+		expect(svg?.getAttribute('data-hx-count')).toBe('2');
+	});
+
+	it('renders arrays of page nodes in label text', () => {
+		render(renderRoot(page.flex.vertical([
+			{$nodeType: '$hx-label', text: [{$nodeType: '$hx-label', text: 'First'}, {$nodeType: '$hx-label', text: 'Second'}]} as never
+		])));
+		expect(screen.getByText('First')).toBeTruthy();
+		expect(screen.getByText('Second')).toBeTruthy();
+	});
+});

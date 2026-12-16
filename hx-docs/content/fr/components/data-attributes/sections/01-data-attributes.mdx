@@ -471,16 +471,17 @@ La couleur du callout n'a pas d'attribut propre — `kind` se résout en une cou
 
 ## Attributs définissables par l'utilisateur
 
-Attributs qu'**aucun composant ne définit lui-même**. Les passer comme props sur l'élément à affecter ; les calculateurs d'attributs de données
-partagés les transmettent au DOM sans modification.
+Attributs que vous passez vous-même pour activer un style ou un comportement partagé. Certains (par exemple les attributs de libellé intégré ci-dessous) sont aussi définis en interne par les composants pour leur propre balisage, mais les calculateurs d'attributs de données partagés ne les ajoutent pas à votre contenu. Les passer comme props sur l'élément à affecter et les calculateurs d'attributs de données partagés les transmettent au DOM sans modification.
 
 | Attribut                         | Utilisation                              |
 |----------------------------------|------------------------------------------|
 | `data-hx-svg-icon-animation`     | Contrôle de l'animation de l'icône       |
 | `data-hx-button-min-width`       | Largeur minimale personnalisée du bouton |
 | `data-hx-label-check-msg`        | Texte du message de vérification de validation |
-| `data-hx-label-svg-icon`         | Indicateur d'icône du label              |
-| `data-hx-label-input-embed`      | Intégrer le label dans le champ de saisie (préfixe/suffixe) |
+| `data-hx-label-svg-icon`         | Indicateur d'icône du label ; à combiner avec `data-hx-label-input-embed` pour les libellés icône dans les champs de saisie (ne pas ajouter les marqueurs prefix/suffix aux libellés icône) |
+| `data-hx-label-input-embed`      | Intégrer un `HxLabel` dans le `prefix`/`suffix` d'un champ de saisie ; s'utilise avec `data-hx-label-svg-icon` et les marqueurs de côté ci-dessous |
+| `data-hx-label-input-prefix`     | Marque un libellé texte intégré comme faisant partie du `prefix` d'un champ (requiert `data-hx-label-input-embed`) ; ajoute 8px de padding horizontal par défaut, 4px côté icône près d'un libellé icône, et supprime le padding gauche dupliqué de chaque libellé texte prefix ultérieur |
+| `data-hx-label-input-suffix`     | Marque un libellé texte intégré comme faisant partie du `suffix` d'un champ (requiert `data-hx-label-input-embed`) ; ajoute 8px de padding horizontal par défaut, 4px côté icône près d'un libellé icône, et supprime le padding gauche dupliqué de chaque libellé texte suffix ultérieur |
 | `data-hx-margin-t`               | Marge supérieure personnalisée           |
 | `data-hx-margin-r`               | Marge droite personnalisée               |
 | `data-hx-margin-b`               | Marge inférieure personnalisée           |

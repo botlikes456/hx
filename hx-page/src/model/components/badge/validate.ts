@@ -33,5 +33,5 @@ export const validateBadge: PageContentNodeValidator<BadgeNode> = (node, path, e
 	validateCommonProps(node, path, errors, LABEL_PADDING_X, BADGE_BORDER_RADII);
 	validateWithLabelProps(node, path, errors, childContext);
 	validateDomGroups(node, path, errors);
-	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
+	HxPageRuntime.validateTooltip(node.$tooltip, path, errors, childContext);
 };

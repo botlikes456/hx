@@ -18,5 +18,5 @@ export const validateButton: PageContentNodeValidator<ButtonNode> = (node, path,
 	validateReactiveProps(node, path, errors, ['$visible', '$disabled']);
 	validateCommonProps(node, path, errors);
 	validateDomGroups(node, path, errors);
-	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
+	HxPageRuntime.validateTooltip(node.$tooltip, path, errors, childContext);
 };

@@ -572,3 +572,12 @@ describe('overlay named handle factories', () => {
 		expect(hideAccepted).toBe(true);
 	});
 });
+
+describe('overlay id validation with repeated node references', () => {
+	it('rejects duplicate ids when the same overlay node object is referenced twice', () => {
+		const shared = dialog.edit({width: 'md'});
+		const result = validatePage(page.flex.vertical([shared, shared])).result();
+		expect(result.valid).toBe(false);
+		expect(result.errors.some((error) => error.message.includes('Property[id] must be unique') && error.message.includes('"edit"'))).toBe(true);
+	});
+});

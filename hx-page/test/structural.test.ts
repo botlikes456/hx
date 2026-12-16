@@ -545,3 +545,19 @@ describe('table nested pagination validation', () => {
 		);
 	});
 });
+
+describe('table sort/filter label validation context', () => {
+	it('does not let sort/filter labels inherit the table model', () => {
+		const result = validatePage({
+			$nodeType: '$hx-table',
+			$model: {},
+			$field: 'rows',
+			headers: [{title: 'Name'}],
+			columns: [{content: label('Cell')}],
+			sortColumns: [{key: 'name', text: input({$field: 'name'})}],
+			filterColumns: [{key: 'name', type: 'words', text: input({$field: 'name'})}]
+		}).result();
+		expect(result.valid).toBe(false);
+		expect(result.errors.filter((error) => error.message === 'Property[$model] is required.')).toHaveLength(2);
+	});
+});

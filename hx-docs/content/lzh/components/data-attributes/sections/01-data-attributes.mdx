@@ -464,15 +464,17 @@
 
 ## 用户可设之属性
 
-诸组件**皆不自设**之属性。欲影响何元素，即以 prop 传之；共用之数据属性计算器原样转致 DOM。
+君自傳於元素以啓共用之樣式或行者。其數（如下方內嵌標籤之屬性）亦為組件自用於其標記，然共用之數據屬性計算器不加之於用戶內容。欲影響何元素，即以 props 傳之，共用之數據屬性計算器原樣轉致 DOM。
 
 | 属性                        | 用法                                    |
 |----------------------------------|------------------------------------------|
 | `data-hx-svg-icon-animation`     | 图标动画之控                   |
 | `data-hx-button-min-width`       | 自定义按钮最小之宽              |
 | `data-hx-label-check-msg`        | 校验消息之文            |
-| `data-hx-label-svg-icon`         | 标签图标之示                     |
-| `data-hx-label-input-embed`      | 将标签嵌入输入框内（前置／后置） |
+| `data-hx-label-svg-icon`         | 標籤圖標之示；用於輸入框內圖標標籤時與 `data-hx-label-input-embed` 並用（勿與圖標標籤加 prefix／suffix 之標） |
+| `data-hx-label-input-embed`      | 將 `HxLabel` 嵌於輸入框之 `prefix`／`suffix`；與 `data-hx-label-svg-icon` 及下諸側標並用 |
+| `data-hx-label-input-prefix`     | 標文字內嵌標籤為輸入框 `prefix` 之一分（須並設 `data-hx-label-input-embed`）；添默認 8px 水平 padding，鄰圖標標籤時向圖標一側為 4px，並去後續文字 prefix 標籤重複之左 padding |
+| `data-hx-label-input-suffix`     | 標文字內嵌標籤為輸入框 `suffix` 之一分（須並設 `data-hx-label-input-embed`）；添默認 8px 水平 padding，鄰圖標標籤時向圖標一側為 4px，並去後續文字 suffix 標籤重複之左 padding |
 | `data-hx-margin-t`               | 自定义上边距                        |
 | `data-hx-margin-r`               | 自定义右边距                      |
 | `data-hx-margin-b`               | 自定义下边距                        |

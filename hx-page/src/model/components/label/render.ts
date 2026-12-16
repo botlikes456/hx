@@ -7,7 +7,7 @@ const HxWithLabelLabel = HxWithLabel(HxLabel) as unknown as typeof HxLabel;
 
 export const renderLabel: PageContentNodeRenderer<LabelNode> = (node): ReactElement => {
 	const {text, $label, $labelTooltip, $labelBox, ...props} = node;
-	const content = text == null ? (void 0) : HxPageRuntime.renderNode(text);
+	const content = text == null ? (void 0) : HxPageRuntime.renderContent(text);
 	const withLabel = !HxPageRuntime.isAbsent($label) || !HxPageRuntime.isAbsent($labelTooltip);
 	return createElement(withLabel ? HxWithLabelLabel : HxLabel, {
 		...HxPageRuntime.buildReactProps(props),

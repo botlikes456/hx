@@ -469,8 +469,10 @@ The callout colour has no attribute of its own — `kind` resolves to a palette 
 
 ## User-settable attributes
 
-Attributes that **no component sets on its own**. Pass them as props on the element you want to affect; the shared data attribute
-computers forward them to the DOM unchanged.
+Attributes you pass yourself to opt into shared styling or behavior. Some of them (for example the
+embedded-label attributes below) are also set internally by components for their own markup, but the
+shared data attribute computers do not add them to user content. Pass them as props on the element you
+want to affect and the shared data attribute computers forward them to the DOM unchanged.
 
 | Attribute                        | Usage                                    |
 |----------------------------------|------------------------------------------|
@@ -479,8 +481,8 @@ computers forward them to the DOM unchanged.
 | `data-hx-label-check-msg`        | Validation check message text            |
 | `data-hx-label-svg-icon`         | Label icon indicator; combine with `data-hx-label-input-embed` for icon labels inside inputs (do not add prefix/suffix markers to icon labels) |
 | `data-hx-label-input-embed`      | Embed a `HxLabel` inside an input `prefix`/`suffix`; pairs with `data-hx-label-svg-icon` and the side markers below |
-| `data-hx-label-input-prefix`     | Mark a text embedded label as part of an input `prefix`; adds default 8px horizontal padding and removes duplicated left padding on adjacent text prefix labels |
-| `data-hx-label-input-suffix`     | Mark a text embedded label as part of an input `suffix`; adds default 8px horizontal padding and removes duplicated left padding on adjacent text suffix labels |
+| `data-hx-label-input-prefix`     | Mark a text embedded label as part of an input `prefix` (requires `data-hx-label-input-embed`); adds default 8px horizontal padding, 4px on the icon-facing side next to an icon label, and removes duplicated left padding from every subsequent text prefix label |
+| `data-hx-label-input-suffix`     | Mark a text embedded label as part of an input `suffix` (requires `data-hx-label-input-embed`); adds default 8px horizontal padding, 4px on the icon-facing side next to an icon label, and removes duplicated left padding from every subsequent text suffix label |
 | `data-hx-margin-t`               | Custom top margin                        |
 | `data-hx-margin-r`               | Custom right margin                      |
 | `data-hx-margin-b`               | Custom bottom margin                     |

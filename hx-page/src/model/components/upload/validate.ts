@@ -50,5 +50,5 @@ export const validateUpload: PageContentNodeValidator<UploadNode> = (node, path,
 	validateWithCheckProps(node, path, errors, {hasBox: false});
 	validateWithLabelProps(node, path, errors, childContext);
 	validateDomGroups(node, path, errors);
-	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
+	HxPageRuntime.validateTooltip(node.$tooltip, path, errors, childContext);
 };

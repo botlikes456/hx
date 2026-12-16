@@ -34,5 +34,5 @@ export const validatePagination: PageContentNodeValidator<PaginationNode> = (nod
 	validateReactiveProps(node, path, errors);
 	validateCommonProps(node, path, errors);
 	validateDomGroups(node, path, errors);
-	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
+	HxPageRuntime.validateTooltip(node.$tooltip, path, errors, childContext);
 };

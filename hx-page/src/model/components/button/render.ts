@@ -7,6 +7,6 @@ export const renderButton: PageContentNodeRenderer<ButtonNode> = (node): ReactEl
 	const {text, ...props} = node;
 	return createElement(HxButton, {
 		...HxPageRuntime.buildReactProps(props),
-		text: HxPageRuntime.renderNode(text)
+		text: HxPageRuntime.renderContent(text)
 	});
 };

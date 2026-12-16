@@ -740,3 +740,37 @@ describe('$attrs shorthand', () => {
 		);
 	});
 });
+
+describe('validatePage content and tooltip context', () => {
+	it('inherits $model for tooltip page-node content', () => {
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			$model: {},
+			$children: [{
+				$nodeType: '$hx-button',
+				text: 'Open',
+				$tooltip: {content: {$nodeType: '$hx-input', $field: 'name'}}
+			}]
+		}).result();
+		expect(valid).toBe(true);
+		expect(errors).toEqual([]);
+	});
+
+	it('accepts arrays of content values for content fields', () => {
+		const {valid, errors} = validatePage({
+			$nodeType: '$hx-flex',
+			$children: [{
+				$nodeType: '$hx-alert',
+				id: 'a',
+				kind: 'info',
+				message: 'x',
+				leadingFooter: [
+					{$nodeType: '$hx-button', text: 'A'},
+					{$nodeType: '$hx-button', text: 'B'}
+				]
+			}]
+		}).result();
+		expect(valid).toBe(true);
+		expect(errors).toEqual([]);
+	});
+});

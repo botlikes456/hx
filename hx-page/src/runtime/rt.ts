@@ -131,11 +131,11 @@ export class HxPageRuntime {
 			return tooltip;
 		}
 		if (HxPageRuntime.isContentNode(tooltip)) {
-			return {content: HxPageRuntime.renderNode(tooltip)};
+			return {content: HxPageRuntime.renderContent(tooltip)};
 		} else if (HxPageRuntime.isReactNode(tooltip)) {
-			return {content: HxPageRuntime.renderNode(tooltip)};
+			return {content: HxPageRuntime.renderContent(tooltip)};
 		} else {
-			return {...tooltip, content: HxPageRuntime.renderNode(tooltip.content)};
+			return {...tooltip, content: HxPageRuntime.renderContent(tooltip.content)};
 		}
 	};
 
@@ -144,12 +144,12 @@ export class HxPageRuntime {
 		const {content, icon, ...rest} = tooltip;
 		const rendered: HxWithLabelTooltipProps = {
 			...rest,
-			content: HxPageRuntime.renderNode(content)
+			content: HxPageRuntime.renderContent(content)
 		};
 		if (icon === 'required' || icon === 'info' || icon === 'question') {
 			rendered.icon = icon;
 		} else if (!HxPageRuntime.isAbsent(icon)) {
-			rendered.icon = HxPageRuntime.renderNode(icon);
+			rendered.icon = HxPageRuntime.renderContent(icon);
 		}
 		return rendered;
 	}
@@ -165,19 +165,19 @@ export class HxPageRuntime {
 			return {};
 		}
 		return {
-			...($label == null ? {} : {$label: HxPageRuntime.renderNode($label)}),
+			...($label == null ? {} : {$label: HxPageRuntime.renderContent($label)}),
 			...($labelTooltip == null ? {} : {$labelTooltip: HxPageRuntime.renderWithLabelTooltip($labelTooltip)}),
 			...($labelBox == null ? {} : {$domLabelBox: HxPageRuntime.buildDomGroup($labelBox)})
 		};
 	}
 
 	/** Validate a page tooltip without throwing. */
-	static validateTooltip(tooltip: unknown, path: string, errors: PageContentNodeValidationErrors): void {
+	static validateTooltip(tooltip: unknown, path: string, errors: PageContentNodeValidationErrors, context?: PageContentNodeValidationContext): void {
 		if (HxPageRuntime.isAbsent(tooltip) || typeof tooltip === 'string') {
 			return;
 		}
 		if (HxPageRuntime.isContentNode(tooltip)) {
-			HxPageRuntime.validateNode(tooltip, `${path} > $tooltip`, errors);
+			HxPageRuntime.validateNode(tooltip, `${path} > $tooltip`, errors, context);
 			return;
 		}
 		if (HxPageRuntime.isReactNode(tooltip)) {
@@ -202,10 +202,19 @@ export class HxPageRuntime {
 		const content = tooltip.content;
 		if (HxPageRuntime.isAbsent(content)) {
 			errors.error(path, 'Property[$tooltip.content] is required.');
-		} else if (HxPageRuntime.isContentNode(content)) {
-			HxPageRuntime.validateNode(content, `${path} > $tooltip`, errors);
-		} else if (!HxPageRuntime.isReactNode(content)) {
-			errors.error(path, 'Property[$tooltip.content] must be a page node or a React node.');
+		} else {
+			const validateContent = (value: unknown, property: string): void => {
+				if (Array.isArray(value)) {
+					value.forEach((entry, index) => validateContent(entry, `${property}[${index}]`));
+					return;
+				}
+				if (HxPageRuntime.isContentNode(value)) {
+					HxPageRuntime.validateNode(value, `${path} > $tooltip`, errors, context);
+				} else if (!HxPageRuntime.isReactNode(value)) {
+					errors.error(path, `Property[${property}] must be a page node or a React node.`);
+				}
+			};
+			validateContent(content, '$tooltip.content');
 		}
 		if (!HxPageRuntime.isAbsent(tooltip.position)
 			&& !(typeof tooltip.position === 'string' && TOOLTIP_POSITIONS.has(tooltip.position))) {
@@ -248,6 +257,37 @@ export class HxPageRuntime {
 				}
 			});
 		}
+		return result;
+	}
+
+	/**
+	 * Resolve `$attrs` and normalize the values for direct DOM rendering:
+	 * reactive functions are evaluated against the model and context, and
+	 * `data-*` values follow the HX convention — `true` becomes an empty string,
+	 * `false` / `null` / `undefined` omit the attribute and other values are
+	 * stringified.
+	 */
+	static resolveDomAttrs(attrs: unknown, model?: unknown, context?: unknown): Record<string, unknown> {
+		const result: Record<string, unknown> = {};
+		Object.entries(HxPageRuntime.resolveAttrs(attrs)).forEach(([key, raw]) => {
+			const value = typeof raw === 'function'
+				? (raw as (model: unknown, context: unknown) => unknown)(model, context)
+				: raw;
+			if (key.startsWith('data-')) {
+				if (value == null || value === false) {
+					return;
+				}
+				if (value === true) {
+					result[key] = '';
+				} else if (typeof value === 'string' || typeof value === 'number' || typeof value === 'bigint') {
+					result[key] = String(value);
+				} else {
+					result[key] = JSON.stringify(value);
+				}
+				return;
+			}
+			result[key] = value;
+		});
 		return result;
 	}
 
@@ -356,7 +396,7 @@ export class HxPageRuntime {
 		} as P;
 	}
 
-	/** One content value: a non-empty string, a page node or a React element. */
+	/** One content value: a non-empty string, a page node, a React element or an array of content values. */
 	static validateContentValue(
 		value: unknown,
 		property: string,
@@ -364,6 +404,12 @@ export class HxPageRuntime {
 		errors: PageContentNodeValidationErrors,
 		context?: PageContentNodeValidationContext
 	): void {
+		if (Array.isArray(value)) {
+			value.forEach((entry, index) => {
+				HxPageRuntime.validateContentValue(entry, `${property}[${index}]`, path, errors, context);
+			});
+			return;
+		}
 		if (typeof value === 'string') {
 			if (value.trim().length === 0) {
 				errors.error(path, `Property[${property}] must be a non-empty string, a page node or a React element.`);
@@ -436,7 +482,7 @@ export class HxPageRuntime {
 
 	private static validateOverlayIds(node: unknown, errors: PageContentNodeValidationErrors): void {
 		const seen = new Map<string, string>();
-		const visited = new WeakSet<object>();
+		const active = new Set<object>();
 		// data fields never contain page nodes; skipping them avoids walking large model graphs
 		const SKIPPED_KEYS = new Set(['$nodeType', '$model', '$attrs', '$style', '$events']);
 		const walk = (value: unknown, path: string): void => {
@@ -444,39 +490,43 @@ export class HxPageRuntime {
 				value.forEach((entry, index) => walk(entry, `${path}[${index}]`));
 				return;
 			}
-			if (!HxPageRuntime.isObject(value) || visited.has(value)) {
+			if (!HxPageRuntime.isObject(value) || active.has(value)) {
 				return;
 			}
-			visited.add(value);
 			// skip React elements; only page nodes and their plain content fields belong to the tree
 			if ('$$typeof' in value) {
 				return;
 			}
-			if (HxPageRuntime.isContentNode(value)) {
-				const nodeType = value.$nodeType;
-				const nodePath = path.length === 0 ? nodeType : `${path} > ${nodeType}`;
-				const record = value as Record<string, unknown>;
-				const id = record.id;
-				if (HxPageRuntime.OVERLAY_NODE_TYPES.has(nodeType) && typeof id === 'string' && id.trim().length > 0) {
-					const previous = seen.get(id);
-					if (previous != null) {
-						errors.error(nodePath, `Property[id] must be unique; duplicate overlay template id "${id}" (already declared at ${previous}).`);
-					} else {
-						seen.set(id, nodePath);
+			active.add(value);
+			try {
+				if (HxPageRuntime.isContentNode(value)) {
+					const nodeType = value.$nodeType;
+					const nodePath = path.length === 0 ? nodeType : `${path} > ${nodeType}`;
+					const record = value as Record<string, unknown>;
+					const id = record.id;
+					if (HxPageRuntime.OVERLAY_NODE_TYPES.has(nodeType) && typeof id === 'string' && id.trim().length > 0) {
+						const previous = seen.get(id);
+						if (previous != null) {
+							errors.error(nodePath, `Property[id] must be unique; duplicate overlay template id "${id}" (already declared at ${previous}).`);
+						} else {
+							seen.set(id, nodePath);
+						}
 					}
+					Object.entries(record).forEach(([key, child]) => {
+						if (!SKIPPED_KEYS.has(key)) {
+							walk(child, `${nodePath}.${key}`);
+						}
+					});
+					return;
 				}
-				Object.entries(record).forEach(([key, child]) => {
+				Object.entries(value).forEach(([key, child]) => {
 					if (!SKIPPED_KEYS.has(key)) {
-						walk(child, `${nodePath}.${key}`);
+						walk(child, path.length === 0 ? key : `${path}.${key}`);
 					}
 				});
-				return;
+			} finally {
+				active.delete(value);
 			}
-			Object.entries(value).forEach(([key, child]) => {
-				if (!SKIPPED_KEYS.has(key)) {
-					walk(child, path.length === 0 ? key : `${path}.${key}`);
-				}
-			});
 		};
 		walk(node, '');
 	}
@@ -494,7 +544,7 @@ export class HxPageRuntime {
 	};
 
 	static renderChildren(children: readonly PageContentOrReactNode[]): ReactNode[] {
-		return children.map(child => HxPageRuntime.renderNode(child));
+		return children.map(child => HxPageRuntime.renderContent(child));
 	}
 
 	/** Render a page node into a React element; any other React node passes through. */

@@ -33,5 +33,5 @@ export const validateMCheckbox: PageContentNodeValidator<MCheckboxNode> = (node,
 	validateWithCheckProps(node, path, errors);
 	validateWithLabelProps(node, path, errors, childContext);
 	validateDomGroups(node, path, errors);
-	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
+	HxPageRuntime.validateTooltip(node.$tooltip, path, errors, childContext);
 };

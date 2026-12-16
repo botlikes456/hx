@@ -73,10 +73,7 @@ interface BasicContentProps {
 const BasicContent = (props: BasicContentProps): ReactElement => {
 	const {tag, $model, $attrs, $style, $events, children} = props;
 	const context = useHxContext();
-	const attrs: Record<string, unknown> = {};
-	Object.entries(HxPageRuntime.resolveAttrs($attrs)).forEach(([key, value]) => {
-		attrs[key] = typeof value === 'function' ? (value as (model: unknown, context: unknown) => unknown)($model, context) : value;
-	});
+	const attrs = HxPageRuntime.resolveDomAttrs($attrs, $model, context);
 	const events: Record<string, (event: unknown) => unknown> = {};
 	Object.entries($events ?? {}).forEach(([key, handler]) => {
 		const callback = handler as (event: unknown, model: unknown, context: unknown) => unknown;

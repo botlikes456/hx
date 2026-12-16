@@ -29,9 +29,9 @@ export const renderInput: PageContentNodeRenderer<InputNode> = (node): ReactElem
 			...($checkBox == null ? {} : {$domCheckBox: HxPageRuntime.buildDomGroup($checkBox)}),
 			...($checkMsg == null ? {} : {$domCheckMsg: HxPageRuntime.buildDomGroup($checkMsg)})
 		}),
-		...(placeholder == null ? {} : {placeholder: HxPageRuntime.renderNode(placeholder)}),
-		...(prefix == null ? {} : {prefix: prefix.map(child => HxPageRuntime.renderNode(child))}),
-		...(suffix == null ? {} : {suffix: suffix.map(child => HxPageRuntime.renderNode(child))}),
+		...(placeholder == null ? {} : {placeholder: HxPageRuntime.renderContent(placeholder)}),
+		...(prefix == null ? {} : {prefix: prefix.map(child => HxPageRuntime.renderContent(child))}),
+		...(suffix == null ? {} : {suffix: suffix.map(child => HxPageRuntime.renderContent(child))}),
 		...($box == null ? {} : {$domInputBox: HxPageRuntime.buildDomGroup($box)}),
 		...(type == null ? {} : {type})
 	});

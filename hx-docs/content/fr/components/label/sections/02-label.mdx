@@ -30,6 +30,9 @@
 | `paddingY` | `HxPadding` | — | Espacement vertical |
 | `indent` | `boolean` | — | Conserver le contenu en retrait inline des deux côtés, comme `paddingX="text-indent"` |
 | `singleLineEllipsis` *(attribut de données)* | — | — | Pas une prop ; les champs de saisie définissent `data-hx-label-single-line-ellipsis` sur les étiquettes textuelles afin qu'elles s'affichent sur une seule ligne avec une ellipse en cas de débordement (les enfants éléments conservent la mise en page flex par défaut) |
+| `data-hx-label-input-embed` *(attribut de données)* | — | — | Marqueur défini par l'utilisateur pour un label intégré dans le prefix/suffix d'un champ de saisie ; lie hauteur, padding et couleurs d'état au champ environnant (les composants le définissent aussi en interne pour leurs propres libellés intégrés) |
+| `data-hx-label-input-prefix` / `data-hx-label-input-suffix` *(attribut de données)* | — | — | Marqueur défini par l'utilisateur pour les libellés texte intégrés du côté début/fin d'un champ ; requiert `data-hx-label-input-embed`, ajoute le padding horizontal standard (réduit à 4px côté icône près d'un libellé icône) et supprime le padding gauche dupliqué entre les libellés texte suivants du même côté. Ne pas utiliser sur les libellés icône |
+| `data-hx-label-svg-icon` *(attribut de données)* | — | — | Marqueur défini par l'utilisateur pour un label intégré composé uniquement d'une icône ; dimensionne le label en carré et centre l'icône. Requiert `data-hx-label-input-embed` et ne doit pas être combiné avec les marqueurs prefix/suffix |
 | `$model` | `HxObject<T>` | — | Modèle réactif |
 | `$field` | `ModelPath<T> \| HxDataPath` | — | Une fois lié, affiche la valeur du champ du modèle à la place de `text` |
 

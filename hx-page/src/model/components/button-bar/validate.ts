@@ -44,5 +44,5 @@ export const validateButtonBar: PageContentNodeValidator<ButtonBarNode> = (node,
 	validateReactiveProps(node, path, errors);
 	validateCommonProps(node, path, errors);
 	validateDomGroups(node, path, errors);
-	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
+	HxPageRuntime.validateTooltip(node.$tooltip, path, errors, childContext);
 };

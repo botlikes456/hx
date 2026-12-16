@@ -22,5 +22,5 @@ export const validateLabel: PageContentNodeValidator<LabelNode> = (node, path, e
 	validateCommonProps(node, path, errors, LABEL_PADDING_X);
 	validateWithLabelProps(node, path, errors, childContext);
 	validateDomGroups(node, path, errors);
-	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
+	HxPageRuntime.validateTooltip(node.$tooltip, path, errors, childContext);
 };

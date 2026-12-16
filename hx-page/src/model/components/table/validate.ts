@@ -225,8 +225,7 @@ const validateButtons = (
 const validateSortColumns = (
 	sortColumns: unknown,
 	path: string,
-	errors: PageContentNodeValidationErrors,
-	context?: PageContentNodeValidationContext
+	errors: PageContentNodeValidationErrors
 ): void => {
 	if (HxPageRuntime.isAbsent(sortColumns)) {
 		return;
@@ -251,9 +250,10 @@ const validateSortColumns = (
 		if (HxPageRuntime.isAbsent(column.text)) {
 			errors.error(path, `Property[${property}.text] must be a non-empty string, a page node or a React element.`);
 		} else if (HxPageRuntime.isContentNode(column.text)) {
-			HxPageRuntime.validateNode(column.text, `${path} > ${property}.text`, errors, context);
+			// HxTable renders sort labels without the table model, so they cannot inherit it
+			HxPageRuntime.validateNode(column.text, `${path} > ${property}.text`, errors);
 		} else {
-			HxPageRuntime.validateContentValue(column.text, `${property}.text`, path, errors, context);
+			HxPageRuntime.validateContentValue(column.text, `${property}.text`, path, errors);
 		}
 	});
 };
@@ -290,9 +290,10 @@ const validateFilterColumns = (
 		if (HxPageRuntime.isAbsent(column.text)) {
 			errors.error(path, `Property[${property}.text] must be a non-empty string, a page node or a React element.`);
 		} else if (HxPageRuntime.isContentNode(column.text)) {
-			HxPageRuntime.validateNode(column.text, `${path} > ${property}.text`, errors, context);
+			// HxTable renders filter labels without the table model, so they cannot inherit it
+			HxPageRuntime.validateNode(column.text, `${path} > ${property}.text`, errors);
 		} else {
-			HxPageRuntime.validateContentValue(column.text, `${property}.text`, path, errors, context);
+			HxPageRuntime.validateContentValue(column.text, `${property}.text`, path, errors);
 		}
 		if (!HxPageRuntime.isAbsent(column.options)) {
 			validateOptionsSource(column, `${path} > ${property}`, errors, context);
@@ -319,7 +320,7 @@ export const validateTable: PageContentNodeValidator<TableNode> = (node, path, e
 	validateEnumProp(node, 'fuzzyFilter', FUZZY_MODES, path, errors);
 	validatePagination(node.pagination, path, errors, childContext);
 	validateButtons(node.buttons, path, errors, childContext);
-	validateSortColumns(node.sortColumns, path, errors, childContext);
+	validateSortColumns(node.sortColumns, path, errors);
 	validateFilterColumns(node.filterColumns, path, errors, childContext);
 	validateFunctionProps(node, ['onCriteriaChanged', 'renderPrepare'], path, errors);
 	(TABLE_KEY_FIELDS as readonly string[]).forEach((name) => validateContentProp(node, name, path, errors, childContext));
@@ -328,6 +329,6 @@ export const validateTable: PageContentNodeValidator<TableNode> = (node, path, e
 	validateWithCheckProps(node, path, errors);
 	validateWithLabelProps(node, path, errors, childContext);
 	validateDomGroups(node, path, errors);
-	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
+	HxPageRuntime.validateTooltip(node.$tooltip, path, errors, childContext);
 	void validateCellPlacement;
 };

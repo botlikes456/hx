@@ -42,6 +42,8 @@ Effectue le rendu d’un `<button type="button">`. Déclencheur d’action princ
 
 `onClick` est l’événement principal de Button. Tous les autres événements standard de `<button>` sont transmis, mais rarement nécessaires :
 
+`onClick` est protégé par le mécanisme d'événements répétés (AEMT) : tant qu'un gestionnaire est en cours, un second `click` sur le même bouton est ignoré. Un gestionnaire synchrone libère la garde à son retour ; un gestionnaire qui renvoie une promesse la conserve jusqu'à ce qu'elle se règle. Voir [Utilities](/components/utilities#repeated-event-guard) pour les règles de la garde.
+
 **Couramment utilisés** : `onClick`.
 
 **Disponibles mais généralement inutiles** (le composant les gère en interne) : la valeur et l’état désactivé via `$model`/`$disabled`.

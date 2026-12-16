@@ -141,6 +141,6 @@ export const renderIcon: PageContentNodeRenderer<IconNode> = (node): ReactElemen
 		...(marginB == null ? {} : {marginB}),
 		...(marginL == null ? {} : {marginL}),
 		...($style == null ? {} : {style: $style}),
-		...HxPageRuntime.resolveAttrs($attrs)
+		...HxPageRuntime.resolveDomAttrs($attrs)
 	} as IconProps);
 };

@@ -17,7 +17,7 @@ export const validateHxc: PageContentNodeValidator<HxcNode> = (node, path, error
 	validateReactiveProps(node, path, errors, ['$visible', '$disabled', '$readonly']);
 	validateCommonProps(node, path, errors);
 	validateDomGroups(node, path, errors);
-	HxPageRuntime.validateTooltip(node.$tooltip, path, errors);
 	const childContext = context?.hasModel === true || !HxPageRuntime.isAbsent(node.$model) ? {hasModel: true} : context;
+	HxPageRuntime.validateTooltip(node.$tooltip, path, errors, childContext);
 	HxPageRuntime.validateChildrenOfContainer(node, path, errors, childContext);
 };
