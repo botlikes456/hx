@@ -230,7 +230,7 @@ export const COMPOSITION: readonly CompositionEntry[] = [
 	}
 ];
 
-/** Structured AI-facing reference topics: tokens, containers, components, data model, styling, hooks, fields, capabilities, skills, manifest. */
+/** Structured AI-facing reference topics: tokens, containers, components, data model, styling, hooks, fields, capabilities, runtime, skills, manifest. */
 export const REFERENCE: readonly ReferenceTopic[] = [
 	{
 		"name": "tokens",
@@ -1377,6 +1377,54 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 		]
 	},
 	{
+		"name": "runtime",
+		"title": "Runtime entry points, validation and configuration switches",
+		"summary": "Package setup, validatePage/renderRoot/renderPage, validation error shapes and the dev-on/prod-off validation and AI guidance switches.",
+		"entries": [
+			{
+				"name": "package-exports-and-setup",
+				"summary": "Stylesheet import, package entry points, renderRoot vs renderPage and the exported HxPageRuntime class.",
+				"rules": [
+					"Import the HX stylesheet once in the app entry: import '@hxbl/components/hx-components.css'. @hxbl/page renders HX components but does not bundle their CSS.",
+					"Package root (@hxbl/page) exports constructors (page, flex, grid, ..., hxc, rc), ICON_NAMES, runtime functions renderRoot/renderPage/validatePage/configHxPageValidation/configHxPageAiGuidance, HxPageRuntime and node/option types (PageContentNode, PageInitOptions, ReadyPageProps, ErrorPageProps, PageAuthorization, PageParameters, ...).",
+					"renderRoot(node, initializer?) validates the tree and wraps the result in HxRoot (theme/language providers) so it can be mounted directly. renderPage(node, initializer?) validates and renders without HxRoot for apps that already provide one (for example inside an app shell or docs demos).",
+					"A page root is an outermost $hx-flex or $hx-grid node; page.flex/page.grid add the data-hx-page marker. Constructors only build plain data and register node types on load.",
+					"HxPageRuntime is the exported class behind the runtime functions: static validatePage/renderPage/renderRoot/renderContent/renderNode/configHxPageValidation/configHxPageAiGuidance, register(type, render, validate) for custom nodes and shared helpers (resolveAttrs, resolveDomAttrs, buildDomGroup, buildReactProps, renderTooltip, validateDomGroup, validateTooltip, validateContentValue, validateChildren, ...). Standard pages do not call it directly; it is public for advanced integrations and custom node work."
+				],
+				"examples": [
+					"import '@hxbl/components/hx-components.css';\nimport {page, button, renderRoot} from '@hxbl/page';\nconst element = renderRoot(page.flex.vertical({gapY: 'md'}, [button('Save')]));"
+				]
+			},
+			{
+				"name": "validatePage-and-error-shape",
+				"summary": "validatePage(node) returns a collector whose result() gives {valid, errors}; renderPage/renderRoot return a <pre> error element for invalid trees.",
+				"rules": [
+					"validatePage(node) never throws for invalid trees; call .result() to get {valid: boolean, errors: Array<{path: string, message: string}>}. errors is empty when valid is true. Destructuring validatePage(node) directly as {valid, errors} is wrong — the collector has error(path, message) and result() methods.",
+					"Root path is the root $nodeType (or 'root' when the root is not an object); children are addressed as parent[index] > $hx-child; field paths use parent.field or parent > $tooltip > $hx-child; a child missing $nodeType reports the node path itself with 'Node.$nodeType must be a non-empty string.'",
+					"Validation checks node shape and $nodeType registration (unknown types report Unknown node type \"...\"), required fields, types, enum/literal values, content values (non-empty strings, page nodes, React nodes, arrays), reactive props and monitors, $change rules, $check rules, tooltips, DOM groups, with-label/with-check fields, model binding ($model required unless propagated; $field required on single-field form nodes) and unique overlay template ids across the tree.",
+					"renderPage/renderRoot validate before initialization and, when invalid, return a <pre> element listing numbered '1. Path=..., Message=...' lines instead of throwing. Because validation runs before initialization, a page whose descendants bind $field needs a placeholder root $model (for example ERO.reactive({})) or disabled validation.",
+					"Invalid tree (plain data or constructor output) may be passed to validatePage; unknown node types are reported by validation, while rendering an unvalidated unknown node through HxPageRuntime.renderNode throws Unknown node type \"...\"."
+				],
+				"examples": [
+					"const {valid, errors} = validatePage({$nodeType: '$hx-flex', direction: 'dir-y', $children: [{$nodeType: '$hx-button'}]}).result();\n// valid === false\n// errors[0].path === '$hx-flex[0] > $hx-button'"
+				]
+			},
+			{
+				"name": "validation-and-guidance-switches",
+				"summary": "Page validation and the [hx-page] AI guidance console message are dev-on/prod-off by default and can be overridden at runtime.",
+				"rules": [
+					"Environment default: enabled outside production, disabled when NODE_ENV=production or import.meta.env.PROD/MODE=production. In production validatePage returns {valid: true, errors: []} without walking the tree, and renderPage/renderRoot render directly without validation.",
+					"Override with configHxPageValidation({enabled: true | false}) and configHxPageAiGuidance({enabled: true | false}); enabled: undefined restores the environment default. The same methods exist on HxPageRuntime.",
+					"Every validatePage/renderPage/renderRoot call logs a [hx-page] AI guidance console.info message pointing to @hxbl/page/ai/vocabulary.json and AGENTS.md unless disabled, regardless of whether validation succeeds or fails; it is independent of the validation switch.",
+					"Use the switches in tests or hosts to silence console guidance or force validation in production builds; do not rely on validation to catch malformed trees in production unless validation is explicitly re-enabled."
+				],
+				"examples": [
+					"configHxPageValidation({enabled: true}); // force validation in production\nconfigHxPageAiGuidance({enabled: false}); // silence console guidance\nconfigHxPageValidation({enabled: undefined}); // restore env default"
+				]
+			}
+		]
+	},
+	{
 		"name": "skills",
 		"title": "Detailed skill rules and content-slot exceptions",
 		"summary": "Condensed rules backing the pattern names; patterns are the primary machine-readable skill entries.",
@@ -1699,7 +1747,7 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 				"summary": "Top-level fields of dist/ai/vocabulary.json.",
 				"rules": [
 					"version: package version; description: one-paragraph DSL summary; guide: how to read tree/fields/groups/bases/types/defaults/patterns/reference.",
-					"example: complete valid page expression; nodes: one entry per node type; wrap_nodes: page.flex/page.grid wrappers; types: shared type values; bases: pass-through attrs/events per element; patterns: usage patterns with kind (page-dsl/runtime/workflow) and exampleFormat (dsl/typescript/questions); catalog: node catalog rows; composition: composition-only exports; reference: structured tokens/containers/components/data-model/styling/i18n/styling-hooks/field-semantics/capabilities/skills/manifest topics; page_examples: four complete design JSON + DSL pairs (list, detail/edit, form, dashboard); skill_materialization: advice for turning patterns into host-project skills."
+					"example: complete valid page expression; nodes: one entry per node type; wrap_nodes: page.flex/page.grid wrappers; types: shared type values; bases: pass-through attrs/events per element; patterns: usage patterns with kind (page-dsl/runtime/workflow) and exampleFormat (dsl/typescript/questions); catalog: node catalog rows; composition: composition-only exports; reference: structured tokens/containers/components/data-model/styling/i18n/styling-hooks/field-semantics/capabilities/runtime/skills/manifest topics; page_examples: four complete design JSON + DSL pairs (list, detail/edit, form, dashboard); skill_materialization: advice for turning patterns into host-project skills."
 				]
 			},
 			{
@@ -1726,7 +1774,7 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 
 /** Advice for materializing patterns/reference into host-project skills. */
 export const SKILL_MATERIALIZATION: SkillMaterializationGuide = {
-	"recommendation": "If you are an AI assistant working in a project that depends on @hxbl/page and the host supports skill/instruction files, materialize the relevant patterns and reference entries into local project skills whenever possible; keep them in sync with this manifest instead of relying on a one-time read of the JSON. Include an audience-calibration interaction rule (confirm role/technical background before questions; use plain language and examples for non-technical users), keep the workflow patterns (discovery, design JSON, visual verification) alongside the DSL patterns, and materialize the i18n and theme/custom-skin rules (language packs and switching, ~ keys/valueUseI18N, HxThemeContext built-ins, custom data-hx-theme token CSS, subtree/slot overrides). Also materialize page-level initialization/loading/error states (PageInitOptions, ReadyPage, ErrorPage, reload), form submit validation dispatch (context.checks.check, $check scopes), event-handler HxContext APIs, format-input pattern syntax, and date-time calendarLocale provider rules.",
+	"recommendation": "If you are an AI assistant working in a project that depends on @hxbl/page and the host supports skill/instruction files, materialize the relevant patterns and reference entries into local project skills whenever possible; keep them in sync with this manifest instead of relying on a one-time read of the JSON. Include an audience-calibration interaction rule (confirm role/technical background before questions; use plain language and examples for non-technical users), keep the workflow patterns (discovery, design JSON, visual verification) alongside the DSL patterns, and materialize the i18n and theme/custom-skin rules (language packs and switching, ~ keys/valueUseI18N, HxThemeContext built-ins, custom data-hx-theme token CSS, subtree/slot overrides). Also materialize runtime setup and validation (stylesheet import, validatePage(...).result() error shape, renderRoot vs renderPage, dev-on/prod-off validation and AI guidance switches via configHxPageValidation/configHxPageAiGuidance), page-level initialization/loading/error states (PageInitOptions, ReadyPage, ErrorPage, reload), form submit validation dispatch (context.checks.check, $check scopes), event-handler HxContext APIs, format-input pattern syntax, and date-time calendarLocale provider rules.",
 	"steps": [
 		"Use pattern names (and reference topic/entry names) as skill names or anchors; keep when/how/example and key rules concise.",
 		"Add project-specific conventions not in this manifest: data-* naming, theme tokens, host configHx*/HxSettings overrides, local page components, API conventions.",

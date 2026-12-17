@@ -116,13 +116,27 @@ Validation checks:
 - Model binding: `$model` is required unless an ancestor container provides it through model propagation; `$field` is required on single-field form nodes.
 - Overlay template ids: ids must be unique across the whole page tree (unless the same node object is referenced twice, which is still rejected as a duplicate), ignoring model data and React elements during the walk.
 
+### Configuration Switches
+
+Validation and the `[hx-page]` AI guidance console message are enabled by default outside production and disabled in production (`NODE_ENV=production` or `import.meta.env.PROD` / `MODE=production`). In production, `validatePage(tree).result()` returns `{valid: true, errors: []}` without walking the tree, and `renderPage` / `renderRoot` render directly.
+
+```ts
+import {configHxPageAiGuidance, configHxPageValidation} from '@hxbl/page';
+
+configHxPageValidation({enabled: true});   // force validation in production
+configHxPageAiGuidance({enabled: false});  // silence console guidance
+configHxPageValidation({enabled: undefined}); // restore the environment default
+```
+
+The guidance message is logged on each validation or render regardless of whether validation succeeds or fails, independently of the validation switch.
+
 ## Exports and Types
 
 The package root (`@hxbl/page`) exports:
 
 - Constructors: `page`, `flex`, `grid`, `box`, `separator`, `badge`, `callout`, `basic`, `icon`, `button`, `label`, `input`, `textarea`, `checkbox`, `radio`, `mCheckbox`, `mRadio`, `select`, `mSelect`, `optionsLabel`, `datetime`, `date`, `time`, `upload`, `actions`, `buttonBar`, `pagination`, `panel`, `tabs`, `table`, `overlay`, `dialog`, `drawer`, `alert`, `toast`, `rc`, `hxc`.
 - Constants: `ICON_NAMES`.
-- Runtime: `renderRoot`, `renderPage`, `validatePage`, `HxPageRuntime`.
+- Runtime: `renderRoot`, `renderPage`, `validatePage`, `configHxPageValidation`, `configHxPageAiGuidance`, `HxPageRuntime`.
 - Types: node and option types such as `PageContentNode`, `PageContentOrReactNode`, `PageContentNodeValidationResult`, `PageContentNodeValidationError`, `PageInitOptions`, `PageProps`, `ReadyPageProps`, `ErrorPageProps`, `PageAuthorization`, `PageParameters`, `FlexNode`, `GridNode`, `InputNode`, `TableNode`, and the component-specific node/options types.
 
 `HxPageRuntime` is the class behind the exported runtime helpers. It holds the node registry (`register(type, render, validate)`), the `validatePage` / `renderPage` / `renderRoot` / `renderContent` / `renderNode` methods, and shared helpers (`resolveAttrs`, `resolveDomAttrs`, `buildDomGroup`, `buildReactProps`, `renderTooltip`, `renderWithLabelTooltip`, `buildWithLabelProps`, `validateDomGroup`, `validateTooltip`, `validateContentValue`, `validateChildren`, ...). Standard pages do not need to call it directly; it is public for advanced integrations and custom node work.

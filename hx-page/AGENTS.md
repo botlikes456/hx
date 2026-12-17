@@ -73,13 +73,15 @@ guess node names or props from this short guide or from memory.
 
 ## Validation and rendering
 
-`validatePage(tree)` returns `{valid, errors}`. `renderPage` / `renderRoot`
+`validatePage(tree)` returns a collector; call `.result()` to get
+`{valid, errors}`. `renderPage` / `renderRoot`
 validate first and, when the tree is invalid, return a `<pre>` element listing
 every problem as numbered `Path=..., Message=...` lines instead of throwing.
 Validation is enabled by default outside production and skipped in production
 (`NODE_ENV=production` or `import.meta.env.PROD`/`MODE=production`): in
-production `validatePage` returns `{valid: true, errors: []}` without walking the
-tree, and `renderPage` / `renderRoot` render directly. Override with
+production `validatePage(tree).result()` returns `{valid: true, errors: []}`
+without walking the tree, and `renderPage` / `renderRoot` render directly.
+Override with
 `configHxPageValidation({enabled: true | false})` (`enabled: undefined` restores
 the environment default). Each validation or render also logs a `[hx-page]` AI
 guidance message pointing to the vocabulary and this file, whether validation

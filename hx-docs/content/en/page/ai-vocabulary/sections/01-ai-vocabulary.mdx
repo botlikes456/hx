@@ -29,7 +29,7 @@ It is available without running the library and without relying on runtime expor
 | `patterns` | Recommended scenario and workflow patterns, each with `name`, `kind` (`page-dsl`/`runtime`/`workflow`), `exampleFormat` (`dsl`/`typescript`/`questions`), `when`, `how`, `nodes` and `example`. |
 | `catalog` | Node catalog rows (`area`, `node`, `role`). |
 | `composition` | Composition-only exports and their roles. |
-| `reference` | Structured reference topics (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, skills, manifest). |
+| `reference` | Structured reference topics (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, runtime, skills, manifest). |
 | `page_examples` | Four complete `design` JSON -> `dsl` page examples (list, detail/edit, create form, dashboard). |
 | `skill_materialization` | Guidance for materializing patterns/reference into host-project skills. |
 
@@ -60,6 +60,7 @@ Key rules in the `guide` field:
 - Overlay nodes are templates registered by a unique `id`. Named handle shorthands use the method name as id (`dialog.edit(...)`, `alert.question.deleteConfirm(...)`, `toast.info.infoToast(...)`); direct preset calls require an explicit `id`. Trigger with `context.overlay.show(id, model)`; hide with `context.overlay.hide(instanceHandle, callback?)` or `findClosestHxOverlayInstance(context)?.hide(...)` inside overlay content.
 - Event handlers and `$`-prop functions are code, not JSON. Handlers receive `(event, model, context)`.
 - Scenario-specific styles are opt-in `data-hx-*` hooks passed through `$attrs` (for example `data-hx-label-input-embed` with `data-hx-label-input-prefix`/`-suffix` and `data-hx-label-svg-icon`); see the `scenario-specific-style-hooks` pattern.
+- Runtime: import `@hxbl/components/hx-components.css` once in the app entry. `validatePage(tree)` returns a collector; call `.result()` to get `{valid, errors}`. `renderRoot` wraps in `HxRoot`, `renderPage` renders without it, and invalid trees return a `<pre>` error element. Validation and the `[hx-page]` AI guidance console message are dev-on/prod-off and overridable with `configHxPageValidation({enabled})` / `configHxPageAiGuidance({enabled})` (`enabled: undefined` restores the default); see the `runtime` reference topic.
 - Do not invent fields that are not listed. In code, build nodes with one of `authoring.factories` using `authoring.call`; as plain JSON, emit node objects directly with `$nodeType`.
 
 ## Recommended Patterns
@@ -80,6 +81,7 @@ Key rules in the `guide` field:
 | `scenario-specific-style-hooks` | Embedded input prefix/suffix labels and other opt-in `data-hx-*` hooks through `$attrs`. |
 | `upload-format-and-datetime-fields` | File upload, formatted number/integer/datetime inputs and date-time pickers. |
 | `page-initializer-and-states` | Page-level async initialization through `renderPage`/`renderRoot` options: `authorize`, `params`, `model`, `ReadyPage`, `ErrorPage` (with `reload`) and custom `Page`. |
+| `runtime-validation-and-render-config` | Validating a generated tree, mounting a page, and switching validation or AI guidance through `validatePage(...).result()`, `renderRoot`/`renderPage`, `configHxPageValidation` and `configHxPageAiGuidance`. |
 | `form-submit-and-check-dispatch` | Wiring Save/Submit to `context.checks.check` with `$check` scopes, async callback results, warn/fail-closed handling and `alwaysKeepMessageDOM`. |
 | `realistic-showcase-story` | Demos or Storybook scenarios combining model binding, validation, dynamic options, tables/tabs, overlays and toasts. |
 
