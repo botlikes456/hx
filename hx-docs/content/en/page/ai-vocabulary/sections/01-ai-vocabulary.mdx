@@ -1,7 +1,7 @@
 # AI Vocabulary
 
 **AI agents: read `@hxbl/page/ai/vocabulary.json` (installed at
-`node_modules/@hxbl/page/ai/vocabulary.json`) before writing, reviewing or fixing
+`node_modules/@hxbl/page/dist/ai/vocabulary.json`) before writing, reviewing or fixing
 page code, and follow the package `AGENTS.md` workflow checklist.** When AI
 guidance is enabled the runtime logs a guidance message pointing back to the
 vocabulary on each validation or render.
@@ -83,6 +83,7 @@ Key rules in the `guide` field:
 | `page-initializer-and-states` | Page-level async initialization through `renderPage`/`renderRoot` options: `authorize`, `params`, `model`, `ReadyPage`, `ErrorPage` (with `reload`) and custom `Page`. |
 | `runtime-validation-and-render-config` | Validating a generated tree, mounting a page, and switching validation or AI guidance through `validatePage(...).result()`, `renderRoot`/`renderPage`, `configHxPageValidation` and `configHxPageAiGuidance`. |
 | `form-submit-and-check-dispatch` | Wiring Save/Submit to `context.checks.check` with `$check` scopes, async callback results, warn/fail-closed handling and `alwaysKeepMessageDOM`. |
+| `form-value-conversion-and-commit` | Mapping mismatched stored/display values with `toModel`/`fromModel`, checkbox/radio `values` pairs, upload/pagination `read`/`write`, and commit timing (`emitChangeDelay`/`emitChangeOnBlur`). |
 | `escape-hatch-hxc-and-rc` | Choosing between semantic constructors, `hxc` for HX components and `rc` for standard React components or native tags. |
 | `custom-page-node-registration` | Registering a custom node type with `HxPageRuntime.register(type, render, validate)` and reusing runtime validation/render helpers. |
 | `page-testing-and-verification` | Testing page trees with `validatePage(...).result()`, `renderPage`/`renderRoot`, initializer/story smoke tests and validation switches. |

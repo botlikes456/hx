@@ -164,7 +164,7 @@ const PageWithoutHxRoot: FC<PageProps> = (props: PageProps) => {
 };
 
 export class HxPageRuntime {
-	private static readonly AI_VOCABULARY_HINT = 'AI guidance: @hxbl/page is in use — read @hxbl/page/ai/vocabulary.json (or node_modules/@hxbl/page/dist/ai/vocabulary.json) before writing, reviewing or fixing pages. Start with its "guide", then "patterns" (audience-and-background-calibration, design-discovery-qa, spec-to-design-json-first, enterprise-page-shell-and-breadcrumbs, enterprise-layout-columns-and-panels, i18n-setup-and-language-switching, theme-switching-and-built-in-skins, custom-skin-token-overrides, visual-verification-loop) and "reference"; use "nodes" for exact fields and "page_examples" for complete design-JSON-to-DSL examples. See also @hxbl/page/AGENTS.md.';
+	private static readonly AI_VOCABULARY_HINT = 'AI guidance: @hxbl/page is in use — read @hxbl/page/ai/vocabulary.json (or node_modules/@hxbl/page/dist/ai/vocabulary.json) before writing, reviewing or fixing pages. Start with its "guide", then consult "patterns" (the complete task-shaped skill list, including the page-design workflow: audience-and-background-calibration, design-discovery-qa, spec-to-design-json-first and visual-verification-loop) and "reference" for exact metrics, runtime, i18n/theming and component rules; use "nodes" for exact fields and "page_examples" for complete design-JSON-to-DSL examples. See also @hxbl/page/AGENTS.md.';
 	private static aiGuidanceOverride: boolean | undefined = (void 0);
 	private static validationOverride: boolean | undefined = (void 0);
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any

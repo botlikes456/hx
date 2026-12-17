@@ -4,7 +4,7 @@ Before writing, reviewing or fixing code that uses `@hxbl/page`, read the page
 vocabulary shipped with this package:
 
 - Package subpath: `@hxbl/page/ai/vocabulary.json`
-- Installed file: `node_modules/@hxbl/page/ai/vocabulary.json` (fallback: `dist/ai/vocabulary.json`)
+- Installed file: `node_modules/@hxbl/page/dist/ai/vocabulary.json`
 - In the hx monorepo: `hx-page/dist/ai/vocabulary.json` (run `vp run build:page` if missing)
 
 The vocabulary JSON is the single source of truth for the page DSL. Do not

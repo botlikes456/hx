@@ -453,6 +453,7 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 					"Header cells min-height 32px generally; single-row headers get 44px; flex align center, font-weight 500; header title uses HxLabel semibold. Width number becomes minmax(npx,auto), CSS function/fr/auto string as-is, other string minmax(width,auto); minWidth/maxWidth are declared in type but NOT applied (use width). Headers must form a complete matrix; missing cells are auto-filled with assist empty cells; overlaps log an error.",
 					"Body cells min-height 32px, flex align center, horizontal indent 8px, no vertical padding; rowGridLines adds 1px row border (~33px standard row). Cell content receives the row as $model and is rendered directly (not auto HxLabel); use label(...) or page nodes for styled/i18n cell text. Row actions/buttons are 32px high and need paddingT/paddingB xs (~41px row with row line); table has no rowHeight prop.",
 					"Cell merging uses col/row/cols/rows on header/column entries; gridColumnSpan on cell content does nothing. Put gridColumnSpan on the table node when the table is a grid child.",
+					"columns may be a function (tableModel, rows, row, rowIndex) => column entries instead of a static array; it can append extra group/full-line rows below a specific data row. Static columns arrays are auto-detected for nested cells; when a columns function returns nested cells without rowIndex, set nestedRow: true. renderAsForm treats an object model value as a single form-like row; ignoreHeaders hides the header while keeping headers for layout.",
 					"Footer is CSS grid auto 1fr auto with min-height 44px, paddingX 8px, top border; default footerLayout page-end puts pagination at col 3 and buttons at col 1; page-start swaps; footer is not rendered when neither pagination nor buttons exist; predefined buttons use HxCompactButtonBar (gap 8px, no padding); buttons.custom is direct content and needs label(...)/page nodes for aligned styled text (raw strings sit high).",
 					"Table width with all explicit column widths equals the sum of widths (does not stretch to container); setting a fixed table width lets data columns grow to fill the remainder (row index stays capped).",
 					"Client-side pagination model needs pageNumber, pageSize, totalPages, totalItems before render. renderPrepare($model, criteria, context) returns the full filtered/sorted row list (do not slice it yourself) and may mutate criteria.pagination totals/pageNumber; the table slices returned rows by pagination and writes corrected totals back. renderPrepare first argument is the table's bound model object (the parent containing the $field row array), not the row array: e.g. $field 'orders' -> read $model.orders. Omit onCriteriaChanged for pure client-side; server-side writes rows into model and fixes snapshot totals, rejection rolls back; overlapping criteria requests are rejected.",
@@ -500,7 +501,8 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 				"rules": [
 					"uppercase defaults to true (data-hx-button-text-uppercase); set uppercase: false for sentence case; model-bound text ignores uppercase.",
 					"Disabled keeps box size; disabled/hover/focus use slot tokens; ghost/link/outline/solid variants change colors not dimensions.",
-					"Text static strings are wrapped in HxLabel internally for i18n/styling; pass strings not label(...) nodes; icons/icon+text React nodes are content."
+					"Text static strings are wrapped in HxLabel internally for i18n/styling; pass strings not label(...) nodes; icons/icon+text React nodes are content.",
+					"onClick is guarded by the repeated-event (AEMT) guard: a transient data-hx-aemt-click attribute is written before the handler runs and a second click is ignored; a synchronous handler releases it on return, a promise-returning handler holds it until the promise settles, and a promise still pending after 10s logs an error unless data-hx-aemt-suppress-error-report is set. Only the handler own promise is tracked. DOMUtils.setAvoidEventsMultipleTrigger configures guarded tag/event pairs (default {button: ['click']})."
 				]
 			},
 			{
@@ -631,6 +633,44 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 				"rules": [
 					"direction defaults dir-x (horizontal line); dir-y is vertical.",
 					"size sets horizontal length or vertical height; thickness is fixed 1px; marginX/marginY default none."
+				]
+			},
+			{
+				"name": "basic",
+				"summary": "HxBasic semantic elements: tag list, model propagation and restricted shared props.",
+				"nodes": [
+					"$hx-basic"
+				],
+				"rules": [
+					"Tags: main, header, footer, nav, aside, section, article, blockquote, div, span, h1-h6, p, pre, code, ul, ol, li, dl, dd, dt and fragment (HxFragment).",
+					"Accepts only $model (own or inherited), $children and the $attrs/$style/$events groups; no HxCommonProps size/spacing/border/cell placement, no $visible/$disabled, no $tooltip and no gridColumnSpan.",
+					"The fragment tag renders HxFragment and requires a model (own or inherited).",
+					"Wrap in box/flex/grid when it sits directly in a grid or needs layout/grid placement; children propagate the resolved model."
+				]
+			},
+			{
+				"name": "icon",
+				"summary": "Built-in SVG icon preset: 62 ICON_NAMES, restricted options, content-only use.",
+				"nodes": [
+					"$hx-icon"
+				],
+				"rules": [
+					"name is one of the 62 ICON_NAMES presets (also exported as ICON_NAMES from @hxbl/page); invalid names fail validation listing the allowed names.",
+					"Accepts only marginT/marginR/marginB/marginL in pixels, $style on the svg and data-hx-* $attrs; no HxCommonProps, $visible/$disabled, $tooltip or event handlers.",
+					"Only data-hx-* attributes in $attrs are honored; other attributes are ignored. Use icons as content inside buttons, labels, callouts or actions, not as layout nodes."
+				]
+			},
+			{
+				"name": "options-label",
+				"summary": "HxOptionsLabel: read-only option display text for a model value, dynamic option sources and repaint caveat.",
+				"nodes": [
+					"$hx-options-label"
+				],
+				"rules": [
+					"options and $field are required; $model may be inherited. Shares the option model (static array or sync/async provider, optionsDependsOn reload, onOptionsChange) with select/mSelect/mCheckbox/mRadio.",
+					"Maps the bound value through option label/selectedLabel; supports single values and arrays; optionsOnLoadKey, noOptionsKey and optionNotFoundKey default to ~HxCommon keys and accept page content.",
+					"Supports $label/$labelTooltip/$labelBox, $visible/$disabled, DOM groups and $tooltip.",
+					"optionsLabel reads the model during render and does not subscribe itself; add ancestor $change {on, handle: () => 'repaint'} (or forceUpdate) when the bound value changes externally. Option labels are rendered through HxLabel; prefer plain strings/~keys over label(...) nodes."
 				]
 			},
 			{
@@ -1237,7 +1277,7 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 					"Reactive state: data-hx-visible ('' visible, 'no' hidden), data-hx-disabled, data-hx-readonly ('' when active, omitted otherwise).",
 					"Tooltip: data-hx-tooltip-podium on elements with $tooltip.",
 					"Wrappers/validation: data-hx-with-label-box/-row/-text/-icon; data-hx-with-check and data-hx-with-check-box; check messages carry data-hx-checked (warn/error) and data-hx-label-check-msg.",
-					"Reflected state/props: data-hx-checkbox-checked, data-hx-radio-checked, data-hx-label-text, data-hx-input-box, token attrs data-hx-color/border/border-radius/padding-x/cell-gap-x/width; app roots/portals add data-hx-root/data-hx-portal-root/data-hx-theme/data-hx-language.",
+					"Reflected state/props: data-hx-checkbox-checked, data-hx-radio-checked, data-hx-label-text, data-hx-input-box, token attrs data-hx-color/border/border-radius/padding-x/cell-gap-x/width; app roots/portals add data-hx-root/data-hx-portal-root/data-hx-theme/data-hx-language; transient data-hx-aemt-<event> marks guarded handlers while they run (data-hx-aemt-suppress-error-report is an opt-in user flag).",
 					"Complete generated-attribute table lives in hx-docs data-hx-* Attributes page."
 				]
 			},
@@ -1400,7 +1440,8 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 					"Package root (@hxbl/page) exports constructors (page, flex, grid, ..., hxc, rc), ICON_NAMES, runtime functions renderRoot/renderPage/validatePage/configHxPageValidation/configHxPageAiGuidance, HxPageRuntime and node/option types (PageContentNode, PageInitOptions, ReadyPageProps, ErrorPageProps, PageAuthorization, PageParameters, ...).",
 					"renderRoot(node, initializer?) validates the tree and wraps the result in HxRoot (theme/language providers) so it can be mounted directly. renderPage(node, initializer?) validates and renders without HxRoot for apps that already provide one (for example inside an app shell or docs demos).",
 					"A page root is an outermost $hx-flex or $hx-grid node; page.flex/page.grid add the data-hx-page marker. Constructors only build plain data and register node types on load.",
-					"HxPageRuntime is the exported class behind the runtime functions: static validatePage/renderPage/renderRoot/renderContent/renderNode/configHxPageValidation/configHxPageAiGuidance, register(type, render, validate) for custom nodes and shared helpers (resolveAttrs, resolveDomAttrs, buildDomGroup, buildReactProps, renderTooltip, validateDomGroup, validateTooltip, validateContentValue, validateChildren, ...). Standard pages do not call it directly; it is public for advanced integrations and custom node work."
+					"HxPageRuntime is the exported class behind the runtime functions: static validatePage/renderPage/renderRoot/renderContent/renderNode/configHxPageValidation/configHxPageAiGuidance, register(type, render, validate) for custom nodes and shared helpers (resolveAttrs, resolveDomAttrs, buildDomGroup, buildReactProps, renderTooltip, validateDomGroup, validateTooltip, validateContentValue, validateChildren, ...). Standard pages do not call it directly; it is public for advanced integrations and custom node work.",
+					"HxRoot (used by renderRoot) wraps the page in HxRootProvider, which nests theme, language, hierarchy, with-check, tooltip and overlay providers plus the DOM root/global reset. renderPage does not add HxRoot, so the host app must provide HxRoot for themes, language packs, validation providers, tooltips and overlays to work; tests and Storybook stories rendering via renderPage need that wrapper when they exercise those features."
 				],
 				"examples": [
 					"import '@hxbl/components/hx-components.css';\nimport {page, button, renderRoot} from '@hxbl/page';\nconst element = renderRoot(page.flex.vertical({gapY: 'md'}, [button('Save')]));"
@@ -1613,13 +1654,25 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 				]
 			},
 			{
+				"name": "form-value-conversion-and-commit",
+				"summary": "Route mismatched stored/display control values through toModel/fromModel, checkbox/radio value pairs and upload/pagination read/write; know which controls support transforms and how commit timing works.",
+				"rules": [
+					"toModel(value, context) converts the control value to the stored model value; fromModel(value, context) converts the stored model value to the control value. Only input (including input.number/integer/datetime), m-select and m-checkbox accept both; select, m-radio, textarea, checkbox and radio do not.",
+					"m-radio is a single-choice group with strict equality and a single bound value (not an array, no toModel/fromModel); m-checkbox binds a selected array, compares loosely, supports maxChecked and writes undefined when empty. checkbox/radio use values: [checkedValue, uncheckedValue, predicate?] for boolean or custom single values.",
+					"upload read/write transform the stored file array (model stores HxUploadFile[]); pagination read/write transform pagination data; both connect UI state to a different API/model shape.",
+					"Empty input/format-input commits undefined (never ''); model '' normalizes to undefined. emitChangeDelay defaults 150ms (model writes silently immediately, change event delayed); emitChangeOnBlur writes silently and emits on blur/Enter; selectAll defaults true.",
+					"fromModel must accept null/undefined and return the type the control expects; keep the ERO model shape aligned with the API payload so validation, display and toModel/fromModel round-trip cleanly."
+				]
+			},
+			{
 				"name": "event-handler-context-api",
 				"summary": "HxContext is the third handler argument; use overlay/checks/forceUpdate/language/theme/tooltip/hierarchy members instead of React hooks.",
 				"rules": [
 					"Handler signature is (event, model, context); model is resolved per node (inherited container, table row, overlay.show model) and writes do not repaint all components.",
 					"context.overlay.show(id, model, callback?) / hide(handle, callback); context.checks.check(callback, options?); context.forceUpdate() re-renders only caller subtree.",
 					"context.language.switchTo/current/get/on/off/initialize; context.theme.switchTo/light/dark/system/clear/current/currentForDOM/initialize; context.tooltip.show/hide for custom targets; context.hierarchy + findClosestHxOverlayInstance only inside overlay content.",
-					"Do not import or call React hooks inside page event handlers; use context APIs or page nodes."
+					"Do not import or call React hooks inside page event handlers; use context APIs or page nodes.",
+					"Guard against double submission with the repeated-event (AEMT) guard instead of ad-hoc flags: button and label clicks are guarded by default, a second click while the handler runs is ignored, a promise-returning handler holds the guard until it settles, and a promise pending after 10s logs an error unless data-hx-aemt-suppress-error-report is set. Only the handler own promise is tracked; async work started elsewhere is not covered."
 				]
 			},
 			{
@@ -1771,6 +1824,7 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 					"Root is column flex overflow hidden; defaults border true, radius md, stripe true. Content grid tracks derive from headers: numeric width -> minmax(npx, auto), CSS function/fr/auto string as-is, other string -> minmax(width, auto). minWidth/maxWidth are declared but not applied; use width.",
 					"Table width equals the sum of column widths by default; setting an explicit table width lets data columns grow into the remainder (rowIndex stays capped). Single-row header cells min-height 44px, multi-row base 32px; body cells min-height 32px, indent 8px, no vertical padding (rowGridLines adds ~1px; row actions need paddingT/B xs).",
 					"Cell content receives the row as $model and is direct content (wrap text in label(...)/page nodes); merges use col/row/cols/rows, not gridColumnSpan. scrollHeight makes the header sticky; fixedStartColumns/fixedEndColumns count grid columns including rowIndex; cell indexes receive no gridColumnSpan.",
+					"columns can be a function (tableModel, rows, row, rowIndex) => column entries; it can append extra group/full-line rows below a specific data row. Nested cells returned from a columns function require nestedRow true when rowIndex is off; static arrays are auto-detected. renderAsForm renders an object model as a single form-like row; ignoreHeaders hides the header while keeping headers for layout.",
 					"Footer grid auto 1fr auto with min-height 44px and paddingX 8px; footerLayout page-end puts pagination in col 3 and buttons in col 1 (page-start swaps); footer hides when no pagination/buttons; predefined buttons use compact button bar and buttons.custom is direct content needing label(...)."
 				]
 			},

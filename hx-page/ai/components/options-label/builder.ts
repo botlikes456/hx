@@ -16,7 +16,7 @@ export const optionsLabelSpec: NodeSpec = {
 		examples: [
 			'optionsLabel({$model: form, $field: \'tier\', options: tiers})',
 			'optionsLabel({$model: form, $field: \'tags\', options: loadTags, optionsDependsOn: \'tenant\', optionNotFoundKey: \'Unknown tag\'})',
-			'optionsLabel({$model: form, $field: \'status\', options: statuses, $label: \'Current status\', valueUseI18N: true})'
+			'optionsLabel({$model: form, $field: \'status\', options: statuses, $label: \'Current status\', optionNotFoundKey: \'Unknown status\'})'
 		]
 	}
 };

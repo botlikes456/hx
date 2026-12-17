@@ -9,7 +9,7 @@ so the code on screen has the same shape as the page on screen.
 
 **Before writing, reviewing or fixing any page code, read
 `@hxbl/page/ai/vocabulary.json`** (installed as
-`node_modules/@hxbl/page/ai/vocabulary.json`; in this monorepo build/read
+`node_modules/@hxbl/page/dist/ai/vocabulary.json`; in this monorepo build/read
 `hx-page/dist/ai/vocabulary.json`). It is the single source of truth for nodes,
 fields, defaults, layout metrics, i18n/theming rules, complete page examples and
 the required page-design workflow. Also read [`AGENTS.md`](./AGENTS.md) for the
@@ -106,10 +106,10 @@ and the tooltip are separate groups:
 flex.vertical(
 	{
 		gapY: 'md',
-		attrs: {'data-testid': 'orders', className: 'orders'},
-		style: {minHeight: '100vh'},
-		events: {onClick: (event, model, context) => (void 0)},
-		tooltip: {content: 'Orders', position: 'top'}
+		$attrs: {'data-testid': 'orders', className: 'orders'},
+		$style: {minHeight: '100vh'},
+		$events: {onClick: (event, model, context) => (void 0)},
+		$tooltip: {content: 'Orders', position: 'top'}
 	},
 	[...]
 );
