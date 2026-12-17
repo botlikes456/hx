@@ -21,13 +21,13 @@ export interface PageContainerNode extends PageContentNode {
 }
 
 /** Event handler prop names on a DOM element. */
-type PageNodeDomEventName = `on${string}`;
+export type PageNodeDomEventName = `on${string}`;
 
 /** Event handler names of an element type. */
-type PageNodeDomEventNames<EA> = Extract<keyof EA, PageNodeDomEventName>;
+export type PageNodeDomEventNames<EA> = Extract<keyof EA, PageNodeDomEventName>;
 
 /** Attribute names of an element type, without style, children and event handlers. */
-type PageNodeAttrName<EA, O extends string> = Exclude<keyof EA, 'style' | 'children' | PageNodeDomEventName | O>;
+export type PageNodeAttrName<EA, O extends string> = Exclude<keyof EA, 'style' | 'children' | PageNodeDomEventName | O>;
 
 /**
  * Pass-through DOM attributes of a page node: ordinary HTML attributes plus

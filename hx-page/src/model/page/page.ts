@@ -1,4 +1,4 @@
-import {HxPageRuntime, type PageContentOrReactNode} from '../runtime';
+import {HxPageRuntime, type PageContentOrReactNode} from '../../runtime';
 import {
 	flex,
 	type FlexConstructors,
@@ -10,7 +10,7 @@ import {
 	type GridFactory,
 	type GridNode,
 	type GridOptions
-} from './components';
+} from '../components';
 
 const markFlexPage = (node: FlexNode): FlexNode => ({
 	...node,
