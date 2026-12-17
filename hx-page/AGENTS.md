@@ -71,17 +71,33 @@ guess node names or props from this short guide or from memory.
 
 ## Validation and rendering
 
-`validatePage(tree)` returns `{valid, errors}`. `renderPage` / `renderRoot` throw
-an `Invalid page` error that includes every validation error and a pointer back
-to `@hxbl/page/ai/vocabulary.json`. Validation is enabled by default outside
-production and skipped in production (`NODE_ENV=production` or
-`import.meta.env.PROD`/`MODE=production`): in production `validatePage` returns
-`{valid: true, errors: []}` without walking the tree, and `renderPage` /
-`renderRoot` render directly. Override with
+`validatePage(tree)` returns `{valid, errors}`. `renderPage` / `renderRoot`
+validate first and, when the tree is invalid, return a `<pre>` element listing
+every problem as numbered `Path=..., Message=...` lines instead of throwing.
+Validation is enabled by default outside production and skipped in production
+(`NODE_ENV=production` or `import.meta.env.PROD`/`MODE=production`): in
+production `validatePage` returns `{valid: true, errors: []}` without walking the
+tree, and `renderPage` / `renderRoot` render directly. Override with
 `configHxPageValidation({enabled: true | false})` (`enabled: undefined` restores
-the environment default). On the first validation or render, the runtime also
-logs a one-time `[hx-page]` AI guidance message pointing to the vocabulary and
-this file, whether validation succeeds or fails. AI guidance (console message
-and validation-error hint) follows the same dev-on/prod-off default and
-`configHxPageAiGuidance({enabled: true | false})`. Import the HX stylesheet once
-in the app entry (`@hxbl/components/hx-components.css`).
+the environment default). Each validation or render also logs a `[hx-page]` AI
+guidance message pointing to the vocabulary and this file, whether validation
+succeeds or fails. AI guidance (console message) follows the same
+dev-on/prod-off default and `configHxPageAiGuidance({enabled: true | false})`.
+
+### Page initialization
+
+`renderRoot(node, initializer?)` and `renderPage(node, initializer?)` accept a
+`PageInitOptions` object for page-level async setup:
+
+- `authorize?: () => Promise<PageAuthorization>` — resolve current authorization.
+- `params?: () => PageParameters` — synchronously read page parameters.
+- `model?: (params?, auth?) => Promise<model>` — fetch the page model and attach it as the root `$model`.
+- `ReadyPage?: FC<ReadyPageProps>` — renders `{page}` while initialization is pending.
+- `ErrorPage?: FC<ErrorPageProps>` — renders `{page, error, reload}` when `authorize`, `params` or `model` fails; call `reload()` to retry.
+- `Page?: FC<PageProps>` — advanced custom wrapper replacing the default `PageWithHxRoot` / `PageWithoutHxRoot` wrapper.
+
+Initialization re-runs when the `page` prop changes. Validation runs before
+initialization, so a page whose descendants bind `$field` should carry a
+placeholder root `$model` (for example `ERO.reactive({})`) or disable validation.
+Import the HX stylesheet once in the app entry
+(`@hxbl/components/hx-components.css`).

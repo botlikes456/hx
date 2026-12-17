@@ -1,5 +1,12 @@
-import type {CheckProps, HxDataAttrFunc, HxDataAttrValue, HxTooltipProps, HxWithLabelTooltipProps, HxWrappedReactEvents} from '@hxbl/components';
-import type {CSSProperties, HTMLAttributes, ReactElement, ReactNode} from 'react';
+import type {
+	CheckProps,
+	HxDataAttrFunc,
+	HxDataAttrValue,
+	HxTooltipProps,
+	HxWithLabelTooltipProps,
+	HxWrappedReactEvents
+} from '@hxbl/components';
+import type {CSSProperties, FC, HTMLAttributes, ReactElement, ReactNode} from 'react';
 
 export type PageContentNodeType = string;
 
@@ -43,9 +50,9 @@ export type PageNodeAttrName<EA, O extends string> = Exclude<keyof EA, 'style' |
  */
 export type PageContentNodeAttrs<E extends HTMLElement, EA extends HTMLAttributes<E>, T extends object, O extends string = never> =
 	| (
-		& { [K in PageNodeAttrName<EA, O>]?: EA[K] }
-		& { [key in `data-${string}`]?: HxDataAttrValue | HxDataAttrFunc<T> }
-		& { readonly emptyValued?: ReadonlyArray<string> }
+	& { [K in PageNodeAttrName<EA, O>]?: EA[K] }
+	& { [key in `data-${string}`]?: HxDataAttrValue | HxDataAttrFunc<T> }
+	& { readonly emptyValued?: ReadonlyArray<string> }
 	)
 	| ReadonlyArray<string>;
 
@@ -105,9 +112,9 @@ export type PageContentNodeWithLabelIcon = 'required' | 'info' | 'question' | Pa
 export type PageContentNodeWithLabelTooltip =
 	& Readonly<Omit<HxWithLabelTooltipProps, 'content' | 'icon'>>
 	& {
-		readonly content: PageContentOrReactNode;
-		readonly icon?: PageContentNodeWithLabelIcon;
-	};
+	readonly content: PageContentOrReactNode;
+	readonly icon?: PageContentNodeWithLabelIcon;
+};
 
 /** Tooltip content: text or a nested page node. */
 export type PageContentNodeTooltipContent = PageContentOrReactNode;
@@ -182,4 +189,46 @@ export interface PageContentNodeRuntime<Node extends PageContentNode> {
 	readonly type: PageContentNodeType;
 	readonly render: PageContentNodeRenderer<Node>;
 	readonly validate: PageContentNodeValidator<Node>;
+}
+
+/** authorization, whatever it carried, stands for current signed in account */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface PageAuthorization {
+}
+
+/** authorize to get authorization */
+export type PageAuthorize = <A extends PageAuthorization>() => Promise<A>;
+
+/** page parameters, whatever it carried, pass to model fetch */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface PageParameters {
+}
+
+/** to get page parameters */
+export type PageParametersGet = () => PageParameters;
+
+export type PageModelFetch = <M extends object>(params?: PageParameters, auth?: PageAuthorization) => Promise<M>;
+
+export interface PageProps {
+	page: PageContentNode;
+	options?: Omit<PageInitOptions, 'Page'>;
+}
+
+export interface ReadyPageProps {
+	page: PageContentNode;
+}
+
+export interface ErrorPageProps {
+	page: PageContentNode;
+	error: unknown;
+	reload: () => void;
+}
+
+export interface PageInitOptions {
+	readonly Page?: FC<PageProps>;
+	readonly ReadyPage?: FC<ReadyPageProps>;
+	readonly ErrorPage?: FC<ErrorPageProps>;
+	readonly authorize?: PageAuthorize;
+	readonly params?: PageParametersGet;
+	readonly model?: PageModelFetch;
 }

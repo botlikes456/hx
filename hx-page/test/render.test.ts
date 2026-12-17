@@ -350,14 +350,17 @@ describe('renderRoot', () => {
 		expect(screen.queryByTestId('ignored-label-box')).toBeNull();
 	});
 
-	it('throws when the tree is invalid', () => {
+	it('renders a pre error element when the tree is invalid', () => {
 		const invalid = {
 			$nodeType: '$hx-flex',
 			direction: 'dir-y',
 			$children: [{$nodeType: '$hx-button', text: ''}]
 		} as unknown as Parameters<typeof renderRoot>[0];
-		expect(() => renderRoot(invalid)).toThrow(/Invalid page/);
-		expect(() => renderRoot(invalid)).toThrow(/@hxbl\/page\/ai\/vocabulary\.json/);
+		const element = renderRoot(invalid);
+		expect(element.type).toBe('pre');
+		const text = String((element.props as {children?: unknown}).children);
+		expect(text).toContain('Path=$hx-flex[0] > $hx-button');
+		expect(text).toContain('Message=');
 	});
 });
 

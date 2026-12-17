@@ -1,15 +1,19 @@
-import {HxPageRuntime, type PageContentNodeValidationContext, type PageContentNodeValidationErrors} from '../../../runtime';
 import {
+	HxPageRuntime,
+	type PageContentNodeValidationContext,
+	type PageContentNodeValidationErrors
+} from '../../../runtime';
+import {renderContent} from './render-utils';
+import {
+	isStringOrStringList,
 	POPUP_ALIGN_TO,
 	POPUP_POSITIONS,
-	isStringOrStringList,
 	validateBooleanProps,
 	validateContentProp,
 	validateEnumProp,
 	validateFunctionProps,
 	validateNumberProps
 } from './validate-utils';
-import {renderContent} from './render-utils';
 
 const ON_OPTIONS_CHANGE_STRINGS = new Set(['none', 'clear']);
 
@@ -20,7 +24,7 @@ export const validateOptionsSource = (
 	errors: PageContentNodeValidationErrors,
 	context?: PageContentNodeValidationContext
 ): void => {
-	const options = (node as {options?: unknown}).options;
+	const options = (node as { options?: unknown }).options;
 	if (HxPageRuntime.isAbsent(options)) {
 		errors.error(path, 'Property[options] is required.');
 		return;

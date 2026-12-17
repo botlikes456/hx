@@ -7,11 +7,11 @@ import {
 	validateFunctionProps,
 	validateModelBinding,
 	validateNumberProps,
+	validateOptionContentProps,
 	validateReactiveProps,
 	validateWithCheckProps,
 	validateWithLabelProps
 } from '../utils';
-import {validateOptionContentProps} from '../utils';
 import type {UploadNode} from './types';
 
 const UPLOAD_VARIANTS = new Set(['solid', 'outline', 'ghost', 'link', 'dnd', 'gallery']);

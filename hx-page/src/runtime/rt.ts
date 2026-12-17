@@ -1,6 +1,16 @@
 import {HxRoot, type HxTooltipProps, type HxWithLabelTooltipProps} from '@hxbl/components';
-import {createElement, type HTMLAttributes, isValidElement, type ReactElement, type ReactNode} from 'react';
 import {
+	createElement,
+	type FC,
+	type HTMLAttributes,
+	isValidElement,
+	type ReactElement,
+	type ReactNode,
+	useEffect,
+	useState
+} from 'react';
+import {
+	type PageAuthorization,
 	type PageContainerNode,
 	type PageContentNode,
 	type PageContentNodeRenderer,
@@ -15,7 +25,10 @@ import {
 	type PageContentNodeValidator,
 	type PageContentNodeWithLabelProps,
 	type PageContentNodeWithLabelTooltip,
-	type PageContentOrReactNode
+	type PageContentOrReactNode,
+	type PageInitOptions,
+	type PageParameters,
+	type PageProps
 } from './types';
 
 export interface HxPageAiGuidanceSettings {
@@ -47,11 +60,113 @@ export class PageContentNodeValidationErrorsImpl implements PageContentNodeValid
 	}
 }
 
+const PageWithHxRoot: FC<PageProps> = (props: PageProps) => {
+	return createElement(HxRoot, (void 0), createElement(PageWithoutHxRoot, props));
+};
+
+interface PageWithoutHxRootState {
+	status: 'ready' | 'error-auth' | 'error-params-get' | 'error-model-fetch' | 'success';
+	/** the given page util it changed */
+	originPage: PageContentNode;
+	/** the render page base on the given page, maybe same, or maybe property $model changed */
+	renderPage: PageContentNode;
+	/** present only when status is 'error-*' */
+	error?: unknown;
+}
+
+const PageWithoutHxRoot: FC<PageProps> = (props: PageProps) => {
+	const {
+		page,
+		options: {ReadyPage, ErrorPage, authorize, params: getParams, model: fetchModel} = {}
+	} = props;
+
+	const [state, setState] = useState<PageWithoutHxRootState>({status: 'ready', originPage: page, renderPage: page});
+	useEffect(() => {
+		if (state.status !== 'ready' && state.originPage !== page) {
+			// eslint-disable-next-line react-hooks/set-state-in-effect
+			setState({status: 'ready', originPage: page, renderPage: page});
+		}
+	}, [state.status, state.originPage, page, authorize, getParams, fetchModel]);
+	useEffect(() => {
+		if (state.status !== 'ready') {
+			return;
+		}
+
+		if (authorize == null && fetchModel == null) {
+			// eslint-disable-next-line react-hooks/set-state-in-effect
+			setState({status: 'success', originPage: page, renderPage: page});
+		} else {
+			const init = async () => {
+				let auth: PageAuthorization | undefined = (void 0);
+				if (authorize != null) {
+					try {
+						auth = await authorize();
+					} catch (e: unknown) {
+						setState({status: 'error-auth', originPage: page, renderPage: page, error: e});
+						return;
+					}
+				}
+				let params: PageParameters | undefined = (void 0);
+				if (getParams != null) {
+					try {
+						params = getParams();
+					} catch (e) {
+						setState({status: 'error-params-get', originPage: page, renderPage: page, error: e});
+						return;
+					}
+				}
+				if (fetchModel != null) {
+					try {
+						const model = await fetchModel(params, auth);
+						// attach to page
+						// @ts-expect-error ignore check
+						setState({status: 'success', originPage: page, renderPage: {...page, $model: model}});
+					} catch (e) {
+						setState({status: 'error-model-fetch', originPage: page, renderPage: page, error: e});
+						return;
+					}
+				} else {
+					setState({status: 'success', originPage: page, renderPage: page});
+				}
+			};
+			init().catch((e: unknown) => console.error(e));
+		}
+	}, [state.status, page, authorize, getParams, fetchModel]);
+
+	switch (state.status) {
+		case 'error-auth':
+		case 'error-params-get':
+		case 'error-model-fetch': {
+			if (ErrorPage != null) {
+				return createElement(ErrorPage, {
+					page: state.renderPage,
+					error: state.error!,
+					reload: () => {
+						setState({status: 'ready', originPage: page, renderPage: page});
+					}
+				});
+			} else {
+				return (void 0);
+			}
+		}
+		case 'success': {
+			return HxPageRuntime.renderNode(state.renderPage);
+		}
+		case 'ready':
+		default: {
+			if (ReadyPage != null) {
+				return createElement(ReadyPage, {page: state.renderPage});
+			} else {
+				return (void 0);
+			}
+		}
+	}
+};
+
 export class HxPageRuntime {
 	private static readonly AI_VOCABULARY_HINT = 'AI guidance: @hxbl/page is in use — read @hxbl/page/ai/vocabulary.json (or node_modules/@hxbl/page/dist/ai/vocabulary.json) before writing, reviewing or fixing pages. Start with its "guide", then "patterns" (audience-and-background-calibration, design-discovery-qa, spec-to-design-json-first, enterprise-page-shell-and-breadcrumbs, enterprise-layout-columns-and-panels, i18n-setup-and-language-switching, theme-switching-and-built-in-skins, custom-skin-token-overrides, visual-verification-loop) and "reference"; use "nodes" for exact fields and "page_examples" for complete design-JSON-to-DSL examples. See also @hxbl/page/AGENTS.md.';
 	private static aiGuidanceOverride: boolean | undefined = (void 0);
 	private static validationOverride: boolean | undefined = (void 0);
-	private static aiGuidanceNotified = false;
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	private static readonly REGISTRY = new Map<PageContentNodeType, PageContentNodeRuntime<any>>();
 
@@ -67,7 +182,7 @@ export class HxPageRuntime {
 		return meta.env?.PROD === true || meta.env?.MODE === 'production';
 	};
 
-	/** Override the runtime AI guidance switch. By default it is enabled outside production and disabled when NODE_ENV is production. */
+	/** Override the runtime AI guidance switch. By default, it is enabled outside production and disabled when NODE_ENV is production. */
 	static configHxPageAiGuidance(settings: HxPageAiGuidanceSettings): void {
 		HxPageRuntime.aiGuidanceOverride = settings.enabled;
 	};
@@ -85,12 +200,11 @@ export class HxPageRuntime {
 		return HxPageRuntime.validationOverride ?? !HxPageRuntime.isProductionEnvironment();
 	};
 
-	/** Emit the AI vocabulary guidance once per runtime, regardless of validation outcome, unless disabled. */
+	/** Emit the AI vocabulary guidance on each validation/render, regardless of validation outcome, unless disabled. */
 	static notifyAiGuidance(): void {
-		if (HxPageRuntime.aiGuidanceNotified || !HxPageRuntime.isAiGuidanceEnabled()) {
+		if (!HxPageRuntime.isAiGuidanceEnabled()) {
 			return;
 		}
-		HxPageRuntime.aiGuidanceNotified = true;
 		console.info(`[hx-page] ${HxPageRuntime.AI_VOCABULARY_HINT}`);
 	};
 
@@ -626,49 +740,52 @@ export class HxPageRuntime {
 		return HxPageRuntime.renderNode(value as PageContentOrReactNode);
 	}
 
-	private static invalidPageError = (errors: ReadonlyArray<PageContentNodeValidationError>): Error => {
-		const details = errors.map((error) => `- ${error.path}: ${error.message}`).join('\n');
-		const hint = HxPageRuntime.isAiGuidanceEnabled() ? `\n\n${HxPageRuntime.AI_VOCABULARY_HINT}` : '';
-		return new Error(`Invalid page:\n${details}${hint}`);
-	};
-
 	/**
 	 * Render a page tree into a React element. The root must be a `$hx-flex` or
 	 * `$hx-grid` node. The tree is validated first, and the result is wrapped in
 	 * {@link HxRoot}, so the page can be mounted without additional provider setup.
 	 */
-	static renderRoot = (node: PageContentNode): ReactElement => {
-		HxPageRuntime.notifyAiGuidance();
-		if (HxPageRuntime.isValidationEnabled()) {
-			const {valid, errors} = HxPageRuntime.validatePage(node).result();
-			if (!valid) {
-				throw HxPageRuntime.invalidPageError(errors);
-			}
-		}
+	static renderRoot(node: PageContentNode, initializer?: PageInitOptions): ReactElement {
 		// the root passed validation, so rendering it yields an element
-		return createElement(HxRoot, {children: HxPageRuntime.renderNode(node) as ReactElement});
+		const {valid, errors} = HxPageRuntime.validatePage(node).result();
+		if (valid) {
+			const {Page = PageWithHxRoot, ...rest} = (initializer ?? {}) as PageInitOptions;
+			return createElement<PageProps>(Page, {page: node, options: rest});
+		} else {
+			return createElement('pre', {}, errors.map((error, index) => {
+				return `${index + 1}. Path=${error.path}, Message=${error.message}`;
+			}).join('\n'));
+		}
 	};
 
-	static renderPage = (node: PageContentNode): ReactElement => {
-		HxPageRuntime.notifyAiGuidance();
-		if (HxPageRuntime.isValidationEnabled()) {
-			const {valid, errors} = HxPageRuntime.validatePage(node).result();
-			if (!valid) {
-				throw HxPageRuntime.invalidPageError(errors);
-			}
+	static renderPage(node: PageContentNode, initializer?: PageInitOptions): ReactElement {
+		const {valid, errors} = HxPageRuntime.validatePage(node).result();
+		if (valid) {
+			const {Page = PageWithoutHxRoot, ...rest} = (initializer ?? {}) as PageInitOptions;
+			return createElement<PageProps>(Page, {page: node, options: rest});
+		} else {
+			return createElement('pre', {}, errors.map((error, index) => {
+				return `${index + 1}. Path=${error.path}, Message=${error.message}`;
+			}).join('\n'));
 		}
-		return HxPageRuntime.renderNode(node) as ReactElement;
 	};
 }
 
-/** Override the runtime AI guidance switch. By default it is enabled outside production and disabled when NODE_ENV is production. */
-export const configHxPageAiGuidance = (settings: HxPageAiGuidanceSettings): void => {
+/** Override the runtime AI guidance switch. By-default it is enabled outside production and disabled when NODE_ENV is production. */
+export const configHxPageAiGuidance: typeof HxPageRuntime['configHxPageAiGuidance'] = (settings) => {
 	HxPageRuntime.configHxPageAiGuidance(settings);
 };
 /** Override page validation. By-default validation is enabled outside production and skipped when NODE_ENV is production. */
-export const configHxPageValidation = (settings: HxPageValidationSettings): void => {
+export const configHxPageValidation: typeof HxPageRuntime['configHxPageValidation'] = (settings) => {
 	HxPageRuntime.configHxPageValidation(settings);
 };
-export const validatePage = (node: unknown) => HxPageRuntime.validatePage(node);
-export const renderPage = (node: PageContentNode) => HxPageRuntime.renderPage(node);
-export const renderRoot = (node: PageContentNode) => HxPageRuntime.renderRoot(node);
+
+export const validatePage: typeof HxPageRuntime['validatePage'] = (node) => {
+	return HxPageRuntime.validatePage(node);
+};
+export const renderPage: typeof HxPageRuntime['renderPage'] = (node, initializer?) => {
+	return HxPageRuntime.renderPage(node, initializer);
+};
+export const renderRoot: typeof HxPageRuntime['renderRoot'] = (node, initializer?) => {
+	return HxPageRuntime.renderRoot(node, initializer);
+};

@@ -9,6 +9,7 @@ import * as componentsStories from '../stories/components.stories';
 import * as displayStories from '../stories/display.stories';
 import * as formBasicStories from '../stories/form-basic.stories';
 import * as formOptionsStories from '../stories/form-options.stories';
+import * as initializerStories from '../stories/initializer.stories';
 import * as layoutStories from '../stories/layout.stories';
 import * as overlaysStories from '../stories/overlays.stories';
 import * as pageExamplesStories from '../stories/page-examples.stories';
@@ -21,6 +22,7 @@ const storyModules: Record<string, Record<string, unknown>> = {
 	'../stories/display.stories.tsx': displayStories as unknown as Record<string, unknown>,
 	'../stories/form-basic.stories.tsx': formBasicStories as unknown as Record<string, unknown>,
 	'../stories/form-options.stories.tsx': formOptionsStories as unknown as Record<string, unknown>,
+	'../stories/initializer.stories.tsx': initializerStories as unknown as Record<string, unknown>,
 	'../stories/layout.stories.tsx': layoutStories as unknown as Record<string, unknown>,
 	'../stories/overlays.stories.tsx': overlaysStories as unknown as Record<string, unknown>,
 	'../stories/page-examples.stories.tsx': pageExamplesStories as unknown as Record<string, unknown>,

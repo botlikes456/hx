@@ -16,6 +16,7 @@ export const drawerSpec: NodeSpec = {
 		examples: [
 			'drawer({id: \'filters\', position: \'right\'}, [label(\'Filters\')])',
 			'drawer.filters({position: \'bottom\'}, [label(\'Filters\'), button(\'Close\', {$events: {onClick: (_e, _m, ctx) => findClosestHxOverlayInstance(ctx)?.hide(() => (void 0))}})]); button(\'Filters\', {$events: {onClick: (_e, m, ctx) => ctx.overlay.show(\'filters\', m)}})',
+			'let drawerHandle: string | undefined; drawer.filters({position: \'bottom\'}, [label(\'Filters\')]); button(\'Open\', {$events: {onClick: (_e, m, ctx) => ctx.overlay.show(\'filters\', m, (handle) => { drawerHandle = handle; })}}); button(\'Hide externally\', {$events: {onClick: (_e, _m, ctx) => { if (drawerHandle != null) { ctx.overlay.hide(drawerHandle, () => (void 0)); } }}})',
 			'drawer({id: \'edit\', position: \'bottom\', width: \'lg\', hideOnEscape: true}, [input({$field: \'name\'})])',
 			'drawer({id: \'details\', position: \'left\', hideOnClickBackdrop: true, tabTrap: true}, [panel({title: \'Details\'}, [label(\'Content\')])])'
 		]

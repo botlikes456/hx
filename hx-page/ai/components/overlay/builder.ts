@@ -17,6 +17,7 @@ export const overlaySpec: NodeSpec = {
 			'overlay({id: \'detail\', role: \'dialog\', width: \'md\'}, [label(\'Detail\')])',
 			'overlay.detail({role: \'dialog\'}, [label(\'Detail\')]); button(\'Open\', {$events: {onClick: (_e, m, ctx) => ctx.overlay.show(\'detail\', m)}})',
 			'overlay.detail({role: \'dialog\', hideOnEscape: true, hideOnClickBackdrop: true, zIndex: 1200}, [button(\'Close\', {$events: {onClick: (_e, _m, ctx) => findClosestHxOverlayInstance(ctx)?.hide(() => (void 0))}})])',
+			'let overlayHandle: string | undefined; overlay.detail({role: \'dialog\'}, [label(\'Detail\')]); button(\'Open\', {$events: {onClick: (_e, m, ctx) => ctx.overlay.show(\'detail\', m, (handle) => { overlayHandle = handle; })}}); button(\'Hide externally\', {$events: {onClick: (_e, _m, ctx) => { if (overlayHandle != null) { ctx.overlay.hide(overlayHandle, () => (void 0)); } }}})',
 			'overlay({id: \'edit\', role: \'drawer-right\', $attrs: {\'data-testid\': \'edit-drawer\'}}, [input({$field: \'name\'})])'
 		]
 	}

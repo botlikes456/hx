@@ -24,7 +24,17 @@ const patternKind = (pattern: FormatInputPattern): 'number' | 'integer' | 'datet
 };
 
 export const renderFormatInput: PageContentNodeRenderer<FormatInputNode> = (node): ReactElement => {
-	const {placeholder, prefix, suffix, $box, pattern, valueFormat, defaultValue, charPlaceholderOnEmpty, ...props} = node;
+	const {
+		placeholder,
+		prefix,
+		suffix,
+		$box,
+		pattern,
+		valueFormat,
+		defaultValue,
+		charPlaceholderOnEmpty,
+		...props
+	} = node;
 	const withCheck = node.$check != null;
 	let component: typeof HxFormatInput | typeof HxWithCheckFormatInput = withCheck ? HxWithCheckFormatInput : HxFormatInput;
 	if (hasWithLabel(node)) {

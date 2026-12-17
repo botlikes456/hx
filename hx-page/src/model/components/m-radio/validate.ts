@@ -8,12 +8,12 @@ import {
 	validateEnumProp,
 	validateModelBinding,
 	validateNumberProps,
+	validateOptionContentProps,
 	validateOptionsProps,
 	validateReactiveProps,
 	validateWithCheckProps,
 	validateWithLabelProps
 } from '../utils';
-import {validateOptionContentProps} from '../utils';
 import type {MRadioNode} from './types';
 
 export const validateMRadio: PageContentNodeValidator<MRadioNode> = (node, path, errors, context): void => {

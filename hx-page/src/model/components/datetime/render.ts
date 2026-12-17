@@ -7,13 +7,7 @@ import {
 } from '@hxbl/components';
 import {createElement, type ReactElement} from 'react';
 import {HxPageRuntime, type PageContentNodeRenderer} from '../../../runtime';
-import {
-	hasWithLabel,
-	renderContentFields,
-	withCheckProps,
-	withLabelComponent,
-	withLabelProps
-} from '../utils';
+import {hasWithLabel, renderContentFields, withCheckProps, withLabelComponent, withLabelProps} from '../utils';
 import type {DateTimeLikeNode} from './types';
 
 const HxWithLabelDateTimePicker = withLabelComponent(HxDateTimePicker);

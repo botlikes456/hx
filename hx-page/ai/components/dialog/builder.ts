@@ -16,6 +16,7 @@ export const dialogSpec: NodeSpec = {
 		examples: [
 			'dialog({id: \'confirm\'}, [label(\'Are you sure?\')])',
 			'dialog.edit({width: \'md\'}, [input({$field: \'name\'}), button(\'Close\', {$events: {onClick: (_e, _m, ctx) => findClosestHxOverlayInstance(ctx)?.hide(() => (void 0))}})]); button(\'Edit\', {$events: {onClick: (_e, m, ctx) => ctx.overlay.show(\'edit\', m)}})',
+			'let dialogHandle: string | undefined; dialog.edit({width: \'md\'}, [label(\'Editable\')]); button(\'Open\', {$events: {onClick: (_e, m, ctx) => ctx.overlay.show(\'edit\', m, (handle) => { dialogHandle = handle; })}}); button(\'Hide externally\', {$events: {onClick: (_e, _m, ctx) => { if (dialogHandle != null) { ctx.overlay.hide(dialogHandle, () => (void 0)); } }}})',
 			'dialog({id: \'edit\', width: \'md\', hideOnEscape: true, hideOnClickBackdrop: true}, [input({$field: \'name\'})])',
 			'dialog({id: \'details\', width: \'lg\', tabTrap: true, $attrs: {\'data-testid\': \'details-dialog\'}}, [panel({title: \'Details\'}, [label(\'Content\')])])'
 		]

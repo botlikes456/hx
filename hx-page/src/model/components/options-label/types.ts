@@ -6,12 +6,12 @@ import type {
 	PageContentNodeWithLabelProps,
 	PageContentOrReactNode
 } from '../../../runtime';
-import type {StripDataAttrs} from '../types';
-import type {PageSelectOptions} from '../types';
+import type {PageSelectOptions, StripDataAttrs} from '../types';
 
 /** Options-label props with page content option labels and keys. */
 export type OptionsLabelProps =
-	& StripDataAttrs<Omit<HxExtOptionsLabelProps<object>, 'tooltip' | 'options' | 'optionsOnLoadKey' | 'noOptionsKey' | 'optionNotFoundKey' | '$model'>>
+	&
+	StripDataAttrs<Omit<HxExtOptionsLabelProps<object>, 'tooltip' | 'options' | 'optionsOnLoadKey' | 'noOptionsKey' | 'optionNotFoundKey' | '$model'>>
 	& {
 	readonly $model?: HxObject<object>;
 	readonly options: PageSelectOptions;

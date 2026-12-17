@@ -1,11 +1,4 @@
-import {
-	HxErrorToast,
-	HxInfoToast,
-	HxQuestionToast,
-	HxSuccessToast,
-	HxToast,
-	HxWarnToast
-} from '@hxbl/components';
+import {HxErrorToast, HxInfoToast, HxQuestionToast, HxSuccessToast, HxToast, HxWarnToast} from '@hxbl/components';
 import {createElement, type ReactElement} from 'react';
 import {HxPageRuntime, type PageContentNodeRenderer} from '../../../runtime';
 import type {ToastNode} from './types';

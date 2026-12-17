@@ -40,6 +40,7 @@ import {
 	FileText,
 	Filter,
 	House,
+	type IconProps,
 	Info,
 	Link2,
 	LinkBreak,
@@ -60,10 +61,9 @@ import {
 	Update,
 	Upload,
 	ZoomIn,
-	ZoomOut,
-	type IconProps
+	ZoomOut
 } from '@hxbl/components';
-import {createElement, type ComponentType, type ReactElement} from 'react';
+import {type ComponentType, createElement, type ReactElement} from 'react';
 import {HxPageRuntime, type PageContentNodeRenderer} from '../../../runtime';
 import type {IconName, IconNode} from './types';
 

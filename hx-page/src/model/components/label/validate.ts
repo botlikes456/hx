@@ -1,5 +1,12 @@
 import {HxPageRuntime, type PageContentNodeValidator} from '../../../runtime';
-import {GAPS, validateBooleanProps, validateCommonProps, validateDomGroups, validateReactiveProps, validateWithLabelProps} from '../utils';
+import {
+	GAPS,
+	validateBooleanProps,
+	validateCommonProps,
+	validateDomGroups,
+	validateReactiveProps,
+	validateWithLabelProps
+} from '../utils';
 import type {LabelNode} from './types';
 
 const LABEL_COLORS = new Set(['primary', 'success', 'warn', 'danger', 'info', 'waive']);

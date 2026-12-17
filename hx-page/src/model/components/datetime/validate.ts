@@ -6,12 +6,12 @@ import {
 	validateDomGroups,
 	validateEnumProp,
 	validateModelBinding,
+	validateOptionContentProps,
 	validatePopupProps,
 	validateReactiveProps,
 	validateWithCheckProps,
 	validateWithLabelProps
 } from '../utils';
-import {validateOptionContentProps} from '../utils';
 import type {DateTimeLikeNode} from './types';
 
 const FIRST_DAY_OF_WEEK = new Set(['sun', 'mon', 'default']);

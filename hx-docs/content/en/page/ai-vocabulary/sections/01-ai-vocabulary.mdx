@@ -2,8 +2,9 @@
 
 **AI agents: read `@hxbl/page/ai/vocabulary.json` (installed at
 `node_modules/@hxbl/page/ai/vocabulary.json`) before writing, reviewing or fixing
-page code, and follow the package `AGENTS.md` workflow checklist.** Validation
-and render errors also point back to the vocabulary.
+page code, and follow the package `AGENTS.md` workflow checklist.** When AI
+guidance is enabled the runtime logs a guidance message pointing back to the
+vocabulary on each validation or render.
 
 The page vocabulary ships as a plain JSON asset:
 
@@ -78,6 +79,7 @@ Key rules in the `guide` field:
 | `native-dom-groups-and-events` | HTML attributes, inline CSS, DOM events and reactive `data-*` attributes; prefer `$attrs`/`$style`/`$events` over wrapper nodes or `rc`/`hxc`. |
 | `scenario-specific-style-hooks` | Embedded input prefix/suffix labels and other opt-in `data-hx-*` hooks through `$attrs`. |
 | `upload-format-and-datetime-fields` | File upload, formatted number/integer/datetime inputs and date-time pickers. |
+| `page-initializer-and-states` | Page-level async initialization through `renderPage`/`renderRoot` options: `authorize`, `params`, `model`, `ReadyPage`, `ErrorPage` (with `reload`) and custom `Page`. |
 | `realistic-showcase-story` | Demos or Storybook scenarios combining model binding, validation, dynamic options, tables/tabs, overlays and toasts. |
 
 The `example` of each pattern is a compact code string showing the recommended combination.

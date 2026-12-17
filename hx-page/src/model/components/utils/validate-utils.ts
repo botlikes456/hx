@@ -1,4 +1,8 @@
-import {HxPageRuntime, type PageContentNodeValidationContext, type PageContentNodeValidationErrors} from '../../../runtime';
+import {
+	HxPageRuntime,
+	type PageContentNodeValidationContext,
+	type PageContentNodeValidationErrors
+} from '../../../runtime';
 
 export const GAPS = new Set(['none', 'xs', 'sm', 'md', 'lg', 'xl']);
 export const COLORS = new Set(['primary', 'success', 'warn', 'danger', 'info', 'waive']);
@@ -367,7 +371,7 @@ export const validateModelBinding = (
 	path: string,
 	errors: PageContentNodeValidationErrors,
 	context?: PageContentNodeValidationContext,
-	options: {readonly fieldRequired?: boolean; readonly modelRequired?: boolean} = {}
+	options: { readonly fieldRequired?: boolean; readonly modelRequired?: boolean } = {}
 ): void => {
 	const record = node as Record<string, unknown>;
 	const modelRequired = options.modelRequired !== false;
@@ -384,7 +388,7 @@ export const validateWithCheckProps = (
 	node: object,
 	path: string,
 	errors: PageContentNodeValidationErrors,
-	options: {readonly hasBox?: boolean} = {}
+	options: { readonly hasBox?: boolean } = {}
 ): void => {
 	const record = node as Record<string, unknown>;
 	const {$check, alwaysKeepMessageDOM, $checkBox, $checkMsg} = record;

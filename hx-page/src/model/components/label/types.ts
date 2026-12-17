@@ -1,6 +1,11 @@
 import type {HxExtLabelProps, OmittedLabelHTMLProps} from '@hxbl/components';
 import type {HTMLAttributes} from 'react';
-import type {PageContentNode, PageContentNodeStdProps, PageContentNodeWithLabelProps, PageContentOrReactNode} from '../../../runtime';
+import type {
+	PageContentNode,
+	PageContentNodeStdProps,
+	PageContentNodeWithLabelProps,
+	PageContentOrReactNode
+} from '../../../runtime';
 import type {StripDataAttrs} from '../types';
 
 /** Label component props; text is the constructor argument. */

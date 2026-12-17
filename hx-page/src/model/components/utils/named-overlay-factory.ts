@@ -7,7 +7,7 @@ type OverlayChildren = readonly PageContentOrReactNode[];
  * unknown property `factory.<handle>` returns a factory that builds the same
  * node with `id` fixed to the property name (the handle string).
  */
-export const withNamedOverlayFactory = <O extends {readonly id: string}, N>(
+export const withNamedOverlayFactory = <O extends { readonly id: string }, N>(
 	factory: (options: O, $children?: OverlayChildren) => N,
 	build: (handle: string, options: Omit<O, 'id'> | undefined, $children?: OverlayChildren) => N
 ): ((options: O, $children?: OverlayChildren) => N) & Record<string, (options?: Omit<O, 'id'>, $children?: OverlayChildren) => N> => {

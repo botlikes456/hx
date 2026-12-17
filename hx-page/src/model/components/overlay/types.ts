@@ -1,4 +1,4 @@
-import type {HxOverlayProps, HxOverlayRole, HxObject, HxSize} from '@hxbl/components';
+import type {HxObject, HxOverlayProps, HxOverlayRole, HxSize} from '@hxbl/components';
 import type {HTMLAttributes} from 'react';
 import type {PageContainerNode, PageContentNodeStdProps, PageContentOrReactNode} from '../../../runtime';
 import type {StripDataAttrs} from '../types';

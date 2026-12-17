@@ -14,6 +14,7 @@ import {
 	HxLabel,
 	type HxObject,
 	HxOverlay,
+	type HxOverlayInstanceHandle,
 	HxPanel,
 	useHxOverlay
 } from '../src';
@@ -350,4 +351,45 @@ const FocusDrawerDemo = () => {
 
 export const FocusDrawer: Story = {
 	render: () => <FocusDrawerDemo/>
+};
+
+const ExternalHideDemo = () => {
+	const overlay = useHxOverlay();
+	const model = ERO.reactive({});
+	const handleRef = React.useRef<HxOverlayInstanceHandle | undefined>((void 0));
+
+	const openExternallyClosable = () => {
+		overlay.show('external-hide-dialog', model, (handle) => {
+			handleRef.current = handle;
+		});
+	};
+
+	const hideFromOutside = () => {
+		const handle = handleRef.current;
+		if (handle != null) {
+			overlay.hide(handle, AnyUtils.noop);
+		}
+	};
+
+	return (
+		<div style={{display: 'flex', gap: '12px', flexWrap: 'wrap'}}>
+			<HxButton $model={model} color="primary" text="Open Externally Closable Dialog"
+			          onClick={openExternallyClosable}/>
+			<HxButton $model={model} variant="outline" text="Hide From Outside" onClick={hideFromOutside}/>
+
+			<HxDialog id="external-hide-dialog" width="xs">
+				<HxPanel title="External Hide Dialog" bodyGapY="lg" bodyPaddingB="lg">
+					<HxLabel text="Close this dialog with the page-level Hide From Outside button using the native instance handle." gCols={12}/>
+					<HxFlex justifyContent="end" gCols={12}>
+						<HxButton $model={model} color="primary" text="Ok"
+						          onClick={hideFromOutside}/>
+					</HxFlex>
+				</HxPanel>
+			</HxDialog>
+		</div>
+	);
+};
+
+export const ExternalHide: Story = {
+	render: () => <ExternalHideDemo/>
 };

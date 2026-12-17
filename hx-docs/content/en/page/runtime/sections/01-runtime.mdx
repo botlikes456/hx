@@ -4,7 +4,7 @@ Constructors only build plain data. The runtime validates the tree and renders i
 
 ## Rendering
 
-### `renderRoot(node)`
+### `renderRoot(node, initializer?)`
 
 Validates the tree, renders it, and wraps the result in `HxRoot`, so the returned element can be mounted directly without additional provider setup. The root node must be a `$hx-flex` or `$hx-grid` node (use `page.flex` or `page.grid` to mark it as the page root).
 
@@ -16,16 +16,53 @@ const element = renderRoot(page.flex.vertical({gapY: 'md'}, [button('Save')]));
 createRoot(document.getElementById('root')!).render(element);
 ```
 
-### `renderPage(node)`
+### `renderPage(node, initializer?)`
 
-Validates the tree and renders it without wrapping in `HxRoot`. Use it when the application already provides an `HxRoot` (for example inside an app shell or the docs demos). Both `renderRoot` and `renderPage` throw one `Error` listing every validation problem when the tree is invalid:
+Validates the tree and renders it without wrapping in `HxRoot`. Use it when the application already provides an `HxRoot` (for example inside an app shell or the docs demos). Both `renderRoot` and `renderPage` accept optional [`PageInitOptions`](#page-initialization). When the tree is invalid they return a `<pre>` element instead of throwing; the element's text lists every validation problem as numbered `Path=..., Message=...` lines:
 
 ```text
-Invalid page:
-- $hx-flex[0] > $hx-button: Property[text] must be a non-empty string, a page node or a React element.
+1. Path=$hx-flex[0] > $hx-button, Message=Property[text] must be a non-empty string, a page node or a React element.
 ```
 
 Rendering walks the tree recursively: page nodes dispatch to the registered renderer for their `$nodeType`, arrays and content slots are rendered recursively, and React nodes pass through unchanged.
+
+### Page Initialization
+
+`renderRoot(node, initializer?)` and `renderPage(node, initializer?)` accept a `PageInitOptions` object for page-level async setup:
+
+| Option | Type | Behavior |
+| --- | --- | --- |
+| `authorize` | `() => Promise<PageAuthorization>` | Optional. Resolves the current authorization, passed to the model fetch. |
+| `params` | `() => PageParameters` | Optional. Synchronously reads page parameters, passed to the model fetch. |
+| `model` | `(params?, auth?) => Promise<M extends object>` | Optional. Fetches the page model; the result is attached as the root `$model` before rendering. |
+| `ReadyPage` | `FC<ReadyPageProps>` | Optional. Renders `{page}` while initialization is pending. |
+| `ErrorPage` | `FC<ErrorPageProps>` | Optional. Renders `{page, error, reload}` when `authorize`, `params` or `model` throws; calling `reload()` resets and retries initialization. |
+| `Page` | `FC<PageProps>` | Optional advanced wrapper replacing the default `PageWithHxRoot` (for `renderRoot`) or `PageWithoutHxRoot` (for `renderPage`); receives `{page, options}`. |
+
+```tsx
+import {ERO} from '@hxbl/data';
+import {page, input, label, renderPage} from '@hxbl/page';
+
+const tree = page.flex.vertical({gapY: 'md', $model: ERO.reactive({name: ''})}, [
+	label({$field: 'name'}),
+	input({$field: 'name'})
+]);
+
+const element = renderPage(tree, {
+	authorize: () => authService.current(),
+	params: () => ({orderId: 'SO-1001'}),
+	model: async (params, auth) => {
+		await Promise.resolve();
+		return api.loadOrder(params.orderId, auth);
+	},
+	ReadyPage: () => label('Loading...'),
+	ErrorPage: ({error, reload}) => button('Retry', {
+		$events: {onClick: reload}
+	})
+});
+```
+
+Initialization runs when the page mounts and resets/re-runs whenever the `page` prop changes. `authorize`, `params` and `model` run in that order; a failure sets the error state and renders `ErrorPage` instead of the page. Validation runs before initialization, so a page whose descendants bind `$field` should carry a placeholder root `$model` (as above) or disable validation.
 
 ## Validation
 
@@ -86,7 +123,7 @@ The package root (`@hxbl/page`) exports:
 - Constructors: `page`, `flex`, `grid`, `box`, `separator`, `badge`, `callout`, `basic`, `icon`, `button`, `label`, `input`, `textarea`, `checkbox`, `radio`, `mCheckbox`, `mRadio`, `select`, `mSelect`, `optionsLabel`, `datetime`, `date`, `time`, `upload`, `actions`, `buttonBar`, `pagination`, `panel`, `tabs`, `table`, `overlay`, `dialog`, `drawer`, `alert`, `toast`, `rc`, `hxc`.
 - Constants: `ICON_NAMES`.
 - Runtime: `renderRoot`, `renderPage`, `validatePage`, `HxPageRuntime`.
-- Types: node and option types such as `PageContentNode`, `PageContentOrReactNode`, `PageContentNodeValidationResult`, `PageContentNodeValidationError`, `FlexNode`, `GridNode`, `InputNode`, `TableNode`, and the component-specific node/options types.
+- Types: node and option types such as `PageContentNode`, `PageContentOrReactNode`, `PageContentNodeValidationResult`, `PageContentNodeValidationError`, `PageInitOptions`, `PageProps`, `ReadyPageProps`, `ErrorPageProps`, `PageAuthorization`, `PageParameters`, `FlexNode`, `GridNode`, `InputNode`, `TableNode`, and the component-specific node/options types.
 
 `HxPageRuntime` is the class behind the exported runtime helpers. It holds the node registry (`register(type, render, validate)`), the `validatePage` / `renderPage` / `renderRoot` / `renderContent` / `renderNode` methods, and shared helpers (`resolveAttrs`, `resolveDomAttrs`, `buildDomGroup`, `buildReactProps`, `renderTooltip`, `renderWithLabelTooltip`, `buildWithLabelProps`, `validateDomGroup`, `validateTooltip`, `validateContentValue`, `validateChildren`, ...). Standard pages do not need to call it directly; it is public for advanced integrations and custom node work.
 

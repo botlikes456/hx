@@ -1,6 +1,6 @@
 import {HxPageRuntime, type PageContentNodeValidator} from '../../../runtime';
-import {validateEnumProp} from '../utils';
 import {validateOverlayDisplayProps, validateOverlayDom, validateOverlayIdentity} from '../overlay';
+import {validateEnumProp} from '../utils';
 import type {DrawerNode} from './types';
 
 const DRAWER_POSITIONS = new Set(['top', 'right', 'bottom', 'left']);

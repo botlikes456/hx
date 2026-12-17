@@ -9,7 +9,13 @@ import {
 	withLabelComponent,
 	withLabelProps
 } from '../utils';
-import {TABLE_KEY_FIELDS, type PageTableButtonsOptions, type PageTableColumnEntry, type PageTablePaginationOptions, type TableNode} from './types';
+import {
+	type PageTableButtonsOptions,
+	type PageTableColumnEntry,
+	type PageTablePaginationOptions,
+	TABLE_KEY_FIELDS,
+	type TableNode
+} from './types';
 
 const HxWithCheckTable = HxWithCheckWithSupplyOn(
 	HxTable as never,

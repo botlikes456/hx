@@ -1,4 +1,5 @@
 import {HxPageRuntime, type PageContentNodeValidator} from '../../../runtime';
+import {validateValuesPair} from '../checkbox';
 import {
 	validateBooleanProps,
 	validateCommonProps,
@@ -9,7 +10,6 @@ import {
 	validateWithCheckProps,
 	validateWithLabelProps
 } from '../utils';
-import {validateValuesPair} from '../checkbox';
 import type {RadioNode} from './types';
 
 export const validateRadio: PageContentNodeValidator<RadioNode> = (node, path, errors, context): void => {

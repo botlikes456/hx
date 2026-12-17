@@ -1,13 +1,7 @@
 import {HxOptionsLabel} from '@hxbl/components';
 import {createElement, type ReactElement} from 'react';
 import {HxPageRuntime, type PageContentNodeRenderer} from '../../../runtime';
-import {
-	hasWithLabel,
-	renderContentFields,
-	renderSelectOptions,
-	withLabelComponent,
-	withLabelProps
-} from '../utils';
+import {hasWithLabel, renderContentFields, renderSelectOptions, withLabelComponent, withLabelProps} from '../utils';
 import type {OptionsLabelNode} from './types';
 
 const HxWithLabelOptionsLabel = withLabelComponent(HxOptionsLabel);

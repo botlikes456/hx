@@ -1,15 +1,6 @@
 import {HxPageRuntime, type PageContentNodeValidator} from '../../../runtime';
-import {
-	validateContentProp,
-	validateEnumOrContentValue,
-	validateEnumProp,
-	validateFunctionProps
-} from '../utils';
-import {
-	validateOverlayDisplayProps,
-	validateOverlayDom,
-	validateOverlayIdentity
-} from '../overlay';
+import {validateOverlayDisplayProps, validateOverlayDom, validateOverlayIdentity} from '../overlay';
+import {validateContentProp, validateEnumOrContentValue, validateEnumProp, validateFunctionProps} from '../utils';
 import type {AlertNode} from './types';
 
 const ALERT_VARIANTS = new Set(['info', 'success', 'warn', 'error', 'question']);

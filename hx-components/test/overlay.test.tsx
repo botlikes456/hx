@@ -10,6 +10,7 @@ import {
 	HxErrorAlert,
 	HxInfoAlert,
 	HxLabel,
+	type HxOverlayInstanceHandle,
 	HxToast,
 	useHxContext
 } from '../src';
@@ -68,6 +69,40 @@ describe('HxOverlay', () => {
 		await waitFor(() => expect(screen.queryByText('hide')).not.toBeNull());
 		fireEvent.click(screen.getByText('hide'));
 		await waitFor(() => expect(document.querySelector('[data-hx-overlay]')).toBeNull(), {timeout: 3000});
+	});
+
+	it('hides from outside through the native instance handle passed to the show callback', async () => {
+		let handle: HxOverlayInstanceHandle | undefined;
+		let accepted: boolean | undefined;
+		const ExternalOpenButton = () => {
+			const context = useHxContext();
+			return <button onClick={() => context.overlay.show('dlg', reactive({}), (instance) => {
+				handle = instance;
+			})}>open external</button>;
+		};
+		const ExternalHideButton = () => {
+			const context = useHxContext();
+			return <button onClick={() => {
+				if (handle != null) {
+					context.overlay.hide(handle, (result) => {
+						accepted = result;
+					});
+				}
+			}}>hide external</button>;
+		};
+		renderWithProvider(
+			<>
+				<ExternalOpenButton/>
+				<ExternalHideButton/>
+				<HxDialog id="dlg"><span>content</span></HxDialog>
+			</>
+		);
+		fireEvent.click(screen.getByText('open external'));
+		await waitFor(() => expect(handle).toBeDefined());
+		await waitFor(() => expect(document.querySelector('[data-hx-overlay]')).not.toBeNull());
+		fireEvent.click(screen.getByText('hide external'));
+		await waitFor(() => expect(document.querySelector('[data-hx-overlay]')).toBeNull(), {timeout: 3000});
+		expect(accepted).toBe(true);
 	});
 
 	it('hides on escape when enabled', async () => {

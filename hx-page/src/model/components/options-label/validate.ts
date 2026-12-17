@@ -3,11 +3,11 @@ import {
 	validateCommonProps,
 	validateDomGroups,
 	validateModelBinding,
+	validateOptionContentProps,
 	validateOptionsProps,
 	validateReactiveProps,
 	validateWithLabelProps
 } from '../utils';
-import {validateOptionContentProps} from '../utils';
 import type {OptionsLabelNode} from './types';
 
 export const validateOptionsLabel: PageContentNodeValidator<OptionsLabelNode> = (node, path, errors, context): void => {

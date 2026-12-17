@@ -1,10 +1,19 @@
 import {HxPageRuntime} from '../../../runtime';
 import {renderToast} from './render';
-import type {ToastFactory, ToastNamedOptions, ToastNode, ToastOptions, ToastPresetFactory, ToastPresetNamedOptions, ToastPresetOptions, ToastVariant} from './types';
+import type {
+	ToastFactory,
+	ToastNamedOptions,
+	ToastNode,
+	ToastOptions,
+	ToastPresetFactory,
+	ToastPresetNamedOptions,
+	ToastPresetOptions,
+	ToastVariant
+} from './types';
 import {validateToast} from './validate';
 
 const buildToast = (
-	options: ToastNamedOptions & {readonly id: string},
+	options: ToastNamedOptions & { readonly id: string },
 	variant?: ToastVariant
 ): ToastNode => {
 	return HxPageRuntime.buildContentNode<ToastNode>(

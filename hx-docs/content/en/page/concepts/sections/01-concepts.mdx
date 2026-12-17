@@ -228,6 +228,6 @@ Strings passed to components are i18n keys when prefixed with `~`, for example `
 
 ## Validation and Rendering
 
-`validatePage(tree)` collects every problem it finds instead of throwing. `renderRoot` and `renderPage` validate first and throw one error listing every problem. See [Runtime and Validation](/page/runtime).
+`validatePage(tree)` collects every problem it finds instead of throwing. `renderRoot` and `renderPage` validate first and return a `<pre>` error element listing every problem when the tree is invalid. See [Runtime and Validation](/page/runtime).
 
 <Demo id="model"/>

@@ -9,12 +9,12 @@ import {
 	validateFunctionProps,
 	validateModelBinding,
 	validateNumberProps,
+	validateOptionContentProps,
 	validateOptionsProps,
 	validateReactiveProps,
 	validateWithCheckProps,
 	validateWithLabelProps
 } from '../utils';
-import {validateOptionContentProps} from '../utils';
 import type {MCheckboxNode} from './types';
 
 export const validateMCheckbox: PageContentNodeValidator<MCheckboxNode> = (node, path, errors, context): void => {

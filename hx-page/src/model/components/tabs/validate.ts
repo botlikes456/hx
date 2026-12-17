@@ -1,4 +1,9 @@
-import {HxPageRuntime, type PageContentNodeValidationContext, type PageContentNodeValidationErrors, type PageContentNodeValidator} from '../../../runtime';
+import {
+	HxPageRuntime,
+	type PageContentNodeValidationContext,
+	type PageContentNodeValidationErrors,
+	type PageContentNodeValidator
+} from '../../../runtime';
 import {
 	GAPS,
 	validateBooleanOrMonitorValue,

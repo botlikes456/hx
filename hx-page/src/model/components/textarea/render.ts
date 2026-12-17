@@ -1,13 +1,7 @@
 import {HxTextarea, HxWithCheckTextarea} from '@hxbl/components';
 import {createElement, type ReactElement} from 'react';
 import {HxPageRuntime, type PageContentNodeRenderer} from '../../../runtime';
-import {
-	hasWithLabel,
-	mergeDomGroupsToDomProps,
-	withCheckProps,
-	withLabelComponent,
-	withLabelProps
-} from '../utils';
+import {hasWithLabel, mergeDomGroupsToDomProps, withCheckProps, withLabelComponent, withLabelProps} from '../utils';
 import type {TextareaNode} from './types';
 
 const HxWithLabelTextarea = withLabelComponent(HxTextarea);

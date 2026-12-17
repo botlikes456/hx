@@ -1,10 +1,5 @@
 import {HxPageRuntime, type PageContentNodeValidator} from '../../../runtime';
-import {
-	isReactComponentType,
-	validateCommonProps,
-	validateDomGroups,
-	validateReactiveProps
-} from '../utils';
+import {isReactComponentType, validateCommonProps, validateDomGroups, validateReactiveProps} from '../utils';
 import type {HxcNode} from './types';
 
 export const validateHxc: PageContentNodeValidator<HxcNode> = (node, path, errors, context): void => {

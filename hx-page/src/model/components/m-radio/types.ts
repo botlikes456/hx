@@ -7,12 +7,12 @@ import type {
 	PageContentNodeWithLabelProps,
 	PageContentOrReactNode
 } from '../../../runtime';
-import type {StripDataAttrs} from '../types';
-import type {PageSelectOptions} from '../types';
+import type {PageSelectOptions, StripDataAttrs} from '../types';
 
 /** Multi-option radio props with page option labels, optional model and wrapper groups. */
 export type MRadioProps =
-	& StripDataAttrs<Omit<HxExtMRadioProps<object>, 'tooltip' | 'options' | 'optionsOnLoadKey' | 'noOptionsKey' | '$model'>>
+	&
+	StripDataAttrs<Omit<HxExtMRadioProps<object>, 'tooltip' | 'options' | 'optionsOnLoadKey' | 'noOptionsKey' | '$model'>>
 	& {
 	readonly $model?: HxObject<object>;
 	readonly options: PageSelectOptions;

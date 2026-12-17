@@ -7,8 +7,7 @@ import type {
 	PageContentNodeWithLabelProps,
 	PageContentOrReactNode
 } from '../../../runtime';
-import type {StripDataAttrs} from '../types';
-import type {PageSelectOptions} from '../types';
+import type {PageSelectOptions, StripDataAttrs} from '../types';
 
 /** Select props with page option labels, content keys and wrapper groups. */
 export type SelectProps =

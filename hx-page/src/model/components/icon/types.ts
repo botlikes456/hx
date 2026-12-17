@@ -26,7 +26,7 @@ export interface IconOptions {
 	/** Pass-through data-hx-* attributes of the svg element; `emptyValued` lists data-hx-* names written as empty strings. */
 	readonly $attrs?:
 		| (Readonly<Record<`data-hx-${string}`, string | number | boolean | bigint>>
-			& {readonly emptyValued?: ReadonlyArray<`data-hx-${string}`>})
+		& { readonly emptyValued?: ReadonlyArray<`data-hx-${string}`> })
 		| ReadonlyArray<`data-hx-${string}`>;
 }
 

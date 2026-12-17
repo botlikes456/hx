@@ -19,12 +19,12 @@ export const withLabelComponent = <C>(component: C): C => {
 };
 
 export const hasWithLabel = (node: object): boolean => {
-	const record = node as {$label?: unknown; $labelTooltip?: unknown};
+	const record = node as { $label?: unknown; $labelTooltip?: unknown };
 	return !HxPageRuntime.isAbsent(record.$label) || !HxPageRuntime.isAbsent(record.$labelTooltip);
 };
 
 export const withLabelProps = (node: object): Record<string, unknown> => {
-	const record = node as {$label?: unknown; $labelTooltip?: unknown; $labelBox?: unknown};
+	const record = node as { $label?: unknown; $labelTooltip?: unknown; $labelBox?: unknown };
 	if (!hasWithLabel(node)) {
 		return {};
 	}
@@ -39,7 +39,9 @@ export interface WithCheckNodeFields {
 }
 
 /** Build the HxWithCheck wrapper props from a page node. */
-export const withCheckProps = (node: WithCheckNodeFields, options: {readonly hasBox?: boolean} = {}): Record<string, unknown> => {
+export const withCheckProps = (node: WithCheckNodeFields, options: {
+	readonly hasBox?: boolean
+} = {}): Record<string, unknown> => {
 	const {$check, alwaysKeepMessageDOM, $checkBox, $checkMsg} = node;
 	if ($check == null) {
 		return {};

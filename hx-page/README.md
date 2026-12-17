@@ -16,7 +16,8 @@ the required page-design workflow. Also read [`AGENTS.md`](./AGENTS.md) for the
 short workflow checklist.
 
 Do not guess node names or props from memory and do not rely only on runtime
-exports. Validation and render errors include a pointer back to the vocabulary.
+exports. When AI guidance is enabled the runtime logs a guidance message pointing
+back to the vocabulary.
 
 ## Install
 
@@ -51,6 +52,36 @@ const element = renderRoot(ordersPage);
 `renderRoot` validates the tree, renders it, and wraps the result in `HxRoot`, so
 the returned element can be mounted directly. Use `renderPage` when the
 application already provides an `HxRoot`.
+
+### Page Initialization
+
+`renderRoot(node, initializer?)` and `renderPage(node, initializer?)` accept a
+`PageInitOptions` object:
+
+```ts
+const element = renderRoot(ordersPage, {
+	authorize: () => authService.current(),
+	params: () => ({orderId: 'SO-1001'}),
+	model: (params, auth) => api.loadOrder(params.orderId, auth),
+	ReadyPage: () => label('Loading...'),
+	ErrorPage: ({error, reload}) => /* render error + retry button calling reload */
+		button('Retry', {$events: {onClick: reload}}),
+	Page: CustomPage // advanced: replace the default wrapper component
+});
+```
+
+- `authorize` — optional async function returning the current authorization; passed to `params`/`model` flow.
+- `params` — optional synchronous function returning page parameters.
+- `model` — optional async `(params, auth) => model`; the result is attached as the page root `$model` before rendering.
+- `ReadyPage` — optional component rendered while initialization is pending; receives `{page}`.
+- `ErrorPage` — optional component rendered when `authorize`, `params` or `model` fails; receives `{page, error, reload}`, and `reload()` retries initialization.
+- `Page` — advanced custom wrapper replacing the default `PageWithHxRoot` (for `renderRoot`) or `PageWithoutHxRoot` (for `renderPage`); receives `{page, options}`.
+
+When the `page` prop changes, initialization resets and runs again. Validation
+runs before initialization, so a page whose descendants bind `$field` should
+carry a placeholder root `$model` (for example `ERO.reactive({})`) or disable
+validation; an invalid tree renders a `<pre>` error element (listing `Path=...` /
+`Message=...` lines) instead of throwing.
 
 ## Choosing the Page Layout
 
@@ -134,7 +165,7 @@ click while the handler is still running is ignored.
 | `tabs({content, ...})` | Tabs with page content headers/bodies. |
 | `table({headers, columns, ...})` | Data table with sorting, filtering, fuzzy search, pagination and footer actions. |
 | `pagination(options)` | Pagination control with model binding and callbacks. |
-| `overlay`, `dialog`, `drawer`, `alert`, `toast` | Overlay templates with a unique id; named handle shorthands (`dialog.edit(...)`, `drawer.filters(...)`, `overlay.detail(...)`, `alert.<handle>(...)`, `toast.<handle>(...)`) fix the id to the method name, and presets use nested handles (`alert.question.deleteConfirm(...)`, `toast.info.infoToast(...)`) or an explicit `id` on direct calls. Trigger with `context.overlay.show(id, model)` from event handlers. |
+| `overlay`, `dialog`, `drawer`, `alert`, `toast` | Overlay templates with a unique id; named handle shorthands (`dialog.edit(...)`, `drawer.filters(...)`, `overlay.detail(...)`, `alert.<handle>(...)`, `toast.<handle>(...)`) fix the id to the method name, and presets use nested handles (`alert.question.deleteConfirm(...)`, `toast.info.infoToast(...)`) or an explicit `id` on direct calls. Trigger with `context.overlay.show(id, model)` from event handlers; hide from outside with `context.overlay.hide(instanceHandle, callback)` using the native handle passed to the show callback, or `findClosestHxOverlayInstance(context)?.hide(...)` inside overlay content. |
 | `hxc(component, options?, children?)` | Escape hatch for an HX React component: supports `$model`/`$field`, HX common/shared props, reactive state, DOM groups, tooltip and children; component-specific props stay in `props`. |
 | `rc(type, props?, children?)` | Advanced escape hatch for standard React components/tags; prefer a semantic constructor or `hxc` for HX components. |
 
@@ -197,7 +228,7 @@ and render/validate functions, while all AI-facing guidance ships as JSON and
 - `nodes` / `wrap_nodes` / `types` / `bases` — node types, fields
   (`required`/`optional`, `type`, `values`, `default`, `defaultConfig`),
   authoring factories, shared types and per-element attrs/events.
-- `patterns` — 47 scenario/workflow recipes with `kind` (`page-dsl`, `runtime`,
+- `patterns` — 48 scenario/workflow recipes with `kind` (`page-dsl`, `runtime`,
   `workflow`), `exampleFormat` (`dsl`, `typescript`, `questions`), `when`, `how`,
   `nodes` and `example`.
 - `reference` — structured topics: `tokens`, `containers`, `components`,
@@ -210,18 +241,17 @@ and render/validate functions, while all AI-facing guidance ships as JSON and
 - `skill_materialization` — guidance for materializing patterns/reference into
   host-project skills.
 
-When validation fails, `renderPage` / `renderRoot` throw an error with every
-problem and a pointer to the vocabulary. Page validation is enabled by default
-outside production and skipped in production (`NODE_ENV=production` or
-`import.meta.env.PROD`/`MODE=production`); override with
-`configHxPageValidation({enabled: true | false})` (`enabled: undefined` restores
-the default). On the first validation or render the runtime also logs a one-time
-`[hx-page]` AI guidance message pointing to the vocabulary and `AGENTS.md`,
-regardless of whether validation succeeds. AI guidance (console message and the
-hint appended to validation errors) follows the same dev-on/prod-off default and
-`configHxPageAiGuidance({enabled: true | false})`. Start with `guide`, then the
-relevant `patterns`, then `reference`/`nodes` detail; use `page_examples` as
-complete references.
+When validation fails, `renderPage` / `renderRoot` return a `<pre>` element
+listing every problem (`Path=...`, `Message=...`) instead of throwing. Page
+validation is enabled by default outside production and skipped in production
+(`NODE_ENV=production` or `import.meta.env.PROD`/`MODE=production`); override
+with `configHxPageValidation({enabled: true | false})` (`enabled: undefined`
+restores the default). Each validation or render also logs a `[hx-page]` AI
+guidance message pointing to the vocabulary and `AGENTS.md`, regardless of
+whether validation succeeds. AI guidance (console message) follows the same
+dev-on/prod-off default and `configHxPageAiGuidance({enabled: true | false})`.
+Start with `guide`, then the relevant `patterns`, then `reference`/`nodes`
+detail; use `page_examples` as complete references.
 
 ### Where the vocabulary comes from
 
@@ -253,7 +283,9 @@ src/
       tooltip/         # tooltip helpers shared by multiple components
       utils/           # validation helpers shared by multiple components
       index.ts
-    page.ts         # page entry namespace
+    page/
+      page.ts       # page entry namespace
+      index.ts
     types.ts        # PredefinedPageContentNode union + shared types
     index.ts
   runtime/
@@ -296,8 +328,8 @@ const {valid, errors} = validatePage({
 // errors === [{path: '$hx-flex[0] > $hx-button', message: 'Property[text] must be a non-empty string.'}]
 ```
 
-`renderRoot` / `renderPage` call it automatically and throw one error listing
-every problem.
+`renderRoot` / `renderPage` call it automatically and return a `<pre>` error
+element listing every problem when the tree is invalid.
 
 ## Custom Components
 

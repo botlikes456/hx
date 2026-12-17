@@ -1,10 +1,19 @@
 import {HxPageRuntime} from '../../../runtime';
 import {renderAlert} from './render';
-import type {AlertFactory, AlertNamedOptions, AlertNode, AlertOptions, AlertPresetFactory, AlertPresetNamedOptions, AlertPresetOptions, AlertVariant} from './types';
+import type {
+	AlertFactory,
+	AlertNamedOptions,
+	AlertNode,
+	AlertOptions,
+	AlertPresetFactory,
+	AlertPresetNamedOptions,
+	AlertPresetOptions,
+	AlertVariant
+} from './types';
 import {validateAlert} from './validate';
 
 const buildAlert = (
-	options: AlertNamedOptions & {readonly id: string},
+	options: AlertNamedOptions & { readonly id: string },
 	variant?: AlertVariant
 ): AlertNode => {
 	return HxPageRuntime.buildContentNode<AlertNode>(

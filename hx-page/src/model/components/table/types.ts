@@ -19,8 +19,7 @@ import type {
 	PageContentNodeWithLabelProps,
 	PageContentOrReactNode
 } from '../../../runtime';
-import type {StripDataAttrs} from '../types';
-import type {PageSelectOptions} from '../types';
+import type {PageSelectOptions, StripDataAttrs} from '../types';
 
 export const TABLE_KEY_FIELDS = [
 	'noDataKey',
@@ -95,7 +94,9 @@ export interface PageTableButtonsOptions extends Omit<HxTableButtonsProps,
 	readonly removeAllRowsKey?: PageContentOrReactNode;
 }
 
-export type PageTableSortColumns = ReadonlyArray<Omit<HxTableSortColumn, 'text'> & {readonly text: PageContentOrReactNode}>;
+export type PageTableSortColumns = ReadonlyArray<Omit<HxTableSortColumn, 'text'> & {
+	readonly text: PageContentOrReactNode
+}>;
 
 export type PageTableFilterColumns = ReadonlyArray<Omit<HxTableFilterColumn, 'text' | 'options'> & {
 	readonly text: PageContentOrReactNode;
@@ -106,7 +107,7 @@ type TableOmittedFields =
 	| 'tooltip' | 'headers' | 'columns' | 'pagination' | 'buttons' | 'sortColumns' | 'filterColumns'
 	| '$model' | typeof TABLE_KEY_FIELDS[number];
 
-type TableKeyFields = {readonly [K in typeof TABLE_KEY_FIELDS[number]]?: PageContentOrReactNode};
+type TableKeyFields = { readonly [K in typeof TABLE_KEY_FIELDS[number]]?: PageContentOrReactNode };
 
 /** Table props with page content headers/cells/keys/options and optional model. */
 export type TableProps =

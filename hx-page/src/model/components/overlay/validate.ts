@@ -1,11 +1,5 @@
 import {HxPageRuntime, type PageContentNodeValidationErrors, type PageContentNodeValidator} from '../../../runtime';
-import {
-	SIZES,
-	validateBooleanProps,
-	validateDomGroups,
-	validateEnumProp,
-	validateNumberProps
-} from '../utils';
+import {SIZES, validateBooleanProps, validateDomGroups, validateEnumProp, validateNumberProps} from '../utils';
 import type {OverlayNode} from './types';
 
 export const OVERLAY_ROLES = new Set([
@@ -34,7 +28,7 @@ export const validateOverlayDisplayProps = (node: object, path: string, errors: 
 
 export const validateOverlayDom = (node: object, path: string, errors: PageContentNodeValidationErrors): void => {
 	validateDomGroups(node, path, errors);
-	HxPageRuntime.validateTooltip((node as {readonly $tooltip?: unknown}).$tooltip, path, errors, {hasModel: true});
+	HxPageRuntime.validateTooltip((node as { readonly $tooltip?: unknown }).$tooltip, path, errors, {hasModel: true});
 };
 
 export const validateOverlay: PageContentNodeValidator<OverlayNode> = (node, path, errors): void => {

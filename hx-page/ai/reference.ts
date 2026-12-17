@@ -1318,6 +1318,16 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 			{
 				"name": "realistic-showcase-stories",
 				"summary": "Combine ERO model, page layout, validation/labels/tooltips, reactive state, dynamic options, tables/tabs, overlays via named handles and context.overlay.show, and toast feedback; avoid custom React controls duplicating HX features."
+			},
+			{
+				"name": "page-initializer-and-states",
+				"summary": "renderPage/renderRoot PageInitOptions: authorize, params, model, ReadyPage, ErrorPage with reload, custom Page; invalid pages return a <pre> error element.",
+				"rules": [
+					"authorize, params and model run in order; model receives (params, auth) and its result is attached as the root $model before rendering; changing the page prop re-runs initialization.",
+					"ReadyPage renders {page} while pending; ErrorPage renders {page, error, reload} on failure and reload() resets to ready and retries.",
+					"Invalid trees return a <pre> element with numbered Path=..., Message=... lines instead of throwing; validation runs before initialization, so pages binding $field need a placeholder root $model or validation disabled.",
+					"Custom Page wrapper receives {page, options}; default PageWithHxRoot wraps in HxRoot and PageWithoutHxRoot renders without it."
+				]
 			}
 		]
 	},
@@ -1476,6 +1486,16 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 					"Must-ask topics: purpose/page type; title/breadcrumbs/back target and 3/4-column panel layout; entity fields, API payload sample, required/optional/defaults/readonly; status/enum option source (static enum, API/config, async, dependsOn) and empty label; table behavior (client/server pagination + pageSize, default sort, filter fields, fuzzy search, add-row inline/dialog/none, row actions, bulk selection, export/custom footer); validation/submission (required/cross-field, save draft vs submit, button placement header/sticky/table footer, success toast or overlay close); permissions and disabled/readonly conditions; loading/empty/error/no-permission states; i18n; files/overlays/special flows.",
 					"Ask only what changes the design; infer obvious defaults and state assumptions explicitly.",
 					"Default fallbacks: static options, 3-4 columns, 20 rows/page, no add-row unless asked, sticky bottom Save/Cancel on edit forms, toast on success; summarize assumptions in wording suited to the user's background."
+				]
+			},
+			{
+				"name": "page-initializer-and-states",
+				"summary": "Page-level async initialization and loading/error states through renderPage/renderRoot PageInitOptions.",
+				"rules": [
+					"Use renderPage(node, {authorize, params, model, ReadyPage, ErrorPage}) or renderRoot with the same options when a page needs auth/params/model before rendering; model is attached as root $model and page prop changes re-run initialization.",
+					"Render ReadyPage while pending and ErrorPage ({page, error, reload}) on failure; call reload() to retry. Errors in authorize, params or model each set an error status.",
+					"Invalid trees render a <pre> error element with numbered Path=..., Message=... lines instead of throwing; validation runs before initialization so binding pages need a placeholder root $model or validation disabled.",
+					"Provide a custom Page wrapper only for advanced host integration; defaults wrap in HxRoot (renderRoot) or omit it (renderPage)."
 				]
 			},
 			{

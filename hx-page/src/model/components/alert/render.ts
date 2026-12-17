@@ -1,11 +1,4 @@
-import {
-	HxAlert,
-	HxErrorAlert,
-	HxInfoAlert,
-	HxQuestionAlert,
-	HxSuccessAlert,
-	HxWarnAlert
-} from '@hxbl/components';
+import {HxAlert, HxErrorAlert, HxInfoAlert, HxQuestionAlert, HxSuccessAlert, HxWarnAlert} from '@hxbl/components';
 import {createElement, type ReactElement} from 'react';
 import {HxPageRuntime, type PageContentNodeRenderer} from '../../../runtime';
 import type {AlertNode} from './types';

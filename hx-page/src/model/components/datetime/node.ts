@@ -1,6 +1,14 @@
 import {HxPageRuntime} from '../../../runtime';
 import {renderDateTime} from './render';
-import type {DateFactory, DateNode, DateTimeFactory, DateTimeNode, DateTimeOptions, TimeFactory, TimeNode} from './types';
+import type {
+	DateFactory,
+	DateNode,
+	DateTimeFactory,
+	DateTimeNode,
+	DateTimeOptions,
+	TimeFactory,
+	TimeNode
+} from './types';
 import {validateDateTime} from './validate';
 
 const createNode = <N extends DateTimeNode | DateNode | TimeNode>(

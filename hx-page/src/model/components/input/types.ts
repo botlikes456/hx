@@ -8,8 +8,8 @@ import type {
 	PageContentNodeWithLabelProps,
 	PageContentOrReactNode
 } from '../../../runtime';
-import type {StripDataAttrs} from '../types';
 import type {FormatInputFactory} from '../format-input';
+import type {StripDataAttrs} from '../types';
 
 /** DOM groups of the `HxInputBox` wrapper div, written through `$box`. */
 export type InputBoxProps = PageContentNodeDOMProps<HTMLDivElement, HTMLAttributes<HTMLDivElement>>;

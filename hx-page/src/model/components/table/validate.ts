@@ -1,4 +1,9 @@
-import {HxPageRuntime, type PageContentNodeValidationContext, type PageContentNodeValidationErrors, type PageContentNodeValidator} from '../../../runtime';
+import {
+	HxPageRuntime,
+	type PageContentNodeValidationContext,
+	type PageContentNodeValidationErrors,
+	type PageContentNodeValidator
+} from '../../../runtime';
 import {
 	GAPS,
 	validateBooleanProps,
@@ -9,12 +14,12 @@ import {
 	validateFunctionProps,
 	validateModelBinding,
 	validateNumberProps,
+	validateOptionsSource,
 	validateReactiveProps,
 	validateWithCheckProps,
 	validateWithLabelProps
 } from '../utils';
-import {validateOptionsSource} from '../utils';
-import {TABLE_KEY_FIELDS, TABLE_CELL_PADDING_FIELDS, type TableNode} from './types';
+import {TABLE_CELL_PADDING_FIELDS, TABLE_KEY_FIELDS, type TableNode} from './types';
 
 const FOOTER_LAYOUTS = new Set(['page-start', 'page-end']);
 const FUZZY_MODES = new Set(['none', 'change', 'enter', 'enter+blur']);
@@ -53,7 +58,7 @@ const validateCellContent = (
 	errors: PageContentNodeValidationErrors,
 	context?: PageContentNodeValidationContext
 ): void => {
-	const content = (cell as {content?: unknown}).content;
+	const content = (cell as { content?: unknown }).content;
 	if (!HxPageRuntime.isAbsent(content)) {
 		if (Array.isArray(content)) {
 			content.forEach((entry, index) => {

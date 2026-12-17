@@ -3,8 +3,8 @@ import {
 	HxAside,
 	HxBlockquote,
 	HxCode,
-	HxDiv,
 	HxDd,
+	HxDiv,
 	HxDl,
 	HxDt,
 	HxFooter,
@@ -19,16 +19,23 @@ import {
 	HxLi,
 	HxMain,
 	HxNav,
+	type HxObject,
 	HxOl,
 	HxP,
 	HxPre,
 	HxSection,
 	HxSpan,
 	HxUl,
-	useHxContext,
-	type HxObject
+	useHxContext
 } from '@hxbl/components';
-import {Children, createElement, type ComponentType, type HTMLAttributes, type ReactElement, type ReactNode} from 'react';
+import {
+	Children,
+	type ComponentType,
+	createElement,
+	type HTMLAttributes,
+	type ReactElement,
+	type ReactNode
+} from 'react';
 import {HxPageRuntime, type PageContentNodeRenderer} from '../../../runtime';
 import type {BasicNode, BasicTag} from './types';
 

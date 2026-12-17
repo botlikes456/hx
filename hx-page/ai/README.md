@@ -49,8 +49,9 @@ few fields are written by constructors/factories (`flex.direction`,
   and `example`. Patterns are task-shaped ("when you need X, combine nodes like
   this") and carry the actionable checks that are easy to miss, including
   audience calibration, requirements Q&A, design JSON, page layout/states/
-  accessibility, visual verification, i18n/language switching and theme/custom-skin
-  switching.
+  accessibility, page-level initialization (`PageInitOptions`: `authorize`,
+  `params`, `model`, `ReadyPage`, `ErrorPage`), visual verification,
+  i18n/language switching and theme/custom-skin switching.
 - `catalog`, `composition` — the node/component inventory and composition-only
   exports.
 - `reference` — topic-oriented lookup material grouped by domain (`tokens`,

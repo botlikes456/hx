@@ -1,5 +1,5 @@
 import {ERO} from '@hxbl/data';
-import {findClosestHxOverlayInstance} from '@hxbl/components';
+import {findClosestHxOverlayInstance, type HxOverlayInstanceHandle} from '@hxbl/components';
 import type {Meta, StoryObj} from '@storybook/react-vite';
 import React from 'react';
 import {
@@ -142,6 +142,48 @@ export const DialogsAndDrawers: Story = {
 					button('Clear'),
 					button('Apply', {color: 'primary'}),
 					closeButton('Close')
+				])
+			])
+		]));
+	}
+};
+
+export const ExternalHide: Story = {
+	render: () => {
+		const [model] = React.useState(() => ERO.reactive({profile: {name: 'Ada Lovelace'}}));
+		const handleRef = React.useRef<HxOverlayInstanceHandle | undefined>((void 0));
+		return renderPage(page.flex.vertical({gapY: 'md', paddingX: 'lg', paddingY: 'md', $model: model}, [
+			callout.info({message: 'The show callback receives the native instance handle. Store it and call context.overlay.hide(handle, callback) from outside the overlay to close it.'}),
+			box({border: true, borderRadius: 'md', paddingX: 'md', paddingY: 'md'}, [
+				label('Open a dialog, then close it from a page-level button using the native instance handle', {paddingX: 'sm', border: true, borderRadius: 'sm'}),
+				flex.horizontal({gapX: 'sm', wrap: true, alignItems: 'center'}, [
+					button('Open externally closable dialog', {
+						color: 'primary',
+						$events: {
+							onClick: (_event, boundModel, context) => {
+								context.overlay.show('externalHide', boundModel ?? ERO.reactive({}), (handle) => {
+									handleRef.current = handle;
+								});
+							}
+						}
+					}),
+					button('Close from outside', {
+						$events: {
+							onClick: (_event, _boundModel, context) => {
+								const handle = handleRef.current;
+								if (handle != null) {
+									context.overlay.hide(handle, () => (void 0));
+								}
+							}
+						}
+					})
+				])
+			]),
+			dialog.externalHide({width: 'md', hideOnEscape: true, hideOnClickBackdrop: true}, [
+				flex.vertical({gapY: 'sm'}, [
+					label('External hide dialog', {color: 'primary', opaque: true, paddingX: 'sm', borderRadius: 'sm'}),
+					input({$field: 'profile.name', $label: 'Name'}),
+					flex.horizontal({gapX: 'sm', justifyContent: 'end'}, [closeButton('Close inside')])
 				])
 			])
 		]));

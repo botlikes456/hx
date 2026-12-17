@@ -1,4 +1,5 @@
 import {HxPageRuntime, type PageContentNodeValidator} from '../../../runtime';
+import {validateOverlayDom, validateOverlayIdentity} from '../overlay';
 import {
 	validateContentProp,
 	validateEnumOrContentValue,
@@ -6,7 +7,6 @@ import {
 	validateFunctionProps,
 	validateNumberProps
 } from '../utils';
-import {validateOverlayDom, validateOverlayIdentity} from '../overlay';
 import type {ToastNode} from './types';
 
 const TOAST_VARIANTS = new Set(['info', 'success', 'question', 'warn', 'error']);
