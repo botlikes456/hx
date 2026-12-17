@@ -669,6 +669,8 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 				"rules": [
 					"options and $field are required; $model may be inherited. Shares the option model (static array or sync/async provider, optionsDependsOn reload, onOptionsChange) with select/mSelect/mCheckbox/mRadio.",
 					"Maps the bound value through option label/selectedLabel; supports single values and arrays; optionsOnLoadKey, noOptionsKey and optionNotFoundKey default to ~HxCommon keys and accept page content.",
+					"Value matching is loose (==), so a numeric model value matches a numeric option value. Array values are joined with ',' in order; missing array values are skipped; for an unmatched single value the fallback text is optionNotFoundKey, while an array with no matches renders empty.",
+					"The root span exposes data-hx-options-label-state (loading | no-options | no-value | option-found | some-option-not-found | option-not-found), data-hx-options-label-value (bound value, arrays joined with ','), and separator spans with data-hx-options-label-separator. Do not set these generated attributes through $attrs.",
 					"Supports $label/$labelTooltip/$labelBox, $visible/$disabled, DOM groups and $tooltip.",
 					"optionsLabel reads the model during render and does not subscribe itself; add ancestor $change {on, handle: () => 'repaint'} (or forceUpdate) when the bound value changes externally. Option labels are rendered through HxLabel; prefer plain strings/~keys over label(...) nodes."
 				]
@@ -727,6 +729,7 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 					"Popup defaults sameWidthAtMinimum true (at least trigger width), maxPopupHeight 258px (config min 200), filterWhenOptionExceed 8 (config min 8), enterToOpenPopup false, spaceToOpenPopup true, showSelectedOnPopupOpen true.",
 					"Filter is client-side substring on loaded labels (does not re-query); filter text survives options reload; when options shrink below threshold filter clears and restores hidden options.",
 					"Selected label truncates with ellipsis; clearable shows only with value; popup has no focus trap; Tab from trigger enters filter then next tabbable.",
+					"When the data-hx-temporary-paralysis attribute is present on the select, pointer activation, keyboard activation and the clear button are ignored while the control keeps its normal (non-disabled) appearance and focus; an already-open popup is unaffected. HxPagination sets it on its selects while requests are in flight; use $disabled for a real disabled state and reserve this attribute for temporary locking via $attrs: {'data-hx-temporary-paralysis': true}.",
 					"MSelect: clearable defaults true; selected options are chips height 26px, paddingX 8px, radius 4px, flex-wrap container paddingY 2px, gaps 8px/4px; compact true keeps one line and collapses overflow into +N chip and sorts selected to top; empty selection writes undefined; Delete/Backspace clears all only when clearable, per-chip delete works unless disabled."
 				]
 			},
@@ -814,11 +817,11 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 					"dnd-icon": "40px"
 				},
 				"rules": [
-					"variant accepts button variants solid/outline/ghost/link plus dnd and gallery; color defaults primary.",
-					"upload and download are required; upload receives File[] and resolves HxUploadingFile[]; each item has details + upload callback; percentageSupport true enables progress; abort aborts when deleting in-flight or replacing single file.",
-					"maxFileSize is per file: oversized files stay in list with error and never upload; retry rechecks; single-file replacement selecting oversized leaves empty model; exceeding maxFileCount rejects the whole selection; upload promise rejection clears selection and raises read error.",
-					"gallery tiles and trigger 100x100px, tile/trigger flex-wrap gaps 12px, hover/focus reveals action overlay, gallery warns when accept is not image like; dnd zone has bordered/radius container and 40px icon; button trigger aligns start.",
-					"Keys buttonUploadKey/galleryUploadKey/dndUploadKey/dndDescKey are plain strings/HxLabel; read/write transform model; model stores HxUploadFile array."
+					"variant accepts button variants solid/outline/ghost/link plus dnd and gallery; color defaults primary; maxFileCount and maxFileSize values <= 0 become Infinity (unlimited).",
+					"upload and download are required; upload(files, model, context) receives File[] and must resolve HxUploadingFile[] (details required, upload callback, percentageSupport, abort); each HxUploadingFile.upload(callback) resolves HxUploadFile or a non-empty error string — reserved strings 'over-max-size', 'not-acceptable' and 'error' map to the built-in i18n messages, any other string displays as custom per-file error, and a rejected per-file promise is treated as generic 'error'. percentageSupport true is required for progress callbacks and the progress bar; abort aborts when deleting an in-flight file or replacing a single file. If the upload prop promise itself rejects, the selection is cleared and fileReadErrorKey is raised.",
+					"maxFileSize is per file: oversized files stay in list with error and never upload; retry rechecks; single-file replacement selecting oversized leaves empty model; exceeding maxFileCount rejects the whole selection; file size is measured only when details.size is present (omitting it skips the size check). The per-file upload callback may replace the HxUploadingFile.details object or mutate it in place before success; the details pointed to at success are written to the model.",
+					"gallery tiles and trigger 100x100px, tile/trigger flex-wrap gaps 12px, hover/focus reveals action overlay, gallery warns when accept is not image like; thumbnail falls back to preview; dnd zone has bordered/radius container and 40px icon; button trigger aligns start.",
+					"Keys buttonUploadKey/galleryUploadKey/dndUploadKey/dndDescKey are plain strings/HxLabel; read/write transform model; model stores HxUploadFile array; supports $check/$checkMsg but not $checkBox."
 				]
 			},
 			{
@@ -1238,6 +1241,14 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 				]
 			},
 			{
+				"name": "data-hx-temporary-paralysis",
+				"summary": "Temporarily locks HxSelect activation points without a visual disabled state.",
+				"rules": [
+					"Only HxSelect honours data-hx-temporary-paralysis: while present, pointer click, keyboard activation (including Escape/Enter/Space/arrows) and the clear button are ignored, but the control keeps its normal appearance and focus and an already-open popup is not closed or blocked.",
+					"Pass it through $attrs on a select node (for example $attrs: {'data-hx-temporary-paralysis': true}) for a short in-flight operation; remove it when done. HxPagination sets and removes it on its internal page/page-size selects while a change request is in flight. Prefer $disabled for a real disabled state."
+				]
+			},
+			{
 				"name": "input-prefix-example",
 				"summary": "Icon + text prefix and text suffix on an input.number.",
 				"examples": [
@@ -1277,7 +1288,7 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 					"Reactive state: data-hx-visible ('' visible, 'no' hidden), data-hx-disabled, data-hx-readonly ('' when active, omitted otherwise).",
 					"Tooltip: data-hx-tooltip-podium on elements with $tooltip.",
 					"Wrappers/validation: data-hx-with-label-box/-row/-text/-icon; data-hx-with-check and data-hx-with-check-box; check messages carry data-hx-checked (warn/error) and data-hx-label-check-msg.",
-					"Reflected state/props: data-hx-checkbox-checked, data-hx-radio-checked, data-hx-label-text, data-hx-input-box, token attrs data-hx-color/border/border-radius/padding-x/cell-gap-x/width; app roots/portals add data-hx-root/data-hx-portal-root/data-hx-theme/data-hx-language; transient data-hx-aemt-<event> marks guarded handlers while they run (data-hx-aemt-suppress-error-report is an opt-in user flag).",
+					"Reflected state/props: data-hx-checkbox-checked, data-hx-radio-checked, data-hx-label-text, data-hx-input-box, data-hx-options-label-state/-value/-separator, token attrs data-hx-color/border/border-radius/padding-x/cell-gap-x/width; app roots/portals add data-hx-root/data-hx-portal-root/data-hx-theme/data-hx-language (HxRoot also writes data-hx-root-handle, and DOM-bound component contexts carry data-hx-hierarchy-context); transient data-hx-aemt-<event> marks guarded handlers while they run (data-hx-aemt-suppress-error-report is an opt-in user flag).",
 					"Complete generated-attribute table lives in hx-docs data-hx-* Attributes page."
 				]
 			},
@@ -1342,7 +1353,12 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 			},
 			{
 				"name": "dynamic-option-controls",
-				"summary": "select/m-select/m-checkbox/m-radio/options-label share options model: static array or sync/async function; optionsDependsOn reload; onOptionsChange 'none'/'clear'/mapper; option labels accept page content but prefer plain strings."
+				"summary": "select/m-select/m-checkbox/m-radio/options-label share options model: static array or sync/async function; optionsDependsOn reload; onOptionsChange 'none'/'clear'/mapper; option labels accept page content but prefer plain strings.",
+				"rules": [
+					"options may be a static array or a sync/async function (model, context) => options | Promise<options>; the provider receives the model and HxContext, not a search string, and select/mSelect filtering stays client-side over loaded option labels.",
+					"optionsDependsOn lists model path(s); when a dependent path changes the provider runs again and the options reload. The first load does not run onOptionsChange. On a dependent reload: 'none' keeps the bound value; 'clear' sets the bound value to null whenever it is non-null (even if the value still exists in the new options) and is the default for select/mSelect/mCheckbox/mRadio; a mapper returns the new option/value or undefined to clear; optionsLabel has no clear default (omit it to preserve the value).",
+					"Option shape is {value, label, selectedLabel?, $visible?, $disabled?}; there is no disabled field and no search argument in the provider. Option labels/selectedLabel accept page content but prefer plain strings/~i18n keys because they render through HxLabel."
+				]
 			},
 			{
 				"name": "layout-composition",
@@ -1374,10 +1390,10 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 				"name": "page-initializer-and-states",
 				"summary": "renderPage/renderRoot PageInitOptions: authorize, params, model, ReadyPage, ErrorPage with reload, custom Page; invalid pages return a <pre> error element.",
 				"rules": [
-					"authorize, params and model run in order; model receives (params, auth) and its result is attached as the root $model before rendering; changing the page prop re-runs initialization.",
-					"ReadyPage renders {page} while pending; ErrorPage renders {page, error, reload} on failure and reload() resets to ready and retries.",
+					"authorize, params and model run in order; model receives (params, auth) and its result is attached as the root $model before rendering; changing the page prop (or changing the initializer callback identities) re-runs initialization.",
+					"ReadyPage renders {page} while pending; ErrorPage renders {page, error, reload} on failure and reload() resets to ready and retries; when ReadyPage/ErrorPage are omitted the pending/error phase renders nothing, so always supply them for user-visible loading/error states.",
 					"Invalid trees return a <pre> element with numbered Path=..., Message=... lines instead of throwing; validation runs before initialization, so pages binding $field need a placeholder root $model or validation disabled.",
-					"Custom Page wrapper receives {page, options}; default PageWithHxRoot wraps in HxRoot and PageWithoutHxRoot renders without it."
+					"Custom Page wrapper receives {page, options} where options omits Page; default PageWithHxRoot wraps in HxRoot and PageWithoutHxRoot renders without it."
 				]
 			},
 			{
@@ -1826,6 +1842,16 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 					"Cell content receives the row as $model and is direct content (wrap text in label(...)/page nodes); merges use col/row/cols/rows, not gridColumnSpan. scrollHeight makes the header sticky; fixedStartColumns/fixedEndColumns count grid columns including rowIndex; cell indexes receive no gridColumnSpan.",
 					"columns can be a function (tableModel, rows, row, rowIndex) => column entries; it can append extra group/full-line rows below a specific data row. Nested cells returned from a columns function require nestedRow true when rowIndex is off; static arrays are auto-detected. renderAsForm renders an object model as a single form-like row; ignoreHeaders hides the header while keeping headers for layout.",
 					"Footer grid auto 1fr auto with min-height 44px and paddingX 8px; footerLayout page-end puts pagination in col 3 and buttons in col 1 (page-start swaps); footer hides when no pagination/buttons; predefined buttons use compact button bar and buttons.custom is direct content needing label(...)."
+				]
+			},
+			{
+				"name": "table-nested-and-group-rows",
+				"summary": "Use a columns function to append expandable nested cells and group/full-line rows; know operator/shared row-index cells, group row numbering, hover zones and fixed columns.",
+				"rules": [
+					"Only a columns function (tableModel, rows, row, rowIndex) can append extra rows; appending {nested: true, content} at the end of returned cells adds an expandable nested row per data row spanning all columns except the operator/first column. With rowIndex on, the operator shares the row index column (hover swaps number/operator); otherwise an operator column of nestedRowOperatorWidth (32px) is inserted. Nested cells from a function without rowIndex require nestedRow: true; static column arrays and rowIndex cases are auto-detected.",
+					"Appending one more array after the standard cells adds a group row for that data row; its items are standard column cells (supports cols/rows) and/or {fullLine: true, content} cells that grab all columns, ignore col/cols and stay sticky inline-start. Group cells are appended after the nested cell when both exist. Cells starting on a later line of a multi-row group must set row, restarting at 1 within group cells.",
+					"Hover zones: standard cells (including row index/operator) highlight together; group cells always hover independently; nested cell hover follows nestedRowHover and nestedRowIndependentHover (defaults false/true): independent true + hover true highlights only the nested cell and operator; independent true + hover false makes the nested cell highlight like the standard row; independent false + hover true merges standard and nested into one zone; independent false + hover false makes the nested cell highlight like the standard row. renderAsForm disables row hover.",
+					"fixedStartColumns/fixedEndColumns pin the first/last N grid columns and count rowIndex as column 1; scrollHeight makes headers sticky and supports horizontal scrolling with pinned columns. Selected rows for built-in removal use the table remove queue (selectToRemoveQueue) and buttons.removeSelectedRows/removeRenderedRows/removeAllRows; acrossPagesRemoveQueue controls cross-page retention."
 				]
 			},
 			{

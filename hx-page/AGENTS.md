@@ -54,6 +54,13 @@ guess node names or props from this short guide or from memory.
   table slices rows by pagination itself.
 - Use monitor objects `{on, handle, default}` for model-driven
   `$visible`/`$disabled`/`$readonly`; plain functions are render-time only.
+- `optionsDependsOn` reloads dynamic options; `onOptionsChange: 'clear'` (the
+  default for select/mSelect/mCheckbox/mRadio) clears the bound value on every
+  dependent reload even when it still exists in the new options.
+- For table nested/group rows use a `columns` function and append `{nested:
+  true, content}` cells or a group-row array; see `table-nested-and-group-rows`.
+  Use `data-hx-temporary-paralysis` through `$attrs` to temporarily lock a
+  select without a disabled appearance.
 - Use `paddingT`/`paddingB` instead of `paddingY` where components define
   per-side padding defaults.
 - Date/time model values must match `valueFormat` (the picker defaults to

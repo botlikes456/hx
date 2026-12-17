@@ -228,7 +228,7 @@ and render/validate functions, while all AI-facing guidance ships as JSON and
 - `nodes` / `wrap_nodes` / `types` / `bases` — node types, fields
   (`required`/`optional`, `type`, `values`, `default`, `defaultConfig`),
   authoring factories, shared types and per-element attrs/events.
-- `patterns` — 54 scenario/workflow recipes with `kind` (`page-dsl`, `runtime`,
+- `patterns` — 56 scenario/workflow recipes with `kind` (`page-dsl`, `runtime`,
   `workflow`), `exampleFormat` (`dsl`, `typescript`, `questions`), `when`, `how`,
   `nodes` and `example`.
 - `reference` — structured topics: `tokens`, `containers`, `components`,
