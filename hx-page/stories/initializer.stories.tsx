@@ -7,7 +7,9 @@ import {
 	page,
 	renderPage,
 	type ErrorPageProps,
-	type PageInitOptions
+	type PageAuthorization,
+	type PageInitOptions,
+	type PageParameters
 } from '../src';
 
 const meta: Meta = {
@@ -32,11 +34,29 @@ const ErrorPage = (props: ErrorPageProps) => {
 	);
 };
 
-type InitializerInput = {
-	readonly authorize?: () => Promise<object>;
-	readonly params?: () => object;
-	readonly model?: (params?: object, auth?: object) => Promise<object>;
-};
+interface DemoAuthorization extends PageAuthorization {
+	readonly accountId: string;
+}
+
+interface DemoParameters extends PageParameters {
+	readonly pageId: string;
+}
+
+interface DemoProfileModel {
+	profile: {
+		name: string;
+	};
+}
+
+type DemoAuthorize = () => Promise<DemoAuthorization>;
+type DemoParams = () => DemoParameters;
+type DemoModelFetch = (params?: DemoParameters, auth?: DemoAuthorization) => Promise<DemoProfileModel>;
+
+interface InitializerInput {
+	readonly authorize?: DemoAuthorize;
+	readonly params?: DemoParams;
+	readonly model?: DemoModelFetch;
+}
 
 const createOptions = (initializer: InitializerInput): PageInitOptions => {
 	return {
@@ -55,12 +75,12 @@ export const AsyncModel: Story = {
 			input({$field: 'profile.name', $label: 'Name'})
 		]);
 		return renderPage(tree, createOptions({
-			authorize: async () => ({accountId: 'A-1'}),
-			params: () => ({pageId: '42'}),
-			model: async (params, auth) => {
+			authorize: async (): Promise<DemoAuthorization> => ({accountId: 'A-1'}),
+			params: (): DemoParameters => ({pageId: '42'}),
+			model: async (params, auth): Promise<DemoProfileModel> => {
 				await Promise.resolve();
-				const accountId = (auth as {accountId?: string} | undefined)?.accountId ?? 'none';
-				const pageId = (params as {pageId?: string} | undefined)?.pageId ?? 'none';
+				const accountId = auth?.accountId ?? 'none';
+				const pageId = params?.pageId ?? 'none';
 				return ERO.reactive({profile: {name: `Loaded ${accountId}:${pageId}`}});
 			}
 		}));
@@ -77,7 +97,7 @@ export const ErrorWithRetry: Story = {
 			input({$field: 'profile.name', $label: 'Name'})
 		]);
 		return renderPage(tree, createOptions({
-			model: async () => {
+			model: async (): Promise<DemoProfileModel> => {
 				await Promise.resolve();
 				attempts += 1;
 				if (attempts === 1) {
