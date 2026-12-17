@@ -63,6 +63,8 @@ guess node names or props from this short guide or from memory.
   (`$attrs`/`$visible`/layout). See the `date-time-formats-and-calendars`
   pattern/reference skill.
 - Never pass library-managed `data-hx-*` attributes through `$attrs`.
+- Trigger form validation on Save/Submit through `context.checks.check(({hasError, errors}) => ..., {scopes})` instead of duplicating field checks in click handlers; use `$check.scopes` for scoped submit rules and `alwaysKeepMessageDOM: true` on form fields.
+- Use the third event-handler argument `context` (`overlay`, `checks`, `language`, `theme`, `tooltip`, `forceUpdate`, `hierarchy`) instead of React hooks inside page handlers; format-input patterns (`@n`/`@i`/`@d`) and date-time `calendarLocale` provider rules are documented in the vocabulary reference.
 - Install HX language packs before rendering; `~` strings are translation keys
   and model-bound label/button/badge values need `valueUseI18N: true`.
 - Theme switching uses `HxThemeContext`; custom themes are CSS token blocks on

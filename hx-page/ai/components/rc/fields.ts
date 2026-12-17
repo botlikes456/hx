@@ -14,6 +14,7 @@ export const rcSpec: NodeSpec = {
 	authoring: {
 		factories: ['rc'],
 		call: 'rc(component, props?, children?) — use hxc() for HX components; prefer a semantic constructor when one exists.',
+		notes: 'rc is the advanced escape hatch for standard React components and native tags only. It passes props through as-is and renders children as page content (positional React children); it does NOT resolve HX props: $model/$field/$visible/$disabled/$readonly, HX common size/spacing/cell props, $attrs/$style/$events and $tooltip are not lifted or applied. Use hxc() for HX components that follow HX prop conventions, and prefer semantic page constructors whenever they exist.',
 		examples: [
 			'rc(\'span\', {children: \'Plain text\'})',
 			'rc(SomeReactComponent, {title: \'Details\'}, [button(\'Inner\')])'
