@@ -949,6 +949,17 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 					"HxFormatInput has no range validation and datetime patterns write full valueFormat with missing parts defaulted from defaultValue or 0; number formatting truncates rather than rounds; unknown patterns downgrade to HxInput.",
 					"Do not attach ERO.on listeners to pagination data fields because HxPagination syncs internal state and model in multiple steps; use onPageNumberChange/onPageSizeChange/onPageChanged callbacks (rejecting change callbacks rolls back; onPageChanged rejection only logs)."
 				]
+			},
+			{
+				"name": "inspection-and-path-utilities",
+				"summary": "ERO inspection helpers, root/relative path conversion and standalone @hxbl/data path utilities.",
+				"rules": [
+					"ERO.getValue(obj, path) / ERO.setValue(obj, path, value) / ERO.setValueSilent(obj, path, value, mode) accept plain or reactive objects; for reactive objects a path starting with '/' resolves from the root, './' or '../' resolves relative to the given object, and a plain path is evaluated on the given object itself.",
+					"ERO.rootOf(obj) / ERO.parentOf(obj) / ERO.pathToRoot(obj) / ERO.pathToParent(obj) inspect a reactive object's position; the helpers throw for plain objects (use ERO.loosePathOf when an object may be null/undefined). pathToRoot is the full dot path from the root (e.g. 'user.name'); pathToParent is the segment relative to the parent (e.g. 'name' or '[0]').",
+					"ERO.isReactiveRoot(obj) / ERO.isReactiveObject(obj) are type guards for root vs nested proxies; ERO.changeEventOf(obj, key, oldValue, newValue) builds a ValueChangedEvent without emitting, while ERO.emit(obj, key, oldValue, newValue) triggers listeners with caller-supplied payloads.",
+					"Standalone @hxbl/data exports parsePath(path), get(obj, path) and set(obj, path, value) work on plain objects with the same dot/bracket notation (e.g. 'items.[0].name'); EventEmitter is a separate lightweight emitter unrelated to the reactive proxy tree.",
+					"ERO.fake<T>() returns a placeholder proxy whose every get returns undefined and whose get/set/delete log console.error; do not use it for real page models or input models — create a real ERO.reactive object (an empty {} placeholder is fine for validation)."
+				]
 			}
 		]
 	},
@@ -1734,6 +1745,133 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 					"calendarLocale maps Gregorian (gregory/default), Japanese ja-JP, Minguo zh-TW, Buddhist th, Chinese zh-CN/zh/zh-Hans, Korean ko-KR/ko (Gregorian fallback), Coptic ar-EG, Ethiopic am-ET/ti-ET, Hebrew he-IL, Islamic tabular ar-DZ/ar-MA/ar-TN, Islamic civil ar-AE/ar-BH/ar-IQ/ar-KW/ar-LB/ar-QA/ar-SY, Islamic Umalqura ar-OM/ar-SA/ar-SD/ar-YE, Persian fa-IR, Indian Saka hi-IN; enable the corresponding Date*Utils.enable() provider first or fall back to Gregorian.",
 					"Picker fixed bounds 0001-01-01..9999-12-31 apply across calendars; input keeps Gregorian y/m/d for @d patterns while era text appears in popup/formatted; default valueSyncMode drafts edits (OK commits time, day click commits date-only), immediate syncs each edit; keyboard and time-row shortcut behavior follow the picker rules."
 				]
+			},
+			{
+				"name": "panel-layout-and-collapse",
+				"summary": "HxPanel is a grid root with a 44px header and a 12-column body grid; title must be a plain string and every body child needs gridColumnSpan.",
+				"rules": [
+					"Defaults: border true, borderRadius md; root is an internal CSS grid 1fr with auto 1fr rows and overflow hidden; header is 44px min-height with 6px vertical and 12px horizontal padding when bordered.",
+					"Title is a 32px HxLabel (pass a plain string or ~key; label(...) nests labels and grows the header to ~55px). Collapse is toggled only by the 32x32 ghost button; the title is not clickable.",
+					"Body is an HxGrid with bodyColumns 12, bodyPaddingX 12px when bordered, bodyPaddingT none, bodyPaddingB 0, gapX 24px and gapY 0; set bodyPaddingT/B explicitly. gridColumnSpan on panel places the panel in its parent grid; body children need their own span (usually 12). Collapse keeps the body mounted and restoreScroll defaults true."
+				]
+			},
+			{
+				"name": "tabs-layout-and-body-container",
+				"summary": "Tabs headers are 44px scrolling flex items and the body is a 12-column grid by default; inactive bodies stay mounted.",
+				"rules": [
+					"Header is a nowrap scrolling flex: tabs 44px high, min-width 80px, padding 12px, -1px overlap, no scrollbar. border false (default) shows a 2px sliding active indicator; border true hides it, adds borders and fills the active header with primary + contrast.",
+					"Use plain string headers so direct child span[data-hx-label] active/hover/disabled color rules apply. tabs-body padding defaults to 12px X/Y only when neither contentPaddingX nor contentPaddingT/B is set; set every needed side explicitly.",
+					"contentContainerType defaults to grid: each body is wrapped in a 12-column HxGrid with gapX 24px/gapY 0, so a full-width root needs gridColumnSpan 12 (or use contentContainerType block/flex). Inactive bodies stay mounted as display none; hidden/disabled active tabs auto-advance; overflow tabs collapse into a more select pinned to inline-end."
+				]
+			},
+			{
+				"name": "table-layout-metrics-and-columns",
+				"summary": "Table tracks come from header widths, minWidth/maxWidth are ignored, cells are 32px with no vertical padding and footer is a 44px auto 1fr auto grid.",
+				"rules": [
+					"Root is column flex overflow hidden; defaults border true, radius md, stripe true. Content grid tracks derive from headers: numeric width -> minmax(npx, auto), CSS function/fr/auto string as-is, other string -> minmax(width, auto). minWidth/maxWidth are declared but not applied; use width.",
+					"Table width equals the sum of column widths by default; setting an explicit table width lets data columns grow into the remainder (rowIndex stays capped). Single-row header cells min-height 44px, multi-row base 32px; body cells min-height 32px, indent 8px, no vertical padding (rowGridLines adds ~1px; row actions need paddingT/B xs).",
+					"Cell content receives the row as $model and is direct content (wrap text in label(...)/page nodes); merges use col/row/cols/rows, not gridColumnSpan. scrollHeight makes the header sticky; fixedStartColumns/fixedEndColumns count grid columns including rowIndex; cell indexes receive no gridColumnSpan.",
+					"Footer grid auto 1fr auto with min-height 44px and paddingX 8px; footerLayout page-end puts pagination in col 3 and buttons in col 1 (page-start swaps); footer hides when no pagination/buttons; predefined buttons use compact button bar and buttons.custom is direct content needing label(...)."
+				]
+			},
+			{
+				"name": "form-control-sizing-and-commit",
+				"summary": "Single-line controls are 32px high; empty input commits undefined, emitChangeDelay defaults 150ms and textarea/select/date-time/choice controls have fixed metrics.",
+				"rules": [
+					"Single-line controls (input, format-input, select, m-select, date-time) are 32px high with 8px horizontal / 4px vertical padding, 1px border and 4px radius. Input placeholder is an absolute HxLabel overlay hidden while disabled/readonly; empty input commits undefined (never '').",
+					"emitChangeDelay defaults 150ms: model writes are silent immediately and the change event is delayed; emitChangeOnBlur writes silently and emits on blur/Enter; selectAll defaults true. Prefix/suffix adornments are direct arrays and embedded label hooks need the data-hx-label-input-* attributes.",
+					"Textarea wrapper is grid 1fr auto with rows default 5 (min-height ~ border*2 + padding*2 + 22px*rows), autoRows only when numeric cap > rows, resize none, placeholder shown while empty even disabled/readonly, charLimit display-only. Select/MSelect popup max-height 258px, width >= trigger, filter threshold 8; MSelect chips 26px high, paddingX 8px, radius 4px, container paddingY 2px and 8/4 gaps, compact single-line with +N overflow.",
+					"DateTime picker is a 32px input with an independent-width popup, panel padding 8px Y/12px X, days 7 columns (48x32px cells), months 3 columns, years 5 columns, draft sync by default, fixed 0001-9999 range. Checkbox/radio rows are 32px with a 22px icon area and 10px label padding; m-checkbox/m-radio default dir-y gaps 8/0 and dir-x + lanes 1..10 use an internal grid. WithLabel adds ~36px (32px row + 4px gap); WithCheck message is 14px/17px, min-height 25.6px, paddingY 4px, and alwaysKeepMessageDOM false causes layout shift."
+				]
+			},
+			{
+				"name": "overlay-and-popup-sizing",
+				"summary": "Overlay/dialog/drawer content has no default padding; widths/maxHeights use separate viewport percentage tables per overlay kind and popups/tooltips have fixed z-index and sizing defaults.",
+				"rules": [
+					"Overlay/dialog/drawer content padding is none by default — add padding and flex layout inside content. z-index defaults: overlay 1000, popup 2000, tooltip 1500; overlay radius 6px with box shadow; popup/tooltip gapToEdge default 5px/0.",
+					"Dialog/overlay/drawer width tokens xs..xl are 30/40/60/80/90vw and maxHeight 30/40/60/80/90vh; alert widths are 30/40/50/60/70vw (default sm 40vw); toast widths are 20/25/30/35/40vw (default md 30vw) with 24px corner gaps. Drawer side roles are 100vh tall (maxHeight ignored); top/bottom roles are 100vw wide and sized by vh tokens.",
+					"autoGrabFocus and tabTrap default true except toast opts out; hideOnClickBackdrop and hideOnEscape default false and alerts ignore both; toast hide flags are disabled. Toast auto-dismiss defaults 5000ms (number min 2000ms; false/undefined manual; true uses global default); show callback runs once after mount and hide during the mounting frame is rejected.",
+					"Popup provider requires sameWidthAtMinimum: popup min width follows the trigger when true and minWidth is ignored when false; show/close fallbacks are 200ms/50ms; portal DOM exists only while shown; nested popups count as inside. Tooltip paddingX sm 8px/paddingY xs 4px, arrow 8px, minTriggerSize 40px, showDelay 300ms (min 100), hideDelay 5000ms (min 1000), 12 positions flip once, hover only."
+				]
+			},
+			{
+				"name": "keyboard-and-focus-behavior",
+				"summary": "Keyboard and focus rules for choice controls, selects, tabs, actions, overlays and pagination.",
+				"rules": [
+					"Checkbox/radio are ARIA spans: Space toggles by default; Enter toggles only with enterToSwitchValue true; disabled removes the tab stop. Select/MSelect: ArrowUp/Down open or navigate, Enter selects the highlighted option (closed Enter opens only with enterToOpenPopup true), Space opens/selects, Escape closes, Delete/Backspace clears when clearable; there is no focus trap and Tab enters the filter.",
+					"Tabs: Enter/Space on a header activates it; each header is its own tab stop with no arrow-group navigation; hidden/disabled tabs are skipped and disabling/hiding the active tab auto-advances. Actions: Escape closes, Enter/Space selects the hovered item, ArrowUp/Down open/navigate with wrap-around and disabled skipping.",
+					"Overlays: Escape closes when hideOnEscape is enabled even from child controls; the portal root traps Tab/Shift+Tab; focus starts at [data-hx-first-element] or the first focusable element then the content container (autoGrabFocus true) and restores prior focus on close except for toast; backdrop and content are focusable with tabindex -1.",
+					"Pagination blocks interactions while callbacks are in flight; previous is disabled on page 1 and next is omitted on the last page. Tooltip is hover-only with no focus trigger."
+				]
+			},
+			{
+				"name": "upload-io-and-validation",
+				"summary": "Upload requires upload and download IO functions, stores an HxUploadFile array and applies per-file size/count rules with variant metrics.",
+				"rules": [
+					"upload and download are required. upload(files, model, context) resolves HxUploadingFile[] (details required, upload callback returns HxUploadFile or an error string, percentageSupport true enables progress, abort cancels); the model stores an HxUploadFile array with read/write transforms.",
+					"Variants: solid/outline/ghost/link render a button trigger aligned start; dnd renders a bordered zone with a 40px icon; gallery renders flex-wrap 100x100px tiles and trigger with 12px gaps and 8px padding and warns unless accept is image-like. Preview zIndex defaults to overlay zIndex.",
+					"maxFileSize is per file: oversized files stay in the list with an error and never upload, retry rechecks; single-file replacement aborts the in-flight upload and an oversized replacement leaves the model empty; exceeding maxFileCount rejects the whole selection; upload promise rejection clears the selection and raises a read error; uploaded file details may be rewritten during upload.",
+					"Key props buttonUploadKey/galleryUploadKey/dndUploadKey/dndDescKey are strings/HxLabel; upload supports $check/$checkMsg but no $checkBox."
+				]
+			},
+			{
+				"name": "layout-tokens-and-component-metrics",
+				"summary": "Consolidated token scales and default component metrics for sizing, gaps, padding, radius, typography, layout, forms, tables, overlays and uploads.",
+				"rules": [
+					"Tokens: component height 32px, header height 44px, badge sm 25.6px/std 32px, embed chips 26px/20px; size props xs..xl = 100/120/150/200/300px (raw pixels via $style). gaps are axis-specific: gapX xs/sm/md/lg/xl = 8/16/24/32/40px and gapY = 4/8/12/16/20px; HxFlex/HxGrid default gapX 24px and gapY 0. Padding/margin xs..xl = 4/8/12/16/20px; paddingY is shadowed on flex/grid/box/panel/actions (use paddingT+paddingB). Radius: atomic 4px, container 6px, badge round; border 1px. Typography: 16/14/12px, line heights 22/17/16px, weights 400/500/600.",
+					"Component defaults: Button 32px high, paddingX 16px, uppercase true by default, icon button 32px; ButtonBar gapX/Y xs (8/4px), paddingX 16px, paddingT/B 12px, compact bar padding none, auto justification space-between/start/end; Label min-height 32px, line-height 22px, paddingY 5px, inline-flex ellipsis; Badge sm 25.6px/std 32px, paddingX 12px; Callout padding 20px, radius 8px, icon 22px, gap 16px; Separator 1px thickness with size xs..xl = 1em..5em and no margins.",
+					"Layout defaults: Flex direction dir-x, wrap true, alignItems normal, gapX 24px; Grid columns 12, gapX 24px, gapY 0, overflow hidden, auto columns 0. Panel/body and Tabs/body metrics follow panel-layout-and-collapse and tabs-layout-and-body-container. WithLabel wrapper row-gap 4px adds ~36px; WithCheck message min-height 25.6px and paddingY 4px.",
+					"Form, table, overlay and upload metrics follow form-control-sizing-and-commit, table-layout-metrics-and-columns, overlay-and-popup-sizing and upload-io-and-validation (control heights 32px, textarea rows 5 ~120px, select popup 258px, upload gallery tiles 100x100px, dialog/drawer/alert/toast viewport token tables)."
+				]
+			},
+			{
+				"name": "styling-tokens-slots-and-rtl",
+				"summary": "HX CSS is unlayered-overridable, slot variables control single-element visuals, logical properties handle RTL and data-* attrs are the styling/selector contract.",
+				"rules": [
+					"All HX CSS is inside @layer hx so unlayered application CSS wins without !important; target data-* attributes rather than internal class names. Slots resolve var(--hx-*-this, var(--hx-*-this-default, fallback)): set --hx-*-this on an element for a one-off override, or set theme tokens on an ancestor wrapper to retint a subtree.",
+					"Spacing and positioning rules use logical properties, so RTL mirrors automatically (tabs indicator/more, drawers, toasts, tooltips, upload preview). Layout direction follows the document; do not duplicate left/right CSS for RTL.",
+					"User data-* attributes go through $attrs (any project-specific name; avoid className as a styling hook): boolean true -> empty attr, false/null/undefined omitted, functions receive (model, context). $attrs arrays are flag-only shorthand; the object form with emptyValued mixes flags and values with explicit properties taking precedence. Never pass generated data-hx-* attributes through $attrs.",
+					"configHx*/HxSettings defaults are read at render time and explicit props win; scan the host app's configuration and omit props equal to the effective default. Use tokens/slots for visuals, not hard-coded CSS overrides."
+				]
+			},
+			{
+				"name": "escape-hatch-hxc-and-rc",
+				"summary": "Use semantic constructors first, hxc for HX components (lifts shared props, does not propagate model to children), and rc only for standard React components/native tags (raw props).",
+				"rules": [
+					"Decision order: semantic constructor > hxc(component, options?, children?) for HX components > rc(component, props?, children?) for standard React components or native tags. Both support forwardRef and memo components and render $children as page content.",
+					"hxc lifts $model, $field, $visible, $change, $disabled, $readonly, shared size/spacing/border/cell props, $attrs/$style/$events and $tooltip onto the node and moves remaining component-specific props to node.props; validation checks both. hxc does not propagate $model to its children.",
+					"rc passes props through verbatim and does not resolve or validate HX shared/reactive/DOM-group props; use plain props (including className/data-*/style/onClick) as the component expects them.",
+					"Never use hxc/rc to reimplement a feature a dedicated node already provides; for new node types with their own validation/rendering see custom-page-node-registration."
+				]
+			},
+			{
+				"name": "custom-page-node-registration",
+				"summary": "Register custom node types with HxPageRuntime.register(type, render, validate) as a module-load side effect and reuse the HxPageRuntime helpers for consistent behavior.",
+				"rules": [
+					"HxPageRuntime.register(type, render, validate) registers a node type before validatePage/renderPage runs (import for side effect). render(node) receives the full node object and returns a ReactElement (createElement).",
+					"validate(node, path, errors, context) must not throw; push problems with errors.error(path, message) and use context.hasModel to enforce $model propagation rules. Unknown $nodeType fails validation and rendering.",
+					"Reuse HxPageRuntime helpers: resolveAttrs/resolveDomAttrs/buildDomGroup for DOM groups, renderContent/renderNode for nested page nodes/React content, buildWithLabelProps for $label/$labelTooltip, renderTooltip for $tooltip, and validateChildren/validateDomGroup/validateTooltip for validation.",
+					"Custom node types are not listed in the shipped vocabulary JSON; declare and document them in the host project and never reuse a built-in $hx-* type name."
+				]
+			},
+			{
+				"name": "page-testing-and-verification",
+				"summary": "Test page trees as plain data with validatePage(...).result(), then render with renderPage/renderRoot; account for the dev-on/prod-off validation switch and guidance logs.",
+				"rules": [
+					"Assert trees with validatePage(tree).result() ({valid, errors: [{path, message}]}) before mounting; test that constructors and hand-written JSON produce valid trees and that invalid variants report the expected path/message.",
+					"Render with renderPage(tree) when the test provides HxRoot/HxLanguageProvider or renderRoot(tree) to wrap HxRoot; assert DOM markers/data attributes and model writes through the reactive model or ERO.revoke(model).",
+					"Validation is skipped in production by default (NODE_ENV=production or import.meta.env.PROD/MODE=production returns valid without walking): run tests in development or call configHxPageValidation({enabled: true}); silence console guidance with configHxPageAiGuidance({enabled: false}) and restore with enabled: undefined.",
+					"Install language packs before rendering and reset language/theme context state between tests; test PageInitOptions ReadyPage/ErrorPage/reload with resolving and rejecting authorize/params/model; smoke-test Storybook stories by rendering each story through renderPage inside HxRoot."
+				]
+			},
+			{
+				"name": "debugging-invalid-page-trees",
+				"summary": "Start from Path/Message errors and fix root-down; most failures come from $nodeType/field/required/model-propagation/overlay-id mistakes or validation being disabled in production.",
+				"rules": [
+					"Read errors from validatePage(tree).result().errors or the <pre> error element's numbered Path=..., Message=... lines. Path syntax: root $nodeType, parent[index] > $hx-child, parent.field, parent > $tooltip > $hx-child. Fix the earliest/root-most error first.",
+					"Common mistakes: using type instead of $nodeType; missing required content (button/label text, hxc/rc component); $field without $model when no flex/grid/box/panel/tabs/basic ancestor propagates one (hxc/rc do not propagate); duplicate overlay ids; field not listed on the node or value outside its enum; non-data-* $attrs on icon/basic or generated data-hx-* attributes; unknown $nodeType.",
+					"Validation defaults to off in production and returns valid without walking: call configHxPageValidation({enabled: true}) when debugging production-like builds. renderPage/renderRoot validate before PageInitOptions run, so initializer-driven pages whose descendants bind $field need a placeholder root $model (e.g. ERO.reactive({})) or disabled validation."
+				]
 			}
 		]
 	},
@@ -1762,7 +1900,8 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 				"name": "keeping-in-sync",
 				"summary": "Field tables are hand-maintained and checked by tests.",
 				"rules": [
-					"Update components/<name>/fields.ts when a component prop changes; no build-time generation.",
+					"Update components/<name>/fields.ts when a component prop changes; no build-time generation. Add or change patterns/reference entries in ai/vocabulary.ts and ai/reference.ts; test/ai-spec.test.ts validates pattern kind/exampleFormat pairs, example syntax and that pattern node names exist in nodes/wrap_nodes.",
+					"Adding a page node spans runtime, AI vocabulary and tests: src/model/components/<name>/{types,node,render,validate}.ts (register in node.ts), export through src/model/components/index.ts and add the node type to PredefinedPageContentNode in src/model/types.ts; ai/components/<name>/{fields.ts,builder.ts,index.ts} and export in ai/components/index.ts; update test/ai-spec.test.ts NODE_FIELD_TABLES and shared-field sets, test/acceptance-fixtures.ts FIXTURES, and test/stories.test.ts storyModules when a story module is added; update hx-docs/content/en/page sections plus the package README/AGENTS quick reference; run vp run build:page to regenerate dist/ai/vocabulary.json and vp run test:page.",
 					"test/ai-spec.test.ts asserts node fields match field tables + shared/DOM/wrapper fields, required/optional exclusivity, element bases exist, usage patterns are well-formed.",
 					"test/acceptance.test.ts asserts every node has constructor/render fixtures, every field rejects invalid values with field-named error, and shared visual/reactive props render data attributes.",
 					"A static JSON asset survives tree-shaking, needs no runtime import and is read directly from @hxbl/page/ai/vocabulary.json."
@@ -1774,11 +1913,11 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 
 /** Advice for materializing patterns/reference into host-project skills. */
 export const SKILL_MATERIALIZATION: SkillMaterializationGuide = {
-	"recommendation": "If you are an AI assistant working in a project that depends on @hxbl/page and the host supports skill/instruction files, materialize the relevant patterns and reference entries into local project skills whenever possible; keep them in sync with this manifest instead of relying on a one-time read of the JSON. Include an audience-calibration interaction rule (confirm role/technical background before questions; use plain language and examples for non-technical users), keep the workflow patterns (discovery, design JSON, visual verification) alongside the DSL patterns, and materialize the i18n and theme/custom-skin rules (language packs and switching, ~ keys/valueUseI18N, HxThemeContext built-ins, custom data-hx-theme token CSS, subtree/slot overrides). Also materialize runtime setup and validation (stylesheet import, validatePage(...).result() error shape, renderRoot vs renderPage, dev-on/prod-off validation and AI guidance switches via configHxPageValidation/configHxPageAiGuidance), page-level initialization/loading/error states (PageInitOptions, ReadyPage, ErrorPage, reload), form submit validation dispatch (context.checks.check, $check scopes), event-handler HxContext APIs, format-input pattern syntax, and date-time calendarLocale provider rules.",
+	"recommendation": "If you are an AI assistant working in a project that depends on @hxbl/page and the host supports skill/instruction files, materialize the relevant patterns and reference entries into local project skills whenever possible; keep them in sync with this manifest instead of relying on a one-time read of the JSON. Include an audience-calibration interaction rule (confirm role/technical background before questions; use plain language and examples for non-technical users), keep the workflow patterns (discovery, design JSON, visual verification, testing and invalid-tree debugging) alongside the DSL patterns, and materialize the i18n and theme/custom-skin rules (language packs and switching, ~ keys/valueUseI18N, HxThemeContext built-ins, custom data-hx-theme token CSS, subtree/slot overrides). Also materialize runtime setup and validation (stylesheet import, validatePage(...).result() error shape, renderRoot vs renderPage, dev-on/prod-off validation and AI guidance switches via configHxPageValidation/configHxPageAiGuidance), page-level initialization/loading/error states (PageInitOptions, ReadyPage, ErrorPage, reload), form submit validation dispatch (context.checks.check, $check scopes), event-handler HxContext APIs, format-input pattern syntax, date-time calendarLocale provider rules, escape-hatch selection (semantic constructor > hxc > rc), custom node registration with HxPageRuntime.register, and page testing/verification (validatePage assertions, render tests, initializer/story tests).",
 	"steps": [
 		"Use pattern names (and reference topic/entry names) as skill names or anchors; keep when/how/example and key rules concise.",
 		"Add project-specific conventions not in this manifest: data-* naming, theme tokens, host configHx*/HxSettings overrides, local page components, API conventions.",
-		"Split or group by task when a single skill is too broad: layout/grid, text and content slots, forms/validation and submit dispatch, tables, overlays/popups, reactive model/data, page initialization/loading/error states, format-input/datetime patterns.",
+		"Split or group by task when a single skill is too broad: layout/grid, text and content slots, forms/validation and submit dispatch, tables, overlays/popups, reactive model/data, page initialization/loading/error states, format-input/datetime patterns, escape hatches/custom nodes, testing and debugging.",
 		"Keep materialized skills aligned with @hxbl/page/ai/vocabulary.json when dependencies upgrade; do not rely only on a cached copy."
 	]
 };

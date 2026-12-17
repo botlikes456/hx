@@ -83,6 +83,10 @@ Key rules in the `guide` field:
 | `page-initializer-and-states` | Page-level async initialization through `renderPage`/`renderRoot` options: `authorize`, `params`, `model`, `ReadyPage`, `ErrorPage` (with `reload`) and custom `Page`. |
 | `runtime-validation-and-render-config` | Validating a generated tree, mounting a page, and switching validation or AI guidance through `validatePage(...).result()`, `renderRoot`/`renderPage`, `configHxPageValidation` and `configHxPageAiGuidance`. |
 | `form-submit-and-check-dispatch` | Wiring Save/Submit to `context.checks.check` with `$check` scopes, async callback results, warn/fail-closed handling and `alwaysKeepMessageDOM`. |
+| `escape-hatch-hxc-and-rc` | Choosing between semantic constructors, `hxc` for HX components and `rc` for standard React components or native tags. |
+| `custom-page-node-registration` | Registering a custom node type with `HxPageRuntime.register(type, render, validate)` and reusing runtime validation/render helpers. |
+| `page-testing-and-verification` | Testing page trees with `validatePage(...).result()`, `renderPage`/`renderRoot`, initializer/story smoke tests and validation switches. |
+| `debugging-invalid-page-trees` | Reading `Path=...`/`Message=...` errors and fixing common `$nodeType`, field, model-propagation and overlay-id mistakes. |
 | `realistic-showcase-story` | Demos or Storybook scenarios combining model binding, validation, dynamic options, tables/tabs, overlays and toasts. |
 
 The `example` of each pattern is a compact code string showing the recommended combination.

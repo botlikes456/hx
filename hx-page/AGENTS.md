@@ -70,6 +70,15 @@ guess node names or props from this short guide or from memory.
 - Theme switching uses `HxThemeContext`; custom themes are CSS token blocks on
   `div[data-hx-root][data-hx-theme="code"]` and
   `div[data-hx-portal-root][data-hx-theme="code"]`.
+- When no semantic constructor exists, use `hxc` for HX components (it lifts
+  shared props and does not propagate `$model` to children) and `rc` only for
+  standard React components or native tags; see `escape-hatch-hxc-and-rc`.
+- Register custom node types with `HxPageRuntime.register(type, render, validate)`;
+  see `custom-page-node-registration`.
+- Test pages with `validatePage(tree).result()` and `renderPage`/`renderRoot`;
+  validation is off in production by default, so enable it explicitly in
+  tests/debugging; see `page-testing-and-verification` and
+  `debugging-invalid-page-trees`.
 
 ## Validation and rendering
 

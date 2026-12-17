@@ -54,8 +54,10 @@ few fields are written by constructors/factories (`flex.direction`,
   configuration (`validatePage(...).result()`, `renderRoot`/`renderPage`,
   `configHxPageValidation`/`configHxPageAiGuidance`), form submit validation
   dispatch (`context.checks.check`), `HxContext` event-handler APIs,
-  format-input pattern kits, date-time calendar providers, visual verification,
-  i18n/language switching and theme/custom-skin switching.
+  format-input pattern kits, date-time calendar providers, escape-hatch
+  selection (`hxc`/`rc`), custom node registration, page testing and
+  invalid-tree debugging, visual verification, i18n/language switching and
+  theme/custom-skin switching.
 - `catalog`, `composition` — the node/component inventory and composition-only
   exports.
 - `reference` — topic-oriented lookup material grouped by domain (`tokens`,
@@ -85,6 +87,21 @@ and that every usage pattern is well-formed. `test/acceptance.test.ts` asserts
 that every node has constructor/render fixtures, that every field rejects an
 invalid value with a field-named error and that shared visual/reactive props
 render their data attributes.
+
+Adding or changing a page node touches several places at once:
+
+1. Runtime: `src/model/components/<name>/{types,node,render,validate}.ts` with
+   registration in `node.ts`, export from `src/model/components/index.ts`, and
+   add the node type to `PredefinedPageContentNode` in `src/model/types.ts`.
+2. AI vocabulary: `ai/components/<name>/{fields.ts,builder.ts,index.ts}`, export
+   from `ai/components/index.ts`, plus any patterns/reference entries in
+   `ai/vocabulary.ts` and `ai/reference.ts`.
+3. Tests: update `test/ai-spec.test.ts` (`NODE_FIELD_TABLES` and the shared-field
+   sets), `test/acceptance-fixtures.ts` (`FIXTURES`) and `test/stories.test.ts`
+   (`storyModules`) when a story module is added.
+4. Docs: update `hx-docs/content/en/page/` sections and the package README /
+   AGENTS quick reference, then run `vp run build:page` to regenerate
+   `dist/ai/vocabulary.json` and `vp run test:page`.
 
 ## Why a static file
 
