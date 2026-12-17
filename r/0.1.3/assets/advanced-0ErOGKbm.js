@@ -1,0 +1,1 @@
+import{cr as e,ot as t,t as n}from"./index-D1n5frIp.js";var r=n(),i=e.reactive({status:`active`}),a=()=>(0,r.jsxs)(`div`,{style:{display:`flex`,flexDirection:`column`,gap:8},children:[(0,r.jsx)(t,{$model:i,$field:`status`,values:[`active`,`inactive`],text:`Active`}),(0,r.jsx)(t,{$model:i,$field:`status`,values:[`inactive`,`active`],text:`Inactive`})]});export{a as default};

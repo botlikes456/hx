@@ -1,0 +1,1 @@
+import{et as e,t,vt as n}from"./index-D1n5frIp.js";var r=t(),i=()=>(0,r.jsxs)(n,{direction:`dir-y`,gapY:`xs`,alignItems:`start`,children:[(0,r.jsx)(e,{text:`Active`,color:`success`}),(0,r.jsx)(e,{text:`Pending`,color:`warn`,variant:`outline`}),(0,r.jsx)(e,{text:`Archived`,color:`waive`,variant:`dashed`}),(0,r.jsx)(e,{text:`Failed`,color:`danger`})]});export{i as default};

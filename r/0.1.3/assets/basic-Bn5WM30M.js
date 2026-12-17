@@ -1,0 +1,1 @@
+import{cr as e,gn as t,t as n}from"./index-D1n5frIp.js";var r=n(),i=e.reactive({desc:``,bio:``}),a=()=>(0,r.jsxs)(`div`,{style:{display:`flex`,flexDirection:`column`,gap:10,width:300},children:[(0,r.jsx)(t,{$model:i,$field:`desc`,rows:4,placeholder:`Enter description`}),(0,r.jsx)(t,{$model:i,$field:`bio`,charLimit:200,autoRows:6})]});export{a as default};

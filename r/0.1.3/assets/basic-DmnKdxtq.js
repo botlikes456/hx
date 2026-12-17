@@ -1,0 +1,1 @@
+import{Ht as e,cr as t,t as n}from"./index-D1n5frIp.js";var r=n(),i=[{value:`s`,label:`Small`},{value:`m`,label:`Medium`},{value:`l`,label:`Large`}],a=t.reactive({size:`m`}),o=()=>(0,r.jsx)(e,{$model:a,$field:`size`,options:i,direction:`dir-x`,lanes:3});export{o as default};
