@@ -47,7 +47,7 @@ export const FIELDS: NodeFields = {
 			name: 'gapX',
 			type: 'HxGap',
 			optional: true,
-			description: 'Horizontal gap size between grid columns',
+			description: 'Horizontal gap (column-gap) between grid columns; tokens xs..xl = 8/16/24/32/40px; maps to data-hx-cell-gap-x and --hx-cell-gap-x-this',
 			default: 'md',
 			defaultConfig: 'configHxGrid.gapX'
 		},
@@ -55,7 +55,9 @@ export const FIELDS: NodeFields = {
 			name: 'gapY',
 			type: 'HxGap',
 			optional: true,
-			description: 'Vertical gap size between grid rows'
+			description: 'Vertical gap (row-gap) between grid rows; tokens xs..xl = 4/8/12/16/20px; maps to data-hx-cell-gap-y and --hx-cell-gap-y-this',
+			default: 'none',
+			defaultConfig: 'configHxGrid.gapY'
 		}
 	],
 	common: [

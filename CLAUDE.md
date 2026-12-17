@@ -8,7 +8,7 @@ Docs are local at `node_modules/vite-plus/docs` or online at https://viteplus.de
 
 ## Commit Rules
 
-- **After each commit, automatically update the documentation site content in `hx-docs/content/`** to reflect the changes made (one directory per page; English only).
+- **After each commit, automatically update the documentation site content in `hx-docs/content/`** to reflect the changes made (one directory per page; sync every language directory: `en`, `zh-CN`, `fr` and `lzh`).
 
 ## Review Checklist
 

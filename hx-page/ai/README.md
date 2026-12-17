@@ -17,7 +17,7 @@ not copied into `dist`.
 | `field.ts` | Small helpers for writing optional and required field-table entries. |
 | `registry.ts` | The spec registry: `registerNodeSpec` (called by builders at load time) and `nodeSpecs`, mirroring the runtime node registry. |
 | `vocabulary.ts` | Assembles `NODES`, the vocabulary, the reading `guide`, the native capability `patterns`, and imports the structured `catalog`, `composition`, `reference`, `page_examples` and `skill_materialization` data. |
-| `reference.ts` | Structured reference data: the node catalog, composition-only exports, reference topics (tokens, containers, components, data-model, styling, i18n, styling hooks, field semantics, native capabilities, skills, manifest) and skill-materialization guidance. |
+| `reference.ts` | Structured reference data: the node catalog, composition-only exports, reference topics (tokens, containers, components, data-model, styling, i18n, styling hooks, field semantics, native capabilities, runtime, type-shapes, host-apis, skills, manifest) and skill-materialization guidance. |
 | `page-examples.ts` | Four complete page examples pairing a design JSON artifact with the resulting validated page DSL (list, detail/edit, form, dashboard). |
 | `spec/base.ts` | Element bases (pass-through attributes and DOM events) and shared type values (`HxColor`, `HxGap`, ...). |
 | `spec/common.ts` | Stable descriptions of shared Hx fields (`$model`, `$field`, `$visible`, `$change`, `$disabled`, `$readonly`, size/spacing/cell props), the three DOM groups, the tooltip and the with-check/with-label fields. |
@@ -62,7 +62,8 @@ few fields are written by constructors/factories (`flex.direction`,
   exports.
 - `reference` — topic-oriented lookup material grouped by domain (`tokens`,
   `containers`, `components`, `data-model`, `styling`, `styling-hooks`,
-  `field-semantics`, `native-capabilities`, `runtime`, `skills`, `manifest`).
+  `field-semantics`, `native-capabilities`, `runtime`, `type-shapes`,
+  `host-apis`, `skills`, `manifest`).
   Entries hold
   exact metrics, rules and exceptions; the `skills` topic holds the condensed
   rules that back the pattern names.
@@ -99,9 +100,60 @@ Adding or changing a page node touches several places at once:
 3. Tests: update `test/ai-spec.test.ts` (`NODE_FIELD_TABLES` and the shared-field
    sets), `test/acceptance-fixtures.ts` (`FIXTURES`) and `test/stories.test.ts`
    (`storyModules`) when a story module is added.
-4. Docs: update `hx-docs/content/en/page/` sections and the package README /
-   AGENTS quick reference, then run `vp run build:page` to regenerate
-   `dist/ai/vocabulary.json` and `vp run test:page`.
+4. Docs: update all localized `hx-docs/content/{en,zh-CN,fr,lzh}/page/` sections
+   and the package README / AGENTS quick reference, then run
+   `vp run build:page` to regenerate `dist/ai/vocabulary.json` and
+   `vp run test:page`.
+
+
+## Acceptance standard
+
+The vocabulary is accepted only when an AI can complete all four goals below
+from this JSON alone — without reading the hx-docs site, the component/page
+sources or any other file. Use these as the review checklist for every change:
+
+1. **Correct use of HX components and the page DSL**
+   - `nodes[].fields` lists every accepted prop/variant with exact defaults,
+     `defaultConfig`, reactive forms and valid values; `authoring` gives the
+     real factories, call signature and ordered examples; `types`/`bases`
+     cover every referenced literal union and DOM element.
+   - `type-shapes` defines every object/function/callback structure referenced
+     by a field type name (table cells/criteria, options, upload, pagination,
+     checks, dates, format patterns, design JSON), matching runtime behavior
+     rather than only TypeScript declarations.
+   - The guide states constructor conventions, content-value rules, model
+     propagation, overlay templates, validation/runtime behavior and that the
+     JSON is self-contained.
+2. **Native standards and capabilities are discoverable**
+   - Capabilities exposed by `@hxbl/components`/`@hxbl/data`/`@hxbl/page` are
+     listed in `reference` topics or `patterns`: HxRoot/providers, HxSettings
+     and `configHx*`, exported hooks/utilities, component HOCs/raw components,
+     calendar provider plugins, format codes, table selection contexts,
+     user-settable data-hx-* hooks and ERO semantics — including features the
+     package itself does not use internally but leaves for consumers.
+3. **Styling and layout cannot go wrong, and can be extended via presets**
+   - Document token scales (padding/margin, axis-specific gapX/gapY, typography,
+     radius, width/height), prop -> data attribute -> slot resolution order,
+     `paddingY`/`marginY` shadowing, grid column counts/default spans/row-column
+     placement ranges (1..16), auto rows, overflow/min-width pitfalls and
+     nested grid rules.
+   - Document extension mechanisms: token props first, `$style`/CSS slot
+     variables (`--hx-*-this`, `--hx-*-this-default`), leaf-token overrides,
+     numeric margin data attributes (-10..10px), user-settable layout data-*
+     attributes and when to prefer each.
+4. **The workflow covers specs and chat requests**
+   - `patterns` includes an end-to-end workflow
+     (`spec-or-chat-to-page-delivery-workflow`) from audience calibration and
+     scoped Q&A with defaults through design JSON, implementation patterns,
+     validation and visual verification to delivery with assumptions and
+     unverified items explicitly stated.
+   - `page_examples` stay complete and validated; patterns remain task-shaped
+     with parseable examples and a condensed `skills` reference entry.
+
+`test/ai-spec.test.ts` enforces the machine-checkable subset (required topics,
+required patterns, self-contained guide and parseable examples). Content
+accuracy and completeness still require review against these four criteria
+whenever component props, runtime behavior or docs change.
 
 ## Why a static file
 

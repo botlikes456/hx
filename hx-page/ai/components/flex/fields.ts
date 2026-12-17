@@ -47,13 +47,17 @@ export const FIELDS: NodeFields = {
 			name: 'gapX',
 			type: 'HxGap',
 			optional: true,
-			description: 'Horizontal gap size between child items'
+			description: 'Horizontal gap size between child items (column-gap; tokens xs..xl = 8/16/24/32/40px; maps to data-hx-cell-gap-x and --hx-cell-gap-x-this)',
+			default: 'md',
+			defaultConfig: 'configHxFlex.gapX'
 		},
 		{
 			name: 'gapY',
 			type: 'HxGap',
 			optional: true,
-			description: 'Vertical gap size between child items'
+			description: 'Vertical gap size between rows/child items (row-gap; tokens xs..xl = 4/8/12/16/20px; maps to data-hx-cell-gap-y and --hx-cell-gap-y-this)',
+			default: 'none',
+			defaultConfig: 'configHxFlex.gapY'
 		}
 	],
 	common: [

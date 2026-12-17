@@ -198,10 +198,10 @@ Constructors return plain objects and never render anything themselves:
 ```ts
 page.flex.vertical({gapY: 'md'}, [button('Save')]);
 // {
-//   type: '$hx-flex',
+//   $nodeType: '$hx-flex',
 //   direction: 'dir-y',
 //   gapY: 'md',
-//   children: [{type: '$hx-button', text: 'Save'}]
+//   $children: [{$nodeType: '$hx-button', text: 'Save'}]
 // }
 ```
 
@@ -228,12 +228,12 @@ and render/validate functions, while all AI-facing guidance ships as JSON and
 - `nodes` / `wrap_nodes` / `types` / `bases` — node types, fields
   (`required`/`optional`, `type`, `values`, `default`, `defaultConfig`),
   authoring factories, shared types and per-element attrs/events.
-- `patterns` — 56 scenario/workflow recipes with `kind` (`page-dsl`, `runtime`,
+- `patterns` — 62 scenario/workflow recipes with `kind` (`page-dsl`, `runtime`,
   `workflow`), `exampleFormat` (`dsl`, `typescript`, `questions`), `when`, `how`,
   `nodes` and `example`.
 - `reference` — structured topics: `tokens`, `containers`, `components`,
   `data-model`, `styling`, `i18n`, `styling-hooks`, `field-semantics`,
-  `native-capabilities`, `runtime`, `skills`, `manifest`.
+  `native-capabilities`, `runtime`, `host-apis`, `type-shapes`, `skills`, `manifest`.
 - `catalog` / `composition` — node/component inventory and composition-only
   exports.
 - `page_examples` — four complete `design` JSON -> `dsl` pages (list,
@@ -251,7 +251,11 @@ guidance message pointing to the vocabulary and `AGENTS.md`, regardless of
 whether validation succeeds. AI guidance (console message) follows the same
 dev-on/prod-off default and `configHxPageAiGuidance({enabled: true | false})`.
 Start with `guide`, then the relevant `patterns`, then `reference`/`nodes`
-detail; use `page_examples` as complete references.
+detail; use `page_examples` as complete references. The vocabulary must stay
+self-contained against the acceptance standard in `ai/README.md` (correct DSL
+usage, discoverable native capabilities, reliable/extensible styling and
+layout, and a complete spec/chat delivery workflow); `test/ai-spec.test.ts`
+guards the machine-checkable parts of that standard.
 
 ### Where the vocabulary comes from
 
@@ -319,13 +323,13 @@ vocabulary lives entirely under `ai/` (see above).
 
 ```ts
 const {valid, errors} = validatePage({
-	type: '$hx-flex',
+	$nodeType: '$hx-flex',
 	direction: 'dir-y',
-	children: [{type: '$hx-button'}]
+	$children: [{$nodeType: '$hx-button'}]
 }).result();
 
 // valid === false
-// errors === [{path: '$hx-flex[0] > $hx-button', message: 'Property[text] must be a non-empty string.'}]
+// errors === [{path: '$hx-flex[0] > $hx-button', message: 'Property[text] must be a non-empty string, a page node or a React element.'}]
 ```
 
 `renderRoot` / `renderPage` call it automatically and return a `<pre>` error

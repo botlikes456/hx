@@ -56,16 +56,16 @@ export const COMMON_FIELDS: Readonly<Record<string, NodeFieldSpec>> = {
 	minHeight: {name: 'minHeight', required: false, type: 'HxSize', description: 'Minimum height size token.'},
 	height: {name: 'height', required: false, type: 'HxSize', description: 'Height size token.'},
 	maxHeight: {name: 'maxHeight', required: false, type: 'HxSize', description: 'Maximum height size token.'},
-	paddingX: {name: 'paddingX', required: false, type: 'HxPadding', description: 'Horizontal padding size token.'},
-	paddingY: {name: 'paddingY', required: false, type: 'HxPadding', description: 'Vertical padding size token. Prefer explicit paddingT and paddingB on flex/grid/box/panel/actions nodes: component per-side padding defaults shadow paddingY in the shared padding CSS.'},
-	paddingT: {name: 'paddingT', required: false, type: 'HxPadding', description: 'Top padding size token.'},
-	paddingB: {name: 'paddingB', required: false, type: 'HxPadding', description: 'Bottom padding size token.'},
-	marginX: {name: 'marginX', required: false, type: 'HxMargin', description: 'Horizontal margin size token.'},
-	marginY: {name: 'marginY', required: false, type: 'HxMargin', description: 'Vertical margin size token.'},
-	marginT: {name: 'marginT', required: false, type: 'HxMargin', description: 'Top margin size token.'},
-	marginR: {name: 'marginR', required: false, type: 'HxMargin', description: 'Right margin size token.'},
-	marginB: {name: 'marginB', required: false, type: 'HxMargin', description: 'Bottom margin size token.'},
-	marginL: {name: 'marginL', required: false, type: 'HxMargin', description: 'Left margin size token.'},
+	paddingX: {name: 'paddingX', required: false, type: 'HxPadding', description: 'Horizontal padding size token (none/xs/sm/md/lg/xl = 0/4/8/12/16/20px). Compiles to data-hx-padding-x -> --hx-padding-x-this. For exact custom values use $style slot variables (--hx-padding-x-this) or unlayered CSS; raw px is not accepted by the prop.'},
+	paddingY: {name: 'paddingY', required: false, type: 'HxPadding', description: 'Vertical padding size token (4/8/12/16/20px for xs..xl). CSS resolves side slots before axis slots, so paddingY is shadowed on components that declare top/bottom defaults (HxFlex, HxGrid, HxBox set paddingT/B defaults to none; HxActions uses an HxFlex root) — use paddingT + paddingB there. Components declaring only x/y defaults (button, label, inputs, selects, textarea, pickers) honour paddingY.'},
+	paddingT: {name: 'paddingT', required: false, type: 'HxPadding', description: 'Top padding size token (none/xs/sm/md/lg/xl = 0/4/8/12/16/20px); sets --hx-padding-t-this. Use with paddingB instead of paddingY on flex/grid/box/actions.'},
+	paddingB: {name: 'paddingB', required: false, type: 'HxPadding', description: 'Bottom padding size token (none/xs/sm/md/lg/xl = 0/4/8/12/16/20px); sets --hx-padding-b-this. Use with paddingT instead of paddingY on flex/grid/box/actions.'},
+	marginX: {name: 'marginX', required: false, type: 'HxMargin', description: 'Horizontal margin size token (none/xs/sm/md/lg/xl = 0/4/8/12/16/20px); sets --hx-margin-x-this. Shadowed where the component declares left/right defaults; prefer marginL/marginR for exact side spacing. For exact pixels use $style --hx-margin-l-this/--hx-margin-r-this or numeric data-hx-margin-l/-r (-10..10) through $attrs.'},
+	marginY: {name: 'marginY', required: false, type: 'HxMargin', description: 'Vertical margin size token (4/8/12/16/20px for xs..xl); sets --hx-margin-y-this. Shadowed where the component declares top/bottom margin defaults (e.g. overlay roots auto-center); prefer marginT/marginB for exact spacing. Numeric -10..10px via $attrs data-hx-margin-t/-b, arbitrary via $style slots.'},
+	marginT: {name: 'marginT', required: false, type: 'HxMargin', description: 'Top margin size token (none/xs/sm/md/lg/xl); sets --hx-margin-t-this. For exact integer pixel margins pass user-settable data-hx-margin-t (-10..10) through $attrs, or set --hx-margin-t-this via $style for arbitrary values.'},
+	marginR: {name: 'marginR', required: false, type: 'HxMargin', description: 'Right (inline-end in LTR) margin size token; sets --hx-margin-r-this. Numeric -10..10 via $attrs data-hx-margin-r or $style slot for arbitrary values.'},
+	marginB: {name: 'marginB', required: false, type: 'HxMargin', description: 'Bottom margin size token; sets --hx-margin-b-this. Numeric -10..10 via $attrs data-hx-margin-b or $style slot for arbitrary values.'},
+	marginL: {name: 'marginL', required: false, type: 'HxMargin', description: 'Left (inline-start in LTR) margin size token; sets --hx-margin-l-this. Numeric -10..10 via $attrs data-hx-margin-l or $style slot for arbitrary values.'},
 	border: {name: 'border', required: false, type: 'boolean', description: 'Show the component border.'},
 	borderRadius: {
 		name: 'borderRadius',
@@ -73,28 +73,28 @@ export const COMMON_FIELDS: Readonly<Record<string, NodeFieldSpec>> = {
 		type: 'HxBorderRadius',
 		description: 'Border radius size token.'
 	},
-	flexGrow: {name: 'flexGrow', required: false, type: 'number', description: 'Flex cell grow factor inside a flex parent.'},
+	flexGrow: {name: 'flexGrow', required: false, type: 'number', description: 'Flex cell grow factor inside a flex parent; maps to data-hx-flex-cell-grow and CSS --hx-flex-cell-grow-this. CSS defines integer values 1..10 only (other numbers have no rule); direct children of a flex parent only.'},
 	flexAlignSelf: {
 		name: 'flexAlignSelf',
 		required: false,
 		type: 'HxFlexCellAlignSelf',
-		description: 'Flex cell cross-axis alignment inside a flex parent.'
+		description: 'Flex cell cross-axis alignment inside a flex parent (auto/start/end/center/baseline/stretch); maps to data-hx-align-self and --hx-align-self-this. Shares the align-self attribute with gridAlignSelf — set only one.'
 	},
-	gridColumn: {name: 'gridColumn', required: false, type: 'number', description: 'Grid cell start column inside a grid parent.'},
-	gridColumnSpan: {name: 'gridColumnSpan', required: false, type: 'number', description: 'Grid cell column span inside a grid parent.'},
-	gridRow: {name: 'gridRow', required: false, type: 'number', description: 'Grid cell start row inside a grid parent.'},
-	gridRowSpan: {name: 'gridRowSpan', required: false, type: 'number', description: 'Grid cell row span inside a grid parent.'},
+	gridColumn: {name: 'gridColumn', required: false, type: 'number', description: 'Grid cell start column (1-based, 1..16 CSS range) for direct HxGrid children; maps to data-hx-grid-cell-col and --hx-grid-cell-column-start-this. Set with gridRow to pin an exact cell; otherwise CSS auto-placement decides the other axis.'},
+	gridColumnSpan: {name: 'gridColumnSpan', required: false, type: 'number', description: 'Grid cell column span (1..16 CSS range) for direct HxGrid children; maps to data-hx-grid-cell-cols and --hx-grid-cell-column-end-this. Default when omitted is span 3 (12/15-col grid) or 4 (16-col) — set explicitly on every direct child (12 for full-width).'},
+	gridRow: {name: 'gridRow', required: false, type: 'number', description: 'Grid cell start row (1-based, 1..16 CSS range) for direct HxGrid children; maps to data-hx-grid-cell-row and --hx-grid-cell-row-start-this. Use with gridColumn to pin a cell; rows are auto-height (tallest cell).'},
+	gridRowSpan: {name: 'gridRowSpan', required: false, type: 'number', description: 'Grid cell row span (1..16 CSS range) for direct HxGrid children; maps to data-hx-grid-cell-rows and --hx-grid-cell-row-end-this. Spans auto rows including gapY between them.'},
 	gridJustifySelf: {
 		name: 'gridJustifySelf',
 		required: false,
 		type: 'HxGridCellJustifySelf',
-		description: 'Grid cell inline-axis alignment inside a grid parent.'
+		description: 'Grid cell inline-axis alignment inside its grid area (stretch/start/end/center); maps to data-hx-justify-self and --hx-justify-self-this. Direct HxGrid children only.'
 	},
 	gridAlignSelf: {
 		name: 'gridAlignSelf',
 		required: false,
 		type: 'HxGridCellAlignSelf',
-		description: 'Grid cell block-axis alignment inside a grid parent.'
+		description: 'Grid cell block-axis alignment inside its grid area (stretch/start/end/center); maps to data-hx-align-self and --hx-align-self-this. Shares align-self with flexAlignSelf — set only one.'
 	}
 };
 

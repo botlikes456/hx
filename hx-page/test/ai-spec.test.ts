@@ -348,6 +348,38 @@ describe('ai spec coverage', () => {
 		expect(overlayPattern?.example).toContain('context.overlay.show');
 	});
 
+	it('meets the vocabulary acceptance standard', () => {
+		const topicNames = vocabulary.reference.map((topic) => topic.name);
+		for (const topic of ['tokens', 'containers', 'components', 'data-model', 'styling', 'styling-hooks', 'field-semantics', 'native-capabilities', 'runtime', 'type-shapes', 'host-apis', 'skills', 'manifest']) {
+			expect(topicNames, topic).toContain(topic);
+		}
+		const names = vocabulary.patterns.map((pattern) => pattern.name);
+		for (const pattern of [
+			'content-slots-and-react-nodes',
+			'table-inline-add-and-bulk-removal',
+			'layout-spacing-and-extension',
+			'grid-rows-columns-and-cell-placement',
+			'host-settings-and-extension-apis',
+			'spec-or-chat-to-page-delivery-workflow'
+		]) {
+			expect(names, pattern).toContain(pattern);
+		}
+		// The JSON must be self-contained: no external docs/source references in the guide or description.
+		expect(vocabulary.guide).not.toContain('hx-docs');
+		expect(vocabulary.description).not.toContain('hx-docs');
+		expect(vocabulary.guide).toContain('self-contained');
+		for (const phrase of ['paddingY', '--hx-padding-x-this', 'data-hx-margin-t', 'gridColumnSpan', '1..16', 'host-apis', 'spec-or-chat-to-page-delivery-workflow']) {
+			expect(vocabulary.guide, phrase).toContain(phrase);
+		}
+		// Native capabilities and type shapes must carry concrete rules, not empty placeholders.
+		const hostApis = vocabulary.reference.find((topic) => topic.name === 'host-apis');
+		expect(hostApis?.entries.length, 'host-apis entries').toBeGreaterThanOrEqual(6);
+		expect(hostApis?.entries.some((entry) => (entry.rules?.length ?? 0) > 0 && entry.summary.includes('HxRoot')), 'HxRoot docs').toBe(true);
+		const typeShapes = vocabulary.reference.find((topic) => topic.name === 'type-shapes');
+		expect(typeShapes?.entries.length, 'type-shapes entries').toBeGreaterThanOrEqual(5);
+		expect(typeShapes?.entries.some((entry) => entry.name === 'table-cells-and-criteria' && (entry.rules?.length ?? 0) > 0), 'table shapes').toBe(true);
+	});
+
 	it('explains how to read the manifest', () => {
 		expect(vocabulary.guide).toContain('"bases"');
 		expect(vocabulary.guide).toContain('"types"');

@@ -38,12 +38,40 @@ guess node names or props from this short guide or from memory.
 6. Run `visual-verification-loop`: render in Storybook or a browser, inspect the
    real UI and exercise interactions before declaring the page finished.
 
+## Vocabulary acceptance standard
+
+The shipped vocabulary is complete only when an AI can do all of the following
+from `vocabulary.json` alone, without consulting hx-docs or package source:
+1. Use every HX component and page node correctly (exact fields, defaults,
+   factories, type shapes, content rules, model propagation, overlays).
+2. Discover the native standards and capabilities the libraries leave for
+   consumers (HxRoot/settings/hooks/utilities, calendar providers, format codes,
+   table selection contexts, user-settable data-hx-* hooks, ERO semantics).
+3. Style and lay out correctly without trial-and-error (spacing/gap scales,
+   margin/padding resolution and shadowing, grid rows/columns/cell ranges,
+   overflow pitfalls) and extend safely through tokens, slots and numeric
+   margin data attributes.
+4. Follow the end-to-end workflow for specs and chat requests
+   (`spec-or-chat-to-page-delivery-workflow`): calibrate audience, clarify with
+   defaults, design JSON, implement with patterns, validate, visually verify,
+   and report assumptions/unverified checks.
+
+Treat this standard as the review checklist for vocabulary and component
+changes; `test/ai-spec.test.ts` enforces the machine-checkable subset. See
+`ai/README.md` for the full criteria.
+
 ## Must-know pitfalls
 
 - Most text props render through a component-owned `HxLabel`; pass plain strings
   or `~i18n` keys there, not `label(...)` nodes. Use `label(...)` for direct
   layout children, model bindings (`label({$field, format})`) and direct content
   slots such as table `columns[].content` and `buttons.custom`.
+- Constructors take parent options first and children last; either part may be
+  omitted (`flex.vertical([...])`, `flex.vertical({gapY: 'md'})`). Plain JSON
+  nodes use `$nodeType` and `$children`, never `type`/`children`. Content values
+  in `$children` and content slots accept non-empty strings, numbers, React
+  elements, page nodes or arrays; empty strings, `null` and booleans fail
+  validation. See `content-slots-and-react-nodes`.
 - `gridColumnSpan` works only on direct children of an `HxGrid` (grid, panel
   body, default tab body). Every such child needs a span; full-width blocks and
   nested grids usually need `gridColumnSpan: 12`. `basic()` has no grid props and
@@ -61,8 +89,20 @@ guess node names or props from this short guide or from memory.
   true, content}` cells or a group-row array; see `table-nested-and-group-rows`.
   Use `data-hx-temporary-paralysis` through `$attrs` to temporarily lock a
   select without a disabled appearance.
+- Table header/sort/filter title page nodes do not inherit the table model;
+  use plain text/React content or an explicit `$model`. Built-in row selection
+  for `buttons.removeSelectedRows` uses `rc(HxTableRowSelectToRemoveQueue)` in a
+  column cell and `rc(HxTableHeaderSelectToRemoveQueue)` in the header; see
+  `table-inline-add-and-bulk-removal`.
 - Use `paddingT`/`paddingB` instead of `paddingY` where components define
   per-side padding defaults.
+- Spacing/layout extension: token props only (raw px not accepted); `paddingY`
+  is shadowed on flex/grid/box (use `paddingT`+`paddingB`); exact values go
+  through `$style` slots (`--hx-padding-*-this`, `--hx-cell-gap-x-this`,
+  `--hx-margin-*-this`); numeric margins -10..10px via `$attrs`
+  `data-hx-margin-t/r/b/l`. Grid cell props are 1-based, 1..16, direct HxGrid
+  children only; default span 3/4, set `gridColumnSpan` explicitly. See
+  `layout-spacing-and-extension` and `grid-rows-columns-and-cell-placement`.
 - Date/time model values must match `valueFormat` (the picker defaults to
   `datetimeValueFormat` `y/m/dTh:n:s`, not kind-specific root formats). Pass
   explicit `valueFormat` for date-only/time-only fields; `@d:hns` time-only
@@ -82,6 +122,10 @@ guess node names or props from this short guide or from memory.
   standard React components or native tags; see `escape-hatch-hxc-and-rc`.
 - Register custom node types with `HxPageRuntime.register(type, render, validate)`;
   see `custom-page-node-registration`.
+- Host/component native APIs (HxRoot, HxSettings/configHx*, hooks, utilities,
+  calendar provider plugins, table selection contexts) are documented in the
+  vocabulary `host-apis` reference topic and `host-settings-and-extension-apis`
+  pattern; follow `spec-or-chat-to-page-delivery-workflow` end to end.
 - Test pages with `validatePage(tree).result()` and `renderPage`/`renderRoot`;
   validation is off in production by default, so enable it explicitly in
   tests/debugging; see `page-testing-and-verification` and
