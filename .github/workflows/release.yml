@@ -4,20 +4,6 @@ on:
   push:
     tags:
       - 'r-*'
-  workflow_dispatch:
-    inputs:
-      package:
-        description: 'Package to bootstrap-publish (e.g. @hxbl/page)'
-        required: true
-        default: '@hxbl/page'
-      version:
-        description: 'Placeholder version to publish'
-        required: true
-        default: '0.1.3-placeholder.0'
-      dist_tag:
-        description: 'npm dist-tag for the placeholder version'
-        required: true
-        default: 'next'
 
 permissions:
   actions: write
@@ -31,7 +17,6 @@ concurrency:
 
 jobs:
   release:
-    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -141,40 +126,16 @@ jobs:
         run: pnpm run test:all
 
       - name: Publish to npm
-        env:
-          BOOTSTRAP_NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
-          OIDC_PACKAGES=()
-          BOOTSTRAP_PACKAGES=()
           for package in @hxbl/data @hxbl/components @hxbl/page; do
-            if npm view "$package" version >/dev/null 2>&1; then
-              OIDC_PACKAGES+=("$package")
-            else
-              BOOTSTRAP_PACKAGES+=("$package")
+            if ! npm view "$package" version >/dev/null 2>&1; then
+              echo "::error::$package does not exist on npm yet. Publish its first version with the release-given workflow (or manually) and configure a trusted publisher before running Release."
+              exit 1
             fi
-          done
-          for package in "${OIDC_PACKAGES[@]}"; do
             echo "Publishing $package with OIDC trusted publishing"
             pnpm --filter "$package" publish --access public --provenance --no-git-checks
           done
-          if [ "${#BOOTSTRAP_PACKAGES[@]}" -gt 0 ]; then
-            if [ -z "${BOOTSTRAP_NPM_TOKEN:-}" ]; then
-              echo "::error::${BOOTSTRAP_PACKAGES[*]} do not exist on npm yet. Trusted publishing needs an existing package; set NPM_TOKEN for the bootstrap release."
-              exit 1
-            fi
-            echo "Publishing ${BOOTSTRAP_PACKAGES[*]} with NPM_TOKEN (bootstrap mode)"
-            # pnpm tries the OIDC exchange whenever the runner exposes an
-            # id-token endpoint. A failed exchange only warns and then the
-            # publish goes out unauthenticated, which npm answers with 404.
-            # Remove the endpoint and give pnpm a token through .npmrc.
-            unset ACTIONS_ID_TOKEN_REQUEST_URL ACTIONS_ID_TOKEN_REQUEST_TOKEN
-            printf '//registry.npmjs.org/:_authToken=%s\n' "$BOOTSTRAP_NPM_TOKEN" > "$HOME/.npmrc"
-            for package in "${BOOTSTRAP_PACKAGES[@]}"; do
-              pnpm --filter "$package" publish --access public --no-git-checks
-            done
-            rm -f "$HOME/.npmrc"
-          fi
 
       # Pushes made with GITHUB_TOKEN do not trigger new workflow runs,
       # so deleting the trigger tag does not start a second release.
@@ -193,64 +154,6 @@ jobs:
           if ! git push origin --delete "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             echo "::warning::Could not delete the trigger tag $GITHUB_REF_NAME"
           fi
-
-  publish-placeholder:
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
-        with:
-          version: 11.5.2
-
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .node-version
-          cache: pnpm
-
-      - name: Install
-        run: pnpm install --frozen-lockfile
-
-      - name: Build
-        run: pnpm run build:all
-
-      - name: Publish placeholder package
-        env:
-          NPM_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          PACKAGE_NAME: ${{ inputs.package }}
-          PLACEHOLDER_VERSION: ${{ inputs.version }}
-          DIST_TAG: ${{ inputs.dist_tag }}
-        run: |
-          set -euo pipefail
-          if [ -z "${NPM_AUTH_TOKEN:-}" ]; then
-            echo "::error::NPM_TOKEN is not configured"
-            exit 1
-          fi
-          case "$PACKAGE_NAME" in
-            @hxbl/data) DIR="hx-data" ;;
-            @hxbl/components) DIR="hx-components" ;;
-            @hxbl/page) DIR="hx-page" ;;
-            *)
-              echo "::error::Unsupported package $PACKAGE_NAME"
-              exit 1
-              ;;
-          esac
-          node -e '
-            const fs = require("fs");
-            const manifest = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
-            manifest.version = process.argv[2];
-            fs.writeFileSync(process.argv[1], JSON.stringify(manifest, null, "\t") + "\n");
-          ' "$DIR/package.json" "$PLACEHOLDER_VERSION"
-          # pnpm tries the OIDC exchange when the runner exposes an id-token endpoint.
-          # A missing package cannot use OIDC trusted publishing yet, so bootstrap with NPM_TOKEN.
-          unset ACTIONS_ID_TOKEN_REQUEST_URL ACTIONS_ID_TOKEN_REQUEST_TOKEN
-          printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_AUTH_TOKEN" > "$HOME/.npmrc"
-          pnpm --filter "$PACKAGE_NAME" publish --access public --tag "$DIST_TAG" --no-git-checks
-          rm -f "$HOME/.npmrc"
 
   create-release:
     needs: release

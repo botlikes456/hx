@@ -1,0 +1,84 @@
+name: Release Given Package
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: 'Package to publish (for example @hxbl/page)'
+        required: true
+        default: '@hxbl/page'
+      version:
+        description: 'Version to publish; leave empty to use the package.json version'
+        required: false
+        default: ''
+      dist_tag:
+        description: 'npm dist-tag for the published version'
+        required: true
+        default: 'latest'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-given-${{ inputs.package }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 11.5.2
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm run build:all
+
+      - name: Publish package with NPM_TOKEN
+        env:
+          NPM_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          PACKAGE_NAME: ${{ inputs.package }}
+          PACKAGE_VERSION: ${{ inputs.version }}
+          DIST_TAG: ${{ inputs.dist_tag }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NPM_AUTH_TOKEN:-}" ]; then
+            echo "::error::NPM_TOKEN is not configured"
+            exit 1
+          fi
+          case "$PACKAGE_NAME" in
+            @hxbl/data) DIR="hx-data" ;;
+            @hxbl/components) DIR="hx-components" ;;
+            @hxbl/page) DIR="hx-page" ;;
+            *)
+              echo "::error::Unsupported package $PACKAGE_NAME"
+              exit 1
+              ;;
+          esac
+          if [ -n "${PACKAGE_VERSION:-}" ]; then
+            node -e '
+              const fs = require("fs");
+              const manifest = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+              manifest.version = process.argv[2];
+              fs.writeFileSync(process.argv[1], JSON.stringify(manifest, null, "\t") + "\n");
+            ' "$DIR/package.json" "$PACKAGE_VERSION"
+          fi
+          # A new package cannot use OIDC trusted publishing until it exists and has a
+          # trusted publisher configured. This workflow is the explicit token bootstrap path.
+          unset ACTIONS_ID_TOKEN_REQUEST_URL ACTIONS_ID_TOKEN_REQUEST_TOKEN
+          printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_AUTH_TOKEN" > "$HOME/.npmrc"
+          pnpm --filter "$PACKAGE_NAME" publish --access public --tag "$DIST_TAG" --no-git-checks
+          rm -f "$HOME/.npmrc"
