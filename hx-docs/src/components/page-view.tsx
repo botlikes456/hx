@@ -4,7 +4,7 @@ import {resolvePage, type PageEntry} from '../lib/content';
 import {getNavAreas} from '../nav';
 import {getDocsStrings} from '../lib/i18n';
 import {DOCS_LANGUAGES} from '../lib/languages';
-import {Demo} from './Demo';
+import {Demo} from './demo';
 
 interface Heading {
 	id: string;

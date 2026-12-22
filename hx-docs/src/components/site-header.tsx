@@ -7,8 +7,8 @@ import {resolvePage} from '../lib/content';
 import {DOCS_LANGUAGES, contentPathOfPath, languageOfPath, storeLanguage} from '../lib/languages';
 import {getDocsStrings, type DocsStrings} from '../lib/i18n';
 import {CHU_LANGUAGE, CHU_THEME, applyTheme, getStoredTheme, isThemeAllowed, themeForLanguage, themesForLanguage, type DocsTheme} from '../lib/theme';
-import {SearchDialog} from './SearchDialog';
-import {SiteSidebar} from './SiteSidebar';
+import {SearchDialog} from './search-dialog';
+import {SiteSidebar} from './site-sidebar';
 
 interface DocVersion {
 	version: string;

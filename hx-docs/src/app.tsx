@@ -1,8 +1,8 @@
 import {HxLanguageContext, HxRoot} from '@hxbl/components';
 import {Outlet, useLocation} from 'react-router';
 import {useEffect} from 'react';
-import {SiteHeader} from './components/SiteHeader';
-import {SiteSidebar} from './components/SiteSidebar';
+import {SiteHeader} from './components/site-header';
+import {SiteSidebar} from './components/site-sidebar';
 import {getLanguageInfo, languageOfPath} from './lib/languages';
 
 export const App = () => {

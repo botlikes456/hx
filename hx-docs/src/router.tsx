@@ -1,6 +1,6 @@
 import {createHashRouter, redirect} from 'react-router';
-import {App} from './App';
-import {PageView} from './components/PageView';
+import {App} from './app';
+import {PageView} from './components/page-view';
 import {resolvePage} from './lib/content';
 import {detectLanguage, isDocsLanguage} from './lib/languages';
 
