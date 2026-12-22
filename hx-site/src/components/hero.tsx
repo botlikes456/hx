@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {EXTERNAL_LINKS} from '../i18n';
-import {CompactOrderPage, type SiteStrings} from '../demos/OrderPage';
-import {HxScope} from './HxScope';
+import {CompactOrderPage, type SiteStrings} from '../demos/order-page';
+import {HxScope} from './hx-scope';
 
 const InstallPill = ({strings}: {strings: SiteStrings}) => {
 	const h = strings.hero;

@@ -37,7 +37,7 @@ export const orderModel = ERO.reactive<OrderData>({
 		email: 'ada@example.com',
 		amount: 1250.5,
 		priority: 'normal',
-		dueDate: '2026-02-03',
+		dueDate: '2026/02/03',
 		notes: 'Deliver before noon.',
 		locked: false
 	},
@@ -61,7 +61,7 @@ export const resetOrder = (lastActionLabel: string): void => {
 	orderModel.order.email = 'ada@example.com';
 	orderModel.order.amount = 1250.5;
 	orderModel.order.priority = 'normal';
-	orderModel.order.dueDate = '2026-02-03';
+	orderModel.order.dueDate = '2026/02/03';
 	orderModel.order.notes = 'Deliver before noon.';
 	orderModel.order.locked = false;
 	orderModel.items.splice(0, orderModel.items.length, ...createInitialItems());

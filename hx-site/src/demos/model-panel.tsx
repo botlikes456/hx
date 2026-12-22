@@ -1,7 +1,7 @@
 import {ERO} from '@hxbl/data';
 import {useEffect, useReducer} from 'react';
-import type {SiteStrings} from './OrderPage';
-import {modelEvents, orderModel} from './orderModel';
+import type {SiteStrings} from './order-page';
+import {modelEvents, orderModel} from './order-model';
 
 interface ModelLine {
 	path: string;

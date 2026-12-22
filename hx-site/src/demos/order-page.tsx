@@ -25,7 +25,7 @@ import {
 } from '@hxbl/page';
 import {useEffect} from 'react';
 import type {Language, SITE_TEXTS} from '../i18n';
-import {orderModel, resetOrder, setOrderAction} from './orderModel';
+import {orderModel, resetOrder, setOrderAction} from './order-model';
 
 export type SiteStrings = (typeof SITE_TEXTS)['en'];
 
@@ -55,17 +55,20 @@ export const CompactOrderPage = ({strings}: {strings: SiteStrings}) => {
 			grid.c12({gridColumnSpan: 12, gapX: 'sm', gapY: 'sm'}, [
 				input({
 					$field: 'order.customer',
+					$change: {on: 'order.customer', handle: () => 'repaint'},
 					gridColumnSpan: 6,
 					$label: dsl.previewCustomer
 				}),
 				select({
 					$field: 'order.priority',
+					$change: {on: 'order.priority', handle: () => 'repaint'},
 					gridColumnSpan: 6,
 					$label: dsl.previewPriority,
 					options: priorityOptions({normal: dsl.priorityNormal, high: dsl.priorityHigh})
 				}),
 				datetime({
 					$field: 'order.dueDate',
+					$change: {on: 'order.dueDate', handle: () => 'repaint'},
 					gridColumnSpan: 12,
 					$label: dsl.previewDue,
 					displayFormat: '@d/ymd',
@@ -193,6 +196,7 @@ const buildScenarioTree = (strings: SiteStrings) => {
 						body: grid.c12({gridColumnSpan: 12, gapX: 'md', gapY: 'md'}, [
 							input({
 								$field: 'order.customer',
+								$change: {on: 'order.customer', handle: () => 'repaint'},
 								gridColumnSpan: 6,
 								$label: s.customer,
 								$labelTooltip: {content: s.customerTooltip, icon: 'required'},
@@ -207,6 +211,7 @@ const buildScenarioTree = (strings: SiteStrings) => {
 							}),
 							input({
 								$field: 'order.email',
+								$change: {on: 'order.email', handle: () => 'repaint'},
 								gridColumnSpan: 6,
 								$label: s.email,
 								$disabled: {on: 'order.locked', handle: isLocked, default: false},
@@ -220,6 +225,7 @@ const buildScenarioTree = (strings: SiteStrings) => {
 							}),
 							input.number('@ngd8f2x', {
 								$field: 'order.amount',
+								$change: {on: 'order.amount', handle: () => 'repaint'},
 								gridColumnSpan: 6,
 								$label: s.amount,
 								prefix: [
@@ -229,6 +235,7 @@ const buildScenarioTree = (strings: SiteStrings) => {
 							}),
 							select({
 								$field: 'order.priority',
+								$change: {on: 'order.priority', handle: () => 'repaint'},
 								gridColumnSpan: 6,
 								$label: s.priority,
 								options: priority(),
@@ -236,12 +243,16 @@ const buildScenarioTree = (strings: SiteStrings) => {
 							}),
 							datetime({
 								$field: 'order.dueDate',
+								$change: {on: 'order.dueDate', handle: () => 'repaint'},
 								gridColumnSpan: 6,
 								$label: s.dueDate,
+								displayFormat: '@d/ymd',
+								valueFormat: 'y/m/d',
 								clearable: true
 							}),
 							textarea({
 								$field: 'order.notes',
+								$change: {on: 'order.notes', handle: () => 'repaint'},
 								gridColumnSpan: 6,
 								rows: 3,
 								$label: s.notes,

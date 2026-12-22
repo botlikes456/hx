@@ -5,7 +5,7 @@ import '@fontsource-variable/inter-tight/index.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import './styles/site.css';
-import {App} from './App';
+import {App} from './app';
 import {HxZhCnDefaults} from './lib/hx-zh-cn';
 
 StdHxLanguages.install('en', HxI18NDefaults);

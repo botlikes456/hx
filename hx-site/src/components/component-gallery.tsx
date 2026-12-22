@@ -1,9 +1,9 @@
 import {HxButton, HxDateTimePicker, HxInput, HxLabel, HxSelect, HxTable, HxTabs} from '@hxbl/components';
 import {ERO} from '@hxbl/data';
 import {revealStyle} from '../lib/reveal';
-import type {SiteStrings} from '../demos/OrderPage';
-import {orderModel} from '../demos/orderModel';
-import {HxScope} from './HxScope';
+import type {SiteStrings} from '../demos/order-page';
+import {orderModel} from '../demos/order-model';
+import {HxScope} from './hx-scope';
 
 const galleryModel = ERO.reactive({
 	name: 'Ada Lovelace',

@@ -1,7 +1,7 @@
 import {revealStyle} from '../lib/reveal';
 import type {Language} from '../i18n';
-import {OrderScenario, type SiteStrings} from '../demos/OrderPage';
-import {HxScope} from './HxScope';
+import {OrderScenario, type SiteStrings} from '../demos/order-page';
+import {HxScope} from './hx-scope';
 
 export const ScenarioSection = ({lang, strings}: {lang: Language; strings: SiteStrings}) => {
 	const s = strings.scenario;

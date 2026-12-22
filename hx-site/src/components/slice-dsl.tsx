@@ -1,6 +1,6 @@
 import {revealStyle} from '../lib/reveal';
-import {CompactOrderPage, type SiteStrings} from '../demos/OrderPage';
-import {HxScope} from './HxScope';
+import {CompactOrderPage, type SiteStrings} from '../demos/order-page';
+import {HxScope} from './hx-scope';
 
 const DslCode = ({comment}: {comment: string}) => (
 	<pre className="dsl-code"><code>

@@ -1,7 +1,7 @@
 import {revealStyle} from '../lib/reveal';
-import {BoundFields} from '../demos/BoundFields';
-import {ModelPanel} from '../demos/ModelPanel';
-import type {SiteStrings} from '../demos/OrderPage';
+import {BoundFields} from '../demos/bound-fields';
+import {ModelPanel} from '../demos/model-panel';
+import type {SiteStrings} from '../demos/order-page';
 
 export const SliceReactive = ({strings}: {strings: SiteStrings}) => {
 	const r = strings.reactive;

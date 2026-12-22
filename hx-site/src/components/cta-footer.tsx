@@ -1,5 +1,5 @@
 import {EXTERNAL_LINKS} from '../i18n';
-import type {SiteStrings} from '../demos/OrderPage';
+import type {SiteStrings} from '../demos/order-page';
 import {revealStyle} from '../lib/reveal';
 
 export const CtaFooter = ({strings}: {strings: SiteStrings}) => {

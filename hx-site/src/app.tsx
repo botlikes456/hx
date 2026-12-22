@@ -1,13 +1,13 @@
 import {HxLanguageContext} from '@hxbl/components';
 import {useEffect, useState} from 'react';
 import {readStoredLanguage, SITE_TEXTS, storeLanguage, type Language} from './i18n';
-import {Nav} from './components/Nav';
-import {Hero} from './components/Hero';
-import {SliceReactive} from './components/SliceReactive';
-import {SliceDsl} from './components/SliceDsl';
-import {ComponentGallery} from './components/ComponentGallery';
-import {ScenarioSection} from './components/ScenarioSection';
-import {CtaFooter} from './components/CtaFooter';
+import {Nav} from './components/nav';
+import {Hero} from './components/hero';
+import {SliceReactive} from './components/slice-reactive';
+import {SliceDsl} from './components/slice-dsl';
+import {ComponentGallery} from './components/component-gallery';
+import {ScenarioSection} from './components/scenario-section';
+import {CtaFooter} from './components/cta-footer';
 
 const DOCUMENT_TITLES: Record<Language, string> = {
 	en: 'HX — Interfaces that think in data',
