@@ -54,6 +54,32 @@ const indexHtml = `<!doctype html>
 				margin: 0 0 32px;
 				color: #555;
 			}
+			code {
+				font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+				font-size: 0.9em;
+				padding: 1px 5px;
+				border-radius: 5px;
+				background: #f0f0f2;
+			}
+			.build-badge {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				margin-bottom: 12px;
+				padding: 4px 10px;
+				border-radius: 999px;
+				background: #eef4ff;
+				color: #0066cc;
+				font-size: 12px;
+				font-weight: 600;
+			}
+			.build-badge i {
+				width: 6px;
+				height: 6px;
+				border-radius: 50%;
+				background: #30d158;
+				box-shadow: 0 0 8px #30d158;
+			}
 			ul {
 				list-style: none;
 				margin: 0;
@@ -95,6 +121,13 @@ const indexHtml = `<!doctype html>
 					background: #1a1a1a;
 					border-color: #2a2a2a;
 				}
+				code {
+					background: #262626;
+				}
+				.build-badge {
+					background: rgba(41, 151, 255, 0.15);
+					color: #6cc7ff;
+				}
 				a:hover {
 					border-color: #666;
 				}
@@ -104,7 +137,8 @@ const indexHtml = `<!doctype html>
 	<body>
 		<main>
 			<h1>HX Storybook</h1>
-			<p>Interactive component and page playgrounds.</p>
+			<p><span class="build-badge"><i></i>Latest build</span></p>
+			<p>Interactive component and page playgrounds, rebuilt from <code>main</code> on every push.</p>
 			<ul>
 				<li>
 					<a href="./components/">

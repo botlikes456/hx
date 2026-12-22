@@ -3,6 +3,7 @@ packages:
   - hx-components
   - hx-page
   - hx-docs
+  - hx-site
 allowBuilds:
   esbuild: true
 catalog:
