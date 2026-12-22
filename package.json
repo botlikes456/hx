@@ -19,6 +19,9 @@
 		"test:page": "vp run --filter @hxbl/page test",
 		"docs": "vp run --filter @hxbl/docs dev",
 		"build:docs": "vp run --filter @hxbl/docs build",
+		"build:storybook:components": "vp run --filter @hxbl/data build && vp run --filter @hxbl/components build-storybook",
+		"build:storybook:page": "vp run --filter @hxbl/data build && vp run --filter @hxbl/components build && vp run --filter @hxbl/page build-storybook",
+		"build:storybook-site": "vp run --filter @hxbl/data build && vp run --filter @hxbl/components build-storybook && vp run --filter @hxbl/components build && vp run --filter @hxbl/page build-storybook && node scripts/assemble-storybook-site.mjs",
 		"build:all": "vp run build:data && vp run build:components && vp run build:page",
 		"test:all": "vp run test:data && vp run test:components && vp run test:page"
 	},

@@ -169,3 +169,4 @@ hx-docs/content/*/changelog/overview/sections/01-changelog.mdx
 
 # Storybook static build output
 storybook-static
+storybook-site
