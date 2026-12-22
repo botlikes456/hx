@@ -23,7 +23,7 @@
 	"bugs": {
 		"url": "https://github.com/botlikes456/hx/issues"
 	},
-	"homepage": "https://github.com/botlikes456/hx/tree/main/hx-components",
+	"homepage": "https://botlikes456.github.io/hx/",
 	"type": "module",
 	"style": "dist/hx-components.css",
 	"exports": {

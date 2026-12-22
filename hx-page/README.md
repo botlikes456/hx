@@ -359,6 +359,11 @@ templates triggered via `context.overlay.show(id, model)` from the event-handler
 with use cases, recommended scenarios and examples; `ai/README.md` documents
 the same guidance.
 
+## Documentation
+
+- Documentation: <https://botlikes456.github.io/hx/>
+- Storybook: <https://hxbl-storybook.vercel.app/page/>
+
 ## License
 
 Non-commercial use is licensed under MIT terms. Commercial use requires free

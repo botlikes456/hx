@@ -40,9 +40,8 @@ The stylesheet ships as a single `@layer hx` block, so unlayered application sty
 
 ## Documentation
 
-- English wiki: <https://github.com/botlikes456/hx/wiki>
-- 中文 wiki: <https://github.com/botlikes456/hx/wiki/cn-Home>
-- Sources for both are kept in the repository under `wiki/`.
+- Documentation: <https://botlikes456.github.io/hx/>
+- Storybook: <https://hxbl-storybook.vercel.app/components/>
 
 ## License
 

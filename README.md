@@ -30,6 +30,9 @@ vp run docs
 The documentation lives in `hx-docs/content/` (one directory per page, MDX sections
 plus live demos) and is built as a static site by the `hx-docs` sub-project.
 
+- Documentation: <https://botlikes456.github.io/hx/>
+- Storybook: <https://hxbl-storybook.vercel.app/>
+
 ## License
 
 Non-commercial use is licensed under MIT terms. Commercial use requires free
