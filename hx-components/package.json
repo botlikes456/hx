@@ -23,7 +23,7 @@
 	"bugs": {
 		"url": "https://github.com/botlikes456/hx/issues"
 	},
-	"homepage": "https://botlikes456.github.io/hx/",
+	"homepage": "https://hxbl.vercel.app/",
 	"type": "module",
 	"style": "dist/hx-components.css",
 	"exports": {

@@ -40,6 +40,7 @@ The stylesheet ships as a single `@layer hx` block, so unlayered application sty
 
 ## Documentation
 
+- Site: <https://hxbl.vercel.app/>
 - Documentation: <https://botlikes456.github.io/hx/>
 - Storybook: <https://hxbl-storybook.vercel.app/components/>
 

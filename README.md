@@ -3,6 +3,7 @@
 [![npm @hxbl/components](https://img.shields.io/npm/v/@hxbl/components.svg?label=components)](https://www.npmjs.com/package/@hxbl/components)
 [![npm @hxbl/data](https://img.shields.io/npm/v/@hxbl/data.svg?label=data)](https://www.npmjs.com/package/@hxbl/data)
 [![npm @hxbl/page](https://img.shields.io/npm/v/@hxbl/page.svg?label=page)](https://www.npmjs.com/package/@hxbl/page)
+[![site](https://img.shields.io/badge/site-live-brightgreen)](https://hxbl.vercel.app/)
 [![docs](https://img.shields.io/badge/docs-online-blue)](https://botlikes456.github.io/hx/)
 [![Storybook](https://img.shields.io/badge/Storybook-live-orange)](https://hxbl-storybook.vercel.app/)
 [![license](https://img.shields.io/badge/license-MIT%20%2B%20commercial%20registration-lightgrey)](./LICENSE)
@@ -29,6 +30,7 @@ vp install
 vp run build:all
 vp run test:all
 vp run storybook:components
+vp run dev:site
 vp run docs
 ```
 
@@ -37,6 +39,7 @@ vp run docs
 The documentation lives in `hx-docs/content/` (one directory per page, MDX sections
 plus live demos) and is built as a static site by the `hx-docs` sub-project.
 
+- Site: <https://hxbl.vercel.app/>
 - Documentation: <https://botlikes456.github.io/hx/>
 - Storybook: <https://hxbl-storybook.vercel.app/>
 
