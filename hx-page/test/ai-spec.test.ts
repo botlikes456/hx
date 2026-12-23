@@ -324,21 +324,37 @@ describe('ai spec coverage', () => {
 		expect(vocabulary.patterns.length).toBeGreaterThanOrEqual(10);
 		const knownNodes = new Set(NODES.map((spec) => spec.type));
 		const knownWraps = new Set(vocabulary.wrap_nodes.map((wrap) => wrap.name));
+		const names = vocabulary.patterns.map((pattern) => pattern.name);
+		const nameSet = new Set(names);
 		for (const pattern of vocabulary.patterns) {
 			expect(pattern.name.length, 'pattern name').toBeGreaterThan(0);
 			expect(pattern.when.length, pattern.name).toBeGreaterThan(0);
 			expect(pattern.how.length, pattern.name).toBeGreaterThan(0);
 			expect(pattern.example.length, pattern.name).toBeGreaterThan(0);
+			expect(pattern.tags.length, `${pattern.name}: tags`).toBeGreaterThan(0);
+			for (const tag of pattern.tags) {
+				expect(tag.length, `${pattern.name}: tag`).toBeGreaterThan(0);
+			}
+			expect(pattern.related.length, `${pattern.name}: related`).toBeGreaterThan(0);
+			for (const related of pattern.related) {
+				expect(nameSet.has(related), `${pattern.name}: related ${related}`).toBe(true);
+				expect(related, `${pattern.name}: self related`).not.toBe(pattern.name);
+			}
 			expect(pattern.nodes.length, pattern.name).toBeGreaterThan(0);
 			for (const node of pattern.nodes) {
 				expect(knownNodes.has(node) || knownWraps.has(node) || node === 'rc', `${pattern.name}: ${node}`).toBe(true);
 			}
 		}
-		const names = vocabulary.patterns.map((pattern) => pattern.name);
 		expect(names).toContain('native-check-validation-and-label-wrapper');
 		expect(names).toContain('overlay-templates-and-context');
 		expect(names).toContain('data-table-with-criteria');
+		expect(names).toContain('static-page-files-and-separated-functions');
 		expect(vocabulary.guide).toContain('patterns');
+		expect(vocabulary.guide).toContain('Pattern index');
+		for (const name of names) {
+			expect(vocabulary.guide, `guide pattern index: ${name}`).toContain(`- ${name} [`);
+		}
+		expect(vocabulary.guide).toContain('static-page-files-and-separated-functions');
 		expect(vocabulary.guide).toContain('dialog.edit');
 		expect(vocabulary.guide).toContain('context.overlay.show');
 		const overlayPattern = vocabulary.patterns.find((pattern) => pattern.name === 'overlay-templates-and-context');

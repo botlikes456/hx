@@ -89,7 +89,11 @@ export type UsagePatternExampleFormat = 'dsl' | 'typescript' | 'questions';
 /** A recommended usage pattern showing how to combine nodes with native HX capabilities. */
 export interface UsagePattern {
 	readonly name: string;
-	/** `page-dsl` for page expressions, `runtime` for ERO/data snippets, `workflow` for design process guidance. */
+	/** Short search keywords for retrieval. */
+	readonly tags: readonly string[];
+	/** Names of related patterns for follow-up reading. */
+	readonly related: readonly string[];
+	/** `page-dsl` for page expressions, `runtime` for ERO/data/code-organization snippets, `workflow` for design process guidance. */
 	readonly kind: UsagePatternKind;
 	/** `dsl` is a standalone page expression, `typescript` is a code snippet, `questions` is a question/answer checklist snippet. */
 	readonly exampleFormat: UsagePatternExampleFormat;

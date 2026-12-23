@@ -44,10 +44,13 @@ few fields are written by constructors/factories (`flex.direction`,
 - `version`, `description`, `guide`, `example`, `nodes`, `wrap_nodes`, `types`,
   `bases` — the node/field schema and how to read it.
 - `patterns` — scenario-oriented recipes and workflow guidance. Each entry
-  has `name`, `kind` (`page-dsl`, `runtime` or `workflow`),
+  has `name`, `tags`, `related`, `kind` (`page-dsl`, `runtime` or `workflow`),
   `exampleFormat` (`dsl`, `typescript` or `questions`), `when`, `how`, `nodes`
-  and `example`. Patterns are task-shaped ("when you need X, combine nodes like
-  this") and carry the actionable checks that are easy to miss, including
+  and `example`. `tags` are short retrieval keywords and `related` lists
+  related pattern names. `guide` ends with a generated pattern index
+  (`name [kind]: when`) built from this array. Patterns are task-shaped
+  ("when you need X, combine nodes like this") and carry the actionable checks
+  that are easy to miss, including
   audience calibration, requirements Q&A, design JSON, page layout/states/
   accessibility, page-level initialization (`PageInitOptions`: `authorize`,
   `params`, `model`, `ReadyPage`, `ErrorPage`), runtime validation and render
@@ -55,7 +58,8 @@ few fields are written by constructors/factories (`flex.direction`,
   `configHxPageValidation`/`configHxPageAiGuidance`), form submit validation
   dispatch (`context.checks.check`), `HxContext` event-handler APIs,
   format-input pattern kits, date-time calendar providers, escape-hatch
-  selection (`hxc`/`rc`), custom node registration, page testing and
+  selection (`hxc`/`rc`), custom node registration, page source organization
+  (`static-page-files-and-separated-functions`), page testing and
   invalid-tree debugging, visual verification, i18n/language switching and
   theme/custom-skin switching.
 - `catalog`, `composition` — the node/component inventory and composition-only
@@ -84,7 +88,11 @@ AI assistance); there is no build-time generation. When a component prop changes
 update its `fields.ts` in the same change. `test/ai-spec.test.ts` asserts each
 node's fields match its field table plus the shared/DOM/wrapper fields exactly,
 that required/optional stay mutually exclusive, that every element base exists,
-and that every usage pattern is well-formed. `test/acceptance.test.ts` asserts
+and that every usage pattern is well-formed (including non-empty `tags` and
+existing `related` pattern names). `hx-docs/scripts/check-ai-patterns.mjs` runs
+during the docs build and verifies that every pattern name from `PATTERNS`
+appears in the Recommended Patterns table of every localized ai-vocabulary
+page. `test/acceptance.test.ts` asserts
 that every node has constructor/render fixtures, that every field rejects an
 invalid value with a field-named error and that shared visual/reactive props
 render their data attributes.
@@ -100,10 +108,10 @@ Adding or changing a page node touches several places at once:
 3. Tests: update `test/ai-spec.test.ts` (`NODE_FIELD_TABLES` and the shared-field
    sets), `test/acceptance-fixtures.ts` (`FIXTURES`) and `test/stories.test.ts`
    (`storyModules`) when a story module is added.
-4. Docs: update all localized `hx-docs/content/{en,zh-CN,fr,lzh}/page/` sections
+4. Docs: update all localized `hx-docs/content/{all languages}/page/` sections
    and the package README / AGENTS quick reference, then run
-   `vp run build:page` to regenerate `dist/ai/vocabulary.json` and
-   `vp run test:page`.
+   `vp run build:page` to regenerate `dist/ai/vocabulary.json`,
+   `vp run test:page`, and `node hx-docs/scripts/check-ai-patterns.mjs`.
 
 
 ## Acceptance standard
@@ -147,6 +155,9 @@ sources or any other file. Use these as the review checklist for every change:
      scoped Q&A with defaults through design JSON, implementation patterns,
      validation and visual verification to delivery with assumptions and
      unverified items explicitly stated.
+   - `patterns` entries carry `tags` and valid `related` names, `guide` ends
+     with the generated pattern index, and page source organization is covered
+     by `static-page-files-and-separated-functions`.
    - `page_examples` stay complete and validated; patterns remain task-shaped
      with parseable examples and a condensed `skills` reference entry.
 

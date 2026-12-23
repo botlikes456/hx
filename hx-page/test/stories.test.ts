@@ -15,6 +15,7 @@ import * as overlaysStories from '../stories/overlays.stories';
 import * as pageExamplesStories from '../stories/page-examples.stories';
 import * as reactiveStories from '../stories/reactive.stories';
 import * as showcaseStories from '../stories/showcase.stories';
+import * as staticPageFilesStories from '../stories/static-page-files.stories';
 import * as structureStories from '../stories/structure.stories';
 
 const storyModules: Record<string, Record<string, unknown>> = {
@@ -28,6 +29,7 @@ const storyModules: Record<string, Record<string, unknown>> = {
 	'../stories/page-examples.stories.tsx': pageExamplesStories as unknown as Record<string, unknown>,
 	'../stories/reactive.stories.tsx': reactiveStories as unknown as Record<string, unknown>,
 	'../stories/showcase.stories.tsx': showcaseStories as unknown as Record<string, unknown>,
+	'../stories/static-page-files.stories.tsx': staticPageFilesStories as unknown as Record<string, unknown>,
 	'../stories/structure.stories.tsx': structureStories as unknown as Record<string, unknown>
 };
 

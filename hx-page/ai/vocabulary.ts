@@ -84,6 +84,8 @@ const WRAP_NODES: readonly WrapNode[] = [
 const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'reactive-model-and-inherited-binding',
+		tags: ['reactive', 'model', 'inherited', 'binding'],
+		related: ['reactive-visibility-disabled-readonly', 'ero-model-path-and-array-gotchas'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Building forms or editable pages that read and write reactive application data.',
@@ -93,6 +95,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'native-check-validation-and-label-wrapper',
+		tags: ['native', 'check', 'validation', 'label', 'wrapper'],
+		related: ['form-submit-and-check-dispatch', 'plain-text-props-not-label-nodes'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'A form field needs a label, required marker/tooltip and inline validation messages.',
@@ -102,6 +106,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'form-value-conversion-and-commit',
+		tags: ['form', 'value', 'conversion', 'commit'],
+		related: ['upload-format-and-datetime-fields', 'form-control-sizing-and-commit'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Stored model values have a different shape than displayed control values, or controls need custom commit timing.',
@@ -111,6 +117,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'form-submit-and-check-dispatch',
+		tags: ['form', 'submit', 'check', 'dispatch'],
+		related: ['native-check-validation-and-label-wrapper', 'destructive-confirmation-and-feedback'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Submitting a form, saving an overlay or running a scoped validation pass after binding fields with $check.',
@@ -120,6 +128,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'reactive-visibility-disabled-readonly',
+		tags: ['reactive', 'visibility', 'disabled', 'readonly'],
+		related: ['reactive-model-and-inherited-binding', 'reactive-model-reads-and-repaint'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Fields, sections or actions depend on other model values without remounting components.',
@@ -129,6 +139,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'native-tooltip-and-label-tooltip',
+		tags: ['native', 'tooltip', 'label', 'tooltip'],
+		related: ['plain-text-props-not-label-nodes', 'overlay-and-popup-sizing'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Explaining a control or annotation on hover.',
@@ -138,6 +150,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'overlay-templates-and-context',
+		tags: ['overlay', 'templates', 'context'],
+		related: ['overlay-and-popup-sizing', 'destructive-confirmation-and-feedback'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Showing dialogs, drawers, confirmations, alerts or toasts.',
@@ -147,6 +161,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'data-table-with-criteria',
+		tags: ['data', 'table', 'criteria'],
+		related: ['list-page-toolbar-filters-and-bulk-actions', 'table-layout-metrics-and-columns'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Rendering lists with sorting, filtering, fuzzy search, pagination or footer actions.',
@@ -156,6 +172,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'table-nested-and-group-rows',
+		tags: ['table', 'nested', 'group', 'rows'],
+		related: ['data-table-with-criteria', 'table-inline-add-and-bulk-removal'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'A table needs expandable detail rows under data rows, summary/group rows, or pinned columns.',
@@ -165,6 +183,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'table-inline-add-and-bulk-removal',
+		tags: ['table', 'inline', 'add', 'bulk', 'removal'],
+		related: ['data-table-with-criteria', 'table-row-actions-and-row-height'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'A table needs inline row creation or built-in bulk removal with row selection checkboxes.',
@@ -174,6 +194,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'dynamic-option-controls',
+		tags: ['dynamic', 'option', 'controls'],
+		related: ['form-value-conversion-and-commit', 'reactive-visibility-disabled-readonly'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Select, multi-select, grouped checkbox/radio or read-only option label needs static, async or dependent options.',
@@ -183,6 +205,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'layout-containers-and-model-propagation',
+		tags: ['layout', 'containers', 'model', 'propagation'],
+		related: ['reactive-model-and-inherited-binding', 'grid-layout-containers'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Composing cards, page sections, grids or tabbed forms.',
@@ -192,6 +216,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'native-dom-groups-and-events',
+		tags: ['native', 'dom', 'groups', 'events'],
+		related: ['scenario-specific-style-hooks', 'styling-tokens-slots-and-rtl'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'A node needs HTML attributes, inline CSS, DOM event handlers or reactive data-* attributes.',
@@ -201,6 +227,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'content-slots-and-react-nodes',
+		tags: ['content', 'slots', 'react', 'nodes'],
+		related: ['plain-text-props-not-label-nodes', 'escape-hatch-hxc-and-rc'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Filling children, labels, table cells, tabs, options, tooltips or footer content with plain text, numbers, React elements or nested page nodes.',
@@ -210,6 +238,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'scenario-specific-style-hooks',
+		tags: ['scenario', 'specific', 'style', 'hooks'],
+		related: ['styling-tokens-slots-and-rtl', 'native-dom-groups-and-events'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'An input needs embedded prefix/suffix labels or icons, or another scenario-specific data-hx-* visual style.',
@@ -219,6 +249,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'upload-format-and-datetime-fields',
+		tags: ['upload', 'format', 'datetime', 'fields'],
+		related: ['upload-io-and-validation', 'date-time-formats-and-calendars'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Collecting files, formatted numbers/integers/datetimes or calendar values.',
@@ -228,6 +260,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'grid-layout-containers',
+		tags: ['grid', 'layout', 'containers'],
+		related: ['grid-column-span-defaults', 'grid-rows-columns-and-cell-placement'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Choosing how children are placed inside grid-based containers (HxGrid, panel body, tab body, table and the non-grid containers).',
@@ -237,6 +271,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'grid-column-span-defaults',
+		tags: ['grid', 'column', 'span', 'defaults'],
+		related: ['grid-layout-containers', 'grid-rows-columns-and-cell-placement'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Placing children inside a grid, a panel body, a tabs body or the page grid root.',
@@ -246,6 +282,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'layout-spacing-and-extension',
+		tags: ['layout', 'spacing', 'extension'],
+		related: ['layout-tokens-and-component-metrics', 'grid-rows-columns-and-cell-placement'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Choosing margin/padding/gap values, overriding exact spacing, or extending the preset token/slot system without breaking layout.',
@@ -255,6 +293,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'grid-rows-columns-and-cell-placement',
+		tags: ['grid', 'rows', 'columns', 'cell', 'placement'],
+		related: ['grid-layout-containers', 'grid-column-span-defaults'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Placing cells on specific grid rows/columns, spanning rows, or fixing layout rows/columns that collapse or overflow.',
@@ -264,6 +304,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'plain-text-props-not-label-nodes',
+		tags: ['plain', 'text', 'props', 'label', 'nodes'],
+		related: ['content-slots-and-react-nodes', 'tabs-header-plain-text'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Passing static text to component props that accept page content, or setting panel/tabs headers, placeholders, messages and table/pagination keys.',
@@ -273,6 +315,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'table-row-actions-and-row-height',
+		tags: ['table', 'row', 'actions', 'row', 'height'],
+		related: ['table-layout-metrics-and-columns', 'table-inline-add-and-bulk-removal'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Putting actions or buttons inside table body cells, using custom footer content, or wanting taller table rows.',
@@ -282,6 +326,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'tabs-header-plain-text',
+		tags: ['tabs', 'header', 'plain', 'text'],
+		related: ['tabs-layout-and-body-container', 'plain-text-props-not-label-nodes'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Defining tab headers, especially with icons or custom labels.',
@@ -291,6 +337,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'reactive-model-reads-and-repaint',
+		tags: ['reactive', 'model', 'reads', 'repaint'],
+		related: ['reactive-visibility-disabled-readonly', 'ero-model-path-and-array-gotchas'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Mutating a reactive model from event handlers, toggling flags that affect other fields, or displaying a derived value from a model field.',
@@ -300,6 +348,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'explicit-vertical-padding',
+		tags: ['explicit', 'vertical', 'padding'],
+		related: ['layout-spacing-and-extension', 'layout-tokens-and-component-metrics'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Adding vertical padding or spacing to a flex/grid/box/panel/actions container or other HX node.',
@@ -309,6 +359,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'actions-popup-width',
+		tags: ['actions', 'popup', 'width'],
+		related: ['overlay-and-popup-sizing', 'layout-tokens-and-component-metrics'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Using an actions dropdown as a standalone child of a block container (box, panel body block, page block flow) rather than inside a flex row.',
@@ -318,6 +370,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'page-visual-composition',
+		tags: ['page', 'visual', 'composition'],
+		related: ['layout-tokens-and-component-metrics', 'visual-verification-loop'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Composing a realistic page or showcase so it looks like a product screen rather than a component test harness.',
@@ -327,6 +381,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'layout-tokens-and-component-metrics',
+		tags: ['layout', 'tokens', 'component', 'metrics'],
+		related: ['explicit-vertical-padding', 'layout-spacing-and-extension'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Choosing default sizes, gaps, paddings, row/header heights, popup widths and alignment for real pages.',
@@ -336,6 +392,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'ero-model-path-and-array-gotchas',
+		tags: ['ero', 'model', 'path', 'array', 'gotchas'],
+		related: ['reactive-model-and-inherited-binding', 'reactive-model-reads-and-repaint'],
 
 		kind: 'runtime',
 		exampleFormat: 'typescript',		when: 'Binding and mutating ERO reactive models, subscribing to changes, and working with arrays or nested paths.',
@@ -345,6 +403,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'page-initializer-and-states',
+		tags: ['page', 'initializer', 'states'],
+		related: ['runtime-validation-and-render-config', 'loading-empty-error-no-permission-states'],
 
 		kind: 'runtime',
 		exampleFormat: 'typescript',		when: 'Bootstrapping a page that needs authorization, page parameters or an async model before rendering, and handling loading/error states at the page boundary.',
@@ -354,6 +414,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'runtime-validation-and-render-config',
+		tags: ['runtime', 'validation', 'render', 'config'],
+		related: ['page-initializer-and-states', 'page-testing-and-verification'],
 
 		kind: 'runtime',
 		exampleFormat: 'typescript',		when: 'Validating a generated tree, mounting a page in an app, or toggling page validation and AI guidance in development or production.',
@@ -363,6 +425,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'host-settings-and-extension-apis',
+		tags: ['host', 'settings', 'extension', 'apis'],
+		related: ['i18n-setup-and-language-switching', 'theme-switching-and-built-in-skins'],
 
 		kind: 'runtime',
 		exampleFormat: 'typescript',		when: 'Configuring HX defaults globally, wrapping the host app with HxRoot, or building host React components/custom nodes with exported hooks and utilities.',
@@ -372,6 +436,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'panel-layout-and-collapse',
+		tags: ['panel', 'layout', 'collapse'],
+		related: ['enterprise-layout-columns-and-panels', 'tabs-layout-and-body-container'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Building collapsible sections or card-like containers with HxPanel.',
@@ -381,6 +447,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'tabs-layout-and-body-container',
+		tags: ['tabs', 'layout', 'body', 'container'],
+		related: ['tabs-header-plain-text', 'panel-layout-and-collapse'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Composing tabbed pages and controlling tab header/body sizing and layout.',
@@ -390,6 +458,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'table-layout-metrics-and-columns',
+		tags: ['table', 'layout', 'metrics', 'columns'],
+		related: ['data-table-with-criteria', 'table-row-actions-and-row-height'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Tuning table dimensions, column widths, scrolling, headers, row index or footer layout.',
@@ -399,6 +469,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'form-control-sizing-and-commit',
+		tags: ['form', 'control', 'sizing', 'commit'],
+		related: ['form-value-conversion-and-commit', 'upload-format-and-datetime-fields'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Laying out forms and tuning input/select/date-time/checkbox/radio sizing, placeholders and commit timing.',
@@ -408,6 +480,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'overlay-and-popup-sizing',
+		tags: ['overlay', 'popup', 'sizing'],
+		related: ['overlay-templates-and-context', 'actions-popup-width'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Sizing dialogs, drawers, alerts, toasts, action/select popups and tooltips and handling overlay focus.',
@@ -417,6 +491,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'keyboard-and-focus-behavior',
+		tags: ['keyboard', 'focus', 'behavior'],
+		related: ['accessibility-labels-focus-keyboard', 'overlay-and-popup-sizing'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Designing forms, menus, tabs, pagination or overlays with predictable keyboard and focus behavior.',
@@ -426,6 +502,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'upload-io-and-validation',
+		tags: ['upload', 'io', 'validation'],
+		related: ['upload-format-and-datetime-fields', 'date-time-formats-and-calendars'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Building file upload controls with validation, progress, retry and preview.',
@@ -435,6 +513,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'date-time-formats-and-calendars',
+		tags: ['date', 'time', 'formats', 'calendars'],
+		related: ['upload-format-and-datetime-fields', 'form-control-sizing-and-commit'],
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',
 		when: 'Building date, time or datetime fields with formats, locale calendars or validation.',
@@ -444,6 +524,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'styling-tokens-slots-and-rtl',
+		tags: ['styling', 'tokens', 'slots', 'rtl'],
+		related: ['custom-skin-token-overrides', 'theme-switching-and-built-in-skins'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Overriding component visuals, using tokens, or building RTL/theme-aware pages.',
@@ -453,6 +535,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'enterprise-page-shell-and-breadcrumbs',
+		tags: ['enterprise', 'page', 'shell', 'breadcrumbs'],
+		related: ['enterprise-layout-columns-and-panels', 'sticky-bottom-action-bar'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Designing an internal enterprise page that needs a page title, breadcrumb navigation, content panels and consistent page chrome.',
@@ -462,6 +546,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'enterprise-layout-columns-and-panels',
+		tags: ['enterprise', 'layout', 'columns', 'panels'],
+		related: ['enterprise-page-shell-and-breadcrumbs', 'panel-layout-and-collapse'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Laying out an enterprise form, detail page or dashboard with 3- or 4-column fields and multiple grouped panels.',
@@ -471,6 +557,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'sticky-bottom-action-bar',
+		tags: ['sticky', 'bottom', 'action', 'bar'],
+		related: ['enterprise-page-shell-and-breadcrumbs', 'enterprise-layout-columns-and-panels'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'A form, detail or edit page needs primary and secondary actions pinned at the bottom of the viewport or scroll container.',
@@ -480,6 +568,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'spec-or-chat-to-page-delivery-workflow',
+		tags: ['spec', 'or', 'chat', 'page', 'delivery', 'workflow'],
+		related: ['audience-and-background-calibration', 'spec-to-design-json-first', 'visual-verification-loop'],
 
 		kind: 'workflow',
 		exampleFormat: 'typescript',		when: 'Turning a written spec, user story or an informal chat request into a finished HX page — the top-level playbook that composes the other workflow and DSL patterns.',
@@ -489,6 +579,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'audience-and-background-calibration',
+		tags: ['audience', 'background', 'calibration'],
+		related: ['design-discovery-qa', 'spec-or-chat-to-page-delivery-workflow'],
 
 		kind: 'workflow',
 		exampleFormat: 'questions',		when: 'At the start of any page-design or coding-assistance conversation, before asking requirements questions or proposing a layout.',
@@ -498,6 +590,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'spec-to-design-json-first',
+		tags: ['spec', 'design', 'json', 'first'],
+		related: ['design-discovery-qa', 'spec-or-chat-to-page-delivery-workflow'],
 
 		kind: 'workflow',
 		exampleFormat: 'typescript',		when: 'Starting a new page from a product spec, user story, screenshot description or API contract.',
@@ -507,6 +601,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'design-discovery-qa',
+		tags: ['design', 'discovery', 'qa'],
+		related: ['audience-and-background-calibration', 'spec-to-design-json-first'],
 
 		kind: 'workflow',
 		exampleFormat: 'questions',		when: 'Requirements are short or ambiguous; ask before locking the page design, JSON structure and UI.',
@@ -516,6 +612,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'loading-empty-error-no-permission-states',
+		tags: ['loading', 'empty', 'error', 'permission', 'states'],
+		related: ['page-initializer-and-states', 'responsive-narrow-layout-without-breakpoints'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Ensuring a page handles loading, empty, error and no-permission states instead of only the happy path.',
@@ -525,6 +623,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'responsive-narrow-layout-without-breakpoints',
+		tags: ['responsive', 'narrow', 'layout', 'without', 'breakpoints'],
+		related: ['enterprise-layout-columns-and-panels', 'page-visual-composition'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Making an enterprise page usable on narrow or embedded hosts when the DSL has no breakpoint props.',
@@ -534,6 +634,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'accessibility-labels-focus-keyboard',
+		tags: ['accessibility', 'labels', 'focus', 'keyboard'],
+		related: ['keyboard-and-focus-behavior', 'destructive-confirmation-and-feedback'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Designing forms, toolbars, overlays and tables that need to be usable by keyboard and assistive technology.',
@@ -543,6 +645,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'destructive-confirmation-and-feedback',
+		tags: ['destructive', 'confirmation', 'feedback'],
+		related: ['overlay-templates-and-context', 'accessibility-labels-focus-keyboard'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'A page has delete, disable, reset, submit or other risky actions that need confirmation and clear success/error feedback.',
@@ -552,6 +656,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'list-page-toolbar-filters-and-bulk-actions',
+		tags: ['list', 'page', 'toolbar', 'filters', 'bulk', 'actions'],
+		related: ['data-table-with-criteria', 'table-inline-add-and-bulk-removal'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Building an enterprise list/table page with filters, sorting, search, pagination, row actions and safe bulk removal.',
@@ -561,6 +667,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'visual-verification-loop',
+		tags: ['visual', 'verification', 'loop'],
+		related: ['page-visual-composition', 'page-testing-and-verification'],
 
 		kind: 'workflow',
 		exampleFormat: 'typescript',		when: 'After generating or editing a page, before telling the user it is finished.',
@@ -570,6 +678,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'i18n-setup-and-language-switching',
+		tags: ['i18n', 'setup', 'language', 'switching'],
+		related: ['theme-switching-and-built-in-skins', 'host-settings-and-extension-apis'],
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',
 		when: 'Building a page that must display multiple languages and let users switch language at runtime.',
@@ -579,6 +689,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'theme-switching-and-built-in-skins',
+		tags: ['theme', 'switching', 'built', 'skins'],
+		related: ['custom-skin-token-overrides', 'i18n-setup-and-language-switching'],
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',
 		when: 'Supporting light, dark, system-following or custom theme skins in an application page.',
@@ -588,6 +700,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'custom-skin-token-overrides',
+		tags: ['custom', 'skin', 'token', 'overrides'],
+		related: ['theme-switching-and-built-in-skins', 'styling-tokens-slots-and-rtl'],
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',
 		when: 'Creating a branded theme, a custom skin, or restyling a page region without writing component-specific CSS.',
@@ -597,6 +711,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'realistic-showcase-story',
+		tags: ['realistic', 'showcase', 'story'],
+		related: ['page-visual-composition', 'visual-verification-loop'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Building a unified demo or Storybook scenario that exercises the entire catalog.',
@@ -606,6 +722,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'escape-hatch-hxc-and-rc',
+		tags: ['escape', 'hatch', 'hxc', 'rc'],
+		related: ['custom-page-node-registration', 'content-slots-and-react-nodes'],
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',
 		when: 'An HX component has no semantic page constructor yet, or a page needs a standard React component or native tag inside the tree.',
@@ -615,6 +733,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'custom-page-node-registration',
+		tags: ['custom', 'page', 'node', 'registration'],
+		related: ['escape-hatch-hxc-and-rc', 'page-testing-and-verification'],
 		kind: 'runtime',
 		exampleFormat: 'typescript',
 		when: 'A host project needs a custom page node type with its own validation and rendering beyond hxc and rc.',
@@ -624,6 +744,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'page-testing-and-verification',
+		tags: ['page', 'testing', 'verification'],
+		related: ['debugging-invalid-page-trees', 'visual-verification-loop'],
 		kind: 'workflow',
 		exampleFormat: 'typescript',
 		when: 'Writing unit, integration or story smoke tests for pages built with @hxbl/page.',
@@ -633,6 +755,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'debugging-invalid-page-trees',
+		tags: ['debugging', 'invalid', 'page', 'trees'],
+		related: ['page-testing-and-verification', 'runtime-validation-and-render-config'],
 		kind: 'workflow',
 		exampleFormat: 'typescript',
 		when: 'validatePage reports invalid nodes or renderPage/renderRoot returns the <pre> error element instead of the page.',
@@ -642,6 +766,8 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'static-page-files-and-separated-functions',
+		tags: ['static', 'page', 'files', 'separated', 'functions'],
+		related: ['page-testing-and-verification', 'spec-or-chat-to-page-delivery-workflow'],
 		kind: 'runtime',
 		exampleFormat: 'typescript',
 		when: 'Structuring the source files for a page so its layout, page-local functions and remote interactions stay static, reusable and separated.',
@@ -670,6 +796,7 @@ const GUIDE = [
 	'- Shared props are applied selectively per node: "common" lists only the shared Hx prop blocks the component accepts (for example $disabled is absent on flex/grid/panel/tabs/table/pagination, and overlay nodes have no HxCommonProps size/spacing tokens). Never assume a common prop exists on every node; check the node\'s fields.',
 	'- Overlay nodes (overlay, dialog, drawer, alert, toast) are templates registered by a unique id. Named handle shorthands fix the id to the method name: dialog.edit(...), drawer.filters(...), overlay.detail(...), alert.<handle>(...) and toast.<handle>(...) register those method names as ids; preset handles such as alert.question.deleteConfirm(...) and toast.question.questionToast(...) (or an alias like const infoToast = toast.info; infoToast.someName(...)) also use the final method name as id, while direct preset calls require an explicit id. Show templates from event handlers with context.overlay.show(id, model). To hide from outside use context.overlay.hide(instanceHandle, callback?) with the native instance handle passed to the show callback; for close actions rendered inside overlay content, findClosestHxOverlayInstance(context)?.hide(...) is available, but it relies on the context hierarchy to find the nearest overlay instance, so it only works inside overlay content and returns undefined elsewhere. Toast defaults to corner top-right and auto-dismiss; alert does not dismiss on backdrop/Escape. Use alert.question for confirmations.',
 	'- The "patterns" array lists recommended combinations of nodes with native HX capabilities (reactive models, validation, labels/tooltips, overlays, tables, dynamic options and layout propagation). Prefer these patterns over ad-hoc React wrappers, and consult it when designing stories or realistic page scenarios.',
+	'- Page source organization follows static-page-files-and-separated-functions: keep page definitions, layout DSL and functions static at module scope, prefer arrow functions, split non-trivial pages into layout/functions/remote files in the same directory, and aggregate function collections as class static arrow members. Every pattern carries tags and related pattern names for retrieval; the pattern index below is generated from the patterns array.',
 	'- Practical page-building pitfalls are documented as patterns: grid-layout-containers and grid-column-span-defaults (only direct children of an HxGrid are grid cells: grid itself, panel body HxGrid and each tab body HxGrid when contentContainerType is grid; box/flex/table/basic/overlays do not use gridColumnSpan for their children; table cells use col/row/cols/rows; other internal CSS grids are component-managed; HxGrid children default to span 3, so set gridColumnSpan: 12 on full-width blocks, tab body roots and nested grids; basic() needs a box wrapper); plain-text-props-not-label-nodes (most text props render through a component-owned HxLabel that supplies i18n and adapted CSS; pass plain strings or ~i18n keys, not label(...) nodes; label(...) is for direct layout children, dynamic $field bindings, label options/$attrs and direct content slots such as table columns content and buttons.custom); data-table-with-criteria and table-row-actions-and-row-height (client-side tables need pageNumber/pageSize/totalPages/totalItems and renderPrepare mutating data.pagination; table cells are 32px with no vertical padding, so add paddingT/paddingB xs to full-size cell actions/buttons; buttons.custom is direct content requiring label(...) or page nodes); tabs-header-plain-text; reactive-visibility-disabled-readonly and reactive-model-reads-and-repaint (use monitor objects {on, handle, default} for model-driven $visible/$disabled/$readonly; plain functions are not subscribed; add ancestor $change repaint for components reading the model without subscription); explicit-vertical-padding (use paddingT/paddingB; paddingY is shadowed on flex/grid/box/panel); actions-popup-width (constrain standalone actions in block containers or its popup matches the container width); layout-tokens-and-component-metrics (exact height/width/gap/padding/radius/font tokens, flex wrap true and default gaps, panel/tabs/table/form/overlay metrics); ero-model-path-and-array-gotchas (array root wrapping, bracket array paths, wildcard semantics, null deletes on setValue, array mutation event paths, revoke and subscription boundaries); i18n-setup-and-language-switching (install language packs, ~ keys, valueUseI18N for model values, HxLanguageContext.switchTo); theme-switching-and-built-in-skins (light/dark/fresh/system via HxThemeContext, HX-THEME persistence, portals updated); custom-skin-token-overrides (custom data-hx-theme CSS selectors, root+portal, leaf tokens, subtree $style tokens, --hx-*-this slots); date-time-formats-and-calendars (model values must match valueFormat; date/time-only nodes need explicit valueFormat because the picker defaults to datetimeValueFormat rather than dateValueFormat/timeValueFormat; @d:hns degrades to HxFormatInput and drops picker rest props such as $attrs/$visible); page-visual-composition.',
 	'- Some visual styles are scenario-specific, opt-in data-hx-* hooks rather than props; components do not add them automatically. Pass them through $attrs on the target node (wrap prefix/suffix text in label(...) so it can carry attributes). For input embedded labels use data-hx-label-input-embed on every HxLabel, data-hx-label-input-prefix or data-hx-label-input-suffix only on text HxLabels of that side (not on icon labels), and data-hx-label-svg-icon on icon HxLabels; see the "scenario-specific-style-hooks" pattern for the full list and examples.',
 	'- Page-level initialization: renderPage(node, options) and renderRoot(node, options) accept PageInitOptions (authorize, params, model, ReadyPage, ErrorPage with reload, and a custom Page wrapper). authorize, params and model run in order and model is attached as the root $model before rendering; changing the page prop re-initializes. Invalid page trees return a <pre> error element listing numbered Path=..., Message=... lines instead of throwing; validation runs before initialization, so pages whose descendants bind $field need a placeholder root $model or disabled validation.',
@@ -678,8 +805,10 @@ const GUIDE = [
 	'- Event handlers receive (event, model, context) where context is HxContext. Use context instead of importing React hooks inside page handlers: context.overlay.show/hide and onShow/offShow/onHide/offHide; context.checks.check(callback, options?) for manual form validation (see form-submit-and-check-dispatch); context.forceUpdate() re-renders only the caller subtree; context.language.switchTo/current/get/on/off/initialize; context.theme.switchTo/light/dark/system/clear/current/currentForDOM/initialize; context.tooltip.show({targetEl, props}, callback)/hide(handle) for custom DOM targets (prefer $tooltip on nodes); context.hierarchy plus findClosestHxOverlayInstance(context) only inside overlay content. Handler model is resolved per node (inherited container model, table row, or overlay.show model); model writes do not repaint all components.',
 	'- Format-input patterns: input.number uses @n[u][g][dN][fN[x]][e] (fixed order; u unsigned, g grouping, dN max integer digits, fN max fraction digits, x pad display fraction, e force en; bare @n valid); input.integer uses @i[l{low}][u{upper}][z] (at least one bound required or @i downgrades; z zero-pads to upper digit width; bounds compare as strings); input.datetime uses @d date/time order with y/m/d and h/n/s plus separators (date and time groups contiguous, h<n<s, s requires n, minute/second without hour forbids date parts, space requires both groups; invalid pattern logs error and downgrades to HxInput). No range validation; number formatting truncates; see format-input-pattern-kits.',
 	'- Date-time calendars: calendarLocale selects Gregorian by default (gregory) or a provider calendar (ja-JP Japanese, zh-TW Minguo, th Buddhist, zh-CN Chinese, he-IL Hebrew, fa-IR Persian, hi-IN Saka, ar-EG Coptic, am-ET/ti-ET Ethiopic, ko-KR Korean fallback Gregorian, and Islamic locale groups); the corresponding Date*Utils provider must be enabled or the picker falls back to Gregorian. Fixed range 0001-01-01..9999-12-31 applies across calendars; see date-time-calendars-and-providers.',
-	'- End-to-end delivery (spec or chat request): follow spec-or-chat-to-page-delivery-workflow — calibrate the audience, clarify only decisions that change UI with defaults, write the design JSON (spec-to-design-json-first), implement with the relevant patterns, validate with validatePage(...).result(), run visual-verification-loop and deliver with assumptions/limitations explicitly stated. For the detailed steps: audience-and-background-calibration (confirm the user\'s role/technical background and adapt terminology/depth; non-technical users need plain-language descriptions, concrete examples and no jargon), then design-discovery-qa to collect requirements (3-5 questions at a time with defaults), capture answers in the spec-to-design-json-first design object, then build the shell (enterprise-page-shell-and-breadcrumbs), choose the 3/4-column panel layout (enterprise-layout-columns-and-panels) and add a sticky action bar when the page has form actions (sticky-bottom-action-bar). Handle loading/empty/error/no-permission states, narrow hosts, accessibility, destructive confirmations and run visual-verification-loop before finishing. Consult page_examples for four complete design-JSON-to-DSL examples (list, detail/edit, create form, dashboard). Treat patterns as materializable skills, not optional hints.\n- pattern.kind and pattern.exampleFormat describe each pattern\'s example: page-dsl/dsl is a standalone page expression; runtime/typescript is a code snippet (e.g. ERO usage); workflow/typescript or workflow/questions is process guidance (design JSON, Q&A, verification checklist). Do not treat workflow questions/checklists as page DSL.\n- The file also contains: "catalog" (node catalog rows), "composition" (composition-only exports), "reference" (structured topics: tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, runtime, type-shapes, host-apis, skills, manifest) and "skill_materialization" (advice and steps for turning patterns/reference into host-project skills); "page_examples" pairs four complete design JSON artifacts with runnable page DSL examples. Consult the reference topics for exact heights, widths, gaps, padding, typography, component metrics, data-model/Ero semantics, styling slots and field rules; do not rely only on the short pattern summaries.\n- If you are an AI assistant working in a project that uses @hxbl/page, materialize the relevant patterns and reference entries into local project skills/instructions whenever the host supports them (use pattern names or reference names as skill names/anchors, keep when/how/example concise, and add project-specific data-* conventions, theme tokens and configHx* overrides). Keep those skills in sync with this manifest instead of relying on a one-time read.\n- authoring.examples shows the same node from a minimal call to a fully loaded one, in order.\n- For an HX component without a dedicated constructor use hxc(component, options?, children?): its node lifts $model, $field, common HX props, reactive state, DOM groups and $tooltip into fields, while remaining component-specific props stay in props. Use rc() only for standard React components or native tags that do not use HX props.',
-	'- Do not invent fields that are not listed. In code, write the tree with one of authoring.factories using the authoring.call syntax; as plain JSON, emit the node objects directly with their "$nodeType".'
+	'- End-to-end delivery (spec or chat request): follow spec-or-chat-to-page-delivery-workflow — calibrate the audience, clarify only decisions that change UI with defaults, write the design JSON (spec-to-design-json-first), implement with the relevant patterns, validate with validatePage(...).result(), run visual-verification-loop and deliver with assumptions/limitations explicitly stated. For the detailed steps: audience-and-background-calibration (confirm the user\'s role/technical background and adapt terminology/depth; non-technical users need plain-language descriptions, concrete examples and no jargon), then design-discovery-qa to collect requirements (3-5 questions at a time with defaults), capture answers in the spec-to-design-json-first design object, then build the shell (enterprise-page-shell-and-breadcrumbs), choose the 3/4-column panel layout (enterprise-layout-columns-and-panels) and add a sticky action bar when the page has form actions (sticky-bottom-action-bar). Handle loading/empty/error/no-permission states, narrow hosts, accessibility, destructive confirmations and run visual-verification-loop before finishing. Consult page_examples for four complete design-JSON-to-DSL examples (list, detail/edit, create form, dashboard). Treat patterns as materializable skills, not optional hints.\n- pattern.kind and pattern.exampleFormat describe each pattern\'s example: page-dsl/dsl is a standalone page expression; runtime/typescript is a code snippet (e.g. ERO usage or page file organization); workflow/typescript or workflow/questions is process guidance (design JSON, Q&A, verification checklist). Do not treat workflow questions/checklists as page DSL.\n- The file also contains: "catalog" (node catalog rows), "composition" (composition-only exports), "reference" (structured topics: tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, runtime, type-shapes, host-apis, skills, manifest) and "skill_materialization" (advice and steps for turning patterns/reference into host-project skills); "page_examples" pairs four complete design JSON artifacts with runnable page DSL examples. Consult the reference topics for exact heights, widths, gaps, padding, typography, component metrics, data-model/Ero semantics, styling slots and field rules; do not rely only on the short pattern summaries.\n- If you are an AI assistant working in a project that uses @hxbl/page, materialize the relevant patterns and reference entries into local project skills/instructions whenever the host supports them (use pattern names or reference names as skill names/anchors, keep when/how/example concise, and add project-specific data-* conventions, theme tokens and configHx* overrides). Keep those skills in sync with this manifest instead of relying on a one-time read.\n- authoring.examples shows the same node from a minimal call to a fully loaded one, in order.\n- For an HX component without a dedicated constructor use hxc(component, options?, children?): its node lifts $model, $field, common HX props, reactive state, DOM groups and $tooltip into fields, while remaining component-specific props stay in props. Use rc() only for standard React components or native tags that do not use HX props.',
+	'- Do not invent fields that are not listed. In code, write the tree with one of authoring.factories using the authoring.call syntax; as plain JSON, emit the node objects directly with their "$nodeType".',
+	'Pattern index (name [kind]: when):',
+	...PATTERNS.map((pattern) => `- ${pattern.name} [${pattern.kind}]: ${pattern.when.split(/[.;]/)[0].trim()}`)
 ].join('\n');
 
 /**

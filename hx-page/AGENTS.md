@@ -55,10 +55,27 @@ from `vocabulary.json` alone, without consulting hx-docs or package source:
    (`spec-or-chat-to-page-delivery-workflow`): calibrate audience, clarify with
    defaults, design JSON, implement with patterns, validate, visually verify,
    and report assumptions/unverified checks.
+5. Organize page source files statically and separately
+   (`static-page-files-and-separated-functions`): module-scope layout and
+   arrow functions, `layout.ts`/`functions.ts`/`remote.ts` per page, and
+   class static arrow members for function collections.
 
 Treat this standard as the review checklist for vocabulary and component
 changes; `test/ai-spec.test.ts` enforces the machine-checkable subset. See
 `ai/README.md` for the full criteria.
+
+## Page source organization conventions
+
+- Keep page files as static as possible: define page layout DSL and helper
+  functions once at module scope; never recreate them inside render or event
+  handlers. Prefer arrow functions (`const fn = (...) => ...`) wherever possible.
+- For non-trivial pages, split files in the same directory: `layout.ts` (static
+  layout DSL only), `functions.ts` (page-local helpers and event handlers),
+  `remote.ts` (remote/API interaction only). Keep the page entry file thin and
+  never mix remote calls into layout or page-local helpers.
+- Aggregate function collections as a `class` with `static` arrow-function
+  members (for example `OrderFunctions.search`, `OrderRemote.fetchOrders`).
+  See `static-page-files-and-separated-functions`.
 
 ## Must-know pitfalls
 

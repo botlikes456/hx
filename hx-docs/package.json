@@ -5,8 +5,9 @@
 	"type": "module",
 	"scripts": {
 		"dev": "node scripts/build-changelog.mjs && vp dev",
-		"build": "node scripts/build-changelog.mjs && vp build && node scripts/build-ai.mjs",
-		"preview": "pnpm run build && vp preview"
+		"build": "node scripts/build-changelog.mjs && node scripts/check-ai-patterns.mjs && vp build && node scripts/build-ai.mjs",
+		"preview": "pnpm run build && vp preview",
+		"check:ai-patterns": "node scripts/check-ai-patterns.mjs"
 	},
 	"dependencies": {
 		"@fontsource/chakra-petch": "5.3.1",
