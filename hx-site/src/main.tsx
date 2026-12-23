@@ -7,8 +7,12 @@ import '@fontsource/jetbrains-mono/latin-500.css';
 import './styles/site.css';
 import {App} from './app';
 import {HxZhCnDefaults} from './lib/hx-zh-cn';
+import {SITE_LOCALES} from './locales';
 
 StdHxLanguages.install('en', HxI18NDefaults);
 StdHxLanguages.install('zh-CN', HxZhCnDefaults);
+for (const [code, locale] of Object.entries(SITE_LOCALES)) {
+	StdHxLanguages.install(code, locale.componentDefaults);
+}
 
 createRoot(document.getElementById('root')!).render(<App />);

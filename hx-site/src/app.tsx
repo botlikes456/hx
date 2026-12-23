@@ -1,6 +1,6 @@
 import {HxLanguageContext} from '@hxbl/components';
 import {useEffect, useState} from 'react';
-import {readStoredLanguage, SITE_TEXTS, storeLanguage, type Language} from './i18n';
+import {getDocumentTitle, getLanguageDir, readStoredLanguage, SITE_TEXTS, storeLanguage, type Language} from './i18n';
 import {Nav} from './components/nav';
 import {Hero} from './components/hero';
 import {SliceReactive} from './components/slice-reactive';
@@ -9,24 +9,19 @@ import {ComponentGallery} from './components/component-gallery';
 import {ScenarioSection} from './components/scenario-section';
 import {CtaFooter} from './components/cta-footer';
 
-const DOCUMENT_TITLES: Record<Language, string> = {
-	en: 'HX — Interfaces that think in data',
-	'zh-CN': 'HX — 以数据思考的界面'
-};
-
 export const App = () => {
 	const [lang, setLang] = useState<Language>(() => readStoredLanguage());
 	const strings = SITE_TEXTS[lang];
 
-	const toggleLanguage = () => {
-		const next: Language = lang === 'en' ? 'zh-CN' : 'en';
+	const changeLanguage = (next: Language) => {
 		storeLanguage(next);
 		setLang(next);
 	};
 
 	useEffect(() => {
 		document.documentElement.lang = lang;
-		document.title = DOCUMENT_TITLES[lang];
+		document.documentElement.dir = getLanguageDir(lang);
+		document.title = getDocumentTitle(lang);
 		HxLanguageContext.switchTo(lang);
 	}, [lang]);
 
@@ -56,7 +51,7 @@ export const App = () => {
 
 	return (
 		<div className="site">
-			<Nav strings={strings} lang={lang} onToggleLanguage={toggleLanguage} />
+			<Nav strings={strings} lang={lang} onChangeLanguage={changeLanguage} />
 			<main>
 				<Hero strings={strings} />
 				<SliceReactive strings={strings} />

@@ -1,4 +1,30 @@
-export type Language = 'en' | 'zh-CN';
+import {SITE_LOCALES} from './locales';
+
+export type Language = 'en' | 'zh-CN' | 'ja' | 'ko' | 'es' | 'pt' | 'de' | 'ru' | 'it' | 'nl' | 'vi' | 'id' | 'th' | 'ar' | 'ms';
+
+export interface SiteLanguageInfo {
+	code: Language;
+	nativeLabel: string;
+	dir: 'ltr' | 'rtl';
+}
+
+export const SITE_LANGUAGES: SiteLanguageInfo[] = [
+	{code: 'en', nativeLabel: 'English', dir: 'ltr'},
+	{code: 'zh-CN', nativeLabel: '简体中文', dir: 'ltr'},
+	{code: 'ja', nativeLabel: '日本語', dir: 'ltr'},
+	{code: 'ko', nativeLabel: '한국어', dir: 'ltr'},
+	{code: 'es', nativeLabel: 'Español', dir: 'ltr'},
+	{code: 'pt', nativeLabel: 'Português', dir: 'ltr'},
+	{code: 'de', nativeLabel: 'Deutsch', dir: 'ltr'},
+	{code: 'ru', nativeLabel: 'Русский', dir: 'ltr'},
+	{code: 'it', nativeLabel: 'Italiano', dir: 'ltr'},
+	{code: 'nl', nativeLabel: 'Nederlands', dir: 'ltr'},
+	{code: 'vi', nativeLabel: 'Tiếng Việt', dir: 'ltr'},
+	{code: 'id', nativeLabel: 'Bahasa Indonesia', dir: 'ltr'},
+	{code: 'th', nativeLabel: 'ไทย', dir: 'ltr'},
+	{code: 'ar', nativeLabel: 'العربية', dir: 'rtl'},
+	{code: 'ms', nativeLabel: 'Bahasa Melayu', dir: 'ltr'}
+];
 
 const en = {
 	nav: {
@@ -9,7 +35,8 @@ const en = {
 		storybook: 'Storybook',
 		github: 'GitHub',
 		switchLabel: '中文',
-		switchAria: 'Switch language to Chinese'
+		switchAria: 'Switch language to Chinese',
+		languageLabel: 'Language'
 	},
 	hero: {
 		kicker: '@hxbl/components · @hxbl/data · @hxbl/page',
@@ -168,7 +195,8 @@ const zh: typeof en = {
 		storybook: 'Storybook',
 		github: 'GitHub',
 		switchLabel: 'EN',
-		switchAria: '切换语言为英文'
+		switchAria: '切换语言为英文',
+		languageLabel: '语言'
 	},
 	hero: {
 		kicker: '@hxbl/components · @hxbl/data · @hxbl/page',
@@ -318,9 +346,27 @@ const zh: typeof en = {
 	}
 };
 
-export const SITE_TEXTS: Record<Language, typeof en> = {
+export type SiteStrings = typeof en;
+
+export const SITE_TEXTS: Record<Language, SiteStrings> = {
+	...Object.fromEntries(
+		Object.entries(SITE_LOCALES).map(([code, locale]) => [code, locale.siteStrings])
+	) as Record<Language, SiteStrings>,
 	en,
 	'zh-CN': zh
+};
+
+const DOCUMENT_TITLES: Record<string, string> = {
+	en: 'HX — Interfaces that think in data',
+	'zh-CN': 'HX — 以数据思考的界面'
+};
+
+export const getDocumentTitle = (language: Language): string => {
+	return SITE_LOCALES[language]?.documentTitle ?? DOCUMENT_TITLES[language] ?? DOCUMENT_TITLES.en;
+};
+
+export const getLanguageDir = (language: Language): 'ltr' | 'rtl' => {
+	return SITE_LANGUAGES.find(languageInfo => languageInfo.code === language)?.dir ?? 'ltr';
 };
 
 export const EXTERNAL_LINKS = {
@@ -334,10 +380,14 @@ export const EXTERNAL_LINKS = {
 
 const STORAGE_KEY = 'hx-site-language';
 
+const isLanguage = (value: string | null): value is Language => {
+	return value != null && SITE_LANGUAGES.some(language => language.code === value);
+};
+
 export const readStoredLanguage = (): Language => {
 	try {
 		const stored = localStorage.getItem(STORAGE_KEY);
-		return stored === 'zh-CN' ? 'zh-CN' : 'en';
+		return isLanguage(stored) ? stored : 'en';
 	} catch {
 		return 'en';
 	}

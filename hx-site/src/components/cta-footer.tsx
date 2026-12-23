@@ -25,7 +25,7 @@ export const CtaFooter = ({strings}: {strings: SiteStrings}) => {
 				<span>{footer.license}</span>
 				<div className="footer-links" aria-label={footer.linksLabel}>
 					<a href={EXTERNAL_LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
-					<a href={EXTERNAL_LINKS.docs} target="_blank" rel="noreferrer">Docs</a>
+					<a href={EXTERNAL_LINKS.docs} target="_blank" rel="noreferrer">{strings.nav.docs}</a>
 					<a href={EXTERNAL_LINKS.storybook} target="_blank" rel="noreferrer">Storybook</a>
 					<a href={EXTERNAL_LINKS.npmComponents} target="_blank" rel="noreferrer">npm</a>
 				</div>
