@@ -48,6 +48,11 @@ const BASE_AREAS: NavArea[] = [
 		]
 	},
 	{
+		area: 'blog', label: 'Blog', groups: [
+			{label: 'Blog', slugs: ['overview', 'what-if-data-were-the-state-pages-were-a-dsl-ai-oriented']}
+		]
+	},
+	{
 		area: 'changelog', label: 'Changelog', groups: [
 			{label: 'Releases', slugs: ['overview']}
 		]
@@ -61,7 +66,7 @@ interface NavTranslations {
 
 const NAV_TRANSLATIONS: Record<string, NavTranslations> = {
 	en: {
-		areas: {concepts: 'Concepts', data: '@hxbl/data', page: '@hxbl/page', components: '@hxbl/components', changelog: 'Changelog'},
+		areas: {concepts: 'Concepts', data: '@hxbl/data', page: '@hxbl/page', components: '@hxbl/components', blog: 'Blog', changelog: 'Changelog'},
 		groups: {
 			Concepts: 'Concepts',
 			'@hxbl/data': '@hxbl/data',
@@ -75,11 +80,12 @@ const NAV_TRANSLATIONS: Record<string, NavTranslations> = {
 			Structure: 'Structure',
 			Ecosystem: 'Ecosystem',
 			Development: 'Development',
+			Blog: 'Blog',
 			Releases: 'Releases'
 		}
 	},
 	fr: {
-		areas: {concepts: 'Concepts', data: '@hxbl/data', page: '@hxbl/page', components: '@hxbl/components', changelog: 'Journal des modifications'},
+		areas: {concepts: 'Concepts', data: '@hxbl/data', page: '@hxbl/page', components: '@hxbl/components', blog: 'Blog', changelog: 'Journal des modifications'},
 		groups: {
 			Concepts: 'Concepts',
 			'@hxbl/data': '@hxbl/data',
@@ -93,11 +99,12 @@ const NAV_TRANSLATIONS: Record<string, NavTranslations> = {
 			Structure: 'Structure',
 			Ecosystem: 'Écosystème',
 			Development: 'Développement',
+			Blog: 'Blog',
 			Releases: 'Versions'
 		}
 	},
 	'zh-CN': {
-		areas: {concepts: '概念', data: '@hxbl/data', page: '@hxbl/page', components: '@hxbl/components', changelog: '更新日志'},
+		areas: {concepts: '概念', data: '@hxbl/data', page: '@hxbl/page', components: '@hxbl/components', blog: '博客', changelog: '更新日志'},
 		groups: {
 			Concepts: '概念',
 			'@hxbl/data': '@hxbl/data',
@@ -111,11 +118,12 @@ const NAV_TRANSLATIONS: Record<string, NavTranslations> = {
 			Structure: '结构',
 			Ecosystem: '生态',
 			Development: '开发',
+			Blog: '博客',
 			Releases: '版本'
 		}
 	},
 	lzh: {
-		areas: {concepts: '义理', data: '@hxbl/data', page: '@hxbl/page', components: '@hxbl/components', changelog: '更定录'},
+		areas: {concepts: '义理', data: '@hxbl/data', page: '@hxbl/page', components: '@hxbl/components', blog: '文集', changelog: '更定录'},
 		groups: {
 			Concepts: '义理',
 			'@hxbl/data': '@hxbl/data',
@@ -129,6 +137,7 @@ const NAV_TRANSLATIONS: Record<string, NavTranslations> = {
 			Structure: '结构',
 			Ecosystem: '旁通',
 			Development: '营造',
+			Blog: '文集',
 			Releases: '版本'
 		}
 	}
