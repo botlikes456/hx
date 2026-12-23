@@ -1,11 +1,15 @@
 # AI 어휘
 
-**AI 에이전트는 페이지 코드를 작성, 검토 또는 수정하기 전에 `@hxbl/page/ai/vocabulary.json`(`node_modules/@hxbl/page/dist/ai/vocabulary.json`에 설치됨)을 읽고 패키지 `AGENTS.md` 워크플로 체크리스트를 따르세요.** AI 안내가 활성화되면 런타임은 모든 검증 또는 렌더링 시 어휘를 다시 가리키는 안내 메시지를 기록합니다.
+**AI 에이전트는 페이지 코드를 작성, 검토 또는 수정하기 전에 `@hxbl/page/ai/vocabulary.json`(`node_modules/@hxbl/page/dist/ai/{vocabulary,patterns,reference,page-examples,api}.json`에 설치됨)을 읽고 패키지 `AGENTS.md` 워크플로 체크리스트를 따르세요.** AI 안내가 활성화되면 런타임은 모든 검증 또는 렌더링 시 어휘를 다시 가리키는 안내 메시지를 기록합니다.
 
 페이지 어휘는 평범한 JSON 자산으로 제공됩니다.
 
 ```
 @hxbl/page/ai/vocabulary.json
+@hxbl/page/ai/patterns.json
+@hxbl/page/ai/reference.json
+@hxbl/page/ai/page-examples.json
+@hxbl/page/ai/api.json
 ```
 
 라이브러리를 실행하지 않아도, 런타임 export에 의존하지 않아도 사용할 수 있습니다. JSON이 유일한 AI 산출물이며, 어휘에 관한 어떤 것도 런타임에 export되지 않습니다.
@@ -22,11 +26,11 @@
 | `wrap_nodes` | 페이지 수준 래퍼(`page.flex`, `page.grid`)와 해당 팩토리. |
 | `types` | 허용 값이 있는 공유 타입 이름(`HxGap`, `HxColor`, `HxGridColumns`, ...). |
 | `bases` | 렌더링된 요소 타입별 통과 `attrs` 이름과 `events` 핸들러 이름. |
-| `patterns` | 권장 시나리오 및 워크플로 패턴; 각각 `name`, `kind`(`page-dsl`/`runtime`/`workflow`), `exampleFormat`(`dsl`/`typescript`/`questions`), `when`, `how`, `nodes`, `tags`, `related`, `example`을 가짐. |
+| `files` | Pointers, counts and `how_to_use` instructions for `patterns.json`, `reference.json`, `page-examples.json` and `api.json`. |
 | `catalog` | 노드 카탈로그 행(`area`, `node`, `role`). |
 | `composition` | 구성 전용 export와 그 역할. |
-| `reference` | 구조화된 참조 주제(토큰, 컨테이너, 컴포넌트, 데이터 모델, 스타일링, i18n, 스타일링 훅, 필드 의미론, 네이티브 기능, 런타임, 호스트 API, 타입 형태, 스킬, 매니페스트). |
-| `page_examples` | 네 가지 완전한 `design` JSON -> `dsl` 페이지 예제(목록, 상세/편집, 생성 폼, 대시보드). |
+| `shared_fields` | Shared field definitions stored once and referenced by field name from `nodes[].fields`. |
+| `page-examples.json` | 네 가지 완전한 `design` JSON -> `dsl` 페이지 예제(목록, 상세/편집, 생성 폼, 대시보드). |
 | `skill_materialization` | 패턴/참조를 호스트 프로젝트 스킬로 구체화하기 위한 안내. |
 
 `nodes`의 각 항목은 다음을 가집니다.
@@ -52,7 +56,7 @@
 - 생성자는 부모 옵션을 먼저, 자식을 마지막에 받습니다. 유효하면 어느 쪽이든 생략할 수 있습니다. 콘텐츠 우선 팩토리는 필드 순서를 유지합니다(`button(text, options?)`, `basic(tag, options?, children?)`, `input.number(pattern, options)`). 일반 JSON 노드는 `type`/`children`이 아니라 `$nodeType`과 `$children`을 사용합니다.
 - `$children`과 콘텐츠 슬롯의 콘텐츠 값은 비어 있지 않은 문자열, 숫자, React 요소, 페이지 노드, 배열을 받습니다. 빈 문자열, `null`, boolean, 일반 객체는 거부됩니다. React 요소는 변경 없이 통과하며 번역되거나 직렬화되지 않습니다. 테이블 셀 콘텐츠 노드는 행을 `$model`로 받지만, 테이블 헤더/정렬/필터 제목 노드는 테이블 모델을 상속하지 않습니다.
 - 스타일링 및 레이아웃 확장: 토큰 prop만 사용(패딩/마진 4/8/12/16/20px, gapX 8/16/24/32/40px, gapY 4/8/12/16/20px, grid 컬럼 12/15/16); `paddingY`는 flex/grid/box에서 가려짐(`paddingT`+`paddingB` 사용); 정확한 값은 `$style` 슬롯(`--hx-padding-*-this`, `--hx-cell-gap-*-this`, `--hx-margin-*-this`) 또는 레이어 없는 CSS를 사용; 숫자 마진 -10..10px은 `$attrs` `data-hx-margin-t/r/b/l`로; grid 배치는 명시적 `gridColumnSpan`이 있는 직접 HxGrid 자식에서 1 기반 1..16.
-- 호스트 통합: `host-apis` 참조는 HxRoot/provider 스택, HxSettings/configHx*, export된 훅, 유틸리티, 캘린더 provider 플러그인, 테이블 선택 컴포넌트를 다룹니다. 외부 문서나 소스에 의존하지 마세요.
+- 호스트 통합: `api.json` 참조는 HxRoot/provider 스택, HxSettings/configHx*, export된 훅, 유틸리티, 캘린더 provider 플러그인, 테이블 선택 컴포넌트를 다룹니다. 외부 문서나 소스에 의존하지 마세요.
 - 엔드 투 엔드 전달: `spec-or-chat-to-page-delivery-workflow`를 따르세요(대상 독자 보정 -> 기본값으로 명확화 -> design JSON -> 구현 -> 검증 -> 시각적 확인 -> 가정과 함께 전달).
 - 컴포넌트 prop은 최상위에 있습니다. `$attrs`, `$style`, `$events`, `$tooltip`은 분리됩니다. `$attrs`는 객체(반응형 `data-*` 함수와 `emptyValued` 배열 포함) 또는 빈 문자열 플래그 이름의 문자열 배열을 받습니다. 사용 가능한 속성 및 이벤트 이름은 `bases[element]`에서 가져옵니다. 컴포넌트는 자체 `data-hx-*` 속성을 생성하며, 내부 관리 대상이므로 `$attrs`로 쓰면 안 됩니다.
 - `$` 접두 필드는 반응형 모델에 바인딩됩니다. `$model`은 객체, `$field`는 경로이며, `$visible`, `$disabled`, `$readonly`는 boolean, 함수 또는 모니터 형식을 받고, `$change`는 `'repaint'`를 반환하는 규칙을 받으며, `$check`는 `on`, `handle`, 선택적 `scopes`를 가진 검증 규칙입니다. `$label`/`$labelTooltip`/`$labelBox`는 `HxWithLabel`을 통해 렌더링합니다.
@@ -138,15 +142,16 @@
 
 ## 어휘의 출처
 
-`ai/` 디렉터리는 `@hxbl/page`의 AI 대상 계층입니다. 패키지 런타임이 아니므로 `src` 밖에 있으며, 빌드가 이를 `dist/ai/vocabulary.json`에 씁니다(`dist/ai/` 아래에는 `vocabulary.json`만 게시됨). 패키지 루트에는 `AGENTS.md`와 어휘를 가리키는 README `For AI agents` 섹션도 포함됩니다.
+`ai/` 디렉터리는 `@hxbl/page`의 AI 대상 계층입니다. 패키지 런타임이 아니므로 `src` 밖에 있으며, 빌드가 이를 `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json`에 씁니다(`dist/ai/` 아래에는 `vocabulary.json`만 게시됨). 패키지 루트에는 `AGENTS.md`와 어휘를 가리키는 README `For AI agents` 섹션도 포함됩니다.
 
 | 경로 | 목적 |
 | --- | --- |
 | `ai/types.ts` | 매니페스트 계약: `NodeSpec`, `NodeFieldSpec`, `NodeAuthoring`, `FieldEntry`, `NodeFields`, `ElementBase`, `TypeValues`, `UsagePattern`. |
 | `ai/field.ts` | 선택 및 필수 필드 테이블 항목용 헬퍼. |
 | `ai/registry.ts` | 런타임 노드 레지스트리를 미러링하는 스펙 레지스트리(`registerNodeSpec`, `nodeSpecs`). |
-| `ai/vocabulary.ts` | 노드, 래프 노드, 가이드, 예제, 패턴을 조립하고 catalog/composition/reference/page_examples/skill_materialization을 import. |
-| `ai/reference.ts` | 구조화된 참조 주제, 노드 카탈로그, 구성, 스킬 구체화 데이터. |
+| `ai/vocabulary.ts` | Builds the split JSON assets, deduplicates shared fields/type aliases and assembles guide, patterns, reference, examples and API data. |
+| `ai/reference.ts` | Structured reference topics (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, type-shapes), node catalog, composition and skill materialization data. |
+| `ai/api.ts` | Complete catalog of public runtime exports from `@hxbl/data`, `@hxbl/components` and `@hxbl/page` grouped by package and usage scenario. |
 | `ai/page-examples.ts` | 네 가지 완전한 design JSON -> DSL 페이지 예제. |
 | `ai/spec/base.ts` | 요소 기반과 공유 타입 값(`HxColor`, `HxGap`, ...). |
 | `ai/spec/common.ts` | 공유 필드 설명(`$model`, `$field`, `$visible`, `$change`, `$disabled`, `$readonly`, 크기/간격/셀 prop, DOM 그룹, 툴팁, with-check 및 with-label 필드). |
@@ -154,7 +159,7 @@
 | `ai/builder/std.ts` | `composeFields`와 `markRequired`가 노드의 필드 목록을 조립. |
 | `ai/components/<name>/` | 노드당 디렉터리 하나: `fields.ts`는 수동 유지 필드 테이블, `builder.ts`는 `NodeSpec`을 문서화하고 등록, `index.ts`는 둘을 다시 export. |
 | `ai/components/index.ts` | 어휘 등록 순서대로 노드당 네임스페이스 하나. |
-| `ai/write.ts` | `dist/ai/vocabulary.json`을 씀(빌드에서 호출). |
+| `ai/write.ts` | Writes `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` (called by the build). |
 | `ai/README.md` | AI 계층 작성 노트 (`dist/`로 복사되지 않음). |
 | `AGENTS.md` | 패키지와 함께 제공되는 패키지 루트 AI 에이전트 진입 가이드. |
 

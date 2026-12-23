@@ -1,7 +1,7 @@
 # Perbendaharaan Kata AI
 
 **Ejen AI: baca `@hxbl/page/ai/vocabulary.json` (dipasang di
-`node_modules/@hxbl/page/dist/ai/vocabulary.json`) sebelum menulis, menyemak atau membetulkan
+`node_modules/@hxbl/page/dist/ai/{vocabulary,patterns,reference,page-examples,api}.json`) sebelum menulis, menyemak atau membetulkan
 kod halaman, dan ikuti senarai semak aliran kerja `AGENTS.md` pakej.** Apabila panduan AI
 didayakan, masa jalan mencatat mesej panduan yang menunjuk kembali kepada
 perbendaharaan kata pada setiap pengesahan atau render.
@@ -10,6 +10,10 @@ Perbendaharaan kata halaman dihantar sebagai aset JSON biasa:
 
 ```
 @hxbl/page/ai/vocabulary.json
+@hxbl/page/ai/patterns.json
+@hxbl/page/ai/reference.json
+@hxbl/page/ai/page-examples.json
+@hxbl/page/ai/api.json
 ```
 
 Ia tersedia tanpa menjalankan pustaka dan tanpa bergantung pada eksport masa jalan. JSON ialah artifak AI tunggal: tiada apa-apa tentang perbendaharaan kata dieksport pada masa jalan.
@@ -26,11 +30,11 @@ Ia tersedia tanpa menjalankan pustaka dan tanpa bergantung pada eksport masa jal
 | `wrap_nodes` | Pembalut peringkat halaman (`page.flex`, `page.grid`) dan kilang mereka. |
 | `types` | Nama jenis berkongsi (`HxGap`, `HxColor`, `HxGridColumns`, ...) dengan nilai yang dibenarkan. |
 | `bases` | Bagi setiap jenis elemen yang dirender: nama `attrs` terus dan nama pengendali `events`. |
-| `patterns` | Corak senario dan aliran kerja yang disyorkan, masing-masing dengan `name`, `kind` (`page-dsl`/`runtime`/`workflow`), `exampleFormat` (`dsl`/`typescript`/`questions`), `when`, `how`, `nodes`, `tags`, `related` dan `example`. |
+| `files` | Pointers, counts and `how_to_use` instructions for `patterns.json`, `reference.json`, `page-examples.json` and `api.json`. |
 | `catalog` | Baris katalog nod (`area`, `node`, `role`). |
 | `composition` | Eksport komposisi sahaja dan peranan mereka. |
-| `reference` | Topik rujukan berstruktur (token, bekas, komponen, data-model, gaya, i18n, styling-hooks, field-semantics, native-capabilities, runtime, host-apis, type-shapes, skills, manifest). |
-| `page_examples` | Empat contoh halaman JSON `design` -> `dsl` lengkap (senarai, butiran/sunting, borang cipta, papan pemuka). |
+| `shared_fields` | Shared field definitions stored once and referenced by field name from `nodes[].fields`. |
+| `page-examples.json` | Empat contoh halaman JSON `design` -> `dsl` lengkap (senarai, butiran/sunting, borang cipta, papan pemuka). |
 | `skill_materialization` | Panduan untuk mewujudkan corak/rujukan ke dalam kemahiran projek hos. |
 
 Setiap entri dalam `nodes` mempunyai:
@@ -56,7 +60,7 @@ Peraturan utama dalam medan `guide`:
 - Pembina mengambil pilihan induk dahulu dan anak terakhir; mana-mana bahagian boleh ditinggalkan di mana sah. Kilang kandungan-dahulu mengekalkan susunan medan mereka (`button(text, options?)`, `basic(tag, options?, children?)`, `input.number(pattern, options)`). Nod JSON biasa menggunakan `$nodeType` dan `$children`, tidak pernah `type`/`children`.
 - Nilai kandungan dalam `$children` dan slot kandungan menerima rentetan tidak kosong, nombor, elemen React, nod halaman atau tatasusunan; rentetan kosong, `null`, boolean dan objek biasa ditolak. Elemen React lulus tanpa perubahan dan tidak diterjemah atau bersiri. Nod kandungan sel jadual menerima baris sebagai `$model`, manakala nod tajuk/isihan/penapis jadual tidak mewarisi model jadual.
 - Lanjutan gaya dan susun atur: prop token sahaja (padding/margin 4/8/12/16/20px, gapX 8/16/24/32/40px, gapY 4/8/12/16/20px, lajur grid 12/15/16); `paddingY` dilindungi pada flex/grid/box (gunakan `paddingT`+`paddingB`); nilai tepat menggunakan slot `$style` (`--hx-padding-*-this`, `--hx-cell-gap-*-this`, `--hx-margin-*-this`) atau CSS tanpa lapisan; margin numerik -10..10px melalui `$attrs` `data-hx-margin-t/r/b/l`; penempatan grid berasaskan 1 iaitu 1..16 pada anak HxGrid langsung dengan `gridColumnSpan` eksplisit.
-- Integrasi hos: rujukan `host-apis` merangkumi tindanan HxRoot/penyedia, HxSettings/configHx*, cangkuk yang dieksport, utiliti, pemalam penyedia kalendar dan komponen pemilihan jadual; jangan bergantung pada dokumen atau sumber luaran.
+- Integrasi hos: rujukan `api.json` merangkumi tindanan HxRoot/penyedia, HxSettings/configHx*, cangkuk yang dieksport, utiliti, pemalam penyedia kalendar dan komponen pemilihan jadual; jangan bergantung pada dokumen atau sumber luaran.
 - Penghantaran hujung ke hujung: ikuti `spec-or-chat-to-page-delivery-workflow` (kalibrasi audiens -> jelaskan dengan lalai -> reka JSON -> laksanakan -> sahkan -> sahkan secara visual -> hantar dengan andaian).
 - Prop komponen terletak pada peringkat atas. `$attrs`, `$style`, `$events` dan `$tooltip` diasingkan. `$attrs` menerima objek (termasuk fungsi `data-*` reaktif dan tatasusunan `emptyValued`) atau tatasusunan rentetan nama bendera rentetan kosong; nama atribut dan peristiwa yang tersedia datang daripada `bases[element]`. Komponen menjana atribut `data-hx-*` mereka sendiri; ia diuruskan secara dalaman dan tidak boleh ditulis melalui `$attrs`.
 - Medan berawalan `$` mengikat kepada model reaktif: `$model` ialah objek, `$field` ialah laluan; `$visible`, `$disabled` dan `$readonly` menerima bentuk boolean, fungsi atau pemantau; `$change` menerima peraturan yang mengembalikan `'repaint'`; `$check` ialah peraturan pengesahan dengan `on`, `handle` dan `scopes` pilihan; `$label`/`$labelTooltip`/`$labelBox` render melalui `HxWithLabel`.
@@ -142,15 +146,16 @@ Peraturan utama dalam medan `guide`:
 
 ## Dari Mana Perbendaharaan Kata Datang
 
-Direktori `ai/` ialah lapisan `@hxbl/page` yang menghadap AI. Ia tinggal di luar `src` kerana ia bukan masa jalan pakej; binaan menulisnya ke `dist/ai/vocabulary.json` (hanya `vocabulary.json` diterbitkan di bawah `dist/ai/`). Akar pakej juga menghantar `AGENTS.md` dan bahagian README `For AI agents` yang menunjuk kepada perbendaharaan kata.
+Direktori `ai/` ialah lapisan `@hxbl/page` yang menghadap AI. Ia tinggal di luar `src` kerana ia bukan masa jalan pakej; binaan menulisnya ke `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` (hanya `vocabulary.json` diterbitkan di bawah `dist/ai/`). Akar pakej juga menghantar `AGENTS.md` dan bahagian README `For AI agents` yang menunjuk kepada perbendaharaan kata.
 
 | Laluan | Tujuan |
 | --- | --- |
 | `ai/types.ts` | Kontrak manifest: `NodeSpec`, `NodeFieldSpec`, `NodeAuthoring`, `FieldEntry`, `NodeFields`, `ElementBase`, `TypeValues`, `UsagePattern`. |
 | `ai/field.ts` | Pembantu untuk entri jadual medan pilihan dan diperlukan. |
 | `ai/registry.ts` | Pendaftaran spesifikasi (`registerNodeSpec`, `nodeSpecs`) yang mencerminkan pendaftaran nod masa jalan. |
-| `ai/vocabulary.ts` | Menyusun nod, nod pembalut, panduan, contoh, corak dan import catalog/composition/reference/page_examples/skill_materialization. |
-| `ai/reference.ts` | Topik rujukan berstruktur, katalog nod, komposisi dan data materialisasi kemahiran. |
+| `ai/vocabulary.ts` | Builds the split JSON assets, deduplicates shared fields/type aliases and assembles guide, patterns, reference, examples and API data. |
+| `ai/reference.ts` | Structured reference topics (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, type-shapes), node catalog, composition and skill materialization data. |
+| `ai/api.ts` | Complete catalog of public runtime exports from `@hxbl/data`, `@hxbl/components` and `@hxbl/page` grouped by package and usage scenario. |
 | `ai/page-examples.ts` | Empat contoh halaman JSON design -> DSL lengkap. |
 | `ai/spec/base.ts` | Asas elemen dan nilai jenis berkongsi (`HxColor`, `HxGap`, ...). |
 | `ai/spec/common.ts` | Penerangan medan berkongsi (`$model`, `$field`, `$visible`, `$change`, `$disabled`, `$readonly`, prop saiz/jarak/sel, kumpulan DOM, tooltip, medan with-check dan with-label). |
@@ -158,7 +163,7 @@ Direktori `ai/` ialah lapisan `@hxbl/page` yang menghadap AI. Ia tinggal di luar
 | `ai/builder/std.ts` | `composeFields` dan `markRequired` menyusun senarai medan nod. |
 | `ai/components/<name>/` | Satu direktori bagi setiap nod: `fields.ts` ialah jadual medan yang diselenggara tangan; `builder.ts` mendokumenkan dan mendaftarkan `NodeSpec`nya; `index.ts` mengeksport semula kedua-duanya. |
 | `ai/components/index.ts` | Satu ruang nama bagi setiap nod dalam susunan pendaftaran perbendaharaan kata. |
-| `ai/write.ts` | Menulis `dist/ai/vocabulary.json` (dipanggil oleh binaan). |
+| `ai/write.ts` | Writes `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` (called by the build). |
 | `ai/README.md` | Nota penulisan untuk lapisan AI (tidak disalin ke `dist/`). |
 | `AGENTS.md` | Panduan masuk ejen AI akar pakej yang dihantar dengan pakej. |
 

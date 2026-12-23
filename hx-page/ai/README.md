@@ -1,9 +1,16 @@
 # Page vocabulary
 
 This top-level directory is the AI-facing layer of `@hxbl/page`. It lives
-outside `src` because it is not package runtime: the build turns it into one
-static JSON asset, `dist/ai/vocabulary.json`, published as
-`@hxbl/page/ai/vocabulary.json`.
+outside `src` because it is not package runtime: the build writes it to five
+static JSON assets under `dist/ai/`, published as:
+
+```
+@hxbl/page/ai/vocabulary.json
+@hxbl/page/ai/patterns.json
+@hxbl/page/ai/reference.json
+@hxbl/page/ai/page-examples.json
+@hxbl/page/ai/api.json
+```
 
 This README is a short map of the directory and its authoring conventions. All
 AI-facing reference material itself lives in the generated JSON; this file is
@@ -13,11 +20,12 @@ not copied into `dist`.
 
 | File | Purpose |
 |------|---------|
-| `types.ts` | The contract of the whole tree: `NodeSpec`, `NodeFieldSpec`, `NodeAuthoring`, `FieldEntry`, `NodeFields`, `ElementBase`, `TypeValues`, `UsagePattern`, `ReferenceTopic`, `ReferenceEntry`, `NodeCatalogEntry`, `SkillMaterializationGuide`, `CompositionEntry`. |
+| `types.ts` | The contract of the AI layer: node/field specs, patterns, reference topics, page examples and API catalog entries (`VocabularyNode`, `VocabularyNodeField`, `SharedFieldSpec`, `ApiAsset`, `PatternsAsset`, `ReferenceAsset`, `PageExamplesAsset`, ...). |
 | `field.ts` | Small helpers for writing optional and required field-table entries. |
 | `registry.ts` | The spec registry: `registerNodeSpec` (called by builders at load time) and `nodeSpecs`, mirroring the runtime node registry. |
-| `vocabulary.ts` | Assembles `NODES`, the vocabulary, the reading `guide`, the native capability `patterns`, and imports the structured `catalog`, `composition`, `reference`, `page_examples` and `skill_materialization` data. |
-| `reference.ts` | Structured reference data: the node catalog, composition-only exports, reference topics (tokens, containers, components, data-model, styling, i18n, styling hooks, field semantics, native capabilities, runtime, type-shapes, host-apis, skills, manifest) and skill-materialization guidance. |
+| `vocabulary.ts` | Builds the split assets: `buildVocabulary`, `buildPatterns`, `buildReference`, `buildPageExamples`, `buildApi` and `buildAiAssets`. It also deduplicates shared field definitions and type aliases for `vocabulary.json`. |
+| `api.ts` | Complete catalog of public runtime exports from `@hxbl/data`, `@hxbl/components` and `@hxbl/page`, grouped by package and usage scenario. |
+| `reference.ts` | Structured reference topics (tokens, containers, components, data model, styling, i18n, styling hooks, field semantics, native capabilities, type shapes), node catalog, composition and skill-materialization data. |
 | `page-examples.ts` | Four complete page examples pairing a design JSON artifact with the resulting validated page DSL (list, detail/edit, form, dashboard). |
 | `spec/base.ts` | Element bases (pass-through attributes and DOM events) and shared type values (`HxColor`, `HxGap`, ...). |
 | `spec/common.ts` | Stable descriptions of shared Hx fields (`$model`, `$field`, `$visible`, `$change`, `$disabled`, `$readonly`, size/spacing/cell props), the three DOM groups, the tooltip and the with-check/with-label fields. |
@@ -25,7 +33,7 @@ not copied into `dist`.
 | `builder/std.ts` | `composeFields` assembles a node's field list from its field table, shared props, DOM groups, tooltip and node extras; `markRequired` promotes constructor-mandatory fields. |
 | `components/<name>/` | One directory per node. `fields.ts` is the node's field table; `builder.ts` assembles and registers its `NodeSpec`; `index.ts` re-exports both. |
 | `components/index.ts` | One namespace per node, in vocabulary registration order. |
-| `write.ts` | Writes `dist/ai/vocabulary.json` (called by the build). Only the JSON asset is published under `dist/ai/`. |
+| `write.ts` | Writes the five JSON assets to `dist/ai/` (called by the build). |
 | `tsconfig.json` | Type-checks this tree; it lives outside `src`. |
 | `README.md` | This file; not published in `dist`. |
 
@@ -39,63 +47,58 @@ few fields are written by constructors/factories (`flex.direction`,
 
 ## Vocabulary sections
 
-`dist/ai/vocabulary.json` contains:
+Every JSON asset carries `version`, `description` and `how_to_use`, and content
+is never duplicated between assets.
 
-- `version`, `description`, `guide`, `example`, `nodes`, `wrap_nodes`, `types`,
-  `bases` — the node/field schema and how to read it.
-- `patterns` — scenario-oriented recipes and workflow guidance. Each entry
-  has `name`, `tags`, `related`, `kind` (`page-dsl`, `runtime` or `workflow`),
-  `exampleFormat` (`dsl`, `typescript` or `questions`), `when`, `how`, `nodes`
-  and `example`. `tags` are short retrieval keywords and `related` lists
-  related pattern names. `guide` ends with a generated pattern index
-  (`name [kind]: when`) built from this array. Patterns are task-shaped
-  ("when you need X, combine nodes like this") and carry the actionable checks
-  that are easy to miss, including
-  audience calibration, requirements Q&A, design JSON, page layout/states/
-  accessibility, page-level initialization (`PageInitOptions`: `authorize`,
-  `params`, `model`, `ReadyPage`, `ErrorPage`), runtime validation and render
-  configuration (`validatePage(...).result()`, `renderRoot`/`renderPage`,
-  `configHxPageValidation`/`configHxPageAiGuidance`), form submit validation
-  dispatch (`context.checks.check`), `HxContext` event-handler APIs,
-  format-input pattern kits, date-time calendar providers, escape-hatch
-  selection (`hxc`/`rc`), custom node registration, page source organization
-  (`static-page-files-and-separated-functions`), page testing and
-  invalid-tree debugging, visual verification, i18n/language switching and
-  theme/custom-skin switching.
-- `catalog`, `composition` — the node/component inventory and composition-only
-  exports.
-- `reference` — topic-oriented lookup material grouped by domain (`tokens`,
-  `containers`, `components`, `data-model`, `styling`, `styling-hooks`,
-  `field-semantics`, `native-capabilities`, `runtime`, `type-shapes`,
-  `host-apis`, `skills`, `manifest`).
-  Entries hold
-  exact metrics, rules and exceptions; the `skills` topic holds the condensed
-  rules that back the pattern names.
-- `page_examples` — complete page examples pairing `design` (the structured
-  design JSON artifact) with `dsl` (the validated page expression), covering
-  list, detail/edit, create form and dashboard pages.
-- `skill_materialization` — advice and steps for materializing patterns and
-  reference entries into host-project skills.
+- `vocabulary.json` — `how_to_use`, `guide`, `example`, `nodes`, `shared_fields`,
+  `field_types`, `wrap_nodes`, `types`, `bases`, `catalog`, `composition`,
+  `files` (pointers/counts/instructions for the other four assets) and
+  `skill_materialization`. Node `fields` entries are merged over
+  `shared_fields[entry.ref ?? entry.name]`; entries with their own `type` and
+  `description` are standalone and `ref` selects a secondary shared catalog key
+  (it is not a node field). Repeated complex field type expressions live once in
+  `field_types` and are referenced by name from `field.type`.
+- `patterns.json` — scenario and workflow recipes with `name`, `tags`,
+  `related`, `kind` (`page-dsl`, `runtime`, `workflow`), `exampleFormat`
+  (`dsl`, `typescript`, `questions`), `when`, `how`, `nodes` and `example`.
+  `related` is symmetric; `tags` are unique per pattern. No pattern index is
+  stored because it would duplicate the patterns array.
+- `reference.json` — structured lookup topics (`tokens`, `containers`,
+  `components`, `data-model`, `styling`, `i18n`, `styling-hooks`,
+  `field-semantics`, `native-capabilities`, `type-shapes`) with exact metrics,
+  rules and examples.
+- `page-examples.json` — four complete `design` + `dsl` pairs (list,
+  detail/edit, create form, dashboard).
+- `api.json` — every public runtime export of `@hxbl/data`, `@hxbl/components`
+  and `@hxbl/page` placed exactly once in a package group with `summary`,
+  `when`, `rules`, `examples` and entry `name`/`kind`/optional JSDoc summary.
 
-In short: `nodes` defines the grammar; `reference` is the reference manual;
-`patterns` is the cookbook of scenarios; `skill_materialization` explains how
-an AI assistant using the package should turn these into local skills.
+In short: `vocabulary.json` defines the grammar; `reference.json` is the
+reference manual; `patterns.json` is the cookbook of scenarios;
+`page-examples.json` shows complete designs; `api.json` covers all exported
+runtime values of the three packages; `skill_materialization` explains how an AI
+assistant turns patterns and reference rules into local skills.
 
 ## Keeping it in sync
 
 The field tables are hand-maintained files reviewed like any code (authored with
-AI assistance); there is no build-time generation. When a component prop changes,
-update its `fields.ts` in the same change. `test/ai-spec.test.ts` asserts each
-node's fields match its field table plus the shared/DOM/wrapper fields exactly,
-that required/optional stay mutually exclusive, that every element base exists,
-and that every usage pattern is well-formed (including non-empty `tags` and
-existing `related` pattern names). `hx-docs/scripts/check-ai-patterns.mjs` runs
-during the docs build and verifies that every pattern name from `PATTERNS`
-appears in the Recommended Patterns table of every localized ai-vocabulary
-page. `test/acceptance.test.ts` asserts
-that every node has constructor/render fixtures, that every field rejects an
-invalid value with a field-named error and that shared visual/reactive props
-render their data attributes.
+AI assistance); there is no build-time generation for field descriptions. When a
+component prop changes, update its `fields.ts` in the same change.
+`test/ai-spec.test.ts` asserts each node's fields match its field table plus the
+shared/DOM/wrapper fields exactly, that required/optional stay mutually
+exclusive, that every element base exists, that shared fields/type aliases
+resolve back to the full definitions, that patterns are well-formed (unique
+tags, symmetric valid `related` links, parseable examples), that every asset is
+self-describing, and that no long content is duplicated across the JSON assets.
+`test/ai-api.test.ts` asserts that `api.json` lists every `Object.keys` runtime
+export of `@hxbl/data`, `@hxbl/components` and `@hxbl/page` exactly once and
+that every group has a scenario, rules and examples.
+`hx-docs/scripts/check-ai-patterns.mjs` runs during the docs build and verifies
+that every pattern name from `PATTERNS` appears in the Recommended Patterns
+table of every localized ai-vocabulary page.
+`test/acceptance.test.ts` asserts that every node has constructor/render
+fixtures, that every field rejects an invalid value with a field-named error and
+that shared visual/reactive props render their data attributes.
 
 Adding or changing a page node touches several places at once:
 
@@ -104,73 +107,50 @@ Adding or changing a page node touches several places at once:
    add the node type to `PredefinedPageContentNode` in `src/model/types.ts`.
 2. AI vocabulary: `ai/components/<name>/{fields.ts,builder.ts,index.ts}`, export
    from `ai/components/index.ts`, plus any patterns/reference entries in
-   `ai/vocabulary.ts` and `ai/reference.ts`.
+   `ai/vocabulary.ts` and `ai/reference.ts`; when adding a public export to any
+   of the three packages, add it to the matching group in `ai/api.ts`.
 3. Tests: update `test/ai-spec.test.ts` (`NODE_FIELD_TABLES` and the shared-field
    sets), `test/acceptance-fixtures.ts` (`FIXTURES`) and `test/stories.test.ts`
    (`storyModules`) when a story module is added.
 4. Docs: update all localized `hx-docs/content/{all languages}/page/` sections
    and the package README / AGENTS quick reference, then run
-   `vp run build:page` to regenerate `dist/ai/vocabulary.json`,
-   `vp run test:page`, and `node hx-docs/scripts/check-ai-patterns.mjs`.
-
+   `vp run build:page` to regenerate `dist/ai/*.json`, `vp run test:page`, and
+   `node hx-docs/scripts/check-ai-patterns.mjs`.
 
 ## Acceptance standard
 
-The vocabulary is accepted only when an AI can complete all four goals below
-from this JSON alone — without reading the hx-docs site, the component/page
-sources or any other file. Use these as the review checklist for every change:
+The AI assets are accepted only when all three requirements hold without reading
+the hx-docs site, package source or any other file:
 
-1. **Correct use of HX components and the page DSL**
-   - `nodes[].fields` lists every accepted prop/variant with exact defaults,
-     `defaultConfig`, reactive forms and valid values; `authoring` gives the
-     real factories, call signature and ordered examples; `types`/`bases`
-     cover every referenced literal union and DOM element.
-   - `type-shapes` defines every object/function/callback structure referenced
-     by a field type name (table cells/criteria, options, upload, pagination,
-     checks, dates, format patterns, design JSON), matching runtime behavior
-     rather than only TypeScript declarations.
-   - The guide states constructor conventions, content-value rules, model
-     propagation, overlay templates, validation/runtime behavior and that the
-     JSON is self-contained.
-2. **Native standards and capabilities are discoverable**
-   - Capabilities exposed by `@hxbl/components`/`@hxbl/data`/`@hxbl/page` are
-     listed in `reference` topics or `patterns`: HxRoot/providers, HxSettings
-     and `configHx*`, exported hooks/utilities, component HOCs/raw components,
-     calendar provider plugins, format codes, table selection contexts,
-     user-settable data-hx-* hooks and ERO semantics — including features the
-     package itself does not use internally but leaves for consumers.
-3. **Styling and layout cannot go wrong, and can be extended via presets**
-   - Document token scales (padding/margin, axis-specific gapX/gapY, typography,
-     radius, width/height), prop -> data attribute -> slot resolution order,
-     `paddingY`/`marginY` shadowing, grid column counts/default spans/row-column
-     placement ranges (1..16), auto rows, overflow/min-width pitfalls and
-     nested grid rules.
-   - Document extension mechanisms: token props first, `$style`/CSS slot
-     variables (`--hx-*-this`, `--hx-*-this-default`), leaf-token overrides,
-     numeric margin data attributes (-10..10px), user-settable layout data-*
-     attributes and when to prefer each.
-4. **The workflow covers specs and chat requests**
-   - `patterns` includes an end-to-end workflow
-     (`spec-or-chat-to-page-delivery-workflow`) from audience calibration and
-     scoped Q&A with defaults through design JSON, implementation patterns,
-     validation and visual verification to delivery with assumptions and
-     unverified items explicitly stated.
-   - `patterns` entries carry `tags` and valid `related` names, `guide` ends
-     with the generated pattern index, and page source organization is covered
-     by `static-page-files-and-separated-functions`.
-   - `page_examples` stay complete and validated; patterns remain task-shaped
-     with parseable examples and a condensed `skills` reference entry.
+1. **Readable and actionable on their own.** An AI can perceive and read
+   `vocabulary.json`, `patterns.json`, `reference.json`, `page-examples.json` or
+   `api.json` individually, understand its shape from `version`, `description`,
+   `how_to_use`, and the file's own guide/rules, and follow its instructions to
+   build, validate, test or extend HX pages.
+2. **Complete, correct runtime API coverage.** Every public runtime export
+   (function, class, hook, component, constructor or constant) of `@hxbl/data`,
+   `@hxbl/components` and `@hxbl/page` appears in `api.json` under the package
+   and scenario group whose `when`, `rules` and `examples` explain when and how
+   to use it in appropriate contexts. In page trees, node constructors and
+   fields are documented in `vocabulary.json`; React/host APIs in
+   `@hxbl/components` and model/path APIs in `@hxbl/data` are documented in
+   `api.json`.
+3. **No duplicated content in any JSON.** Shared field definitions live once in
+   `vocabulary.json` `shared_fields`; repeated field type expressions live once
+   in `field_types`; patterns, reference topics, page examples and package APIs
+   live only in their own split asset; reference topics do not restate pattern
+   recipes; no long string content is repeated across the generated assets.
 
-`test/ai-spec.test.ts` enforces the machine-checkable subset (required topics,
-required patterns, self-contained guide and parseable examples). Content
-accuracy and completeness still require review against these four criteria
-whenever component props, runtime behavior or docs change.
+`test/ai-spec.test.ts` and `test/ai-api.test.ts` enforce the machine-checkable
+subset (self-description and `how_to_use`, field/shared-field/type alias
+resolution, duplicate-content scan, pattern metadata and example parsing, and
+one-to-one runtime export coverage for all three packages). Content accuracy and
+completeness still require review against these three criteria whenever
+component props, runtime behavior or docs change.
 
-## Why a static file
+## Why static JSON files
 
-The vocabulary JSON is a plain asset. It survives tree-shaking, needs no runtime
-import, and can be read directly from the published package:
-
-```
-@hxbl/page/ai/vocabulary.json
-```
+The assets are plain JSON. They survive tree-shaking, need no runtime import,
+and can be read individually from the published package, which also lets an AI
+load only the file relevant to its task instead of a single large combined
+manifest.

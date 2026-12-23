@@ -1,7 +1,7 @@
 # AI-словарь
 
 **AI-агенты: читайте `@hxbl/page/ai/vocabulary.json` (установлен по пути
-`node_modules/@hxbl/page/dist/ai/vocabulary.json`) перед написанием, проверкой или
+`node_modules/@hxbl/page/dist/ai/{vocabulary,patterns,reference,page-examples,api}.json`) перед написанием, проверкой или
 исправлением кода страниц и следуйте контрольному списку рабочего процесса в
 `AGENTS.md` пакета.** Когда AI-рекомендации включены, среда выполнения записывает
 в лог сообщение-рекомендацию со ссылкой обратно на словарь при каждой валидации
@@ -11,6 +11,10 @@
 
 ```
 @hxbl/page/ai/vocabulary.json
+@hxbl/page/ai/patterns.json
+@hxbl/page/ai/reference.json
+@hxbl/page/ai/page-examples.json
+@hxbl/page/ai/api.json
 ```
 
 Он доступен без запуска библиотеки и без опоры на экспорты среды выполнения. JSON — единственный AI-артефакт: ничего из словаря не экспортируется во время выполнения.
@@ -27,11 +31,11 @@
 | `wrap_nodes` | Обёртки уровня страницы (`page.flex`, `page.grid`) и их фабрики. |
 | `types` | Имена общих типов (`HxGap`, `HxColor`, `HxGridColumns`, ...) с допустимыми значениями. |
 | `bases` | Для каждого типа отрендеренного элемента: имена сквозных `attrs` и имена обработчиков `events`. |
-| `patterns` | Рекомендуемые сценарные и рабочие шаблоны, каждый с `name`, `kind` (`page-dsl`/`runtime`/`workflow`), `exampleFormat` (`dsl`/`typescript`/`questions`), `when`, `how`, `nodes`, `tags`, `related` и `example`. |
+| `files` | Pointers, counts and `how_to_use` instructions for `patterns.json`, `reference.json`, `page-examples.json` and `api.json`. |
 | `catalog` | Строки каталога узлов (`area`, `node`, `role`). |
 | `composition` | Экспорты только для композиции и их роли. |
-| `reference` | Структурированные справочные темы (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, runtime, host-apis, type-shapes, skills, manifest). |
-| `page_examples` | Четыре полных примера страниц `design` JSON -> `dsl` (список, детали/редактирование, форма создания, дашборд). |
+| `shared_fields` | Shared field definitions stored once and referenced by field name from `nodes[].fields`. |
+| `page-examples.json` | Четыре полных примера страниц `design` JSON -> `dsl` (список, детали/редактирование, форма создания, дашборд). |
 | `skill_materialization` | Рекомендации по материализации шаблонов/справочника в навыки хост-проекта. |
 
 Каждая запись в `nodes` содержит:
@@ -57,7 +61,7 @@
 - Конструкторы принимают сначала параметры родителя, затем дочерние элементы; любую часть можно опустить, где это допустимо. Фабрики с содержимым первым сохраняют порядок полей (`button(text, options?)`, `basic(tag, options?, children?)`, `input.number(pattern, options)`). Обычные JSON-узлы используют `$nodeType` и `$children`, никогда `type`/`children`.
 - Значения содержимого в `$children` и слотах содержимого принимают непустые строки, числа, React-элементы, узлы страницы или массивы; пустые строки, `null`, логические значения и обычные объекты отклоняются. React-элементы проходят без изменений и не переводятся и не сериализуются. Узлы содержимого ячеек таблицы получают строку как `$model`, тогда как узлы заголовков/сортировки/фильтра таблицы не наследуют модель таблицы.
 - Расширение стилизации и компоновки: только токен-свойства (padding/margin 4/8/12/16/20px, gapX 8/16/24/32/40px, gapY 4/8/12/16/20px, столбцы сетки 12/15/16); `paddingY` перекрыт на flex/grid/box (используйте `paddingT`+`paddingB`); точные значения используют слоты `$style` (`--hx-padding-*-this`, `--hx-cell-gap-*-this`, `--hx-margin-*-this`) или неразделённый CSS; числовые поля -10..10px через `$attrs` `data-hx-margin-t/r/b/l`; размещение в сетке — 1-based 1..16 на прямых дочерних элементах HxGrid с явным `gridColumnSpan`.
-- Интеграция с хостом: справочник `host-apis` охватывает стек HxRoot/provider, HxSettings/configHx*, экспортируемые хуки, утилиты, плагины провайдеров календарей и компоненты выбора таблицы; не полагайтесь на внешние документы или исходный код.
+- Интеграция с хостом: справочник `api.json` охватывает стек HxRoot/provider, HxSettings/configHx*, экспортируемые хуки, утилиты, плагины провайдеров календарей и компоненты выбора таблицы; не полагайтесь на внешние документы или исходный код.
 - Комплексная поставка: следуйте `spec-or-chat-to-page-delivery-workflow` (калибровка аудитории -> уточнение с умолчаниями -> design JSON -> реализация -> валидация -> визуальная проверка -> поставка с допущениями).
 - Свойства компонентов находятся на верхнем уровне. `$attrs`, `$style`, `$events` и `$tooltip` хранятся отдельно. `$attrs` принимает объект (включая реактивные функции `data-*` и массив `emptyValued`) или строковый массив имён флагов с пустой строкой; доступные имена атрибутов и событий берутся из `bases[element]`. Компоненты генерируют свои атрибуты `data-hx-*`; они управляются внутренне и не должны записываться через `$attrs`.
 - Поля с префиксом `$` привязываются к реактивной модели: `$model` — объект, `$field` — путь; `$visible`, `$disabled` и `$readonly` принимают булеву, функциональную или мониторную формы; `$change` принимает правила, возвращающие `'repaint'`; `$check` — правило валидации с `on`, `handle` и необязательными `scopes`; `$label`/`$labelTooltip`/`$labelBox` рендерятся через `HxWithLabel`.
@@ -143,15 +147,16 @@
 
 ## Откуда берётся словарь
 
-Каталог `ai/` — это AI-ориентированный слой `@hxbl/page`. Он находится вне `src`, поскольку не является средой выполнения пакета; сборка записывает его в `dist/ai/vocabulary.json` (под `dist/ai/` публикуется только `vocabulary.json`). В корне пакета также поставляются `AGENTS.md` и раздел README `For AI agents` со ссылкой на словарь.
+Каталог `ai/` — это AI-ориентированный слой `@hxbl/page`. Он находится вне `src`, поскольку не является средой выполнения пакета; сборка записывает его в `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` (под `dist/ai/` публикуется только `vocabulary.json`). В корне пакета также поставляются `AGENTS.md` и раздел README `For AI agents` со ссылкой на словарь.
 
 | Path | Purpose |
 | --- | --- |
 | `ai/types.ts` | Контракт манифеста: `NodeSpec`, `NodeFieldSpec`, `NodeAuthoring`, `FieldEntry`, `NodeFields`, `ElementBase`, `TypeValues`, `UsagePattern`. |
 | `ai/field.ts` | Помощники для необязательных и обязательных записей таблицы полей. |
 | `ai/registry.ts` | Реестр спецификаций (`registerNodeSpec`, `nodeSpecs`), зеркалирующий реестр узлов среды выполнения. |
-| `ai/vocabulary.ts` | Собирает узлы, wrap-узлы, guide, example, patterns и импортирует catalog/composition/reference/page_examples/skill_materialization. |
-| `ai/reference.ts` | Структурированные справочные темы, каталог узлов, данные композиции и материализации навыков. |
+| `ai/vocabulary.ts` | Builds the split JSON assets, deduplicates shared fields/type aliases and assembles guide, patterns, reference, examples and API data. |
+| `ai/reference.ts` | Structured reference topics (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, type-shapes), node catalog, composition and skill materialization data. |
+| `ai/api.ts` | Complete catalog of public runtime exports from `@hxbl/data`, `@hxbl/components` and `@hxbl/page` grouped by package and usage scenario. |
 | `ai/page-examples.ts` | Четыре полных примера страниц design JSON -> DSL. |
 | `ai/spec/base.ts` | Базы элементов и общие значения типов (`HxColor`, `HxGap`, ...). |
 | `ai/spec/common.ts` | Общие описания полей (`$model`, `$field`, `$visible`, `$change`, `$disabled`, `$readonly`, свойства размера/интервала/ячейки, DOM-группы, подсказка, поля with-check и with-label). |
@@ -159,7 +164,7 @@
 | `ai/builder/std.ts` | `composeFields` и `markRequired` собирают список полей узла. |
 | `ai/components/<name>/` | Один каталог на узел: `fields.ts` — вручную поддерживаемая таблица полей; `builder.ts` документирует и регистрирует его `NodeSpec`; `index.ts` реэкспортирует оба. |
 | `ai/components/index.ts` | Одно пространство имён на узел в порядке регистрации словаря. |
-| `ai/write.ts` | Записывает `dist/ai/vocabulary.json` (вызывается сборкой). |
+| `ai/write.ts` | Writes `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` (called by the build). |
 | `ai/README.md` | Заметки по авторингу для AI-слоя (не копируется в `dist/`). |
 | `AGENTS.md` | Входное руководство для AI-агента в корне пакета, поставляемое с пакетом. |
 

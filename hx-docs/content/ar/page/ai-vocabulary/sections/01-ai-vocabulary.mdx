@@ -1,7 +1,7 @@
 # مفردات الذكاء الاصطناعي
 
 **وكلاء الذكاء الاصطناعي: اقرأ `@hxbl/page/ai/vocabulary.json` (المثبّت في
-`node_modules/@hxbl/page/dist/ai/vocabulary.json`) قبل كتابة شيفرة الصفحة أو مراجعتها أو
+`node_modules/@hxbl/page/dist/ai/{vocabulary,patterns,reference,page-examples,api}.json`) قبل كتابة شيفرة الصفحة أو مراجعتها أو
 إصلاحها، واتبع قائمة التحقق لسير العمل في `AGENTS.md` الخاص بالحزمة.** عند تمكين إرشادات
 الذكاء الاصطناعي يسجّل وقت التشغيل رسالة إرشادية تشير إلى
 المفردات عند كل عملية تحقق أو عرض.
@@ -10,6 +10,10 @@
 
 ```
 @hxbl/page/ai/vocabulary.json
+@hxbl/page/ai/patterns.json
+@hxbl/page/ai/reference.json
+@hxbl/page/ai/page-examples.json
+@hxbl/page/ai/api.json
 ```
 
 وهي متاحة دون تشغيل المكتبة ودون الاعتماد على تصديرات وقت التشغيل. ملف JSON هو أثر الذكاء الاصطناعي الوحيد: لا يُصدَّر أي شيء عن المفردات في وقت التشغيل.
@@ -26,11 +30,11 @@
 | `wrap_nodes` | أغلفة مستوى الصفحة (`page.flex`، `page.grid`) ومصانعها. |
 | `types` | أسماء الأنواع المشتركة (`HxGap`، `HxColor`، `HxGridColumns`، ...) مع قيمها المسموحة. |
 | `bases` | لكل نوع عنصر مُعرض: أسماء `attrs` الممررة وأسماء معالجات `events`. |
-| `patterns` | أنماط السيناريوهات وسير العمل الموصى بها، لكل منها `name` و`kind` (`page-dsl`/`runtime`/`workflow`) و`exampleFormat` (`dsl`/`typescript`/`questions`) و`when` و`how` و`nodes`، `tags`، `related` و`example`. |
+| `files` | Pointers, counts and `how_to_use` instructions for `patterns.json`, `reference.json`, `page-examples.json` and `api.json`. |
 | `catalog` | صفوف كتالوج العقد (`area`، `node`، `role`). |
 | `composition` | صادرات التركيب فقط وأدوارها. |
-| `reference` | مواضيع مرجعية منظمة (tokens، containers، components، data-model، styling، i18n، styling-hooks، field-semantics، native-capabilities، runtime، host-apis، type-shapes، skills، manifest). |
-| `page_examples` | أربعة أمثلة صفحات كاملة من `design` JSON -> `dsl` (قائمة، تفاصيل/تحرير، نموذج إنشاء، لوحة معلومات). |
+| `shared_fields` | Shared field definitions stored once and referenced by field name from `nodes[].fields`. |
+| `page-examples.json` | أربعة أمثلة صفحات كاملة من `design` JSON -> `dsl` (قائمة، تفاصيل/تحرير، نموذج إنشاء، لوحة معلومات). |
 | `skill_materialization` | إرشادات لتجسيد الأنماط/المرجع في مهارات مشروع المضيف. |
 
 يحمل كل إدخال في `nodes` ما يلي:
@@ -56,7 +60,7 @@
 - تأخذ المُنشئات خيارات الأصل أولًا والأبناء أخيرًا؛ ويمكن حذف أي جزء حيث يكون ذلك صالحًا. تحافظ المصانع ذات المحتوى أولًا على ترتيب حقولها (`button(text, options?)`، `basic(tag, options?, children?)`، `input.number(pattern, options)`). تستخدم عقد JSON العادية `$nodeType` و`$children`، وليس `type`/`children`.
 - تقبل قيم المحتوى في `$children` وفتحات المحتوى سلاسل غير فارغة وأرقامًا وعناصر React وعقد صفحات أو مصفوفات؛ وتُرفض السلاسل الفارغة و`null` والقيم المنطقية والكائنات العادية. تمر عناصر React دون تغيير ولا تُترجم أو تُسلسل. تتلقى عقد محتوى خلايا الجدول الصف كـ `$model`، بينما لا ترث عقد عناوين رأس الجدول/الفرز/التصفية نموذج الجدول.
 - توسيع التنسيق والتخطيط: خصائص الرموز فقط (padding/margin 4/8/12/16/20px، gapX 8/16/24/32/40px، gapY 4/8/12/16/20px، أعمدة grid 12/15/16)؛ `paddingY` محجوب على flex/grid/box (استخدم `paddingT`+`paddingB`)؛ تستخدم القيم الدقيقة فتحات `$style` (`--hx-padding-*-this`، `--hx-cell-gap-*-this`، `--hx-margin-*-this`) أو CSS غير الطبقي؛ الهوامش الرقمية -10..10px عبر `$attrs` `data-hx-margin-t/r/b/l`؛ موضع grid يبدأ من 1 وقيمته 1..16 على أبناء HxGrid المباشرين مع `gridColumnSpan` صريح.
-- تكامل المضيف: مرجع `host-apis` يغطي حزمة HxRoot/المزود، وHxSettings/configHx*، والخطافات المُصدَّرة، والأدوات المساعدة، وإضافات مزود التقويم، ومكوّنات اختيار الجدول؛ لا تعتمد على وثائق أو شيفرة خارجية.
+- تكامل المضيف: مرجع `api.json` يغطي حزمة HxRoot/المزود، وHxSettings/configHx*، والخطافات المُصدَّرة، والأدوات المساعدة، وإضافات مزود التقويم، ومكوّنات اختيار الجدول؛ لا تعتمد على وثائق أو شيفرة خارجية.
 - التسليم من البداية إلى النهاية: اتبع `spec-or-chat-to-page-delivery-workflow` (عاير الجمهور -> وضّح بالافتراضات -> صمّم JSON -> نفّذ -> تحقق -> تحقق بصريًا -> سلّم مع الافتراضات).
 - تقع خصائص المكوّن في المستوى الأعلى. تُفصل `$attrs` و`$style` و`$events` و`$tooltip`. تقبل `$attrs` كائنًا (بما في ذلك دوال `data-*` التفاعلية ومصفوفة `emptyValued`) أو مصفوفة سلاسل من أسماء أعلام فارغة القيمة؛ وتأتي أسماء السمات والأحداث المتاحة من `bases[element]`. تولّد المكوّنات سمات `data-hx-*` الخاصة بها؛ وتُدار داخليًا ولا يجب كتابتها عبر `$attrs`.
 - ترتبط الحقول المسبوقة بـ `$` بالنموذج التفاعلي: `$model` هو الكائن، و`$field` هو المسار؛ وتقبل `$visible` و`$disabled` و`$readonly` أشكال القيمة المنطقية أو الدالة أو المراقب؛ وتقبل `$change` قواعد تُرجع `'repaint'`؛ و`$check` قاعدة تحقق تحمل `on` و`handle` و`scopes` اختيارية؛ وتُعرض `$label`/`$labelTooltip`/`$labelBox` عبر `HxWithLabel`.
@@ -142,15 +146,16 @@
 
 ## مصدر المفردات
 
-مجلد `ai/` هو الطبقة الموجّهة للذكاء الاصطناعي في `@hxbl/page`. يقع خارج `src` لأنه ليس جزءًا من وقت تشغيل الحزمة؛ ويكتبه البناء إلى `dist/ai/vocabulary.json` (يُنشر `vocabulary.json` فقط تحت `dist/ai/`). يشحن جذر الحزمة أيضًا `AGENTS.md` وقسم `For AI agents` في README يشير إلى المفردات.
+مجلد `ai/` هو الطبقة الموجّهة للذكاء الاصطناعي في `@hxbl/page`. يقع خارج `src` لأنه ليس جزءًا من وقت تشغيل الحزمة؛ ويكتبه البناء إلى `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` (يُنشر `vocabulary.json` فقط تحت `dist/ai/`). يشحن جذر الحزمة أيضًا `AGENTS.md` وقسم `For AI agents` في README يشير إلى المفردات.
 
 | المسار | الغرض |
 | --- | --- |
 | `ai/types.ts` | عقد البيان: `NodeSpec`، `NodeFieldSpec`، `NodeAuthoring`، `FieldEntry`، `NodeFields`، `ElementBase`، `TypeValues`، `UsagePattern`. |
 | `ai/field.ts` | مساعدات لإدخالات جدول الحقول الاختيارية والمطلوبة. |
 | `ai/registry.ts` | سجل المواصفات (`registerNodeSpec`، `nodeSpecs`) الذي يحاكي سجل عقد وقت التشغيل. |
-| `ai/vocabulary.ts` | يجمع العقد وعقد الغلاف والدليل والمثال والأنماط ويستورد catalog/composition/reference/page_examples/skill_materialization. |
-| `ai/reference.ts` | مواضيع مرجعية منظمة، وكتالوج العقد، وبيانات التركيب وتجسيد المهارات. |
+| `ai/vocabulary.ts` | Builds the split JSON assets, deduplicates shared fields/type aliases and assembles guide, patterns, reference, examples and API data. |
+| `ai/reference.ts` | Structured reference topics (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, type-shapes), node catalog, composition and skill materialization data. |
+| `ai/api.ts` | Complete catalog of public runtime exports from `@hxbl/data`, `@hxbl/components` and `@hxbl/page` grouped by package and usage scenario. |
 | `ai/page-examples.ts` | أربعة أمثلة صفحات كاملة من design JSON -> DSL. |
 | `ai/spec/base.ts` | أساسات العناصر وقيم الأنواع المشتركة (`HxColor`، `HxGap`، ...). |
 | `ai/spec/common.ts` | أوصاف الحقول المشتركة (`$model`، `$field`، `$visible`، `$change`، `$disabled`، `$readonly`، خصائص الحجم/المسافة/الخلية، ومجموعات DOM، والتلميح، وحقول with-check وwith-label). |
@@ -158,7 +163,7 @@
 | `ai/builder/std.ts` | يجمع `composeFields` و`markRequired` قائمة حقول العقدة. |
 | `ai/components/<name>/` | مجلد واحد لكل عقدة: `fields.ts` هو جدول الحقول المُدار يدويًا؛ `builder.ts` يوثّق ويسجل `NodeSpec` الخاص بها؛ `index.ts` يعيد تصدير كليهما. |
 | `ai/components/index.ts` | مساحة أسماء واحدة لكل عقدة بترتيب تسجيل المفردات. |
-| `ai/write.ts` | يكتب `dist/ai/vocabulary.json` (يُستدعى بواسطة البناء). |
+| `ai/write.ts` | Writes `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` (called by the build). |
 | `ai/README.md` | ملاحظات تأليف لطبقة الذكاء الاصطناعي (لا تُنسخ إلى `dist/`). |
 | `AGENTS.md` | دليل دخول وكيل الذكاء الاصطناعي في جذر الحزمة المشحون مع الحزمة. |
 

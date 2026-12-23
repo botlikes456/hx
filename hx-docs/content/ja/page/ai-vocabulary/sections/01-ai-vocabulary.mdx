@@ -1,11 +1,15 @@
 # AI ボキャブラリ
 
-**AI エージェントは、ページコードを書いたり、レビューしたり、修正したりする前に `@hxbl/page/ai/vocabulary.json`（`node_modules/@hxbl/page/dist/ai/vocabulary.json` にインストールされます）を読み、パッケージの `AGENTS.md` ワークフローチェックリストに従ってください。** AI ガイダンスが有効な場合、ランタイムは検証またはレンダリングのたびに、ボキャブラリを参照するガイダンスメッセージをログに出力します。
+**AI エージェントは、ページコードを書いたり、レビューしたり、修正したりする前に `@hxbl/page/ai/vocabulary.json`（`node_modules/@hxbl/page/dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` にインストールされます）を読み、パッケージの `AGENTS.md` ワークフローチェックリストに従ってください。** AI ガイダンスが有効な場合、ランタイムは検証またはレンダリングのたびに、ボキャブラリを参照するガイダンスメッセージをログに出力します。
 
 ページボキャブラリはプレーンな JSON アセットとして同梱されています:
 
 ```
 @hxbl/page/ai/vocabulary.json
+@hxbl/page/ai/patterns.json
+@hxbl/page/ai/reference.json
+@hxbl/page/ai/page-examples.json
+@hxbl/page/ai/api.json
 ```
 
 ライブラリを実行せず、ランタイムエクスポートにも依存せずに利用できます。この JSON が唯一の AI 成果物であり、ボキャブラリに関する内容はランタイムでエクスポートされません。
@@ -22,11 +26,11 @@
 | `wrap_nodes` | ページレベルのラッパー（`page.flex`、`page.grid`）とそのファクトリー。 |
 | `types` | 共有型名（`HxGap`、`HxColor`、`HxGridColumns`、...）と許可される値。 |
 | `bases` | レンダリングされる要素タイプごと: パススルーの `attrs` 名と `events` ハンドラー名。 |
-| `patterns` | 推奨されるシナリオとワークフローのパターン。各エントリーは `name`、`kind`（`page-dsl`/`runtime`/`workflow`）、`exampleFormat`（`dsl`/`typescript`/`questions`）、`when`、`how`、`nodes`、`tags`、`related`、`example` を持ちます。 |
+| `files` | Pointers, counts and `how_to_use` instructions for `patterns.json`, `reference.json`, `page-examples.json` and `api.json`. |
 | `catalog` | ノードカタログの行（`area`、`node`、`role`）。 |
 | `composition` | 合成専用のエクスポートとその役割。 |
-| `reference` | 構造化されたリファレンストピック（tokens、containers、components、data-model、styling、i18n、styling-hooks、field-semantics、native-capabilities、runtime、host-apis、type-shapes、skills、manifest）。 |
-| `page_examples` | 4つの完全な `design` JSON -> `dsl` ページ例（リスト、詳細/編集、作成フォーム、ダッシュボード）。 |
+| `shared_fields` | Shared field definitions stored once and referenced by field name from `nodes[].fields`. |
+| `page-examples.json` | 4つの完全な `design` JSON -> `dsl` ページ例（リスト、詳細/編集、作成フォーム、ダッシュボード）。 |
 | `skill_materialization` | パターン/リファレンスをホストプロジェクトのスキルへ実体化するためのガイダンス。 |
 
 `nodes` の各エントリーは次を持ちます:
@@ -52,7 +56,7 @@
 - コンストラクターは親オプションを先に、子を最後に取ります。どちらの部分も、有効な場合は省略できます。コンテンツファーストのファクトリーはフィールド順を保ちます（`button(text, options?)`、`basic(tag, options?, children?)`、`input.number(pattern, options)`）。プレーン JSON ノードは `$nodeType` と `$children` を使用し、`type`/`children` は決して使用しません。
 - `$children` とコンテンツスロットのコンテンツ値は、空でない文字列、数値、React 要素、ページノード、配列を受け付けます。空文字列、`null`、真偽値、プレーンオブジェクトは拒否されます。React 要素は変更されずにそのまま渡され、翻訳やシリアライズは行われません。テーブルのセルコンテンツノードは行を `$model` として受け取りますが、テーブルのヘッダー/ソート/フィルターのタイトルノードはテーブルモデルを継承しません。
 - スタイリングとレイアウトの拡張: トークン props のみ（パディング/マージン 4/8/12/16/20px、gapX 8/16/24/32/40px、gapY 4/8/12/16/20px、グリッドカラム 12/15/16）。`paddingY` は flex/grid/box でシャドウされます（`paddingT`+`paddingB` を使用）。正確な値は `$style` スロット（`--hx-padding-*-this`、`--hx-cell-gap-*-this`、`--hx-margin-*-this`）またはレイヤーなしの CSS を使用します。数値マージン -10..10px は `$attrs` の `data-hx-margin-t/r/b/l` 経由です。グリッド配置は、明示的な `gridColumnSpan` を持つ直接の HxGrid 子で 1 始まりの 1..16 です。
-- ホスト統合: `host-apis` リファレンスは HxRoot/プロバイダースタック、HxSettings/configHx*、エクスポートされたフック、ユーティリティ、カレンダープロバイダープラグイン、テーブル選択コンポーネントを扱います。外部ドキュメントやソースに依存しないでください。
+- ホスト統合: `api.json` リファレンスは HxRoot/プロバイダースタック、HxSettings/configHx*、エクスポートされたフック、ユーティリティ、カレンダープロバイダープラグイン、テーブル選択コンポーネントを扱います。外部ドキュメントやソースに依存しないでください。
 - エンドツーエンドの配信: `spec-or-chat-to-page-delivery-workflow` に従います（オーディエンスの調整 -> デフォルトで明確化 -> JSON を設計 -> 実装 -> 検証 -> 視覚的検証 -> 想定事項とともに納品）。
 - コンポーネントの props はトップレベルに置かれます。`$attrs`、`$style`、`$events`、`$tooltip` は分けて保持されます。`$attrs` はオブジェクト（リアクティブな `data-*` 関数や `emptyValued` 配列を含む）または空文字列フラグ名の文字列配列を受け付けます。利用可能な属性名とイベント名は `bases[element]` から取得します。コンポーネントは独自の `data-hx-*` 属性を生成します。これらは内部的に管理されるため、`$attrs` を通じて書き込んではいけません。
 - `$` で始まるフィールドはリアクティブモデルにバインドされます: `$model` はオブジェクト、`$field` はパスです。`$visible`、`$disabled`、`$readonly` は真偽値、関数、モニターの各形式を受け付けます。`$change` は `'repaint'` を返すルールを受け付けます。`$check` は `on`、`handle`、任意の `scopes` を持つバリデーションルールです。`$label`/`$labelTooltip`/`$labelBox` は `HxWithLabel` を通じてレンダリングされます。
@@ -138,15 +142,16 @@
 
 ## ボキャブラリの出どころ
 
-`ai/` ディレクトリは `@hxbl/page` の AI 向けレイヤーです。パッケージランタイムではないため `src` の外にあります。ビルドがそれを `dist/ai/vocabulary.json` に書き込みます（`dist/ai/` の下に公開されるのは `vocabulary.json` のみです）。パッケージルートには `AGENTS.md` と、ボキャブラリを指す README の `For AI agents` セクションも同梱されています。
+`ai/` ディレクトリは `@hxbl/page` の AI 向けレイヤーです。パッケージランタイムではないため `src` の外にあります。ビルドがそれを `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` に書き込みます（`dist/ai/` の下に公開されるのは `vocabulary.json` のみです）。パッケージルートには `AGENTS.md` と、ボキャブラリを指す README の `For AI agents` セクションも同梱されています。
 
 | パス | 用途 |
 | --- | --- |
 | `ai/types.ts` | マニフェストの契約: `NodeSpec`、`NodeFieldSpec`、`NodeAuthoring`、`FieldEntry`、`NodeFields`、`ElementBase`、`TypeValues`、`UsagePattern`。 |
 | `ai/field.ts` | 任意および必須のフィールドテーブルエントリー用のヘルパー。 |
 | `ai/registry.ts` | ランタイムのノードレジストリと同期するスペックレジストリ（`registerNodeSpec`、`nodeSpecs`）。 |
-| `ai/vocabulary.ts` | nodes、wrap nodes、guide、example、patterns を組み立て、catalog/composition/reference/page_examples/skill_materialization をインポートします。 |
-| `ai/reference.ts` | 構造化されたリファレンストピック、ノードカタログ、composition、skill materialization のデータ。 |
+| `ai/vocabulary.ts` | Builds the split JSON assets, deduplicates shared fields/type aliases and assembles guide, patterns, reference, examples and API data. |
+| `ai/reference.ts` | Structured reference topics (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, type-shapes), node catalog, composition and skill materialization data. |
+| `ai/api.ts` | Complete catalog of public runtime exports from `@hxbl/data`, `@hxbl/components` and `@hxbl/page` grouped by package and usage scenario. |
 | `ai/page-examples.ts` | 4つの完全な design JSON -> DSL ページ例。 |
 | `ai/spec/base.ts` | 要素ベースと共有型値（`HxColor`、`HxGap`、...）。 |
 | `ai/spec/common.ts` | 共有フィールドの説明（`$model`、`$field`、`$visible`、`$change`、`$disabled`、`$readonly`、サイズ/間隔/セル props、DOM グループ、ツールチップ、with-check と with-label のフィールド）。 |
@@ -154,7 +159,7 @@
 | `ai/builder/std.ts` | `composeFields` と `markRequired` がノードのフィールドリストを組み立てます。 |
 | `ai/components/<name>/` | ノードごとに1ディレクトリ: `fields.ts` は手動で保守されるフィールドテーブル、`builder.ts` は `NodeSpec` を文書化して登録し、`index.ts` は両方を再エクスポートします。 |
 | `ai/components/index.ts` | ボキャブラリの登録順に、ノードごとに1つの名前空間。 |
-| `ai/write.ts` | `dist/ai/vocabulary.json` を書き込みます（ビルドから呼び出されます）。 |
+| `ai/write.ts` | Writes `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` (called by the build). |
 | `ai/README.md` | AI レイヤーの作成ノート（`dist/` にはコピーされません）。 |
 | `AGENTS.md` | パッケージと共に配布されるパッケージルートの AI エージェント入門ガイド。 |
 

@@ -1,7 +1,7 @@
 # Vocabulário de IA
 
 **Agentes de IA: leiam `@hxbl/page/ai/vocabulary.json` (instalado em
-`node_modules/@hxbl/page/dist/ai/vocabulary.json`) antes de escrever, revisar ou corrigir
+`node_modules/@hxbl/page/dist/ai/{vocabulary,patterns,reference,page-examples,api}.json`) antes de escrever, revisar ou corrigir
 código de página, e sigam a checklist de fluxo de trabalho do `AGENTS.md` do pacote.** Quando a orientação
 de IA está habilitada, o runtime registra uma mensagem de orientação apontando de volta ao
 vocabulário em cada validação ou renderização.
@@ -10,6 +10,10 @@ O vocabulário de páginas é fornecido como um ativo JSON simples:
 
 ```
 @hxbl/page/ai/vocabulary.json
+@hxbl/page/ai/patterns.json
+@hxbl/page/ai/reference.json
+@hxbl/page/ai/page-examples.json
+@hxbl/page/ai/api.json
 ```
 
 Ele está disponível sem executar a biblioteca e sem depender de exportações de runtime. O JSON é o único artefato de IA: nada sobre o vocabulário é exportado em runtime.
@@ -26,11 +30,11 @@ Ele está disponível sem executar a biblioteca e sem depender de exportações 
 | `wrap_nodes` | Invólucros no nível da página (`page.flex`, `page.grid`) e suas fábricas. |
 | `types` | Nomes de tipos compartilhados (`HxGap`, `HxColor`, `HxGridColumns`, ...) com seus valores permitidos. |
 | `bases` | Por tipo de elemento renderizado: nomes de `attrs` de repasse e nomes de handler de `events`. |
-| `patterns` | Padrões recomendados de cenário e fluxo de trabalho, cada um com `name`, `kind` (`page-dsl`/`runtime`/`workflow`), `exampleFormat` (`dsl`/`typescript`/`questions`), `when`, `how`, `nodes`, `tags`, `related` e `example`. |
+| `files` | Pointers, counts and `how_to_use` instructions for `patterns.json`, `reference.json`, `page-examples.json` and `api.json`. |
 | `catalog` | Linhas do catálogo de nós (`area`, `node`, `role`). |
 | `composition` | Exportações somente de composição e seus papéis. |
-| `reference` | Tópicos de referência estruturados (tokens, contêineres, componentes, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, runtime, host-apis, type-shapes, skills, manifest). |
-| `page_examples` | Quatro exemplos completos de JSON `design` -> `dsl` (lista, detalhe/edição, formulário de criação, dashboard). |
+| `shared_fields` | Shared field definitions stored once and referenced by field name from `nodes[].fields`. |
+| `page-examples.json` | Quatro exemplos completos de JSON `design` -> `dsl` (lista, detalhe/edição, formulário de criação, dashboard). |
 | `skill_materialization` | Orientação para materializar padrões/referência em skills do projeto hospedeiro. |
 
 Cada entrada em `nodes` tem:
@@ -56,7 +60,7 @@ Regras principais no campo `guide`:
 - Os construtores recebem as opções do pai primeiro e os filhos por último; qualquer parte pode ser omitida onde válido. Fábricas de conteúdo primeiro mantêm sua ordem de campos (`button(text, options?)`, `basic(tag, options?, children?)`, `input.number(pattern, options)`). Nós JSON simples usam `$nodeType` e `$children`, nunca `type`/`children`.
 - Valores de conteúdo em `$children` e slots de conteúdo aceitam strings não vazias, números, elementos React, nós de página ou arrays; strings vazias, `null`, booleanos e objetos simples são rejeitados. Elementos React passam sem alteração e não são traduzidos ou serializados. Nós de conteúdo de célula de tabela recebem a linha como `$model`, enquanto nós de título de cabeçalho/ordenação/filtro de tabela não herdam o modelo da tabela.
 - Estilização e extensão de layout: apenas props de token (padding/margem 4/8/12/16/20px, gapX 8/16/24/32/40px, gapY 4/8/12/16/20px, colunas de grade 12/15/16); `paddingY` é sobreposto em flex/grid/box (use `paddingT`+`paddingB`); valores exatos usam slots `$style` (`--hx-padding-*-this`, `--hx-cell-gap-*-this`, `--hx-margin-*-this`) ou CSS fora de camadas; margens numéricas -10..10px via `$attrs` `data-hx-margin-t/r/b/l`; posicionamento de grade é base 1 de 1..16 em filhos diretos de HxGrid com `gridColumnSpan` explícito.
-- Integração com hospedeiro: a referência `host-apis` cobre a pilha HxRoot/provedores, HxSettings/configHx*, hooks exportados, utilitários, plugins de provedor de calendário e componentes de seleção de tabela; não dependa de documentação externa ou código-fonte.
+- Integração com hospedeiro: a referência `api.json` cobre a pilha HxRoot/provedores, HxSettings/configHx*, hooks exportados, utilitários, plugins de provedor de calendário e componentes de seleção de tabela; não dependa de documentação externa ou código-fonte.
 - Entrega ponta a ponta: siga `spec-or-chat-to-page-delivery-workflow` (calibrar público -> esclarecer com padrões -> JSON de design -> implementar -> validar -> verificar visualmente -> entregar com suposições).
 - As props de componente ficam no nível superior. `$attrs`, `$style`, `$events` e `$tooltip` ficam separados. `$attrs` aceita um objeto (incluindo funções `data-*` reativas e o array `emptyValued`) ou um array de strings de nomes de flag de string vazia; os nomes de atributo e evento disponíveis vêm de `bases[element]`. Os componentes geram seus próprios atributos `data-hx-*`; esses são gerenciados internamente e não devem ser escritos via `$attrs`.
 - Campos com prefixo `$` se vinculam ao modelo reativo: `$model` é o objeto, `$field` o caminho; `$visible`, `$disabled` e `$readonly` aceitam formas booleana, função ou monitor; `$change` aceita regras que retornam `'repaint'`; `$check` é uma regra de validação com `on`, `handle` e `scopes` opcional; `$label`/`$labelTooltip`/`$labelBox` renderizam via `HxWithLabel`.
@@ -142,15 +146,16 @@ O `example` de cada padrão é uma string de código compacta mostrando a combin
 
 ## De onde vem o vocabulário
 
-O diretório `ai/` é a camada voltada para IA de `@hxbl/page`. Ele vive fora de `src` porque não é runtime do pacote; o build o escreve em `dist/ai/vocabulary.json` (apenas `vocabulary.json` é publicado em `dist/ai/`). A raiz do pacote também fornece `AGENTS.md` e uma seção `For AI agents` no README apontando para o vocabulário.
+O diretório `ai/` é a camada voltada para IA de `@hxbl/page`. Ele vive fora de `src` porque não é runtime do pacote; o build o escreve em `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` (apenas `vocabulary.json` é publicado em `dist/ai/`). A raiz do pacote também fornece `AGENTS.md` e uma seção `For AI agents` no README apontando para o vocabulário.
 
 | Caminho | Propósito |
 | --- | --- |
 | `ai/types.ts` | Contrato do manifesto: `NodeSpec`, `NodeFieldSpec`, `NodeAuthoring`, `FieldEntry`, `NodeFields`, `ElementBase`, `TypeValues`, `UsagePattern`. |
 | `ai/field.ts` | Auxiliares para entradas de tabela de campos opcionais e obrigatórias. |
 | `ai/registry.ts` | Registro de especificações (`registerNodeSpec`, `nodeSpecs`) espelhando o registro de nós do runtime. |
-| `ai/vocabulary.ts` | Monta nós, nós de invólucro, guia, exemplo, padrões e importa catalog/composition/reference/page_examples/skill_materialization. |
-| `ai/reference.ts` | Tópicos de referência estruturados, catálogo de nós, composição e dados de materialização de skills. |
+| `ai/vocabulary.ts` | Builds the split JSON assets, deduplicates shared fields/type aliases and assembles guide, patterns, reference, examples and API data. |
+| `ai/reference.ts` | Structured reference topics (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, type-shapes), node catalog, composition and skill materialization data. |
+| `ai/api.ts` | Complete catalog of public runtime exports from `@hxbl/data`, `@hxbl/components` and `@hxbl/page` grouped by package and usage scenario. |
 | `ai/page-examples.ts` | Quatro exemplos completos de JSON de design -> DSL. |
 | `ai/spec/base.ts` | Bases de elementos e valores de tipo compartilhados (`HxColor`, `HxGap`, ...). |
 | `ai/spec/common.ts` | Descrições de campos compartilhados (`$model`, `$field`, `$visible`, `$change`, `$disabled`, `$readonly`, props de tamanho/espaçamento/célula, grupos DOM, tooltip, campos with-check e with-label). |
@@ -158,7 +163,7 @@ O diretório `ai/` é a camada voltada para IA de `@hxbl/page`. Ele vive fora de
 | `ai/builder/std.ts` | `composeFields` e `markRequired` montam a lista de campos de um nó. |
 | `ai/components/<name>/` | Um diretório por nó: `fields.ts` é a tabela de campos mantida à mão; `builder.ts` documenta e registra seu `NodeSpec`; `index.ts` reexporta ambos. |
 | `ai/components/index.ts` | Um namespace por nó na ordem de registro do vocabulário. |
-| `ai/write.ts` | Escreve `dist/ai/vocabulary.json` (chamado pelo build). |
+| `ai/write.ts` | Writes `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` (called by the build). |
 | `ai/README.md` | Notas de autoria para a camada de IA (não copiadas para `dist/`). |
 | `AGENTS.md` | Guia de entrada de agente de IA na raiz do pacote, fornecido com o pacote. |
 

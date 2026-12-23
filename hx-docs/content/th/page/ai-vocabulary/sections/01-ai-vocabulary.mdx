@@ -1,7 +1,7 @@
 # คำศัพท์สำหรับ AI
 
 **เอเจนต์ AI: อ่าน `@hxbl/page/ai/vocabulary.json` (ติดตั้งที่
-`node_modules/@hxbl/page/dist/ai/vocabulary.json`) ก่อนเขียน ตรวจทาน หรือแก้ไข
+`node_modules/@hxbl/page/dist/ai/{vocabulary,patterns,reference,page-examples,api}.json`) ก่อนเขียน ตรวจทาน หรือแก้ไข
 โค้ดหน้า และทำตามรายการตรวจสอบเวิร์กโฟลว์ใน `AGENTS.md` ของแพ็กเกจ** เมื่อเปิด
 คำแนะนำ AI รันไทม์จะบันทึกข้อความแนะนำที่ชี้กลับไปยังคำศัพท์ทุกครั้งที่มีการตรวจสอบหรือเรนเดอร์
 
@@ -9,6 +9,10 @@
 
 ```
 @hxbl/page/ai/vocabulary.json
+@hxbl/page/ai/patterns.json
+@hxbl/page/ai/reference.json
+@hxbl/page/ai/page-examples.json
+@hxbl/page/ai/api.json
 ```
 
 ใช้ได้โดยไม่ต้องรันไลบรารีและไม่ต้องพึ่งการส่งออกตอนรันไทม์ JSON เป็นสิ่งประดิษฐ์ AI เพียงอย่างเดียว: ไม่มีอะไรเกี่ยวกับคำศัพท์ถูกส่งออกตอนรันไทม์
@@ -25,11 +29,11 @@
 | `wrap_nodes` | wrapper ระดับหน้า (`page.flex`, `page.grid`) และแฟกทอรีของมัน |
 | `types` | ชื่อชนิดร่วม (`HxGap`, `HxColor`, `HxGridColumns`, ...) พร้อมค่าที่อนุญาต |
 | `bases` | ต่อชนิดอิลิเมนต์ที่เรนเดอร์: ชื่อ `attrs` ที่ส่งผ่านและชื่อตัวจัดการเหตุการณ์ `events` |
-| `patterns` | รูปแบบสถานการณ์และเวิร์กโฟลว์ที่แนะนำ แต่ละรายการมี `name`, `kind` (`page-dsl`/`runtime`/`workflow`), `exampleFormat` (`dsl`/`typescript`/`questions`), `when`, `how`, `nodes`, `tags`, `related` และ `example` |
+| `files` | Pointers, counts and `how_to_use` instructions for `patterns.json`, `reference.json`, `page-examples.json` and `api.json`. |
 | `catalog` | แถวแค็ตตาล็อกโหนด (`area`, `node`, `role`) |
 | `composition` | การส่งออกเฉพาะการประกอบและบทบาทของมัน |
-| `reference` | หัวข้ออ้างอิงแบบมีโครงสร้าง (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, runtime, host-apis, type-shapes, skills, manifest) |
-| `page_examples` | ตัวอย่างหน้า `design` JSON -> `dsl` ทั้งหมดสี่แบบ (list, detail/edit, create form, dashboard) |
+| `shared_fields` | Shared field definitions stored once and referenced by field name from `nodes[].fields`. |
+| `page-examples.json` | ตัวอย่างหน้า `design` JSON -> `dsl` ทั้งหมดสี่แบบ (list, detail/edit, create form, dashboard) |
 | `skill_materialization` | คำแนะนำสำหรับการสร้างวัสดุของ patterns/reference ลงเป็นทักษะในโปรเจกต์โฮสต์ |
 
 แต่ละรายการใน `nodes` มี:
@@ -55,7 +59,7 @@
 - constructor รับตัวเลือกของพาเรนต์ก่อนและ children ทีหลัง; ส่วนใดอาจละได้เมื่อถูกต้อง แฟกทอรีแบบเนื้อหาก่อนรักษาลำดับฟิลด์ (`button(text, options?)`, `basic(tag, options?, children?)`, `input.number(pattern, options)`) โหนด JSON ธรรมดาใช้ `$nodeType` และ `$children` ไม่ใช่ `type`/`children`
 - ค่าเนื้อหาใน `$children` และ slot เนื้อหารับสตริงที่ไม่ว่าง ตัวเลข อิลิเมนต์ React โหนดหน้า หรืออาร์เรย์; สตริงว่าง `null` บูลีน และออบเจกต์ธรรมดาถูกปฏิเสธ อิลิเมนต์ React ผ่านไปโดยไม่เปลี่ยนแปลงและไม่ถูกแปลหรือทำให้เป็นอนุกรม โหนดเนื้อหาเซลล์ตารางได้รับแถวเป็น `$model` ขณะที่โหนดชื่อเรื่องของส่วนหัว/เรียง/กรองตารางไม่สืบทอดโมเดลตาราง
 - การขยายสไตล์และเลย์เอาต์: พร็อพโทเคนเท่านั้น (padding/margin 4/8/12/16/20px, gapX 8/16/24/32/40px, gapY 4/8/12/16/20px, คอลัมน์กริด 12/15/16); `paddingY` ถูกบังบน flex/grid/box (ใช้ `paddingT`+`paddingB`); ค่าที่แน่นอนใช้ slot `$style` (`--hx-padding-*-this`, `--hx-cell-gap-*-this`, `--hx-margin-*-this`) หรือ CSS นอกเลเยอร์; margin ตัวเลข -10..10px ผ่าน `$attrs` `data-hx-margin-t/r/b/l`; การวางกริดเป็น 1-based 1..16 บนลูกโดยตรงของ HxGrid พร้อม `gridColumnSpan` ชัดเจน
-- การรวมกับโฮสต์: หัวข้ออ้างอิง `host-apis` ครอบคลุมสแตก HxRoot/provider, HxSettings/configHx*, ฮุกที่ส่งออก, ยูทิลิตี้, ปลั๊กอิน provider ปฏิทิน และคอมโพเนนต์การเลือกของตาราง; อย่าพึ่งเอกสารภายนอกหรือซอร์ส
+- การรวมกับโฮสต์: หัวข้ออ้างอิง `api.json` ครอบคลุมสแตก HxRoot/provider, HxSettings/configHx*, ฮุกที่ส่งออก, ยูทิลิตี้, ปลั๊กอิน provider ปฏิทิน และคอมโพเนนต์การเลือกของตาราง; อย่าพึ่งเอกสารภายนอกหรือซอร์ส
 - การส่งมอบครบวงจร: ทำตาม `spec-or-chat-to-page-delivery-workflow` (ปรับกลุ่มเป้าหมาย -> ชี้แจงด้วยค่าเริ่มต้น -> ออกแบบ JSON -> ลงมือ -> ตรวจสอบ -> ตรวจทางภาพ -> ส่งมอบพร้อมสมมติฐาน)
 - พร็อพของคอมโพเนนต์อยู่ระดับบนสุด `$attrs`, `$style`, `$events` และ `$tooltip` ถูกแยกออก `$attrs` รับออบเจกต์ (รวมถึงฟังก์ชัน `data-*` แบบรีแอกทีฟและอาร์เรย์ `emptyValued`) หรืออาร์เรย์สตริงของชื่อแฟล็กค่าเป็นสตริงว่าง; ชื่อแอตทริบิวต์และเหตุการณ์ที่ใช้ได้มาจาก `bases[element]` คอมโพเนนต์สร้างแอตทริบิวต์ `data-hx-*` ของตัวเอง; พวกมันจัดการภายในและต้องไม่เขียนผ่าน `$attrs`
 - ฟิลด์ที่ขึ้นต้นด้วย `$` ผูกกับโมเดลรีแอกทีฟ: `$model` คือออบเจกต์ `$field` คือพาธ; `$visible`, `$disabled` และ `$readonly` รับรูปแบบบูลีน ฟังก์ชัน หรือ monitor; `$change` รับกฎที่คืน `'repaint'`; `$check` เป็นกฎการตรวจสอบที่มี `on`, `handle` และ `scopes` แบบเลือกได้; `$label`/`$labelTooltip`/`$labelBox` เรนเดอร์ผ่าน `HxWithLabel`
@@ -141,15 +145,16 @@
 
 ## คำศัพท์มาจากที่ใด
 
-ไดเรกทอรี `ai/` เป็นชั้นที่หันหน้าไปทาง AI ของ `@hxbl/page` มันอยู่นอก `src` เพราะไม่ใช่รันไทม์ของแพ็กเกจ; การบิลด์เขียนไปที่ `dist/ai/vocabulary.json` (เผยแพร่เฉพาะ `vocabulary.json` ใต้ `dist/ai/`) รูทของแพ็กเกจยังจัดส่ง `AGENTS.md` และส่วน `For AI agents` ใน README ที่ชี้ไปยังคำศัพท์
+ไดเรกทอรี `ai/` เป็นชั้นที่หันหน้าไปทาง AI ของ `@hxbl/page` มันอยู่นอก `src` เพราะไม่ใช่รันไทม์ของแพ็กเกจ; การบิลด์เขียนไปที่ `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` (เผยแพร่เฉพาะ `vocabulary.json` ใต้ `dist/ai/`) รูทของแพ็กเกจยังจัดส่ง `AGENTS.md` และส่วน `For AI agents` ใน README ที่ชี้ไปยังคำศัพท์
 
 | พาธ | วัตถุประสงค์ |
 | --- | --- |
 | `ai/types.ts` | สัญญาของ manifest: `NodeSpec`, `NodeFieldSpec`, `NodeAuthoring`, `FieldEntry`, `NodeFields`, `ElementBase`, `TypeValues`, `UsagePattern` |
 | `ai/field.ts` | helper สำหรับรายการตารางฟิลด์แบบเลือกได้และจำเป็น |
 | `ai/registry.ts` | registry ของสเปก (`registerNodeSpec`, `nodeSpecs`) ที่สะท้อน registry โหนดของรันไทม์ |
-| `ai/vocabulary.ts` | ประกอบ nodes, wrap nodes, guide, example, patterns และนำเข้า catalog/composition/reference/page_examples/skill_materialization |
-| `ai/reference.ts` | หัวข้ออ้างอิงแบบมีโครงสร้าง แค็ตตาล็อกโหนด ข้อมูล composition และ skill materialization |
+| `ai/vocabulary.ts` | Builds the split JSON assets, deduplicates shared fields/type aliases and assembles guide, patterns, reference, examples and API data. |
+| `ai/reference.ts` | Structured reference topics (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, type-shapes), node catalog, composition and skill materialization data. |
+| `ai/api.ts` | Complete catalog of public runtime exports from `@hxbl/data`, `@hxbl/components` and `@hxbl/page` grouped by package and usage scenario. |
 | `ai/page-examples.ts` | ตัวอย่างหน้า design JSON -> DSL ทั้งหมดสี่แบบ |
 | `ai/spec/base.ts` | ฐานอิลิเมนต์และค่าชนิดร่วม (`HxColor`, `HxGap`, ...) |
 | `ai/spec/common.ts` | คำอธิบายฟิลด์ร่วม (`$model`, `$field`, `$visible`, `$change`, `$disabled`, `$readonly`, พร็อพขนาด/ระยะห่าง/เซลล์, DOM groups, tooltip, ฟิลด์ with-check และ with-label) |
@@ -157,7 +162,7 @@
 | `ai/builder/std.ts` | `composeFields` และ `markRequired` ประกอบรายการฟิลด์ของโหนด |
 | `ai/components/<name>/` | หนึ่งไดเรกทอรีต่อโหนด: `fields.ts` เป็นตารางฟิลด์ที่ดูแลด้วยมือ; `builder.ts` บันทึกและลงทะเบียน `NodeSpec` ของมัน; `index.ts` ส่งออกทั้งสองซ้ำ |
 | `ai/components/index.ts` | หนึ่งเนมสเปซต่อโหนดตามลำดับการลงทะเบียนของคำศัพท์ |
-| `ai/write.ts` | เขียน `dist/ai/vocabulary.json` (เรียกโดยการบิลด์) |
+| `ai/write.ts` | Writes `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` (called by the build). |
 | `ai/README.md` | บันทึกการเขียนสำหรับชั้น AI (ไม่คัดลอกลง `dist/`) |
 | `AGENTS.md` | คู่มือเข้าของเอเจนต์ AI ที่รูทแพ็กเกจ จัดส่งพร้อมแพ็กเกจ |
 

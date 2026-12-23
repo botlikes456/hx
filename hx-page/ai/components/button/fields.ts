@@ -31,7 +31,7 @@ export const FIELDS: NodeFields = {
 			name: 'valueUseI18N',
 			type: 'boolean',
 			optional: true,
-			description: 'Whether to run i18n translation on the value bound through $model/$field; only meaningful when the field is model-bound.',
+			description: 'Whether button text bound through $model/$field is translated as an i18n key; only meaningful when the field is model-bound.',
 			default: false,
 			defaultConfig: 'configHxButton.valueUseI18N'
 		},

@@ -15,6 +15,7 @@ export const FIELDS: NodeFields = {
 				: entry.defaultConfig.replace('configHxSelect.', 'configHxMSelect.');
 			const next = {
 				...entry,
+				description: `Multiple select: ${entry.description}`,
 				...(defaultConfig == null ? {} : {defaultConfig})
 			};
 			if (entry.name === 'clearable') {

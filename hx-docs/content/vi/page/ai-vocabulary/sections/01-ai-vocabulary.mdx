@@ -1,13 +1,17 @@
 # Từ vựng AI
 
 **Các AI agent: hãy đọc `@hxbl/page/ai/vocabulary.json` (được cài tại
-`node_modules/@hxbl/page/dist/ai/vocabulary.json`) trước khi viết, xem xét hoặc sửa
+`node_modules/@hxbl/page/dist/ai/{vocabulary,patterns,reference,page-examples,api}.json`) trước khi viết, xem xét hoặc sửa
 mã trang, và tuân theo danh sách kiểm tra quy trình trong `AGENTS.md` của gói.** Khi hướng dẫn AI được bật, runtime ghi một thông điệp hướng dẫn trỏ lại từ vựng ở mỗi lần kiểm tra hợp lệ hoặc render.
 
 Từ vựng trang được phát hành dưới dạng một tài sản JSON thuần:
 
 ```
 @hxbl/page/ai/vocabulary.json
+@hxbl/page/ai/patterns.json
+@hxbl/page/ai/reference.json
+@hxbl/page/ai/page-examples.json
+@hxbl/page/ai/api.json
 ```
 
 Nó khả dụng mà không cần chạy thư viện và không dựa vào các xuất khẩu runtime. JSON là tài sản AI duy nhất: không có gì về từ vựng được xuất khẩu lúc runtime.
@@ -24,11 +28,11 @@ Nó khả dụng mà không cần chạy thư viện và không dựa vào các 
 | `wrap_nodes` | Các wrapper cấp trang (`page.flex`, `page.grid`) và các factory của chúng. |
 | `types` | Tên kiểu dùng chung (`HxGap`, `HxColor`, `HxGridColumns`, ...) với các giá trị được phép. |
 | `bases` | Theo từng loại phần tử được render: tên `attrs` truyền thẳng qua và tên trình xử lý `events`. |
-| `patterns` | Các mẫu kịch bản và quy trình được khuyến nghị, mỗi mẫu có `name`, `kind` (`page-dsl`/`runtime`/`workflow`), `exampleFormat` (`dsl`/`typescript`/`questions`), `when`, `how`, `nodes`, `tags`, `related` và `example`. |
+| `files` | Pointers, counts and `how_to_use` instructions for `patterns.json`, `reference.json`, `page-examples.json` and `api.json`. |
 | `catalog` | Các hàng danh mục node (`area`, `node`, `role`). |
 | `composition` | Các xuất khẩu chỉ dùng để kết hợp và vai trò của chúng. |
-| `reference` | Các chủ đề tham chiếu có cấu trúc (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, runtime, host-apis, type-shapes, skills, manifest). |
-| `page_examples` | Bốn ví dụ trang hoàn chỉnh kiểu JSON `design` -> `dsl` (danh sách, chi tiết/chỉnh sửa, biểu mẫu tạo, bảng điều khiển). |
+| `shared_fields` | Shared field definitions stored once and referenced by field name from `nodes[].fields`. |
+| `page-examples.json` | Bốn ví dụ trang hoàn chỉnh kiểu JSON `design` -> `dsl` (danh sách, chi tiết/chỉnh sửa, biểu mẫu tạo, bảng điều khiển). |
 | `skill_materialization` | Hướng dẫn cụ thể hóa patterns/reference thành skill của dự án host. |
 
 Mỗi mục trong `nodes` có:
@@ -54,7 +58,7 @@ Các quy tắc chính trong trường `guide`:
 - Constructor nhận tùy chọn cha trước và con sau; một trong hai phần có thể bị bỏ ở nơi hợp lệ. Các factory có nội dung trước giữ thứ tự trường (`button(text, options?)`, `basic(tag, options?, children?)`, `input.number(pattern, options)`). Node JSON thuần dùng `$nodeType` và `$children`, không bao giờ dùng `type`/`children`.
 - Giá trị nội dung trong `$children` và các slot nội dung chấp nhận chuỗi không rỗng, số, phần tử React, node trang hoặc mảng; chuỗi rỗng, `null`, boolean và đối tượng thuần bị từ chối. Phần tử React được truyền qua nguyên vẹn và không bị dịch hay tuần tự hóa. Các node nội dung ô bảng nhận hàng làm `$model`, trong khi các node tiêu đề/sắp xếp/lọc của bảng không kế thừa model bảng.
 - Mở rộng styling và bố cục: chỉ prop token (padding/margin 4/8/12/16/20px, gapX 8/16/24/32/40px, gapY 4/8/12/16/20px, cột grid 12/15/16); `paddingY` bị che khuất trên flex/grid/box (dùng `paddingT`+`paddingB`); giá trị chính xác dùng slot `$style` (`--hx-padding-*-this`, `--hx-cell-gap-*-this`, `--hx-margin-*-this`) hoặc CSS không lớp; margin số -10..10px qua `$attrs` `data-hx-margin-t/r/b/l`; vị trí grid bắt đầu từ 1 trong 1..16 trên con trực tiếp của HxGrid với `gridColumnSpan` rõ ràng.
-- Tích hợp host: tham chiếu `host-apis` bao gồm stack HxRoot/provider, HxSettings/configHx*, các hook được xuất khẩu, tiện ích, plugin provider lịch và các thành phần chọn của bảng; đừng dựa vào tài liệu hoặc mã nguồn bên ngoài.
+- Tích hợp host: tham chiếu `api.json` bao gồm stack HxRoot/provider, HxSettings/configHx*, các hook được xuất khẩu, tiện ích, plugin provider lịch và các thành phần chọn của bảng; đừng dựa vào tài liệu hoặc mã nguồn bên ngoài.
 - Giao hàng đầu-cuối: tuân theo `spec-or-chat-to-page-delivery-workflow` (hiệu chỉnh đối tượng -> làm rõ với mặc định -> JSON thiết kế -> hiện thực -> kiểm tra hợp lệ -> xác minh thị giác -> giao kèm giả định).
 - Các prop thành phần nằm ở cấp cao nhất. `$attrs`, `$style`, `$events` và `$tooltip` được giữ riêng. `$attrs` chấp nhận một đối tượng (bao gồm các hàm `data-*` reactive và mảng `emptyValued`) hoặc một mảng chuỗi tên cờ chuỗi rỗng; tên thuộc tính và sự kiện khả dụng đến từ `bases[element]`. Các thành phần tự sinh thuộc tính `data-hx-*` của riêng chúng; những thuộc tính đó được quản lý nội bộ và không được ghi qua `$attrs`.
 - Các trường có tiền tố `$` liên kết với model reactive: `$model` là đối tượng, `$field` là đường dẫn; `$visible`, `$disabled` và `$readonly` chấp nhận dạng boolean, hàm hoặc monitor; `$change` chấp nhận các quy tắc trả về `'repaint'`; `$check` là quy tắc kiểm tra hợp lệ với `on`, `handle` và `scopes` tùy chọn; `$label`/`$labelTooltip`/`$labelBox` render qua `HxWithLabel`.
@@ -140,15 +144,16 @@ Các quy tắc chính trong trường `guide`:
 
 ## Từ vựng đến từ đâu
 
-Thư mục `ai/` là lớp hướng tới AI của `@hxbl/page`. Nó nằm ngoài `src` vì không phải runtime của gói; bản build ghi nó vào `dist/ai/vocabulary.json` (chỉ `vocabulary.json` được phát hành dưới `dist/ai/`). Gốc gói cũng phát hành `AGENTS.md` và một mục `For AI agents` trong README trỏ tới từ vựng.
+Thư mục `ai/` là lớp hướng tới AI của `@hxbl/page`. Nó nằm ngoài `src` vì không phải runtime của gói; bản build ghi nó vào `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` (chỉ `vocabulary.json` được phát hành dưới `dist/ai/`). Gốc gói cũng phát hành `AGENTS.md` và một mục `For AI agents` trong README trỏ tới từ vựng.
 
 | Path | Purpose |
 | --- | --- |
 | `ai/types.ts` | Hợp đồng của manifest: `NodeSpec`, `NodeFieldSpec`, `NodeAuthoring`, `FieldEntry`, `NodeFields`, `ElementBase`, `TypeValues`, `UsagePattern`. |
 | `ai/field.ts` | Helper cho các mục bảng trường tùy chọn và bắt buộc. |
 | `ai/registry.ts` | Registry spec (`registerNodeSpec`, `nodeSpecs`) phản chiếu registry node runtime. |
-| `ai/vocabulary.ts` | Kết hợp nodes, wrap nodes, guide, example, patterns và import catalog/composition/reference/page_examples/skill_materialization. |
-| `ai/reference.ts` | Các chủ đề tham chiếu có cấu trúc, danh mục node, composition và dữ liệu cụ thể hóa skill. |
+| `ai/vocabulary.ts` | Builds the split JSON assets, deduplicates shared fields/type aliases and assembles guide, patterns, reference, examples and API data. |
+| `ai/reference.ts` | Structured reference topics (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, type-shapes), node catalog, composition and skill materialization data. |
+| `ai/api.ts` | Complete catalog of public runtime exports from `@hxbl/data`, `@hxbl/components` and `@hxbl/page` grouped by package and usage scenario. |
 | `ai/page-examples.ts` | Bốn ví dụ trang JSON design -> DSL hoàn chỉnh. |
 | `ai/spec/base.ts` | Base phần tử và giá trị kiểu dùng chung (`HxColor`, `HxGap`, ...). |
 | `ai/spec/common.ts` | Mô tả trường dùng chung (`$model`, `$field`, `$visible`, `$change`, `$disabled`, `$readonly`, prop kích thước/khoảng cách/ô, các nhóm DOM, tooltip, các trường with-check và with-label). |
@@ -156,7 +161,7 @@ Thư mục `ai/` là lớp hướng tới AI của `@hxbl/page`. Nó nằm ngoà
 | `ai/builder/std.ts` | `composeFields` và `markRequired` lắp ráp danh sách trường của node. |
 | `ai/components/<name>/` | Một thư mục cho mỗi node: `fields.ts` là bảng trường được bảo trì thủ công; `builder.ts` tài liệu hóa và đăng ký `NodeSpec` của nó; `index.ts` xuất khẩu lại cả hai. |
 | `ai/components/index.ts` | Một namespace cho mỗi node theo thứ tự đăng ký từ vựng. |
-| `ai/write.ts` | Ghi `dist/ai/vocabulary.json` (được gọi bởi bản build). |
+| `ai/write.ts` | Writes `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` (called by the build). |
 | `ai/README.md` | Ghi chú soạn thảo cho lớp AI (không được sao chép vào `dist/`). |
 | `AGENTS.md` | Hướng dẫn nhập cảnh cho AI agent ở gốc gói được phát hành cùng gói. |
 

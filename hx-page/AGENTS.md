@@ -3,24 +3,36 @@
 Before writing, reviewing or fixing code that uses `@hxbl/page`, read the page
 vocabulary shipped with this package:
 
-- Package subpath: `@hxbl/page/ai/vocabulary.json`
-- Installed file: `node_modules/@hxbl/page/dist/ai/vocabulary.json`
-- In the hx monorepo: `hx-page/dist/ai/vocabulary.json` (run `vp run build:page` if missing)
+- AI assets (package subpaths):
+  - `@hxbl/page/ai/vocabulary.json` — node grammar, guide, field catalog and file pointers
+  - `@hxbl/page/ai/patterns.json` — scenario and workflow recipes
+  - `@hxbl/page/ai/reference.json` — structured reference topics
+  - `@hxbl/page/ai/page-examples.json` — complete design JSON -> DSL examples
+  - `@hxbl/page/ai/api.json` — every public runtime export of `@hxbl/data`, `@hxbl/components` and `@hxbl/page`
+- Installed files: `node_modules/@hxbl/page/dist/ai/<file>`
+- In the hx monorepo: `hx-page/dist/ai/<file>` (run `vp run build:page` if missing)
 
-The vocabulary JSON is the single source of truth for the page DSL. Do not
-guess node names or props from this short guide or from memory.
+The AI JSON assets are the single source of truth for the page DSL and the
+public runtime APIs. Do not guess node names, props or exports from this short
+guide or from memory.
 
 ## How to use the vocabulary
 
-1. Read `guide` first. It explains node shape, DOM groups, field omissions,
-   `$model` propagation, overlay templates and references.
-2. Read the relevant `patterns` entries before designing a page. Each pattern
-   has `kind`, `exampleFormat`, `when`, `how`, `nodes` and `example`.
-3. Consult `reference` for exact metrics, tokens, component behavior, data-model
-   rules, i18n and theming details instead of guessing.
-4. Use `nodes` for exact factories, fields, types, defaults and validation.
-5. Use `page_examples` for four complete `design` JSON -> `dsl` pairs (list,
-   detail/edit, create form, dashboard).
+1. Read `vocabulary.json` first: `how_to_use`, `guide`, `files`, `shared_fields`,
+   `field_types` and `nodes`. Each node field entry merges over
+   `shared_fields[entry.ref ?? entry.name]` unless it carries its own `type`
+   and `description`; a `type` name listed in `field_types` resolves to that
+   full type expression.
+2. Read the relevant `patterns.json` entries before designing a page. Each
+   pattern has `tags`, `related`, `kind`, `exampleFormat`, `when`, `how`,
+   `nodes` and `example`.
+3. Consult `reference.json` for exact metrics, tokens, component behavior,
+   data-model rules, i18n and theming details instead of guessing.
+4. Consult `api.json` before calling any package export: its package groups list
+   every public runtime export of `@hxbl/data`, `@hxbl/components` and
+   `@hxbl/page` with a scenario (`when`), rules and examples.
+5. Use `page-examples.json` for four complete `design` JSON -> `dsl` pairs
+   (list, detail/edit, create form, dashboard).
 
 ## Workflow for real pages
 
@@ -40,25 +52,18 @@ guess node names or props from this short guide or from memory.
 
 ## Vocabulary acceptance standard
 
-The shipped vocabulary is complete only when an AI can do all of the following
-from `vocabulary.json` alone, without consulting hx-docs or package source:
-1. Use every HX component and page node correctly (exact fields, defaults,
-   factories, type shapes, content rules, model propagation, overlays).
-2. Discover the native standards and capabilities the libraries leave for
-   consumers (HxRoot/settings/hooks/utilities, calendar providers, format codes,
-   table selection contexts, user-settable data-hx-* hooks, ERO semantics).
-3. Style and lay out correctly without trial-and-error (spacing/gap scales,
-   margin/padding resolution and shadowing, grid rows/columns/cell ranges,
-   overflow pitfalls) and extend safely through tokens, slots and numeric
-   margin data attributes.
-4. Follow the end-to-end workflow for specs and chat requests
-   (`spec-or-chat-to-page-delivery-workflow`): calibrate audience, clarify with
-   defaults, design JSON, implement with patterns, validate, visually verify,
-   and report assumptions/unverified checks.
-5. Organize page source files statically and separately
-   (`static-page-files-and-separated-functions`): module-scope layout and
-   arrow functions, `layout.ts`/`functions.ts`/`remote.ts` per page, and
-   class static arrow members for function collections.
+The shipped AI assets are accepted only when all of the following hold without
+consulting hx-docs or package source:
+1. An AI can perceive and read any of `vocabulary.json`, `patterns.json`,
+   `reference.json`, `page-examples.json` or `api.json` on its own, understand
+   its shape from `description` and `how_to_use`, and act on its instructions.
+2. Every public runtime export (function, class, hook, component, constructor
+   and constant) of `@hxbl/data`, `@hxbl/components` and `@hxbl/page` is
+   documented in `api.json` under the package and usage-scenario group whose
+   `when`/`rules`/`examples` explain when and how to use it.
+3. No JSON asset contains duplicated content: shared field definitions are
+   stored once in `shared_fields`, type expressions in `field_types`, and
+   split assets never repeat sections that live in another asset.
 
 Treat this standard as the review checklist for vocabulary and component
 changes; `test/ai-spec.test.ts` enforces the machine-checkable subset. See
@@ -125,10 +130,10 @@ changes; `test/ai-spec.test.ts` enforces the machine-checkable subset. See
   explicit `valueFormat` for date-only/time-only fields; `@d:hns` time-only
   nodes degrade to `HxFormatInput` and do not receive picker rest props
   (`$attrs`/`$visible`/layout). See the `date-time-formats-and-calendars`
-  pattern/reference skill.
+  pattern and `reference.json`.
 - Never pass library-managed `data-hx-*` attributes through `$attrs`.
 - Trigger form validation on Save/Submit through `context.checks.check(({hasError, errors}) => ..., {scopes})` instead of duplicating field checks in click handlers; use `$check.scopes` for scoped submit rules and `alwaysKeepMessageDOM: true` on form fields.
-- Use the third event-handler argument `context` (`overlay`, `checks`, `language`, `theme`, `tooltip`, `forceUpdate`, `hierarchy`) instead of React hooks inside page handlers; format-input patterns (`@n`/`@i`/`@d`) and date-time `calendarLocale` provider rules are documented in the vocabulary reference.
+- Use the third event-handler argument `context` (`overlay`, `checks`, `language`, `theme`, `tooltip`, `forceUpdate`, `hierarchy`) instead of React hooks inside page handlers; format-input patterns (`@n`/`@i`/`@d`) and date-time `calendarLocale` provider rules are documented in `reference.json`.
 - Install HX language packs before rendering; `~` strings are translation keys
   and model-bound label/button/badge values need `valueUseI18N: true`.
 - Theme switching uses `HxThemeContext`; custom themes are CSS token blocks on
@@ -140,8 +145,10 @@ changes; `test/ai-spec.test.ts` enforces the machine-checkable subset. See
 - Register custom node types with `HxPageRuntime.register(type, render, validate)`;
   see `custom-page-node-registration`.
 - Host/component native APIs (HxRoot, HxSettings/configHx*, hooks, utilities,
-  calendar provider plugins, table selection contexts) are documented in the
-  vocabulary `host-apis` reference topic and `host-settings-and-extension-apis`
+  calendar provider plugins, table selection contexts) are documented in
+  `api.json` (`root-providers-and-contexts`, `settings-and-config`,
+  `hooks-and-context-consumers`, `utilities-and-formatting`,
+  `calendar-and-date-utilities`) and the `host-settings-and-extension-apis`
   pattern; follow `spec-or-chat-to-page-delivery-workflow` end to end.
 - Test pages with `validatePage(tree).result()` and `renderPage`/`renderRoot`;
   validation is off in production by default, so enable it explicitly in

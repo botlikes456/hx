@@ -1,44 +1,63 @@
 # AI Vocabulary
 
 **AI agents: read `@hxbl/page/ai/vocabulary.json` (installed at
-`node_modules/@hxbl/page/dist/ai/vocabulary.json`) before writing, reviewing or fixing
-page code, and follow the package `AGENTS.md` workflow checklist.** When AI
-guidance is enabled the runtime logs a guidance message pointing back to the
-vocabulary on each validation or render.
+`node_modules/@hxbl/page/dist/ai/vocabulary.json`) first, then load the split
+files it points to (`patterns.json`, `reference.json`, `page-examples.json`,
+`api.json`) for the task at hand, and follow the package `AGENTS.md` workflow
+checklist.** When AI guidance is enabled the runtime logs a guidance message
+pointing back to the vocabulary on each validation or render.
 
-The page vocabulary ships as a plain JSON asset:
+The page vocabulary ships as five plain JSON assets:
 
 ```
 @hxbl/page/ai/vocabulary.json
+@hxbl/page/ai/patterns.json
+@hxbl/page/ai/reference.json
+@hxbl/page/ai/page-examples.json
+@hxbl/page/ai/api.json
 ```
 
-It is available without running the library and without relying on runtime exports. The JSON is the single AI artifact: nothing about the vocabulary is exported at runtime.
+They are available without running the library and without relying on runtime
+exports. Each file carries its own `version`, `description` and `how_to_use`;
+content lives in exactly one file and is never duplicated across assets.
 
 ## Manifest Shape
 
+`vocabulary.json` field map:
+
 | Field | Contents |
 | --- | --- |
-| `version` | Package version that produced the manifest. |
-| `description` | One-paragraph summary of the DSL. |
-| `guide` | How to read the file: tree rules, node spelling, DOM groups and tooltip, element handling, types lookup, shared-prop applicability, default omission, overlay templates and the `patterns` array. |
+| `version` | Package version that produced the assets. |
+| `description` | One-paragraph summary of the vocabulary. |
+| `how_to_use` | Reading order and the file map for the companion assets. |
+| `guide` | How to read the file: tree rules, node spelling, DOM groups and tooltip, element handling, types/field_types lookup, shared-field resolution, default omission and overlay templates. |
 | `example` | A complete, valid page expression. |
-| `nodes` | One entry per node type, in registration order. |
+| `nodes` | Node entries merged over `shared_fields[ref ?? name]`; field entries with their own `type` and `description` are standalone and `ref` (not a node field) selects a secondary shared catalog key. |
+| `shared_fields` | Shared field definitions stored once and referenced by field name. |
+| `field_types` | Reusable complex field type expressions referenced by name from `field.type`. |
 | `wrap_nodes` | Page-level wrappers (`page.flex`, `page.grid`) and their factories. |
 | `types` | Shared type names (`HxGap`, `HxColor`, `HxGridColumns`, ...) with their allowed values. |
 | `bases` | Per rendered element type: pass-through `attrs` names and `events` handler names. |
-| `patterns` | Recommended scenario and workflow patterns, each with `name`, `kind` (`page-dsl`/`runtime`/`workflow`), `exampleFormat` (`dsl`/`typescript`/`questions`), `when`, `how`, `nodes`, `tags`, `related` and `example`. |
 | `catalog` | Node catalog rows (`area`, `node`, `role`). |
 | `composition` | Composition-only exports and their roles. |
-| `reference` | Structured reference topics (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, runtime, host-apis, type-shapes, skills, manifest). |
-| `page_examples` | Four complete `design` JSON -> `dsl` page examples (list, detail/edit, create form, dashboard). |
+| `files` | Pointers, entry counts and usage instructions for `patterns.json`, `reference.json`, `page-examples.json` and `api.json`. |
 | `skill_materialization` | Guidance for materializing patterns/reference into host-project skills. |
+
+Companion split assets (each with its own `description` and `how_to_use`):
+
+| File | Contents |
+| --- | --- |
+| `patterns.json` | Scenario and workflow patterns with `name`, `tags`, `related`, `kind` (`page-dsl`/`runtime`/`workflow`), `exampleFormat` (`dsl`/`typescript`/`questions`), `when`, `how`, `nodes` and `example`. |
+| `reference.json` | Structured reference topics (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, type-shapes). |
+| `page-examples.json` | Four complete `design` JSON -> `dsl` page examples (list, detail/edit, create form, dashboard). |
+| `api.json` | Every public runtime export of `@hxbl/data`, `@hxbl/components` and `@hxbl/page`, grouped by package and usage scenario with `when`, `rules`, `examples` and entry `name`/`kind`/optional summary. |
 
 Each entry in `nodes` has:
 
 - `type` — the `$nodeType` discriminator (`$hx-flex`, `$hx-button`, `hxc`, `rc`, ...).
 - `description` — one-sentence role of the node.
 - `element` — key into `bases` naming the rendered element's attributes and events; nodes that render arbitrary components (such as `rc`) omit it and document their own fields.
-- `fields` — the node's field list. Every field carries exactly one of `required: true` or `optional: true`, plus `type`, optional `values` (literal allowed values), `default`, `defaultConfig` and `description`.
+- `fields` — the node's field list in authoring order. Resolve each entry as `{...shared_fields[entry.ref ?? entry.name], ...entry without ref}`; every resolved field carries exactly one of `required: true` or `optional: true`, plus `type`, optional `values`, `default`, `defaultConfig` and `description`.
 - `authoring` — how the node is authored in code:
   - `factories` — constructor/factory names (`flex`, `flex.horizontal`, `callout.info`, ...).
   - `call` — calling convention and required arguments.
@@ -46,31 +65,31 @@ Each entry in `nodes` has:
   - `wraps` — name of the `wrap_nodes` entry that applies to this node, when any.
   - `examples` — the same node from a minimal call to a fully loaded one, in order.
 
-Fields without a listed `type` use the string described by `type`; when `type` matches a key under `types`, that entry lists the allowed values. A `default` is the value used when the field is omitted, and `defaultConfig` names the `configHx*` / `HxSettings` entry that can override that default. Omit fields whose effective value equals the default.
+A field `type` listed under `field_types` resolves to that full type expression; a `type` listed under `types` lists allowed values. A `default` is the value used when the field is omitted, and `defaultConfig` names the `configHx*` / `HxSettings` entry that can override it. Omit fields whose effective value equals the default.
 
 ## Reading Rules
 
 Key rules in the `guide` field:
 
-- A page is one root node: `$hx-flex` or `$hx-grid`. Nodes are objects with `$nodeType` and the fields listed under `nodes`; children nest through `$children`, always written last. Containers are `flex`, `grid`, `box`, `panel`, `basic`, `overlay`, `dialog` and `drawer`; `tabs` and `table` carry nested page content in their fields instead.
+- A page is one root node: `$hx-flex` or `$hx-grid`. Nodes are objects with `$nodeType` and the resolved fields under `nodes`; children nest through `$children`, always written last. Containers are `flex`, `grid`, `box`, `panel`, `basic`, `overlay`, `dialog` and `drawer`; `tabs` and `table` carry nested page content in their fields instead.
 - Constructors take parent options first and children last; either part may be omitted where valid. Content-first factories keep their field order (`button(text, options?)`, `basic(tag, options?, children?)`, `input.number(pattern, options)`). Plain JSON nodes use `$nodeType` and `$children`, never `type`/`children`.
 - Content values in `$children` and content slots accept non-empty strings, numbers, React elements, page nodes or arrays; empty strings, `null`, booleans and plain objects are rejected. React elements pass through unchanged and are not translated or serialized. Table cell content nodes receive the row as `$model`, while table header/sort/filter title nodes do not inherit the table model.
 - Styling and layout extension: token props only (padding/margin 4/8/12/16/20px, gapX 8/16/24/32/40px, gapY 4/8/12/16/20px, grid columns 12/15/16); `paddingY` is shadowed on flex/grid/box (use `paddingT`+`paddingB`); exact values use `$style` slots (`--hx-padding-*-this`, `--hx-cell-gap-*-this`, `--hx-margin-*-this`) or unlayered CSS; numeric margins -10..10px via `$attrs` `data-hx-margin-t/r/b/l`; grid placement is 1-based 1..16 on direct HxGrid children with explicit `gridColumnSpan`.
-- Host integration: `host-apis` reference covers HxRoot/provider stack, HxSettings/configHx*, exported hooks, utilities, calendar provider plugins and table selection components; do not rely on external docs or source.
+- Host integration: `api.json` documents every public runtime export of `@hxbl/data`, `@hxbl/components` and `@hxbl/page` by scenario, including HxRoot/provider stack, HxSettings/configHx*, exported hooks, utilities, calendar provider plugins and table selection components.
 - End-to-end delivery: follow `spec-or-chat-to-page-delivery-workflow` (calibrate audience -> clarify with defaults -> design JSON -> implement -> validate -> visual verify -> deliver with assumptions).
 - Component props sit at the top level. `$attrs`, `$style`, `$events` and `$tooltip` are kept apart. `$attrs` accepts an object (including reactive `data-*` functions and the `emptyValued` array) or a string array of empty-string flag names; the available attribute and event names come from `bases[element]`. Components generate their own `data-hx-*` attributes; those are managed internally and must not be written through `$attrs`.
 - `$`-prefixed fields bind to the reactive model: `$model` is the object, `$field` the path; `$visible`, `$disabled` and `$readonly` accept boolean, function or monitor forms; `$change` accepts rules that return `'repaint'`; `$check` is a validation rule with `on`, `handle` and optional `scopes`; `$label`/`$labelTooltip`/`$labelBox` render through `HxWithLabel`.
 - `$model` propagates through `flex`, `grid`, `box`, `panel`, `tabs` and `basic` containers (resolving the container's own `$field` first); descendant nodes can omit `$model`. An explicit child `$model` overrides inheritance. Overlay content receives the model passed to `context.overlay.show(id, model)`.
-- Shared props are applied selectively per node. Check the node's own `fields`; do not assume a common prop exists on every node.
+- Shared props are applied selectively per node. Check the node's resolved `fields`; do not assume a common prop exists on every node.
 - Overlay nodes are templates registered by a unique `id`. Named handle shorthands use the method name as id (`dialog.edit(...)`, `alert.question.deleteConfirm(...)`, `toast.info.infoToast(...)`); direct preset calls require an explicit `id`. Trigger with `context.overlay.show(id, model)`; hide with `context.overlay.hide(instanceHandle, callback?)` or `findClosestHxOverlayInstance(context)?.hide(...)` inside overlay content.
 - Event handlers and `$`-prop functions are code, not JSON. Handlers receive `(event, model, context)`.
 - Scenario-specific styles are opt-in `data-hx-*` hooks passed through `$attrs` (for example `data-hx-label-input-embed` with `data-hx-label-input-prefix`/`-suffix` and `data-hx-label-svg-icon`); see the `scenario-specific-style-hooks` pattern.
-- Runtime: import `@hxbl/components/hx-components.css` once in the app entry. `validatePage(tree)` returns a collector; call `.result()` to get `{valid, errors}`. `renderRoot` wraps in `HxRoot`, `renderPage` renders without it, and invalid trees return a `<pre>` error element. Validation and the `[hx-page]` AI guidance console message are dev-on/prod-off and overridable with `configHxPageValidation({enabled})` / `configHxPageAiGuidance({enabled})` (`enabled: undefined` restores the default); see the `runtime` reference topic.
+- Runtime: import `@hxbl/components/hx-components.css` once in the app entry. `validatePage(tree)` returns a collector; call `.result()` to get `{valid, errors}`. `renderRoot` wraps in `HxRoot`, `renderPage` renders without it, and invalid trees return a `<pre>` error element. Validation and the `[hx-page]` AI guidance console message are dev-on/prod-off and overridable with `configHxPageValidation({enabled})` / `configHxPageAiGuidance({enabled})` (`enabled: undefined` restores the default); see the `page-runtime-and-validation` group in `api.json`.
 - Do not invent fields that are not listed. In code, build nodes with one of `authoring.factories` using `authoring.call`; as plain JSON, emit node objects directly with `$nodeType`.
 
 ## Recommended Patterns
 
-`patterns` lists native HX capabilities with concrete examples. The entries are:
+`patterns.json` lists native HX capabilities and workflows with concrete examples. The entries are:
 
 | Pattern | When to use |
 | --- | --- |
@@ -142,14 +161,15 @@ The `example` of each pattern is a compact code string showing the recommended c
 
 ## Where the Vocabulary Comes From
 
-The `ai/` directory is the AI-facing layer of `@hxbl/page`. It lives outside `src` because it is not package runtime; the build writes it to `dist/ai/vocabulary.json` (only `vocabulary.json` is published under `dist/ai/`). The package root also ships `AGENTS.md` and a README `For AI agents` section pointing to the vocabulary.
+The `ai/` directory is the AI-facing layer of `@hxbl/page`. It lives outside `src` because it is not package runtime; the build writes five JSON assets to `dist/ai/` (`vocabulary.json`, `patterns.json`, `reference.json`, `page-examples.json`, `api.json`), all published under `@hxbl/page/ai/`. The package root also ships `AGENTS.md` and a README `For AI agents` section pointing to the assets.
 
 | Path | Purpose |
 | --- | --- |
-| `ai/types.ts` | Contract of the manifest: `NodeSpec`, `NodeFieldSpec`, `NodeAuthoring`, `FieldEntry`, `NodeFields`, `ElementBase`, `TypeValues`, `UsagePattern`. |
+| `ai/types.ts` | Contract of the AI layer: node/field specs, patterns, reference topics, page examples and API catalog entries. |
 | `ai/field.ts` | Helpers for optional and required field-table entries. |
 | `ai/registry.ts` | Spec registry (`registerNodeSpec`, `nodeSpecs`) mirroring the runtime node registry. |
-| `ai/vocabulary.ts` | Assembles nodes, wrap nodes, guide, example, patterns and imports catalog/composition/reference/page_examples/skill_materialization. |
+| `ai/vocabulary.ts` | Builds the split assets, deduplicates shared fields and type aliases, and assembles guide/examples/patterns/reference/API. |
+| `ai/api.ts` | Complete catalog of public runtime exports from `@hxbl/data`, `@hxbl/components` and `@hxbl/page` grouped by usage scenario. |
 | `ai/reference.ts` | Structured reference topics, node catalog, composition and skill materialization data. |
 | `ai/page-examples.ts` | Four complete design JSON -> DSL page examples. |
 | `ai/spec/base.ts` | Element bases and shared type values (`HxColor`, `HxGap`, ...). |
@@ -158,7 +178,7 @@ The `ai/` directory is the AI-facing layer of `@hxbl/page`. It lives outside `sr
 | `ai/builder/std.ts` | `composeFields` and `markRequired` assemble a node's field list. |
 | `ai/components/<name>/` | One directory per node: `fields.ts` is the hand-maintained field table; `builder.ts` documents and registers its `NodeSpec`; `index.ts` re-exports both. |
 | `ai/components/index.ts` | One namespace per node in vocabulary registration order. |
-| `ai/write.ts` | Writes `dist/ai/vocabulary.json` (called by the build). |
+| `ai/write.ts` | Writes `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` (called by the build). |
 | `ai/README.md` | Authoring notes for the AI layer (not copied into `dist/`). |
 | `AGENTS.md` | Package-root AI agent entry guide shipped with the package. |
 
@@ -168,4 +188,4 @@ Each node accepts three kinds of fields:
 - **Shared Hx props and DOM groups** — described once in `ai/spec/common.ts`; the node's field table lists which shared names it inherits via groups.
 - **Authoring semantics** — written per node in `ai/components/<name>/builder.ts`: description, element reference, factory list, call signature, notes and ordered examples.
 
-`test/ai-spec.test.ts` asserts that every node's field list covers exactly its fields plus shared entries — nothing missing, nothing extra — and that required/optional stay mutually exclusive, every element base exists and every usage pattern is well-formed. `test/acceptance.test.ts` asserts that every node has constructor/render fixtures, that every field rejects an invalid value with a field-named error and that shared visual/reactive props render their data attributes.
+`test/ai-spec.test.ts` asserts that every node's field list resolves to exactly its fields plus shared entries, required/optional stay mutually exclusive, every element base exists, every pattern is well-formed with unique tags and symmetric related links, each split asset is self-describing and no long content is duplicated across the JSON assets. `test/ai-api.test.ts` asserts that `api.json` lists every runtime export of the three packages exactly once with scenario, rules and examples. `test/acceptance.test.ts` asserts that every node has constructor/render fixtures, that every field rejects an invalid value with a field-named error and that shared visual/reactive props render their data attributes.

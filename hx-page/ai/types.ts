@@ -28,6 +28,21 @@ export interface NodeAuthoring {
 	readonly examples: readonly string[];
 }
 
+/** Shared field definition stored once in vocabulary.json shared_fields (name and required/optional live in the node lists). */
+export type SharedFieldSpec = Omit<NodeFieldSpec, 'name' | 'required' | 'optional'>;
+
+/** Node field entry in vocabulary.json: overrides merged over shared_fields[ref ?? name] when present. */
+export interface VocabularyNodeField extends Partial<Omit<NodeFieldSpec, 'name'>> {
+	readonly name: string;
+	/** Shared field catalog key when the field uses a secondary shared variant for this name. */
+	readonly ref?: string;
+}
+
+/** Node entry as serialized in vocabulary.json: field entries merged over shared_fields[name]. */
+export interface VocabularyNode extends Omit<NodeSpec, 'fields'> {
+	readonly fields: readonly VocabularyNodeField[];
+}
+
 /** A page-level wrapper: builds the wrapped node and marks it as the page root. */
 export interface WrapNode {
 	readonly name: string;
@@ -219,4 +234,74 @@ export interface PageExample {
 	readonly summary: string;
 	readonly design: PageDesignSpec;
 	readonly dsl: string;
+}
+
+/** Kind of a public runtime export documented in the API catalog. */
+export type ApiExportKind = 'function' | 'class' | 'hook' | 'component' | 'constructor' | 'constant';
+
+/** One public runtime export documented in the API catalog. */
+export interface ApiExportEntry {
+	readonly name: string;
+	readonly kind: ApiExportKind;
+	/** First JSDoc paragraph when the source exposes one. */
+	readonly summary?: string;
+}
+
+/** A scenario-oriented group of exported runtime values in one package. */
+export interface ApiGroup {
+	readonly name: string;
+	readonly summary: string;
+	/** When to reach for this group of exports. */
+	readonly when: string;
+	readonly rules: readonly string[];
+	readonly examples: readonly string[];
+	/** Every export in the group; together the groups list each package export exactly once. */
+	readonly exports: readonly ApiExportEntry[];
+}
+
+/** Public runtime export catalog for one package. */
+export interface ApiPackage {
+	readonly name: string;
+	readonly summary: string;
+	readonly groups: readonly ApiGroup[];
+}
+
+/** Split JSON asset describing the public runtime exports of the three @hxbl packages. */
+export interface ApiAsset {
+	readonly version: string;
+	readonly description: string;
+	readonly how_to_use: string;
+	readonly packages: readonly ApiPackage[];
+}
+
+/** Pointer to one of the split AI assets that accompanies vocabulary.json. */
+export interface VocabularyFileRef {
+	readonly file: string;
+	readonly description: string;
+	readonly how_to_use: string;
+	readonly count: number;
+}
+
+/** Patterns asset: scenario cookbook loaded independently or through vocabulary.json's files map. */
+export interface PatternsAsset {
+	readonly version: string;
+	readonly description: string;
+	readonly how_to_use: string;
+	readonly patterns: readonly UsagePattern[];
+}
+
+/** Reference asset: conceptual lookup topics loaded independently. */
+export interface ReferenceAsset {
+	readonly version: string;
+	readonly description: string;
+	readonly how_to_use: string;
+	readonly topics: readonly ReferenceTopic[];
+}
+
+/** Page examples asset: complete design JSON -> DSL pairs loaded independently. */
+export interface PageExamplesAsset {
+	readonly version: string;
+	readonly description: string;
+	readonly how_to_use: string;
+	readonly examples: readonly PageExample[];
 }

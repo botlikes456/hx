@@ -31,6 +31,10 @@
 			"import": "./dist/hx-page.esm.js"
 		},
 		"./ai/vocabulary.json": "./dist/ai/vocabulary.json",
+		"./ai/patterns.json": "./dist/ai/patterns.json",
+		"./ai/reference.json": "./dist/ai/reference.json",
+		"./ai/page-examples.json": "./dist/ai/page-examples.json",
+		"./ai/api.json": "./dist/ai/api.json",
 		"./package.json": "./package.json"
 	},
 	"sideEffects": [

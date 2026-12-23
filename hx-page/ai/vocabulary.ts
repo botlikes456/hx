@@ -3,21 +3,34 @@ import {nodeSpecs} from './registry';
 import './components';
 import {BASES, TYPE_VALUES} from './spec';
 import type {
+	ApiAsset,
 	CompositionEntry,
 	ElementBase,
 	NodeCatalogEntry,
+	NodeFieldSpec,
 	NodeSpec,
-	PageExample,
-	ReferenceTopic,
+	PageExamplesAsset,
+	PatternsAsset,
+	ReferenceAsset,
+	SharedFieldSpec,
 	SkillMaterializationGuide,
 	TypeValues,
 	UsagePattern,
+	VocabularyFileRef,
+	VocabularyNode,
+	VocabularyNodeField,
 	WrapNode
 } from './types';
 import {COMPOSITION, NODE_CATALOG, REFERENCE, SKILL_MATERIALIZATION} from './reference';
 import {PAGE_EXAMPLES} from './page-examples';
+import {API_DESCRIPTION, API_HOW_TO_USE, API_PACKAGES} from './api';
 
 export type {
+	ApiAsset,
+	ApiExportEntry,
+	ApiExportKind,
+	ApiGroup,
+	ApiPackage,
 	CompositionEntry,
 	NodeAuthoring,
 	NodeCatalogEntry,
@@ -28,37 +41,52 @@ export type {
 	PageDesignSpec,
 	PageDesignTable,
 	PageExample,
+	PageExamplesAsset,
+	PatternsAsset,
+	ReferenceAsset,
 	ReferenceEntry,
 	ReferenceTopic,
+	SharedFieldSpec,
 	SkillMaterializationGuide,
 	UsagePattern,
 	UsagePatternExampleFormat,
-	UsagePatternKind
+	UsagePatternKind,
+	VocabularyFileRef,
+	VocabularyNode,
+	VocabularyNodeField
 } from './types';
 
 export interface PageVocabulary {
 	readonly version: string;
 	readonly description: string;
+	/** Where to start: this file holds nodes; companion files hold patterns, reference, examples and APIs. */
+	readonly how_to_use: string;
 	/** How to read this file: node tree rules, group layout, element and types lookup. */
 	readonly guide: string;
 	readonly example: string;
-	readonly nodes: readonly NodeSpec[];
 	/** Page-level wrappers: build the wrapped node and mark it as the page root. */
 	readonly wrap_nodes: readonly WrapNode[];
+	/** Reusable field type expressions referenced by name from field.type. */
+	readonly field_types: Readonly<Record<string, string>>;
+	/** Shared field definitions merged under nodes[].fields[] by field name. */
+	readonly shared_fields: Readonly<Record<string, SharedFieldSpec>>;
+	/** Node entries: field entries override shared_fields[name] when present. */
+	readonly nodes: readonly VocabularyNode[];
 	/** Shared type names (HxGap, HxColor, ...) with the values fields may use. */
 	readonly types: TypeValues;
 	/** Per rendered element: the pass-through attrs and event handlers its nodes accept. */
 	readonly bases: Record<string, ElementBase>;
-	/** Recommended combinations of nodes and native HX runtime capabilities. */
-	readonly patterns: readonly UsagePattern[];
 	/** Node catalog grouping nodes by area and component/role. */
 	readonly catalog: readonly NodeCatalogEntry[];
 	/** Composition-only exports and the page nodes that represent them. */
 	readonly composition: readonly CompositionEntry[];
-	/** Structured reference topics: design tokens, layout containers, component metrics, data model, styling, hooks, field semantics, capabilities, runtime, skills, manifest. */
-	readonly reference: readonly ReferenceTopic[];
-	/** Complete page examples pairing a design JSON artifact with the resulting page DSL. */
-	readonly page_examples: readonly PageExample[];
+	/** Companion split assets shipped next to vocabulary.json (content lives only in those files). */
+	readonly files: {
+		readonly patterns: VocabularyFileRef;
+		readonly reference: VocabularyFileRef;
+		readonly page_examples: VocabularyFileRef;
+		readonly api: VocabularyFileRef;
+	};
 	/** How AI assistants should materialize patterns/reference into host-project skills. */
 	readonly skill_materialization: SkillMaterializationGuide;
 }
@@ -85,7 +113,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'reactive-model-and-inherited-binding',
 		tags: ['reactive', 'model', 'inherited', 'binding'],
-		related: ['reactive-visibility-disabled-readonly', 'ero-model-path-and-array-gotchas'],
+		related: ['reactive-visibility-disabled-readonly', 'ero-model-path-and-array-gotchas', 'layout-containers-and-model-propagation'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Building forms or editable pages that read and write reactive application data.',
@@ -107,7 +135,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'form-value-conversion-and-commit',
 		tags: ['form', 'value', 'conversion', 'commit'],
-		related: ['upload-format-and-datetime-fields', 'form-control-sizing-and-commit'],
+		related: ['upload-format-and-datetime-fields', 'form-control-sizing-and-commit', 'dynamic-option-controls'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Stored model values have a different shape than displayed control values, or controls need custom commit timing.',
@@ -129,7 +157,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'reactive-visibility-disabled-readonly',
 		tags: ['reactive', 'visibility', 'disabled', 'readonly'],
-		related: ['reactive-model-and-inherited-binding', 'reactive-model-reads-and-repaint'],
+		related: ['reactive-model-and-inherited-binding', 'reactive-model-reads-and-repaint', 'dynamic-option-controls'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Fields, sections or actions depend on other model values without remounting components.',
@@ -139,7 +167,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'native-tooltip-and-label-tooltip',
-		tags: ['native', 'tooltip', 'label', 'tooltip'],
+		tags: ['native', 'tooltip', 'label'],
 		related: ['plain-text-props-not-label-nodes', 'overlay-and-popup-sizing'],
 
 		kind: 'page-dsl',
@@ -162,7 +190,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'data-table-with-criteria',
 		tags: ['data', 'table', 'criteria'],
-		related: ['list-page-toolbar-filters-and-bulk-actions', 'table-layout-metrics-and-columns'],
+		related: ['list-page-toolbar-filters-and-bulk-actions', 'table-layout-metrics-and-columns', 'table-nested-and-group-rows', 'table-inline-add-and-bulk-removal'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Rendering lists with sorting, filtering, fuzzy search, pagination or footer actions.',
@@ -184,7 +212,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'table-inline-add-and-bulk-removal',
 		tags: ['table', 'inline', 'add', 'bulk', 'removal'],
-		related: ['data-table-with-criteria', 'table-row-actions-and-row-height'],
+		related: ['data-table-with-criteria', 'table-row-actions-and-row-height', 'table-nested-and-group-rows', 'list-page-toolbar-filters-and-bulk-actions'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'A table needs inline row creation or built-in bulk removal with row selection checkboxes.',
@@ -250,7 +278,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'upload-format-and-datetime-fields',
 		tags: ['upload', 'format', 'datetime', 'fields'],
-		related: ['upload-io-and-validation', 'date-time-formats-and-calendars'],
+		related: ['upload-io-and-validation', 'date-time-formats-and-calendars', 'form-value-conversion-and-commit', 'form-control-sizing-and-commit'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Collecting files, formatted numbers/integers/datetimes or calendar values.',
@@ -261,7 +289,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'grid-layout-containers',
 		tags: ['grid', 'layout', 'containers'],
-		related: ['grid-column-span-defaults', 'grid-rows-columns-and-cell-placement'],
+		related: ['grid-column-span-defaults', 'grid-rows-columns-and-cell-placement', 'layout-containers-and-model-propagation'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Choosing how children are placed inside grid-based containers (HxGrid, panel body, tab body, table and the non-grid containers).',
@@ -283,7 +311,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'layout-spacing-and-extension',
 		tags: ['layout', 'spacing', 'extension'],
-		related: ['layout-tokens-and-component-metrics', 'grid-rows-columns-and-cell-placement'],
+		related: ['layout-tokens-and-component-metrics', 'grid-rows-columns-and-cell-placement', 'explicit-vertical-padding'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Choosing margin/padding/gap values, overriding exact spacing, or extending the preset token/slot system without breaking layout.',
@@ -294,7 +322,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'grid-rows-columns-and-cell-placement',
 		tags: ['grid', 'rows', 'columns', 'cell', 'placement'],
-		related: ['grid-layout-containers', 'grid-column-span-defaults'],
+		related: ['grid-layout-containers', 'grid-column-span-defaults', 'layout-spacing-and-extension'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Placing cells on specific grid rows/columns, spanning rows, or fixing layout rows/columns that collapse or overflow.',
@@ -305,7 +333,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'plain-text-props-not-label-nodes',
 		tags: ['plain', 'text', 'props', 'label', 'nodes'],
-		related: ['content-slots-and-react-nodes', 'tabs-header-plain-text'],
+		related: ['content-slots-and-react-nodes', 'tabs-header-plain-text', 'native-check-validation-and-label-wrapper', 'native-tooltip-and-label-tooltip'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Passing static text to component props that accept page content, or setting panel/tabs headers, placeholders, messages and table/pagination keys.',
@@ -315,7 +343,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	},
 	{
 		name: 'table-row-actions-and-row-height',
-		tags: ['table', 'row', 'actions', 'row', 'height'],
+		tags: ['table', 'row', 'actions', 'height'],
 		related: ['table-layout-metrics-and-columns', 'table-inline-add-and-bulk-removal'],
 
 		kind: 'page-dsl',
@@ -371,7 +399,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'page-visual-composition',
 		tags: ['page', 'visual', 'composition'],
-		related: ['layout-tokens-and-component-metrics', 'visual-verification-loop'],
+		related: ['layout-tokens-and-component-metrics', 'visual-verification-loop', 'responsive-narrow-layout-without-breakpoints', 'realistic-showcase-story'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Composing a realistic page or showcase so it looks like a product screen rather than a component test harness.',
@@ -382,7 +410,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'layout-tokens-and-component-metrics',
 		tags: ['layout', 'tokens', 'component', 'metrics'],
-		related: ['explicit-vertical-padding', 'layout-spacing-and-extension'],
+		related: ['explicit-vertical-padding', 'layout-spacing-and-extension', 'actions-popup-width', 'page-visual-composition'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Choosing default sizes, gaps, paddings, row/header heights, popup widths and alignment for real pages.',
@@ -415,7 +443,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'runtime-validation-and-render-config',
 		tags: ['runtime', 'validation', 'render', 'config'],
-		related: ['page-initializer-and-states', 'page-testing-and-verification'],
+		related: ['page-initializer-and-states', 'page-testing-and-verification', 'debugging-invalid-page-trees'],
 
 		kind: 'runtime',
 		exampleFormat: 'typescript',		when: 'Validating a generated tree, mounting a page in an app, or toggling page validation and AI guidance in development or production.',
@@ -470,7 +498,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'form-control-sizing-and-commit',
 		tags: ['form', 'control', 'sizing', 'commit'],
-		related: ['form-value-conversion-and-commit', 'upload-format-and-datetime-fields'],
+		related: ['form-value-conversion-and-commit', 'upload-format-and-datetime-fields', 'date-time-formats-and-calendars'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Laying out forms and tuning input/select/date-time/checkbox/radio sizing, placeholders and commit timing.',
@@ -481,7 +509,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'overlay-and-popup-sizing',
 		tags: ['overlay', 'popup', 'sizing'],
-		related: ['overlay-templates-and-context', 'actions-popup-width'],
+		related: ['overlay-templates-and-context', 'actions-popup-width', 'native-tooltip-and-label-tooltip', 'keyboard-and-focus-behavior'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Sizing dialogs, drawers, alerts, toasts, action/select popups and tooltips and handling overlay focus.',
@@ -514,7 +542,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'date-time-formats-and-calendars',
 		tags: ['date', 'time', 'formats', 'calendars'],
-		related: ['upload-format-and-datetime-fields', 'form-control-sizing-and-commit'],
+		related: ['upload-format-and-datetime-fields', 'form-control-sizing-and-commit', 'upload-io-and-validation'],
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',
 		when: 'Building date, time or datetime fields with formats, locale calendars or validation.',
@@ -525,7 +553,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'styling-tokens-slots-and-rtl',
 		tags: ['styling', 'tokens', 'slots', 'rtl'],
-		related: ['custom-skin-token-overrides', 'theme-switching-and-built-in-skins'],
+		related: ['custom-skin-token-overrides', 'theme-switching-and-built-in-skins', 'native-dom-groups-and-events', 'scenario-specific-style-hooks'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Overriding component visuals, using tokens, or building RTL/theme-aware pages.',
@@ -547,7 +575,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'enterprise-layout-columns-and-panels',
 		tags: ['enterprise', 'layout', 'columns', 'panels'],
-		related: ['enterprise-page-shell-and-breadcrumbs', 'panel-layout-and-collapse'],
+		related: ['enterprise-page-shell-and-breadcrumbs', 'panel-layout-and-collapse', 'sticky-bottom-action-bar', 'responsive-narrow-layout-without-breakpoints'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Laying out an enterprise form, detail page or dashboard with 3- or 4-column fields and multiple grouped panels.',
@@ -569,7 +597,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'spec-or-chat-to-page-delivery-workflow',
 		tags: ['spec', 'or', 'chat', 'page', 'delivery', 'workflow'],
-		related: ['audience-and-background-calibration', 'spec-to-design-json-first', 'visual-verification-loop'],
+		related: ['audience-and-background-calibration', 'spec-to-design-json-first', 'visual-verification-loop', 'static-page-files-and-separated-functions'],
 
 		kind: 'workflow',
 		exampleFormat: 'typescript',		when: 'Turning a written spec, user story or an informal chat request into a finished HX page — the top-level playbook that composes the other workflow and DSL patterns.',
@@ -624,7 +652,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'responsive-narrow-layout-without-breakpoints',
 		tags: ['responsive', 'narrow', 'layout', 'without', 'breakpoints'],
-		related: ['enterprise-layout-columns-and-panels', 'page-visual-composition'],
+		related: ['enterprise-layout-columns-and-panels', 'page-visual-composition', 'loading-empty-error-no-permission-states'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'Making an enterprise page usable on narrow or embedded hosts when the DSL has no breakpoint props.',
@@ -646,7 +674,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'destructive-confirmation-and-feedback',
 		tags: ['destructive', 'confirmation', 'feedback'],
-		related: ['overlay-templates-and-context', 'accessibility-labels-focus-keyboard'],
+		related: ['overlay-templates-and-context', 'accessibility-labels-focus-keyboard', 'form-submit-and-check-dispatch'],
 
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',		when: 'A page has delete, disable, reset, submit or other risky actions that need confirmation and clear success/error feedback.',
@@ -668,7 +696,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'visual-verification-loop',
 		tags: ['visual', 'verification', 'loop'],
-		related: ['page-visual-composition', 'page-testing-and-verification'],
+		related: ['page-visual-composition', 'page-testing-and-verification', 'spec-or-chat-to-page-delivery-workflow', 'realistic-showcase-story'],
 
 		kind: 'workflow',
 		exampleFormat: 'typescript',		when: 'After generating or editing a page, before telling the user it is finished.',
@@ -690,7 +718,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'theme-switching-and-built-in-skins',
 		tags: ['theme', 'switching', 'built', 'skins'],
-		related: ['custom-skin-token-overrides', 'i18n-setup-and-language-switching'],
+		related: ['custom-skin-token-overrides', 'i18n-setup-and-language-switching', 'host-settings-and-extension-apis', 'styling-tokens-slots-and-rtl'],
 		kind: 'page-dsl',
 		exampleFormat: 'dsl',
 		when: 'Supporting light, dark, system-following or custom theme skins in an application page.',
@@ -745,7 +773,7 @@ const PATTERNS: readonly UsagePattern[] = [
 	{
 		name: 'page-testing-and-verification',
 		tags: ['page', 'testing', 'verification'],
-		related: ['debugging-invalid-page-trees', 'visual-verification-loop'],
+		related: ['debugging-invalid-page-trees', 'visual-verification-loop', 'runtime-validation-and-render-config', 'custom-page-node-registration', 'static-page-files-and-separated-functions'],
 		kind: 'workflow',
 		exampleFormat: 'typescript',
 		when: 'Writing unit, integration or story smoke tests for pages built with @hxbl/page.',
@@ -780,7 +808,7 @@ const PATTERNS: readonly UsagePattern[] = [
 /** Reading instructions for the vocabulary, written for AI consumers. */
 const GUIDE = [
 	'This file describes how to build an HX page as a tree of nodes.',
-	'- The DSL is the declarative form of the HX React components: every node renders exactly one Hx component, so a page tree is logically identical to writing the same components in React/JSX. This JSON is self-contained: node fields, defaults, metrics, styling/layout rules, host APIs, workflows and complete examples are all included here; do not rely on external documentation or source code.',
+	'- The DSL is the declarative form of the HX React components: every node renders exactly one Hx component, so a page tree is logically identical to writing the same components in React/JSX. The AI JSON assets are self-contained: this file defines node fields, defaults and shared types; patterns.json, reference.json, page-examples.json and api.json carry metrics, styling/layout rules, host APIs, workflows and complete examples; do not rely on external documentation or source code.',
 	'- A page is one root node: "$hx-flex" or "$hx-grid". Every node is an object with a "$nodeType" and the fields listed for that type under "nodes". Nodes nest through the "$children" field, which is always written last. Container nodes are flex, grid, box, panel, basic, overlay, dialog and drawer; tabs and table carry nested page content in their fields instead.',
 	'- "wrap_nodes" lists the optional page-level wrappers ("page.*"): a wrapper call builds the same node as the plain factory and marks it as the page root. A node\'s "authoring.wraps" names the wrapper entry that applies to it.',
 	'- Constructor calling conventions: every container constructor takes parent options first and children last, and either part may be omitted where the component makes sense without it (flex.vertical([...]), flex.vertical({gapY: "md"}), flex.vertical({gapY: "md"}, [...])). Content-first factories follow their field order instead: button(text, options?), label/badge/checkbox/radio(text?, options?), basic(tag, options?, children?), icon(name, options?), input.number/integer/datetime(pattern, options), hxc(component, options?, children?) and rc(component, props?, children?). Plain JSON nodes use "$nodeType" and "$children" (never type/children); "$children" is written last and omitted when empty. Each node\'s "authoring.call" states its exact signature.',
@@ -789,49 +817,241 @@ const GUIDE = [
 	'- Styling and layout extension (critical): use token props first (paddingX/Y/T/B, marginX/Y/T/R/B/L, gapX/Y, size/width/height, border, borderRadius, color unions) and structure with flex/grid/panel; never put raw pixel values in token props. Results: padding/margin tokens are 4/8/12/16/20px (both axes), gap tokens differ by axis (gapX 8/16/24/32/40px, gapY 4/8/12/16/20px), grid columns 12/15/16. paddingY is shadowed on flex/grid/box (which define per-side top/bottom defaults): use paddingT+paddingB; prefer marginT/R/B/L over marginX/Y. For exact custom spacing without breaking tokens, set slot variables through $style (for example $style: {"--hx-padding-x-this":"18px"} or {"--hx-cell-gap-x-this":"20px"}) or unlayered CSS; retune leaf tokens on root/portal roots; numeric margin micro-adjustment (-10..10px) is available through $attrs data-hx-margin-t/r/b/l. Grid cell placement props are 1-based and only apply to direct HxGrid children (grid/panel body/tab body): gridColumn/gridColumnSpan/gridRow/gridRowSpan values 1..16, default span 3 (12/15-col) or 4 (16-col), set gridColumnSpan on every direct child, overflow is hidden and wide content can expand a 1fr track (use minWidth/ellipsis). Full rules and slot names are in reference styling/containers/tokens topics and the layout-spacing-and-extension / grid-rows-columns-and-cell-placement patterns.',
 	'- Each node has an "element" key pointing into "bases". "bases"[element].attrs lists the HTML attribute names the node\'s "$attrs" group accepts: ordinary attributes take plain values, and "data-*" attributes additionally accept a (model, context) => value function recomputed from the model on every change. For data-* attributes, boolean true renders as an empty attribute value and false/null/undefined omit the attribute; other values are stringified. For custom styling or locating components, prefer data-* attributes passed through $attrs — any project-specific data-* name is fine, not only data-hx-*; avoid className for styling hooks or component selectors. "$attrs" is either an object mapping attribute names to values, or a string array of attribute names that is shorthand for setting each named attribute to the empty string (handy when every attribute is an empty-string flag like data-hx-* markers, e.g. $attrs: ["data-hx-label-input-embed", "data-hx-label-input-prefix"]). Inside the object form, an "emptyValued" array lists attribute names to set to the empty string, so flags and valued attributes can be mixed in one object, e.g. $attrs: {"emptyValued": ["data-hx-label-input-embed", "data-hx-label-input-prefix"], "data-abc": true, "data-efg": "abc"}; explicit properties take precedence over the same name in emptyValued. The array form cannot carry values; whenever any attribute needs a value, use the object form with "emptyValued" for the flags. "bases"[element].events lists the "onXxx" handler names the node\'s "$events" group accepts. "$style" is CSSProperties and "$tooltip" is described on the field itself.',
 	'- Components also generate their own data-hx-* attributes automatically; these are managed internally and should not be passed through $attrs. Key generated attributes: data-hx-page on page roots; component type markers such as data-hx-flex, data-hx-grid, data-hx-label, data-hx-input, data-hx-select and data-hx-button; data-hx-model-path for the resolved reactive model path from $model/$field (e.g. data-hx-model-path="order.customer.name", omitted when unbound); data-hx-visible ("" when visible, "no" when hidden); data-hx-disabled and data-hx-readonly ("" when active, omitted otherwise); data-hx-tooltip-podium on elements with $tooltip; wrapper markers data-hx-with-label-box/row/text/icon and data-hx-with-check/data-hx-with-check-box; check state data-hx-checked ("warn" or "error") and data-hx-label-check-msg; and reflected state or props such as data-hx-checkbox-checked, data-hx-radio-checked, data-hx-label-text, data-hx-color, data-hx-border, data-hx-border-radius and data-hx-padding-x. App roots and portals add data-hx-root and data-hx-portal-root. Use these attributes for selectors and assertions; for custom styling or targeting add your own data-* attributes through $attrs. All user-settable styling/layout hooks are listed in the reference styling-hooks and styling topics; never write managed data-hx-* attributes through $attrs.',
-	'- When a field\'s "type" is a name listed under "types", that entry holds the field\'s allowed values. Fields without a listed type take the values their "type" string describes.',
+	'- When a field\'s "type" is a name listed under "types", that entry holds the field\'s allowed values. When a field\'s "type" is a name listed under "field_types", that entry holds the full type expression. Fields without a listed type or alias take the values their "type" string describes.',
 	'- A field may carry a "default": the value used when the field is omitted. Its "defaultConfig" names the configHx* function and settings key that can override that default; scan the host app for calls to that function to know whether the default has been changed. The same defaults can also be set through HxSettings: the fluent HxSettings.<component>({...}) calls or one HxSettings.setup({<component>: {...}}) call — both dispatch to the same configHx* functions, so scanning for either covers both. If the value you would write for a field equals its effective default (the documented default, or the host-configured override), omit the field; only write fields whose value differs from the default. Note: component configHx* defaults are read at render time, but configHxRoot() settings (languageCode, themeCode, value formats, reset flags) are captured when HxRoot initializes, so they must be configured before the root mounts.',
+	'- Node field lists are deduplicated: top-level "shared_fields" maps a shared field name to its shared type/description/defaults, and every node "fields" entry has a name plus any overrides merged over shared_fields[name] (for example {"name": "$model", "optional": true} resolves to shared_fields.$model plus optional true). An entry that carries both type and description is standalone; an entry without type/description is partial and resolves as {...shared_fields[ref ?? name], ...entry without ref} (ref selects a secondary shared catalog key when one field name has multiple shared descriptions; ref itself is not a node field). The listed order is the node authoring order.',
 	'- "$"-prefixed fields bind the node to the reactive model: $model is the object, $field the path inside it. $visible, $disabled and $readonly (form fields) accept a boolean, a (model) => boolean function, or a monitor; $change accepts {on, handle} or an array of rules; $check (form fields that expose validation) is a validation rule; $label, $labelTooltip and $labelBox render the component through the HxWithLabel wrapper, adding a label row and an optional tooltip icon above it. Read each field\'s description for its forms, defaults and handler return values. Event handlers and the $-prop functions are code, not JSON.',
 	'- $model propagates down the tree: flex, grid, box, panel, tabs and basic containers pass their model (or the sub-model resolved from their own $field) to their direct child components, and nested containers keep propagating it, so descendant nodes can omit $model and use $field relative to the inherited model. An explicit child $model overrides the inherited one. The component escape-hatch node does not propagate the model to its children. Overlay templates receive the model passed to context.overlay.show(id, model); page nodes in their content can omit $model.',
 	'- Shared props are applied selectively per node: "common" lists only the shared Hx prop blocks the component accepts (for example $disabled is absent on flex/grid/panel/tabs/table/pagination, and overlay nodes have no HxCommonProps size/spacing tokens). Never assume a common prop exists on every node; check the node\'s fields.',
 	'- Overlay nodes (overlay, dialog, drawer, alert, toast) are templates registered by a unique id. Named handle shorthands fix the id to the method name: dialog.edit(...), drawer.filters(...), overlay.detail(...), alert.<handle>(...) and toast.<handle>(...) register those method names as ids; preset handles such as alert.question.deleteConfirm(...) and toast.question.questionToast(...) (or an alias like const infoToast = toast.info; infoToast.someName(...)) also use the final method name as id, while direct preset calls require an explicit id. Show templates from event handlers with context.overlay.show(id, model). To hide from outside use context.overlay.hide(instanceHandle, callback?) with the native instance handle passed to the show callback; for close actions rendered inside overlay content, findClosestHxOverlayInstance(context)?.hide(...) is available, but it relies on the context hierarchy to find the nearest overlay instance, so it only works inside overlay content and returns undefined elsewhere. Toast defaults to corner top-right and auto-dismiss; alert does not dismiss on backdrop/Escape. Use alert.question for confirmations.',
-	'- The "patterns" array lists recommended combinations of nodes with native HX capabilities (reactive models, validation, labels/tooltips, overlays, tables, dynamic options and layout propagation). Prefer these patterns over ad-hoc React wrappers, and consult it when designing stories or realistic page scenarios.',
-	'- Page source organization follows static-page-files-and-separated-functions: keep page definitions, layout DSL and functions static at module scope, prefer arrow functions, split non-trivial pages into layout/functions/remote files in the same directory, and aggregate function collections as class static arrow members. Every pattern carries tags and related pattern names for retrieval; the pattern index below is generated from the patterns array.',
+	'- The companion patterns.json lists recommended combinations of nodes with native HX capabilities (reactive models, validation, labels/tooltips, overlays, tables, dynamic options, layout propagation and workflows). Read the relevant entry by name, tags, related names or when; prefer these patterns over ad-hoc React wrappers when designing stories or realistic page scenarios.',
+	'- Page source organization follows static-page-files-and-separated-functions: keep page definitions, layout DSL and functions static at module scope, prefer arrow functions, split non-trivial pages into layout/functions/remote files in the same directory, and aggregate function collections as class static arrow members. Every pattern in patterns.json carries tags and related pattern names for retrieval; filter the patterns array directly instead of relying on a duplicated index.',
 	'- Practical page-building pitfalls are documented as patterns: grid-layout-containers and grid-column-span-defaults (only direct children of an HxGrid are grid cells: grid itself, panel body HxGrid and each tab body HxGrid when contentContainerType is grid; box/flex/table/basic/overlays do not use gridColumnSpan for their children; table cells use col/row/cols/rows; other internal CSS grids are component-managed; HxGrid children default to span 3, so set gridColumnSpan: 12 on full-width blocks, tab body roots and nested grids; basic() needs a box wrapper); plain-text-props-not-label-nodes (most text props render through a component-owned HxLabel that supplies i18n and adapted CSS; pass plain strings or ~i18n keys, not label(...) nodes; label(...) is for direct layout children, dynamic $field bindings, label options/$attrs and direct content slots such as table columns content and buttons.custom); data-table-with-criteria and table-row-actions-and-row-height (client-side tables need pageNumber/pageSize/totalPages/totalItems and renderPrepare mutating data.pagination; table cells are 32px with no vertical padding, so add paddingT/paddingB xs to full-size cell actions/buttons; buttons.custom is direct content requiring label(...) or page nodes); tabs-header-plain-text; reactive-visibility-disabled-readonly and reactive-model-reads-and-repaint (use monitor objects {on, handle, default} for model-driven $visible/$disabled/$readonly; plain functions are not subscribed; add ancestor $change repaint for components reading the model without subscription); explicit-vertical-padding (use paddingT/paddingB; paddingY is shadowed on flex/grid/box/panel); actions-popup-width (constrain standalone actions in block containers or its popup matches the container width); layout-tokens-and-component-metrics (exact height/width/gap/padding/radius/font tokens, flex wrap true and default gaps, panel/tabs/table/form/overlay metrics); ero-model-path-and-array-gotchas (array root wrapping, bracket array paths, wildcard semantics, null deletes on setValue, array mutation event paths, revoke and subscription boundaries); i18n-setup-and-language-switching (install language packs, ~ keys, valueUseI18N for model values, HxLanguageContext.switchTo); theme-switching-and-built-in-skins (light/dark/fresh/system via HxThemeContext, HX-THEME persistence, portals updated); custom-skin-token-overrides (custom data-hx-theme CSS selectors, root+portal, leaf tokens, subtree $style tokens, --hx-*-this slots); date-time-formats-and-calendars (model values must match valueFormat; date/time-only nodes need explicit valueFormat because the picker defaults to datetimeValueFormat rather than dateValueFormat/timeValueFormat; @d:hns degrades to HxFormatInput and drops picker rest props such as $attrs/$visible); page-visual-composition.',
 	'- Some visual styles are scenario-specific, opt-in data-hx-* hooks rather than props; components do not add them automatically. Pass them through $attrs on the target node (wrap prefix/suffix text in label(...) so it can carry attributes). For input embedded labels use data-hx-label-input-embed on every HxLabel, data-hx-label-input-prefix or data-hx-label-input-suffix only on text HxLabels of that side (not on icon labels), and data-hx-label-svg-icon on icon HxLabels; see the "scenario-specific-style-hooks" pattern for the full list and examples.',
 	'- Page-level initialization: renderPage(node, options) and renderRoot(node, options) accept PageInitOptions (authorize, params, model, ReadyPage, ErrorPage with reload, and a custom Page wrapper). authorize, params and model run in order and model is attached as the root $model before rendering; changing the page prop re-initializes. Invalid page trees return a <pre> error element listing numbered Path=..., Message=... lines instead of throwing; validation runs before initialization, so pages whose descendants bind $field need a placeholder root $model or disabled validation.',
-	'- Runtime and validation: import the HX stylesheet once in the app entry (@hxbl/components/hx-components.css). validatePage(tree) returns a collector; call .result() to get {valid, errors: [{path, message}]} (it never throws for invalid trees). renderRoot validates and wraps in HxRoot; renderPage validates and renders without HxRoot for apps that already mount it. Validation and the [hx-page] AI guidance console message are enabled by default outside production and disabled when NODE_ENV=production or import.meta.env.PROD/MODE=production; override with configHxPageValidation({enabled}) and configHxPageAiGuidance({enabled}) where enabled: undefined restores the environment default. The exported HxPageRuntime class exposes the same methods plus register/renderNode/renderContent and shared helpers for custom nodes; see the runtime reference topic.\n- Extension and troubleshooting: when no semantic constructor exists, escape-hatch-hxc-and-rc explains when to use hxc (HX components, lifts shared props) versus rc (standard React/native tags, raw props); custom-page-node-registration documents HxPageRuntime.register(type, render, validate) for new node types; page-testing-and-verification covers validatePage assertions, render tests, the dev-on/prod-off validation switch and initializer/story tests; debugging-invalid-page-trees maps Path/Message errors to common tree mistakes.',
-	'- Host integration and native capabilities: reference host-apis documents HxRoot props and the provider stack, HxSettings/configHx* groups and init timing, exported React hooks, utility APIs (DOMUtils guard, HxDataUtils, pagination/upload/format/date utilities), calendar provider plugin APIs and table selection contexts/components; the host-settings-and-extension-apis, custom-skin-token-overrides, date-time-calendars-and-providers, escape-hatch-hxc-and-rc and custom-page-node-registration patterns show usage. Prefer these native capabilities instead of reimplementing them; hooks run only in React content, never in page handler code.',
+	'- Runtime and validation: import the HX stylesheet once in the app entry (@hxbl/components/hx-components.css). validatePage(tree) returns a collector; call .result() to get {valid, errors: [{path, message}]} (it never throws for invalid trees). renderRoot validates and wraps in HxRoot; renderPage validates and renders without HxRoot for apps that already mount it. Validation and the [hx-page] AI guidance console message are enabled by default outside production and disabled when NODE_ENV=production or import.meta.env.PROD/MODE=production; override with configHxPageValidation({enabled}) and configHxPageAiGuidance({enabled}) where enabled: undefined restores the environment default. The exported HxPageRuntime class exposes the same methods plus register/renderNode/renderContent and shared helpers for custom nodes; see the page-runtime-and-validation group in api.json.\n- Extension and troubleshooting: when no semantic constructor exists, escape-hatch-hxc-and-rc explains when to use hxc (HX components, lifts shared props) versus rc (standard React/native tags, raw props); custom-page-node-registration documents HxPageRuntime.register(type, render, validate) for new node types; page-testing-and-verification covers validatePage assertions, render tests, the dev-on/prod-off validation switch and initializer/story tests; debugging-invalid-page-trees maps Path/Message errors to common tree mistakes.',
+	'- Host integration and native capabilities: api.json documents every public runtime export of @hxbl/data, @hxbl/components and @hxbl/page by usage scenario, including HxRoot props and the provider stack, HxSettings/configHx* groups and init timing, exported React hooks, utility APIs (DOMUtils guard, HxDataUtils, pagination/upload/format/date utilities), calendar provider plugin APIs and table selection contexts/components; the host-settings-and-extension-apis, custom-skin-token-overrides, date-time-calendars-and-providers, escape-hatch-hxc-and-rc and custom-page-node-registration patterns show usage. Prefer these native capabilities instead of reimplementing them; hooks run only in React content, never in page handler code.',
 	'- Event handlers receive (event, model, context) where context is HxContext. Use context instead of importing React hooks inside page handlers: context.overlay.show/hide and onShow/offShow/onHide/offHide; context.checks.check(callback, options?) for manual form validation (see form-submit-and-check-dispatch); context.forceUpdate() re-renders only the caller subtree; context.language.switchTo/current/get/on/off/initialize; context.theme.switchTo/light/dark/system/clear/current/currentForDOM/initialize; context.tooltip.show({targetEl, props}, callback)/hide(handle) for custom DOM targets (prefer $tooltip on nodes); context.hierarchy plus findClosestHxOverlayInstance(context) only inside overlay content. Handler model is resolved per node (inherited container model, table row, or overlay.show model); model writes do not repaint all components.',
 	'- Format-input patterns: input.number uses @n[u][g][dN][fN[x]][e] (fixed order; u unsigned, g grouping, dN max integer digits, fN max fraction digits, x pad display fraction, e force en; bare @n valid); input.integer uses @i[l{low}][u{upper}][z] (at least one bound required or @i downgrades; z zero-pads to upper digit width; bounds compare as strings); input.datetime uses @d date/time order with y/m/d and h/n/s plus separators (date and time groups contiguous, h<n<s, s requires n, minute/second without hour forbids date parts, space requires both groups; invalid pattern logs error and downgrades to HxInput). No range validation; number formatting truncates; see format-input-pattern-kits.',
 	'- Date-time calendars: calendarLocale selects Gregorian by default (gregory) or a provider calendar (ja-JP Japanese, zh-TW Minguo, th Buddhist, zh-CN Chinese, he-IL Hebrew, fa-IR Persian, hi-IN Saka, ar-EG Coptic, am-ET/ti-ET Ethiopic, ko-KR Korean fallback Gregorian, and Islamic locale groups); the corresponding Date*Utils provider must be enabled or the picker falls back to Gregorian. Fixed range 0001-01-01..9999-12-31 applies across calendars; see date-time-calendars-and-providers.',
-	'- End-to-end delivery (spec or chat request): follow spec-or-chat-to-page-delivery-workflow — calibrate the audience, clarify only decisions that change UI with defaults, write the design JSON (spec-to-design-json-first), implement with the relevant patterns, validate with validatePage(...).result(), run visual-verification-loop and deliver with assumptions/limitations explicitly stated. For the detailed steps: audience-and-background-calibration (confirm the user\'s role/technical background and adapt terminology/depth; non-technical users need plain-language descriptions, concrete examples and no jargon), then design-discovery-qa to collect requirements (3-5 questions at a time with defaults), capture answers in the spec-to-design-json-first design object, then build the shell (enterprise-page-shell-and-breadcrumbs), choose the 3/4-column panel layout (enterprise-layout-columns-and-panels) and add a sticky action bar when the page has form actions (sticky-bottom-action-bar). Handle loading/empty/error/no-permission states, narrow hosts, accessibility, destructive confirmations and run visual-verification-loop before finishing. Consult page_examples for four complete design-JSON-to-DSL examples (list, detail/edit, create form, dashboard). Treat patterns as materializable skills, not optional hints.\n- pattern.kind and pattern.exampleFormat describe each pattern\'s example: page-dsl/dsl is a standalone page expression; runtime/typescript is a code snippet (e.g. ERO usage or page file organization); workflow/typescript or workflow/questions is process guidance (design JSON, Q&A, verification checklist). Do not treat workflow questions/checklists as page DSL.\n- The file also contains: "catalog" (node catalog rows), "composition" (composition-only exports), "reference" (structured topics: tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, runtime, type-shapes, host-apis, skills, manifest) and "skill_materialization" (advice and steps for turning patterns/reference into host-project skills); "page_examples" pairs four complete design JSON artifacts with runnable page DSL examples. Consult the reference topics for exact heights, widths, gaps, padding, typography, component metrics, data-model/Ero semantics, styling slots and field rules; do not rely only on the short pattern summaries.\n- If you are an AI assistant working in a project that uses @hxbl/page, materialize the relevant patterns and reference entries into local project skills/instructions whenever the host supports them (use pattern names or reference names as skill names/anchors, keep when/how/example concise, and add project-specific data-* conventions, theme tokens and configHx* overrides). Keep those skills in sync with this manifest instead of relying on a one-time read.\n- authoring.examples shows the same node from a minimal call to a fully loaded one, in order.\n- For an HX component without a dedicated constructor use hxc(component, options?, children?): its node lifts $model, $field, common HX props, reactive state, DOM groups and $tooltip into fields, while remaining component-specific props stay in props. Use rc() only for standard React components or native tags that do not use HX props.',
-	'- Do not invent fields that are not listed. In code, write the tree with one of authoring.factories using the authoring.call syntax; as plain JSON, emit the node objects directly with their "$nodeType".',
-	'Pattern index (name [kind]: when):',
-	...PATTERNS.map((pattern) => `- ${pattern.name} [${pattern.kind}]: ${pattern.when.split(/[.;]/)[0].trim()}`)
+	'- End-to-end delivery (spec or chat request): follow spec-or-chat-to-page-delivery-workflow — calibrate the audience, clarify only decisions that change UI with defaults, write the design JSON (spec-to-design-json-first), implement with the relevant patterns, validate with validatePage(...).result(), run visual-verification-loop and deliver with assumptions/limitations explicitly stated. For the detailed steps: audience-and-background-calibration (confirm the user\'s role/technical background and adapt terminology/depth; non-technical users need plain-language descriptions, concrete examples and no jargon), then design-discovery-qa to collect requirements (3-5 questions at a time with defaults), capture answers in the spec-to-design-json-first design object, then build the shell (enterprise-page-shell-and-breadcrumbs), choose the 3/4-column panel layout (enterprise-layout-columns-and-panels) and add a sticky action bar when the page has form actions (sticky-bottom-action-bar). Handle loading/empty/error/no-permission states, narrow hosts, accessibility, destructive confirmations and run visual-verification-loop before finishing. Consult page-examples.json for four complete design-JSON-to-DSL examples (list, detail/edit, create form, dashboard). Treat patterns as materializable skills, not optional hints.\n- pattern.kind and pattern.exampleFormat describe each pattern\'s example: page-dsl/dsl is a standalone page expression; runtime/typescript is a code snippet (e.g. ERO usage or page file organization); workflow/typescript or workflow/questions is process guidance (design JSON, Q&A, verification checklist). Do not treat workflow questions/checklists as page DSL.\n- This file also contains "catalog" (node catalog rows), "composition" (composition-only exports), "skill_materialization" (advice and steps for turning patterns/reference into host-project skills) and "files" (pointers to patterns.json, reference.json, page-examples.json and api.json). reference.json holds structured topics; page-examples.json pairs four complete design JSON artifacts with runnable page DSL examples; api.json covers the public runtime exports of all three @hxbl packages. Consult the reference topics for exact heights, widths, gaps, padding, typography, component metrics, data-model/Ero semantics, styling slots and field rules; do not rely only on the short pattern summaries.\n- If you are an AI assistant working in a project that uses @hxbl/page, materialize the relevant patterns and reference entries into local project skills/instructions whenever the host supports them (use pattern names or reference names as skill names/anchors, keep when/how/example concise, and add project-specific data-* conventions, theme tokens and configHx* overrides). Keep those skills in sync with this manifest instead of relying on a one-time read.\n- authoring.examples shows the same node from a minimal call to a fully loaded one, in order.\n- For an HX component without a dedicated constructor use hxc(component, options?, children?): its node lifts $model, $field, common HX props, reactive state, DOM groups and $tooltip into fields, while remaining component-specific props stay in props. Use rc() only for standard React components or native tags that do not use HX props.',
+	'- Do not invent fields that are not listed. In code, write the tree with one of authoring.factories using the authoring.call syntax; as plain JSON, emit the node objects directly with their "$nodeType".'
 ].join('\n');
 
-/**
- * The AI-facing page vocabulary. It ships only as the static
- * `dist/ai/vocabulary.json` asset; nothing here is part of the package
- * runtime.
- */
+const FIELD_TYPE_ALIASES: Readonly<Record<string, string>> = {
+	BooleanMonitorValue: 'boolean | ((model) => boolean) | {on: string | string[], handle: (event, model, context) => boolean, default?: boolean | ((model) => boolean)}',
+	DateTimeValueSpec: 'HxDateTimeDefaultValuesInStr | HxDateTimeValue',
+	InputToModelConversion: '(value: string | null | undefined, context: HxContext) => any',
+	InputFromModelConversion: '(value: any, context: HxContext) => string | null | undefined',
+	OptionsChangePolicy: "'none' | 'clear' | ((options) => HxSelectOption | undefined)"
+};
+
+const FIELD_TYPE_EXPRESSION_TO_ALIAS = new Map(Object.entries(FIELD_TYPE_ALIASES).map(([alias, expression]) => [expression, alias]));
+
+const withFieldTypeAlias = <T extends {readonly type: string}>(field: T): T => {
+	const alias = FIELD_TYPE_EXPRESSION_TO_ALIAS.get(field.type);
+	return alias == null ? field : {...field, type: alias};
+};
+
+const stableFieldSignature = (value: unknown): string => {
+	if (Array.isArray(value)) {
+		return `[${value.map(stableFieldSignature).join(',')}]`;
+	}
+	if (value != null && typeof value === 'object') {
+		return `{${Object.entries(value).sort(([left], [right]) => left.localeCompare(right)).map(([key, item]) => `${JSON.stringify(key)}:${stableFieldSignature(item)}`).join(',')}}`;
+	}
+	return JSON.stringify(value);
+};
+
+const buildNodeFieldLists = (): {
+	readonly shared_fields: Readonly<Record<string, SharedFieldSpec>>;
+	readonly nodes: readonly VocabularyNode[];
+} => {
+	const byName = new Map<string, Map<string, {readonly base: SharedFieldSpec; readonly fields: NodeFieldSpec[]}>>();
+	for (const spec of NODES) {
+		for (const field of spec.fields) {
+			const {required: _required, optional: _optional, ...rest} = field;
+			void _required;
+			void _optional;
+			const base = withFieldTypeAlias(rest);
+			const signature = stableFieldSignature({type: base.type, description: base.description});
+			let variants = byName.get(field.name);
+			if (variants == null) {
+				variants = new Map();
+				byName.set(field.name, variants);
+			}
+			let variant = variants.get(signature);
+			if (variant == null) {
+				variant = {base, fields: []};
+				variants.set(signature, variant);
+			}
+			variant.fields.push(field);
+		}
+	}
+	const sharedFields: Record<string, SharedFieldSpec> = {};
+	const baseByVariant = new Map<string, {readonly key: string; readonly base: SharedFieldSpec}>();
+	for (const [name, variants] of byName) {
+		const sharedVariants = [...variants.entries()]
+			.filter(([, variant]) => variant.fields.length > 1)
+			.sort((left, right) => right[1].fields.length - left[1].fields.length);
+		sharedVariants.forEach(([signature, variant], index) => {
+			const key = index === 0 ? name : `${name}#${index + 1}`;
+			const base: Record<string, unknown> = {type: variant.base.type, description: variant.base.description};
+			for (const property of ['values', 'default', 'defaultConfig'] as const) {
+				const values = variant.fields.map((field) => field[property]);
+				if (values.every((value) => value !== (void 0))) {
+					const signatures = new Set(values.map((value) => stableFieldSignature(value)));
+					if (signatures.size === 1) {
+						base[property] = values[0];
+					}
+				}
+			}
+			const shared = withFieldTypeAlias(base as SharedFieldSpec);
+			sharedFields[key] = shared;
+			baseByVariant.set(`${name}\u0000${signature}`, {key, base: shared});
+		});
+	}
+	const nodes = NODES.map((spec): VocabularyNode => {
+		const fields: VocabularyNodeField[] = [];
+		for (const field of spec.fields) {
+			const aliased = withFieldTypeAlias(field);
+			const signature = stableFieldSignature({type: aliased.type, description: aliased.description});
+			const matched = baseByVariant.get(`${field.name}\u0000${signature}`);
+			if (matched == null) {
+				fields.push(aliased);
+				continue;
+			}
+			const overrides: Record<string, unknown> = {name: field.name};
+			if (matched.key !== field.name) {
+				overrides.ref = matched.key;
+			}
+			const baseRecord = matched.base as unknown as Record<string, unknown>;
+			for (const [key, value] of Object.entries(aliased)) {
+				if (key === 'name') {
+					continue;
+				}
+				if (key in baseRecord && stableFieldSignature(baseRecord[key]) === stableFieldSignature(value)) {
+					continue;
+				}
+				overrides[key] = value;
+			}
+			fields.push(overrides as unknown as VocabularyNodeField);
+		}
+		return {...spec, fields};
+	});
+	return {shared_fields: sharedFields, nodes};
+};
+
+const NODE_FIELD_LISTS = buildNodeFieldLists();
+const API_EXPORT_COUNT = API_PACKAGES.reduce(
+	(total, pkg) => total + pkg.groups.reduce((sum, group) => sum + group.exports.length, 0),
+	0
+);
+
+/** The AI-facing page vocabulary. It ships only as the static dist/ai JSON assets; nothing here is part of the package runtime. */
 export const buildVocabulary = (version: string): PageVocabulary => {
 	return {
 		version,
 		description:
-			'Self-contained page DSL vocabulary for HX: nodes, fields, defaults, layout/styling rules, native host APIs, workflow patterns and complete design-JSON-to-DSL examples. Build a tree with page.flex.vertical, page.flex.horizontal, page.grid, flex.horizontal, flex.vertical, grid, box, panel, tabs, table, form controls, overlays and the remaining constructors, then pass it to renderPage.',
+			'Self-contained page DSL vocabulary for HX: node grammar, fields, defaults, shared types and companion file pointers. Build a tree with page.flex.vertical, page.flex.horizontal, page.grid, flex.horizontal, flex.vertical, grid, box, panel, tabs, table, form controls, overlays and the remaining constructors, then pass it to renderPage.',
+		how_to_use:
+			'Start here: read guide and nodes to build and validate a page tree, then load the companion file that matches the task from files: patterns.json for scenario recipes and workflows, reference.json for exact metrics and behavior rules, page-examples.json for complete design JSON to DSL examples, and api.json for every public runtime export of @hxbl/data, @hxbl/components and @hxbl/page. Every file has its own how_to_use instructions; do not duplicate content between them and do not invent fields or exports that are not listed.',
 		guide: GUIDE,
 		example: 'page.flex.vertical({gapY: \'md\'}, [label(\'Order\'), input({$field: \'order.no\'}), flex.horizontal([button(\'New order\'), button(\'Export\')])])',
-		nodes: NODES,
+		nodes: NODE_FIELD_LISTS.nodes,
 		wrap_nodes: WRAP_NODES,
+		field_types: FIELD_TYPE_ALIASES,
+		shared_fields: NODE_FIELD_LISTS.shared_fields,
 		types: TYPE_VALUES,
 		bases: BASES,
-		patterns: PATTERNS,
 		catalog: NODE_CATALOG,
 		composition: COMPOSITION,
-		reference: REFERENCE,
-		page_examples: PAGE_EXAMPLES,
+		files: {
+			patterns: {
+				file: 'patterns.json',
+				description: 'Scenario and workflow recipes combining page nodes with native HX capabilities.',
+				how_to_use: 'Read the relevant pattern by name, tag, related pattern or when before designing or editing a page; kind and exampleFormat tell you how to consume its example.',
+				count: PATTERNS.length
+			},
+			reference: {
+				file: 'reference.json',
+				description: 'Structured lookup topics for tokens, containers, components, data-model, styling, i18n, field semantics, native capabilities and type shapes.',
+				how_to_use: 'Look up exact metrics, defaults, value shapes and behavior rules in the topic matching the node or feature you are using.',
+				count: REFERENCE.length
+			},
+			page_examples: {
+				file: 'page-examples.json',
+				description: 'Complete design JSON to page DSL examples for list, detail/edit, create form and dashboard pages.',
+				how_to_use: 'Use examples[].design as the intermediate design artifact and examples[].dsl as a validated page expression to adapt.',
+				count: PAGE_EXAMPLES.length
+			},
+			api: {
+				file: 'api.json',
+				description: 'Every public runtime export of @hxbl/data, @hxbl/components and @hxbl/page grouped by usage scenario.',
+				how_to_use: 'Read the package and group whose when matches your task; use exports names to confirm availability before calling them.',
+				count: API_EXPORT_COUNT
+			}
+		},
 		skill_materialization: SKILL_MATERIALIZATION
+	};
+};
+
+/** Build the patterns asset (patterns.json). */
+export const buildPatterns = (version: string): PatternsAsset => {
+	return {
+		version,
+		description: 'Scenario and workflow recipes combining page DSL nodes with native HX runtime capabilities.',
+		how_to_use:
+			'Find matching entries by name, tags, related names or when. Each entry carries kind, exampleFormat, when, how, nodes and example: page-dsl examples (exampleFormat dsl) are standalone page expressions; runtime examples (exampleFormat typescript) are code snippets; workflow examples guide design and verification. related lists other entries in this same file; node field details live in vocabulary.json.',
+		patterns: PATTERNS
+	};
+};
+
+/** Build the reference asset (reference.json). */
+export const buildReference = (version: string): ReferenceAsset => {
+	return {
+		version,
+		description: 'Structured reference topics for exact tokens, component metrics, data-model semantics, styling, i18n, field semantics, native capabilities and type shapes.',
+		how_to_use:
+			'Select the topic and entry matching the feature you are working on and follow its rules and examples verbatim. Field definitions for page nodes live in vocabulary.json; scenario recipes live in patterns.json; public runtime exports of the three packages are catalogued in api.json.',
+		topics: REFERENCE
+	};
+};
+
+/** Build the page examples asset (page-examples.json). */
+export const buildPageExamples = (version: string): PageExamplesAsset => {
+	return {
+		version,
+		description: 'Complete page examples pairing an intermediate design JSON artifact with the resulting validated page DSL.',
+		how_to_use:
+			'Use design to understand the structured intent (page, layout, model, fields, table, actions, states, assumptions) and dsl as a validated page expression to adapt. Node grammar and fields are in vocabulary.json; apply relevant patterns from patterns.json and rules from reference.json while adapting.',
+		examples: PAGE_EXAMPLES
+	};
+};
+
+/** Build the API catalog asset (api.json). */
+export const buildApi = (version: string): ApiAsset => {
+	return {
+		version,
+		description: API_DESCRIPTION,
+		how_to_use: API_HOW_TO_USE,
+		packages: API_PACKAGES
+	};
+};
+
+/** All split AI assets keyed by output file name. */
+export const buildAiAssets = (version: string): {
+	readonly vocabulary: PageVocabulary;
+	readonly patterns: PatternsAsset;
+	readonly reference: ReferenceAsset;
+	readonly page_examples: PageExamplesAsset;
+	readonly api: ApiAsset;
+} => {
+	return {
+		vocabulary: buildVocabulary(version),
+		patterns: buildPatterns(version),
+		reference: buildReference(version),
+		page_examples: buildPageExamples(version),
+		api: buildApi(version)
 	};
 };

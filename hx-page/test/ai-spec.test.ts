@@ -42,7 +42,7 @@ import {
 	WITH_LABEL_FIELDS
 } from '../ai/spec';
 import type {NodeFields, NodeSpec} from '../ai/types';
-import {buildVocabulary, NODES} from '../ai/vocabulary';
+import {buildAiAssets, NODES} from '../ai/vocabulary';
 import {ERO} from '@hxbl/data';
 import {createSourceFile, ScriptKind, ScriptTarget} from 'typescript';
 import * as pageDsl from '../src';
@@ -121,7 +121,12 @@ const expectedFieldsFor = (type: string, table: NodeFields): string[] => {
 };
 
 const specByName = new Map(NODES.map((spec) => [spec.type, spec]));
-const vocabulary = buildVocabulary('0.0.0');
+const assets = buildAiAssets('0.0.0');
+const vocabulary = assets.vocabulary;
+const patterns = assets.patterns.patterns;
+const topics = assets.reference.topics;
+const pageExamples = assets.page_examples.examples;
+const api = assets.api;
 
 describe('ai spec coverage', () => {
 	it('covers every field table entry, shared prop and DOM group exactly once', () => {
@@ -315,23 +320,52 @@ describe('ai spec coverage', () => {
 	});
 
 	it('assembles the vocabulary from the specs', () => {
-		expect(vocabulary.nodes).toEqual(NODES);
+		expect(vocabulary.nodes.length).toBe(NODES.length);
+		for (const expected of NODES) {
+			const node = vocabulary.nodes.find((candidate) => candidate.type === expected.type);
+			expect(node, `missing vocabulary node ${expected.type}`).toBeDefined();
+			expect(node?.fields).toBeDefined();
+			const resolveType = (field: Record<string, unknown>): Record<string, unknown> => {
+				const type = field.type;
+				if (typeof type === 'string' && type in vocabulary.field_types) {
+					return {...field, type: vocabulary.field_types[type]};
+				}
+				return field;
+			};
+			const resolved = (node?.fields ?? []).map((entry) => {
+				const {ref, ...raw} = entry as unknown as {readonly ref?: string; readonly [key: string]: unknown};
+				if ('type' in raw && 'description' in raw) {
+					return resolveType(raw);
+				}
+				const key = ref ?? entry.name;
+				const base = vocabulary.shared_fields[key];
+				expect(base, `missing shared base for ${entry.name} (${key})`).toBeDefined();
+				return resolveType({...(base as unknown as Record<string, unknown>), ...raw});
+			});
+			const toMap = (fields: readonly {readonly name: string}[]): Record<string, unknown> => Object.fromEntries(fields.map((field) => [field.name, field]));
+			expect(toMap(resolved), expected.type).toEqual(toMap(expected.fields));
+		}
+		for (const [name, field] of Object.entries(vocabulary.shared_fields)) {
+			expect('name' in field, `shared field ${name} must not repeat its name`).toBe(false);
+			expect('required' in field || 'optional' in field, `shared field ${name} must not repeat cardinality`).toBe(false);
+		}
 		expect(vocabulary.types).toBe(TYPE_VALUES);
 		expect(vocabulary.example).toContain('page.flex.vertical');
 	});
 
 	it('documents native capability usage patterns', () => {
-		expect(vocabulary.patterns.length).toBeGreaterThanOrEqual(10);
+		expect(patterns.length).toBeGreaterThanOrEqual(10);
 		const knownNodes = new Set(NODES.map((spec) => spec.type));
 		const knownWraps = new Set(vocabulary.wrap_nodes.map((wrap) => wrap.name));
-		const names = vocabulary.patterns.map((pattern) => pattern.name);
+		const names = patterns.map((pattern) => pattern.name);
 		const nameSet = new Set(names);
-		for (const pattern of vocabulary.patterns) {
+		for (const pattern of patterns) {
 			expect(pattern.name.length, 'pattern name').toBeGreaterThan(0);
 			expect(pattern.when.length, pattern.name).toBeGreaterThan(0);
 			expect(pattern.how.length, pattern.name).toBeGreaterThan(0);
 			expect(pattern.example.length, pattern.name).toBeGreaterThan(0);
 			expect(pattern.tags.length, `${pattern.name}: tags`).toBeGreaterThan(0);
+			expect(new Set(pattern.tags).size, `${pattern.name}: duplicate tags`).toBe(pattern.tags.length);
 			for (const tag of pattern.tags) {
 				expect(tag.length, `${pattern.name}: tag`).toBeGreaterThan(0);
 			}
@@ -339,6 +373,8 @@ describe('ai spec coverage', () => {
 			for (const related of pattern.related) {
 				expect(nameSet.has(related), `${pattern.name}: related ${related}`).toBe(true);
 				expect(related, `${pattern.name}: self related`).not.toBe(pattern.name);
+				const other = patterns.find((candidate) => candidate.name === related);
+				expect(other?.related.includes(pattern.name), `${pattern.name} <-> ${related}: related must be symmetric`).toBe(true);
 			}
 			expect(pattern.nodes.length, pattern.name).toBeGreaterThan(0);
 			for (const node of pattern.nodes) {
@@ -349,15 +385,11 @@ describe('ai spec coverage', () => {
 		expect(names).toContain('overlay-templates-and-context');
 		expect(names).toContain('data-table-with-criteria');
 		expect(names).toContain('static-page-files-and-separated-functions');
-		expect(vocabulary.guide).toContain('patterns');
-		expect(vocabulary.guide).toContain('Pattern index');
-		for (const name of names) {
-			expect(vocabulary.guide, `guide pattern index: ${name}`).toContain(`- ${name} [`);
-		}
+		expect(vocabulary.guide).toContain('patterns.json');
 		expect(vocabulary.guide).toContain('static-page-files-and-separated-functions');
 		expect(vocabulary.guide).toContain('dialog.edit');
 		expect(vocabulary.guide).toContain('context.overlay.show');
-		const overlayPattern = vocabulary.patterns.find((pattern) => pattern.name === 'overlay-templates-and-context');
+		const overlayPattern = patterns.find((pattern) => pattern.name === 'overlay-templates-and-context');
 		expect(overlayPattern?.how).toContain('dialog.edit');
 		expect(overlayPattern?.how).toContain('context.overlay.show');
 		expect(overlayPattern?.example).toContain('dialog.edit');
@@ -365,11 +397,11 @@ describe('ai spec coverage', () => {
 	});
 
 	it('meets the vocabulary acceptance standard', () => {
-		const topicNames = vocabulary.reference.map((topic) => topic.name);
-		for (const topic of ['tokens', 'containers', 'components', 'data-model', 'styling', 'styling-hooks', 'field-semantics', 'native-capabilities', 'runtime', 'type-shapes', 'host-apis', 'skills', 'manifest']) {
+		const topicNames = topics.map((topic) => topic.name);
+		for (const topic of ['tokens', 'containers', 'components', 'data-model', 'styling', 'i18n', 'styling-hooks', 'field-semantics', 'native-capabilities', 'type-shapes']) {
 			expect(topicNames, topic).toContain(topic);
 		}
-		const names = vocabulary.patterns.map((pattern) => pattern.name);
+		const names = patterns.map((pattern) => pattern.name);
 		for (const pattern of [
 			'content-slots-and-react-nodes',
 			'table-inline-add-and-bulk-removal',
@@ -384,14 +416,14 @@ describe('ai spec coverage', () => {
 		expect(vocabulary.guide).not.toContain('hx-docs');
 		expect(vocabulary.description).not.toContain('hx-docs');
 		expect(vocabulary.guide).toContain('self-contained');
-		for (const phrase of ['paddingY', '--hx-padding-x-this', 'data-hx-margin-t', 'gridColumnSpan', '1..16', 'host-apis', 'spec-or-chat-to-page-delivery-workflow']) {
+		for (const phrase of ['paddingY', '--hx-padding-x-this', 'data-hx-margin-t', 'gridColumnSpan', '1..16', 'api.json', 'spec-or-chat-to-page-delivery-workflow']) {
 			expect(vocabulary.guide, phrase).toContain(phrase);
 		}
 		// Native capabilities and type shapes must carry concrete rules, not empty placeholders.
-		const hostApis = vocabulary.reference.find((topic) => topic.name === 'host-apis');
-		expect(hostApis?.entries.length, 'host-apis entries').toBeGreaterThanOrEqual(6);
-		expect(hostApis?.entries.some((entry) => (entry.rules?.length ?? 0) > 0 && entry.summary.includes('HxRoot')), 'HxRoot docs').toBe(true);
-		const typeShapes = vocabulary.reference.find((topic) => topic.name === 'type-shapes');
+		const hostGroup = api.packages.find((pkg) => pkg.name === '@hxbl/components')?.groups.find((group) => group.name === 'root-providers-and-contexts');
+		expect(hostGroup?.exports.length, 'HxRoot docs group').toBeGreaterThan(0);
+		expect(hostGroup?.rules.some((rule) => rule.includes('HxRoot')), 'HxRoot docs').toBe(true);
+		const typeShapes = topics.find((topic) => topic.name === 'type-shapes');
 		expect(typeShapes?.entries.length, 'type-shapes entries').toBeGreaterThanOrEqual(5);
 		expect(typeShapes?.entries.some((entry) => entry.name === 'table-cells-and-criteria' && (entry.rules?.length ?? 0) > 0), 'table shapes').toBe(true);
 	});
@@ -406,7 +438,7 @@ describe('ai spec coverage', () => {
 		expect(vocabulary.guide).toContain('avoid className');
 		expect(vocabulary.guide).toContain('data-hx-model-path');
 		expect(vocabulary.guide).toContain('audience-and-background-calibration');
-		expect(vocabulary.guide).toContain('page_examples');
+		expect(vocabulary.guide).toContain('page-examples.json');
 		expect(vocabulary.guide).toContain('visual-verification-loop');
 	});
 
@@ -422,7 +454,7 @@ describe('ai spec coverage', () => {
 			};
 			return (file.parseDiagnostics ?? []).map((diagnostic) => String(diagnostic.messageText));
 		};
-		for (const pattern of vocabulary.patterns) {
+		for (const pattern of patterns) {
 			expect(pattern.kind, pattern.name).toBeDefined();
 			expect(pattern.exampleFormat, pattern.name).toBeDefined();
 			expect(allowedPairs[pattern.kind], `${pattern.name}: ${pattern.kind}`).toContain(pattern.exampleFormat);
@@ -434,13 +466,77 @@ describe('ai spec coverage', () => {
 				expect(pattern.kind, pattern.name).toBe('page-dsl');
 			}
 		}
-		expect(vocabulary.patterns.filter((pattern) => pattern.kind === 'workflow').length).toBeGreaterThanOrEqual(3);
-		expect(vocabulary.patterns.some((pattern) => pattern.exampleFormat === 'questions')).toBe(true);
+		expect(patterns.filter((pattern) => pattern.kind === 'workflow').length).toBeGreaterThanOrEqual(3);
+		expect(patterns.some((pattern) => pattern.exampleFormat === 'questions')).toBe(true);
+	});
+
+
+	it('ships self-describing split assets without duplicated content', () => {
+		for (const asset of [assets.vocabulary, assets.patterns, assets.reference, assets.page_examples, assets.api]) {
+			expect(asset.version).toBe('0.0.0');
+			expect(asset.description.length, 'asset description').toBeGreaterThan(20);
+			expect(asset.how_to_use.length, 'asset how_to_use').toBeGreaterThan(20);
+		}
+		expect(Object.keys(vocabulary)).not.toContain('patterns');
+		expect(Object.keys(vocabulary)).not.toContain('reference');
+		expect(Object.keys(vocabulary)).not.toContain('page_examples');
+		expect(vocabulary.files.patterns.file).toBe('patterns.json');
+		expect(vocabulary.files.patterns.count).toBe(patterns.length);
+		expect(vocabulary.files.reference.file).toBe('reference.json');
+		expect(vocabulary.files.reference.count).toBe(topics.length);
+		expect(vocabulary.files.page_examples.file).toBe('page-examples.json');
+		expect(vocabulary.files.page_examples.count).toBe(pageExamples.length);
+		expect(vocabulary.files.api.file).toBe('api.json');
+		expect(vocabulary.files.api.count).toBe(api.packages.reduce((total, pkg) => total + pkg.groups.reduce((sum, group) => sum + group.exports.length, 0), 0));
+		const tableNames = (patternNames: readonly string[]): void => {
+			expect(new Set(patternNames).size, 'duplicate pattern names').toBe(patternNames.length);
+		};
+		tableNames(patterns.map((pattern) => pattern.name));
+		expect(new Set(topics.map((topic) => topic.name)).size, 'duplicate reference topics').toBe(topics.length);
+		for (const topic of topics) {
+			expect(new Set(topic.entries.map((entry) => entry.name)).size, `duplicate entries in ${topic.name}`).toBe(topic.entries.length);
+		}
+		expect(new Set(NODES.map((spec) => spec.type)).size, 'duplicate node types').toBe(NODES.length);
+		expect(new Set(pageExamples.map((example) => example.name)).size, 'duplicate page examples').toBe(pageExamples.length);
+		const seen = new Map<string, string>();
+		const duplicates: string[] = [];
+		const walk = (value: unknown, path: string): void => {
+			if (typeof value === 'string') {
+				if (value.length < 40) {
+					return;
+				}
+				const previous = seen.get(value);
+				if (previous != null) {
+					duplicates.push(`${previous} === ${path}`);
+				} else {
+					seen.set(value, path);
+				}
+				return;
+			}
+			if (Array.isArray(value)) {
+				value.forEach((item, index) => walk(item, `${path}[${index}]`));
+				return;
+			}
+			if (value != null && typeof value === 'object') {
+				for (const [key, item] of Object.entries(value)) {
+					if (key === 'related') {
+						continue;
+					}
+					walk(item, `${path}.${key}`);
+				}
+			}
+		};
+		walk(assets.vocabulary, 'vocabulary');
+		walk(assets.patterns, 'patterns');
+		walk(assets.reference, 'reference');
+		walk(assets.page_examples, 'page-examples');
+		walk(assets.api, 'api');
+		expect(duplicates, 'duplicate long strings across AI JSON assets').toEqual([]);
 	});
 
 	it('ships complete page examples whose DSL validates as a page', () => {
-		expect(vocabulary.page_examples.length).toBeGreaterThanOrEqual(4);
-		const pageTypes = new Set(vocabulary.page_examples.map((example) => example.design.page.pageType));
+		expect(pageExamples.length).toBeGreaterThanOrEqual(4);
+		const pageTypes = new Set(pageExamples.map((example) => example.design.page.pageType));
 		for (const expectedType of ['list', 'detail', 'form', 'dashboard']) {
 			expect(pageTypes, expectedType).toContain(expectedType);
 		}
@@ -456,7 +552,7 @@ describe('ai spec coverage', () => {
 			const factory = new Function('scope', `with (scope) { return (${dsl}); }`) as (scope: Record<string, unknown>) => unknown;
 			return factory(scope);
 		};
-		for (const example of vocabulary.page_examples) {
+		for (const example of pageExamples) {
 			expect(example.name.length, 'example name').toBeGreaterThan(0);
 			expect(example.title.length, example.name).toBeGreaterThan(0);
 			expect(example.summary.length, example.name).toBeGreaterThan(0);

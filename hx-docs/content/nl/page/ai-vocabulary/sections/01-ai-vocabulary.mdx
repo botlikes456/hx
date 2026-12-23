@@ -1,12 +1,16 @@
 # AI-vocabulaire
 
 **AI-agenten: lees `@hxbl/page/ai/vocabulary.json` (geïnstalleerd op
-`node_modules/@hxbl/page/dist/ai/vocabulary.json`) voordat je paginacode schrijft, reviewt of repareert, en volg de workflowchecklist van het pakket `AGENTS.md`.** Wanneer AI-richtlijnen zijn ingeschakeld, logt de runtime bij elke validatie of render een richtingbericht dat terugwijst naar het vocabulaire.
+`node_modules/@hxbl/page/dist/ai/{vocabulary,patterns,reference,page-examples,api}.json`) voordat je paginacode schrijft, reviewt of repareert, en volg de workflowchecklist van het pakket `AGENTS.md`.** Wanneer AI-richtlijnen zijn ingeschakeld, logt de runtime bij elke validatie of render een richtingbericht dat terugwijst naar het vocabulaire.
 
 Het paginavocabulaire wordt geleverd als een gewone JSON-asset:
 
 ```
 @hxbl/page/ai/vocabulary.json
+@hxbl/page/ai/patterns.json
+@hxbl/page/ai/reference.json
+@hxbl/page/ai/page-examples.json
+@hxbl/page/ai/api.json
 ```
 
 Het is beschikbaar zonder de bibliotheek te draaien en zonder te vertrouwen op runtime-exports. De JSON is het enige AI-artefact: niets over het vocabulaire wordt tijdens runtime geëxporteerd.
@@ -23,11 +27,11 @@ Het is beschikbaar zonder de bibliotheek te draaien en zonder te vertrouwen op r
 | `wrap_nodes` | Wrappers op paginaniveau (`page.flex`, `page.grid`) en hun fabrieken. |
 | `types` | Gedeelde typenamen (`HxGap`, `HxColor`, `HxGridColumns`, ...) met hun toegestane waarden. |
 | `bases` | Per gerenderd elementtype: doorgegeven `attrs`-namen en `events`-handlernamen. |
-| `patterns` | Aanbevolen scenario- en workflowpatronen, elk met `name`, `kind` (`page-dsl`/`runtime`/`workflow`), `exampleFormat` (`dsl`/`typescript`/`questions`), `when`, `how`, `nodes`, `tags`, `related` en `example`. |
+| `files` | Pointers, counts and `how_to_use` instructions for `patterns.json`, `reference.json`, `page-examples.json` and `api.json`. |
 | `catalog` | Rijen van de nodecatalogus (`area`, `node`, `role`). |
 | `composition` | Alleen-samendstellings-exports en hun rollen. |
-| `reference` | Gestructureerde referentieonderwerpen (tokens, containers, componenten, datamodel, styling, i18n, styling-hooks, veldsemantiek, native-mogelijkheden, runtime, host-API's, typevormen, skills, manifest). |
-| `page_examples` | Vier complete `design`-JSON -> `dsl`-paginavoorbeelden (lijst, detail/bewerken, aanmaakformulier, dashboard). |
+| `shared_fields` | Shared field definitions stored once and referenced by field name from `nodes[].fields`. |
+| `page-examples.json` | Vier complete `design`-JSON -> `dsl`-paginavoorbeelden (lijst, detail/bewerken, aanmaakformulier, dashboard). |
 | `skill_materialization` | Richtlijnen om patronen/referentie om te zetten in skills voor het hostproject. |
 
 Elke entry in `nodes` heeft:
@@ -53,7 +57,7 @@ Belangrijkste regels in het veld `guide`:
 - Constructors nemen eerst parent-opties en als laatste children; elk deel mag worden weggelaten waar geldig. Content-first-fabrieken behouden hun veldvolgorde (`button(text, options?)`, `basic(tag, options?, children?)`, `input.number(pattern, options)`). Gewone JSON-nodes gebruiken `$nodeType` en `$children`, nooit `type`/`children`.
 - Inhoudswaarden in `$children` en contentslots accepteren niet-lege strings, getallen, React-elementen, paginanodes of arrays; lege strings, `null`, booleans en gewone objecten worden afgewezen. React-elementen worden ongewijzigd doorgegeven en niet vertaald of geserialiseerd. Celinhoudnodes van tabellen ontvangen de rij als `$model`, terwijl kop-/sorteer-/filtertitel-nodes van de tabel het tabelmodel niet erven.
 - Styling en layoutextensie: alleen tokenprops (padding/marge 4/8/12/16/20px, gapX 8/16/24/32/40px, gapY 4/8/12/16/20px, rasterkolommen 12/15/16); `paddingY` wordt overschaduwd op flex/grid/box (gebruik `paddingT`+`paddingB`); exacte waarden gebruiken `$style`-slots (`--hx-padding-*-this`, `--hx-cell-gap-*-this`, `--hx-margin-*-this`) of niet-gelaagde CSS; numerieke marges -10..10px via `$attrs` `data-hx-margin-t/r/b/l`; rasterplaatsing is 1-gebaseerd 1..16 op directe HxGrid-children met expliciete `gridColumnSpan`.
-- Hostintegratie: de `host-apis`-referentie dekt de HxRoot-/providerstack, HxSettings/configHx*, geëxporteerde hooks, hulpmiddelen, kalenderproviderplugins en tabelselectiecomponenten; vertrouw niet op externe docs of broncode.
+- Hostintegratie: de `api.json`-referentie dekt de HxRoot-/providerstack, HxSettings/configHx*, geëxporteerde hooks, hulpmiddelen, kalenderproviderplugins en tabelselectiecomponenten; vertrouw niet op externe docs of broncode.
 - End-to-end levering: volg `spec-or-chat-to-page-delivery-workflow` (publiek kalibreren -> verduidelijken met standaardwaarden -> design-JSON -> implementeren -> valideren -> visueel verifiëren -> leveren met aannames).
 - Componentprops staan op het hoogste niveau. `$attrs`, `$style`, `$events` en `$tooltip` blijven apart. `$attrs` accepteert een object (inclusief reactieve `data-*`-functies en de array `emptyValued`) of een stringarray van namen voor lege-string-vlaggen; de beschikbare attribuut- en eventnamen komen uit `bases[element]`. Componenten genereren hun eigen `data-hx-*`-attributen; die worden intern beheerd en mogen niet via `$attrs` worden geschreven.
 - `$`-gepreficeerde velden binden aan het reactieve model: `$model` is het object, `$field` het pad; `$visible`, `$disabled` en `$readonly` accepteren boolean-, functie- of monitorvormen; `$change` accepteert regels die `'repaint'` teruggeven; `$check` is een validatieregel met `on`, `handle` en optionele `scopes`; `$label`/`$labelTooltip`/`$labelBox` renderen via `HxWithLabel`.
@@ -139,15 +143,16 @@ De `example` van elk patroon is een compacte codestring die de aanbevolen combin
 
 ## Waar het vocabulaire vandaan komt
 
-De map `ai/` is de AI-gerichte laag van `@hxbl/page`. Deze leeft buiten `src` omdat het geen package-runtime is; de build schrijft het naar `dist/ai/vocabulary.json` (alleen `vocabulary.json` wordt gepubliceerd onder `dist/ai/`). De package-root levert ook `AGENTS.md` en een README-sectie `For AI agents` die naar het vocabulaire wijst.
+De map `ai/` is de AI-gerichte laag van `@hxbl/page`. Deze leeft buiten `src` omdat het geen package-runtime is; de build schrijft het naar `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` (alleen `vocabulary.json` wordt gepubliceerd onder `dist/ai/`). De package-root levert ook `AGENTS.md` en een README-sectie `For AI agents` die naar het vocabulaire wijst.
 
 | Pad | Doel |
 | --- | --- |
 | `ai/types.ts` | Contract van het manifest: `NodeSpec`, `NodeFieldSpec`, `NodeAuthoring`, `FieldEntry`, `NodeFields`, `ElementBase`, `TypeValues`, `UsagePattern`. |
 | `ai/field.ts` | Helpers voor optionele en verplichte veldtabelentries. |
 | `ai/registry.ts` | Specregister (`registerNodeSpec`, `nodeSpecs`) dat het runtime-noderegister spiegelt. |
-| `ai/vocabulary.ts` | Stelt nodes, wrap-nodes, guide, example, patterns samen en importeert catalog/composition/reference/page_examples/skill_materialization. |
-| `ai/reference.ts` | Gestructureerde referentieonderwerpen, nodecatalogus, compositie- en skillmaterialisatiedata. |
+| `ai/vocabulary.ts` | Builds the split JSON assets, deduplicates shared fields/type aliases and assembles guide, patterns, reference, examples and API data. |
+| `ai/reference.ts` | Structured reference topics (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, type-shapes), node catalog, composition and skill materialization data. |
+| `ai/api.ts` | Complete catalog of public runtime exports from `@hxbl/data`, `@hxbl/components` and `@hxbl/page` grouped by package and usage scenario. |
 | `ai/page-examples.ts` | Vier complete design-JSON -> DSL-paginavoorbeelden. |
 | `ai/spec/base.ts` | Elementbases en gedeelde typewaarden (`HxColor`, `HxGap`, ...). |
 | `ai/spec/common.ts` | Gedeelde veldbeschrijvingen (`$model`, `$field`, `$visible`, `$change`, `$disabled`, `$readonly`, grootte-/ruimte-/celprops, DOM-groepen, tooltip, with-check- en with-label-velden). |
@@ -155,7 +160,7 @@ De map `ai/` is de AI-gerichte laag van `@hxbl/page`. Deze leeft buiten `src` om
 | `ai/builder/std.ts` | `composeFields` en `markRequired` stellen de veldlijst van een node samen. |
 | `ai/components/<name>/` | Eén map per node: `fields.ts` is de met de hand onderhouden veldtabel; `builder.ts` documenteert en registreert zijn `NodeSpec`; `index.ts` exporteert beide opnieuw. |
 | `ai/components/index.ts` | Eén namespace per node in vocabulaire-registratievolgorde. |
-| `ai/write.ts` | Schrijft `dist/ai/vocabulary.json` (aangeroepen door de build). |
+| `ai/write.ts` | Writes `dist/ai/{vocabulary,patterns,reference,page-examples,api}.json` (called by the build). |
 | `ai/README.md` | Auteursnotities voor de AI-laag (niet gekopieerd naar `dist/`). |
 | `AGENTS.md` | AI-agent-instapgids op package-root die met het pakket wordt geleverd. |
 
