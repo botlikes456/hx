@@ -1,0 +1,51 @@
+คอนเทนเนอร์ CSS Grid เรนเดอร์ `<div>` ลูกกำหนดตำแหน่งเซลล์ด้วย `gCols` (span), `gCol` (start), `gRow`, `gRows`, `gJustifySelf`, `gAlignSelf`; แอตทริบิวต์ `data-hx-grid-cell-*` ที่เทียบเท่าก็ใช้ได้เช่นกัน
+
+```tsx
+// Standard 12-column layout
+<HxGrid columns={12} gapX="md" gapY="md">
+  <HxDiv gCols={4}>Sidebar</HxDiv>
+  <HxDiv gCols={8}>Main Content</HxDiv>
+</HxGrid>
+
+// 15-column with center alignment
+<HxGrid columns={15} gapX="sm" justifyContent="center">
+  <HxDiv gCols={5}>Column A</HxDiv>
+  <HxDiv gCols={10}>Column B</HxDiv>
+</HxGrid>
+
+// With border, centered items
+<HxGrid columns={12} border borderRadius="md" gapX="md" gapY="md">
+  <HxDiv gCols={6}>Left</HxDiv>
+  <HxDiv gCols={6}>Right</HxDiv>
+</HxGrid>
+```
+
+## พร็อพ
+
+| พร็อพ | ชนิด | ค่าเริ่มต้น | คำอธิบาย |
+|------|------|---------|-------------|
+| `columns` | `12 \| 15 \| 16` | `12` | จำนวนคอลัมน์ของกริด |
+| `justifyItems` | `'normal' \| 'start' \| 'end' \| 'center' \| 'stretch'` | `'normal'` | การจัดแนวไอเทมในเซลล์ของตัวเองตามแกน inline |
+| `justifyContent` | `'normal' \| 'start' \| 'end' \| 'center' \| 'stretch' \| 'space-between' \| 'space-around' \| 'space-evenly'` | `'normal'` | การกระจายแทร็กของกริดตามแกน inline |
+| `alignItems` | `'normal' \| 'start' \| 'end' \| 'center' \| 'stretch' \| 'baseline'` | `'normal'` | การจัดแนวไอเทมภายในแถวตามแกน block |
+| `alignContent` | `'normal' \| 'start' \| 'end' \| 'center' \| 'stretch' \| 'space-between' \| 'space-around' \| 'space-evenly'` | `'normal'` | การกระจายแถวตามแกน block |
+| `border` | `boolean` | `false` | แสดงเส้นขอบ |
+| `borderRadius` | `HxBorderRadius` | — | รัศมีมุม |
+| `gapX` | `HxGap` | `'md'` | ระยะห่างแนวนอน |
+| `gapY` | `HxGap` | — | ระยะห่างแนวตั้ง |
+| `paddingX` / `paddingY` | `HxPadding` | — | padding แนวนอน / แนวตั้ง |
+| `paddingT` | `HxPadding` | — | padding ด้านบน |
+| `paddingB` | `HxPadding` | — | padding ด้านล่าง |
+| `$model` | `HxObject<T>` | — | โมเดลรีแอกทีฟ (ส่งต่อไปยังลูกโดยอัตโนมัติ) |
+| `$field` | `ModelPath<T> \| HxDataPath` | — | พาธฟิลด์ของโมเดล |
+
+## เหตุการณ์ DOM แบบเนทีฟ
+
+เหตุการณ์ `<div>` มาตรฐานทั้งหมดถูกส่งต่อ ในฐานะคอนเทนเนอร์เลย์เอาต์ ตัวรับฟังเหตุการณ์ DOM มักไม่ค่อยจำเป็นในทางปฏิบัติ
+
+## การกำหนดค่าส่วนกลาง
+
+```ts
+import { configHxGrid } from '@hxbl/components';
+configHxGrid({ columns: 12, gapX: 'md', borderRadius: 'md' });
+```

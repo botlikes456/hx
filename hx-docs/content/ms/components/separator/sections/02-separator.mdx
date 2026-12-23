@@ -1,0 +1,35 @@
+Garis pemisah visual. Merender `<div>`.
+
+```tsx
+// Horizontal divider with vertical margin
+<HxSeparator direction="dir-x" color="waive" marginY="md" />
+
+// Vertical divider between inline elements
+<HxFlex direction="dir-x" alignItems="center">
+  <span>Left</span>
+  <HxSeparator direction="dir-y" marginX="sm" />
+  <span>Right</span>
+</HxFlex>
+```
+
+## Props
+
+| Prop | Jenis | Lalai | Keterangan |
+|------|------|---------|-------------|
+| `direction` | `'dir-x' \| 'dir-y'` | `'dir-x'` | Orientasi. `'dir-x'` = mendatar, `'dir-y'` = menegak |
+| `color` | `HxColor` | — | Warna garisan |
+| `size` | size token | — | Panjang garisan (mendatar) atau tinggi (menegak). Ketebalan ditetapkan pada 1px |
+| `marginX` | size token | `none` | Margin mendatar |
+| `marginY` | size token | `none` | Margin menegak |
+| `$model` | `HxObject<T>` | — | Model reaktif |
+
+## Peristiwa DOM Asli
+
+Semua peristiwa `<div>` standard diteruskan. Sebagai pemisah visual, pendengar peristiwa DOM jarang diperlukan dalam praktiknya.
+
+## Konfigurasi Global
+
+```ts
+import { configHxSeparator } from '@hxbl/components';
+configHxSeparator({ color: 'waive' });
+```

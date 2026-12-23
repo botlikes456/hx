@@ -1,0 +1,17 @@
+# Contoh Lengkap
+
+Halaman ini ialah contoh `@hxbl/page` lengkap yang boleh dijalankan dan menggabungkan ciri teras DSL dalam satu halaman: model `ERO.reactive` yang terikat pada akar, bekas susun atur, input berlabel dan disahkan, tab, jadual, tindakan, bar butang, templat tindanan dan maklum balas toast. Gunakan butang **Sumber** di bawah demo untuk melihat kod penuh.
+
+<Demo id="complete"/>
+
+## Apa yang Ditunjukkan
+
+- Model pesanan reaktif yang terikat pada akar dengan `$model`; nod keturunan mengikat medan relatif kepadanya.
+- Komposisi susun atur dengan `page.flex.vertical`, `flex.horizontal`, `grid.c12`, `panel`, `tabs`, `callout` dan `badge`.
+- Label asli dan pengesahan melalui `$label`, `$labelTooltip`, `$check` dan `alwaysKeepMessageDOM`.
+- Input berformat dengan label awalan tertanam (`input.number` dan atribut `data-hx-label-input-*`).
+- Keadaan `$readonly`, `$disabled` dan `$visible` reaktif yang dipacu oleh bendera `locked` model.
+- Jadual data yang terikat pada tatasusunan baris, dengan sel kandungan halaman, indeks baris dan pemformatan.
+- Menu tindakan dan bar butang dengan mutasi keadaan reaktif.
+- Templat tindanan yang didaftarkan dengan pengendali bernama (`dialog.previewOrder`, `alert.question.discardConfirm`, `toast.success.savedToast`) dan dicetuskan melalui `context.overlay.show`.
+- Kandungan halaman asli dalam tindanan, menerima model yang dihantar semasa tindanan dibuka.

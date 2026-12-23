@@ -1,0 +1,41 @@
+Tombol radio tunggal yang terikat ke field model.
+
+`HxWithCheckRadio` menambahkan validasi (lihat [WithCheck](/components/with-check)).
+
+```tsx
+<HxRadio $model={form} $field="gender" values={['male', 'female']} text="Male" />
+
+// Allow deselect by clicking the already-checked radio
+<HxRadio
+  $model={form} $field="option"
+  values={['A', undefined]}
+  allowUnchecked
+  text="Option A"
+/>
+```
+
+## Props
+
+| Prop | Tipe | Default | Deskripsi |
+|------|------|---------|-------------|
+| `$model` | `HxObject<T>` | — | Model reaktif |
+| `$field` | `ModelPath<T> \| HxDataPath` | — | Path field model |
+| `values` | `[checkedVal, uncheckedVal, checkFn?]` | `[true, false]` | Nilai ke-1 = checked, ke-2 = unchecked. Elemen ke-3 opsional `(modelValue) => boolean` hanya dipanggil saat nilai model tidak sama dengan kedua nilai pertama |
+| `allowUnchecked` | `boolean` | `false` | Izinkan membatalkan pilihan radio yang sudah dicentang; berlaku untuk klik dan keyboard |
+| `text` | `ReactNode` | — | Teks label di samping tombol radio |
+| `enterToSwitchValue` | `boolean` | `false` | Tombol Enter mengubah nilai |
+| `spaceToSwitchValue` | `boolean` | `true` | Tombol Spasi mengubah nilai |
+| `$visible` | `VisiblePropValue<T>` | `true` | Tiga bentuk yang sama dengan `$disabled`, melalui `HxEditSingleFieldProps` |
+| `$disabled` | `DisabledPropValue<T>` | — | Memblokir klik dan keyboard serta menghapus kontrol dari urutan tab |
+| `$change` | `ChangePropValue<T>` | — | Listener yang dipanggil dengan `(event, model, context)` saat path yang dipantau berubah |
+
+## Rendering dan Event
+
+Kontrol merender `<span role="radio">` ARIA, bukan `<input>` native. Mengubah status hanya memanggil `ERO.setValue` dan me-render ulang, sehingga tidak ada event `change` native yang dipancarkan — bereaksilah melalui `$model` / `$field` atau `onClick` pada root.
+
+## Konfigurasi Global
+
+```ts
+import { configHxRadio } from '@hxbl/components';
+configHxRadio({ spaceToSwitchValue: true, allowUnchecked: false });
+```

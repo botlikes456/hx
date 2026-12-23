@@ -1,0 +1,35 @@
+## Mehrzeilige Kopfzeilen
+
+Kopfzeilen werden über `rows` / `cols` zusammengeführt; Zellen in späteren Kopfzeilen deklarieren ihre Start-`row`. Das Grid führt sie zu gruppierten Spaltentiteln zusammen.
+
+<Demo id="multiheader"/>
+
+## Verschachtelte Zeilen
+
+Das Anhängen einer `{nested: true}`-Zelle macht jede Datenzeile zu einer aufklappbaren Zeile. Bei aktivem `rowIndex` teilt sich der +/−-Operator die Zeilenindex-Spalte.
+
+<Demo id="nested"/>
+
+## Gruppenzeilen
+
+Eine `columns`-Funktion kann Gruppenzellen unter bestimmten Zeilen anhängen: Standardzellen folgen dem Spaltenraster, `fullLine`-Zellen nehmen die gesamte Breite ein.
+
+<Demo id="groups"/>
+
+## Pagination
+
+`pagination` verdrahtet eine Fußzeilen-Blätterung in die Tabelle. Das Aufteilen findet im Tabellenrumpf statt; `renderPrepare` gibt die vollständigen (gefilterten) Zeilen zurück und korrigiert die Summen direkt im Criteria-Objekt.
+
+<Demo id="pagination"/>
+
+## Eingebaute Fußzeilen-Schaltflächen
+
+`buttons` aktiviert die vordefinierten Fußzeilen-Aktionen — sie werden als Button-Leiste gerendert und wirken direkt auf das gebundene Modell: `addInlineRow` (hängt eine Zeile an, optional aus einer Factory), `removeSelectedRows` (die von den Zeilen-Checkboxen gefüllte Entfernungs-Warteschlange), `removeRenderedRows` (die aktuelle Seite) und `removeAllRows`. `custom` platziert zusätzlichen Inhalt daneben.
+
+<Demo id="add-remove"/>
+
+## Horizontales Scrollen
+
+Mit fixierten führenden Spalten scrollt das Grid horizontal, während die ersten Spalten angeheftet bleiben. Eine `fullLine`-Gruppenzelle nimmt die Breite des Scrollbereichs ein und bleibt am Inline-Start-Rand fixiert, sodass die Beschriftung sichtbar bleibt, während der Inhalt darunter durchscrollt.
+
+<Demo id="horizontal-scroll"/>

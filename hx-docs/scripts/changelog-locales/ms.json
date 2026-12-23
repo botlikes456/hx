@@ -1,0 +1,18 @@
+{
+	"title": "Log Perubahan",
+	"intro": "Nota keluaran untuk [`@hxbl/data`](/data/overview), [`@hxbl/components`](/components/overview) dan `@hxbl/page`. Ketiga-tiga pakej diberi versi dan diterbitkan bersama daripada repositori ini; halaman ini dijana daripada sejarah git dan dikumpulkan mengikut setiap keluaran.",
+	"empty": "Nota keluaran dijana daripada sejarah repositori dan tidak tersedia dalam checkout ini.",
+	"noChanges": "Tiada perubahan direkodkan.",
+	"groups": {
+		"feat": "Ciri",
+		"fix": "Pembaikan",
+		"perf": "Prestasi",
+		"docs": "Dokumentasi",
+		"refactor": "Penyusunan Semula",
+		"build": "Binaan",
+		"ci": "CI",
+		"test": "Ujian",
+		"chore": "Tugas Rutin",
+		"other": "Perubahan Lain"
+	}
+}

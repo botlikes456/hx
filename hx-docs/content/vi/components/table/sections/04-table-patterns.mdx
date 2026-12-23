@@ -1,0 +1,35 @@
+## Tiêu đề nhiều hàng
+
+Tiêu đề gộp qua `rows` / `cols`; các ô ở hàng tiêu đề sau khai báo `row` bắt đầu của chúng. Lưới gộp chúng thành tiêu đề cột nhóm.
+
+<Demo id="multiheader"/>
+
+## Hàng lồng nhau
+
+Thêm một ô `{nested: true}` biến mỗi hàng dữ liệu thành hàng có thể mở rộng. Khi bật `rowIndex`, toán tử +/− dùng chung cột chỉ số hàng.
+
+<Demo id="nested"/>
+
+## Hàng nhóm
+
+Hàm `columns` có thể thêm ô nhóm dưới các hàng cụ thể: ô chuẩn theo lưới cột, ô `fullLine` chiếm toàn bộ chiều rộng.
+
+<Demo id="groups"/>
+
+## Phân trang
+
+`pagination` nối một thanh phân trang vào footer của bảng. Việc cắt lát diễn ra trong thân bảng; `renderPrepare` trả về toàn bộ các hàng (đã lọc) và sửa tổng số trên đối tượng criteria tại chỗ.
+
+<Demo id="pagination"/>
+
+## Nút footer dựng sẵn
+
+`buttons` chọn vào các hành động footer dựng sẵn — chúng render dưới dạng thanh nút và tác động trực tiếp lên model đã liên kết: `addInlineRow` (thêm một hàng, tùy chọn từ một factory), `removeSelectedRows` (hàng đợi xóa được lấp đầy bởi các checkbox hàng), `removeRenderedRows` (trang hiện tại) và `removeAllRows`. `custom` chèn nội dung bổ sung bên cạnh chúng.
+
+<Demo id="add-remove"/>
+
+## Cuộn ngang
+
+Với các cột đầu cố định, lưới cuộn ngang trong khi các cột đầu vẫn được ghim. Một ô nhóm full-line chiếm chiều rộng vùng cuộn và vẫn được ghim ở mép đầu nội tuyến, nên nhãn vẫn hiển thị trong khi nội dung cuộn bên dưới nó.
+
+<Demo id="horizontal-scroll"/>

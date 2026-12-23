@@ -1,0 +1,35 @@
+## Header Multi-Baris
+
+Header bergabung melintasi `rows` / `cols`; sel di baris header berikutnya mendeklarasikan `row` awalnya. Grid menggabungkannya menjadi judul kolom berkelompok.
+
+<Demo id="multiheader"/>
+
+## Baris Bersarang
+
+Menambahkan sel `{nested: true}` mengubah setiap baris data menjadi baris yang dapat diperluas. Dengan `rowIndex` aktif, operator +/− berbagi kolom indeks baris.
+
+<Demo id="nested"/>
+
+## Baris Grup
+
+Fungsi `columns` dapat menambahkan sel grup di bawah baris tertentu: sel standar mengikuti grid kolom, sel `fullLine` mengambil seluruh lebar.
+
+<Demo id="groups"/>
+
+## Paginasi
+
+`pagination` menyambungkan pager footer ke tabel. Pemotongan terjadi di body tabel; `renderPrepare` mengembalikan baris (terfilter) lengkap dan menetapkan total pada objek kriteria di tempat.
+
+<Demo id="pagination"/>
+
+## Tombol Footer Bawaan
+
+`buttons` memilih aksi footer yang telah ditetapkan — dirender sebagai button bar dan bekerja langsung pada model yang terikat: `addInlineRow` (menambahkan baris, opsional dari pabrik), `removeSelectedRows` (antrean hapus yang diisi checkbox baris), `removeRenderedRows` (halaman saat ini), dan `removeAllRows`. `custom` menyisipkan konten tambahan di sebelahnya.
+
+<Demo id="add-remove"/>
+
+## Scroll Horizontal
+
+Dengan kolom awal yang dipin, grid menggulir secara horizontal sementara kolom pertama tetap dipin. Sel grup satu baris penuh mengambil lebar scrollport dan tetap dipin ke tepi inline-start, sehingga labelnya tetap terlihat saat konten menggulir di bawahnya.
+
+<Demo id="horizontal-scroll"/>

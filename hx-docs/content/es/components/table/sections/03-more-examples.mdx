@@ -1,0 +1,12 @@
+## Anchos de columna
+
+Cada columna declara un `width` y la tabla no declara ninguno: la tabla es exactamente la suma de los anchos de columna (48 + 90 + 140 + 160 + 80 = 518) y no se estira hasta el contenedor.
+
+<Demo id="advanced"/>
+
+## Ancho de tabla fijo
+
+Las mismas columnas, pero la tabla misma declara `width: 700px`. Los anchos declarados se convierten en mínimos: los 180px restantes se reparten por igual entre las cuatro columnas de datos (cada una +45), mientras que la columna de índice de fila permanece limitada a 48.
+
+<Demo id="fixed-table-width"/>
+

@@ -14,6 +14,10 @@ content/
   fr/               French translations
   zh-CN/            Simplified Chinese translations
   lzh/              Literary Chinese (Chu) translations
+  ja/ ko/ es/ pt/   Japanese, Korean, Spanish, Portuguese translations
+  de/ ru/ it/ nl/   German, Russian, Italian, Dutch translations
+  vi/ id/ th/ ar/   Vietnamese, Indonesian, Thai, Arabic translations
+  ms/               Malay translations
   <lang>/<area>/<slug>/
     page.json       { "title": "HxButton" } - sidebar label and page title
     sections/
@@ -23,7 +27,7 @@ content/
       name.tsx      imported by <Demo id="name"/> in any section
 ```
 
-English pages live at `#/en/<area>/<slug>`, French at `#/fr/<area>/<slug>`, Simplified Chinese at `#/zh-CN/<area>/<slug>`. The app uses hash routing, so copied and saved URLs work on GitHub Pages without server-side rewrite rules. Old unprefixed paths redirect to `#/en`. A missing translation falls back to the English page and shows a notice, so a language can be added incrementally.
+English pages live at `#/en/<area>/<slug>`, and any other language at `#/<code>/<area>/<slug>`. The app uses hash routing, so copied and saved URLs work on GitHub Pages without server-side rewrite rules. Old unprefixed paths redirect to `#/en`. A missing translation falls back to the English page and shows a notice, so a language can be added incrementally.
 
 Section files are `.mdx`, so raw JSX works and any hx component can be embedded. Pages get one section per topic; the file name order is the render order. Demos live in the English tree only; translated pages reuse them.
 
@@ -36,15 +40,15 @@ To add a live example: drop a component into `demos/` (default export, no props)
 `languages.json` is the registry used by the site and the build scripts. To add a language:
 
 1. Add `{ "code", "label", "nativeLabel", "dir" }` to `languages.json`.
-2. Add its labels to `NAV_TRANSLATIONS` in `src/nav.ts`.
-3. Add its UI strings to `src/lib/i18n.ts` (missing keys fall back to English).
+2. Add a `src/locales/<code>.ts` module exporting `locale` with the UI strings, nav labels and component defaults; add it to `src/locales/index.ts`.
+3. Add the changelog labels in `scripts/changelog-locales/<code>.json`.
 4. Create `content/<code>/` with the translated `page.json` and `sections/`. Demos are not duplicated.
 
 The routing (`#/<lang>/<area>/<slug>`), language selector, per-language search index and per-language changelog are all driven by that registry.
 
 When the site is opened without a language in the hash, it uses the language stored by the header selector first, then the browser's `navigator.languages` (matching `fr-FR` to `fr`; all `zh` variants currently resolve to `zh-CN`), then English. An explicit `#/en/...`, `#/fr/...` or `#/zh-CN/...` URL always wins.
 
-Component and API identifiers stay in English (`HxTable`, props, `$model`). Page titles are localized: French keeps the English component names (`Button`, `Table`), while Simplified Chinese and Literary Chinese translate them (`按钮`, `表格`, `表`, ...).
+Component and API identifiers stay in English (`HxTable`, props, `$model`). Page titles are localized: non-Chinese translations keep the English component names (`Button`, `Table`), while Simplified Chinese and Literary Chinese translate them (`按钮`, `表格`, `表`, ...).
 
 `node scripts/check-translations.mjs` compares each translated tree against English and reports missing files or accidentally changed code blocks, demo ids, link targets and heading counts.
 

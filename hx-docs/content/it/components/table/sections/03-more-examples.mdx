@@ -1,0 +1,11 @@
+## Larghezze delle colonne
+
+Ogni colonna dichiara una `width` e la tabella non ne dichiara nessuna: la tabella è esattamente la somma delle larghezze delle colonne (48 + 90 + 140 + 160 + 80 = 518) e non si estende al contenitore.
+
+<Demo id="advanced"/>
+
+## Larghezza fissa della tabella
+
+Le stesse colonne, ma la tabella stessa dichiara `width: 700px`. Le larghezze dichiarate diventano minime: i restanti 180px vengono divisi equamente tra le quattro colonne di dati (a ciascuna +45), mentre la colonna dell'indice di riga resta limitata a 48.
+
+<Demo id="fixed-table-width"/>

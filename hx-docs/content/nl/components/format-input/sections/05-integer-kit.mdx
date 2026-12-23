@@ -1,0 +1,13 @@
+## Integer-kit
+
+Integerpatronen gebruiken het voorvoegsel `@i` en zijn bewust lichter dan de getalkit (`@n`): geen groepering, geen decimalen, geen tekentokens — alleen een optionele onder-/bovengrens en nulopvulling. Ten minste één grens (`l` of `u`) is vereist; een kale `@i` degradeert. Grenzen worden als strings vergeleken, dus waarden boven `Number.MAX_SAFE_INTEGER` blijven exact.
+
+| Patroon | Betekenis |
+|---------|---------|
+| `@iu23z` | 0–23, weergegeven met voorloopnul (`09`) |
+| `@il-100u-10` | volledig negatief domein, teken wordt typbaar |
+| `@iu-10` | naar beneden onbegrensd, tot -10 |
+
+Vergelijk met de getalkit hieronder: `@nugd7` groepeert cijfers en is niet-negatief; `@nd5f2` staat een teken en twee decimalen toe.
+
+<Demo id="integer-kit"/>

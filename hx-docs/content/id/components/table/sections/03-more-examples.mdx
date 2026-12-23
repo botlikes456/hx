@@ -1,0 +1,11 @@
+## Lebar Kolom
+
+Setiap kolom mendeklarasikan `width` dan tabel tidak mendeklarasikan apa pun: lebar tabel persis merupakan jumlah lebar kolom (48 + 90 + 140 + 160 + 80 = 518) dan tidak melebar mengikuti kontainer.
+
+<Demo id="advanced"/>
+
+## Lebar Tabel Tetap
+
+Kolom yang sama, tetapi tabelnya sendiri mendeklarasikan `width: 700px`. Lebar yang dideklarasikan menjadi nilai minimum: 180px sisanya dibagi rata ke empat kolom data (masing-masing +45), sementara kolom indeks baris tetap dibatasi pada 48.
+
+<Demo id="fixed-table-width"/>

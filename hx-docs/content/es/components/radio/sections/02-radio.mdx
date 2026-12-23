@@ -1,0 +1,42 @@
+Botón de opción único vinculado a un campo del modelo.
+
+`HxWithCheckRadio` añade validación (consulta [WithCheck](/components/with-check)).
+
+```tsx
+<HxRadio $model={form} $field="gender" values={['male', 'female']} text="Male" />
+
+// Allow deselect by clicking the already-checked radio
+<HxRadio
+  $model={form} $field="option"
+  values={['A', undefined]}
+  allowUnchecked
+  text="Option A"
+/>
+```
+
+## Props
+
+| Prop | Tipo | Valor predeterminado | Descripción |
+|------|------|---------|-------------|
+| `$model` | `HxObject<T>` | — | Modelo reactivo |
+| `$field` | `ModelPath<T> \| HxDataPath` | — | Ruta del campo del modelo |
+| `values` | `[checkedVal, uncheckedVal, checkFn?]` | `[true, false]` | El 1.er valor = marcado, el 2.º = desmarcado. El 3.er elemento opcional `(modelValue) => boolean` solo se llama cuando el valor del modelo no coincide con ninguno de los dos primeros |
+| `allowUnchecked` | `boolean` | `false` | Permite desmarcar un botón de opción ya marcado; se aplica al clic y al teclado |
+| `text` | `ReactNode` | — | Texto de la etiqueta junto al botón de opción |
+| `enterToSwitchValue` | `boolean` | `false` | La tecla Enter alterna |
+| `spaceToSwitchValue` | `boolean` | `true` | La barra espaciadora alterna |
+| `$visible` | `VisiblePropValue<T>` | `true` | Las mismas tres formas que `$disabled`, mediante `HxEditSingleFieldProps` |
+| `$disabled` | `DisabledPropValue<T>` | — | Bloquea el clic y el teclado y elimina el control del orden de tabulación |
+| `$change` | `ChangePropValue<T>` | — | Escucha(s) invocadas con `(event, model, context)` cuando cambia una ruta supervisada |
+
+## Renderizado y eventos
+
+El control renderiza un `<span role="radio">` ARIA, no un `<input>` nativo. Alternar solo llama a `ERO.setValue` y vuelve a renderizar, por lo que no se dispara ningún evento `change` nativo: reacciona mediante `$model` / `$field` o `onClick` en la raíz.
+
+## Configuración global
+
+```ts
+import { configHxRadio } from '@hxbl/components';
+configHxRadio({ spaceToSwitchValue: true, allowUnchecked: false });
+```
+

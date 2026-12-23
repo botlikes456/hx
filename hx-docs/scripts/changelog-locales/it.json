@@ -1,0 +1,18 @@
+{
+	"title": "Cronologia delle modifiche",
+	"intro": "Note di rilascio per [`@hxbl/data`](/data/overview), [`@hxbl/components`](/components/overview) e `@hxbl/page`. Tutti e tre i pacchetti sono versionati e pubblicati insieme da questo repository; questa pagina è generata dalla cronologia git e accumulata per ogni rilascio.",
+	"empty": "Le note di rilascio sono generate dalla cronologia del repository e non sono disponibili in questo checkout.",
+	"noChanges": "Nessuna modifica registrata.",
+	"groups": {
+		"feat": "Nuove funzionalità",
+		"fix": "Correzioni",
+		"perf": "Prestazioni",
+		"docs": "Documentazione",
+		"refactor": "Refactoring",
+		"build": "Build",
+		"ci": "CI",
+		"test": "Test",
+		"chore": "Manutenzione",
+		"other": "Altre modifiche"
+	}
+}

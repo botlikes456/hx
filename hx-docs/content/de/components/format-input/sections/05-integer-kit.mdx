@@ -1,0 +1,13 @@
+## Ganzzahl-Kit
+
+Ganzzahlmuster verwenden das Präfix `@i` und sind absichtlich leichter als das Zahlen-Kit (`@n`): keine Gruppierung, keine Dezimalstellen, keine Vorzeichen-Tokens — nur eine optionale Unter-/Obergrenze und Nullauffüllung. Mindestens eine Grenze (`l` oder `u`) ist erforderlich; ein bloßes `@i` degradiert. Grenzen werden als Strings verglichen, sodass Werte jenseits von `Number.MAX_SAFE_INTEGER` exakt bleiben.
+
+| Muster | Bedeutung |
+|---------|---------|
+| `@iu23z` | 0–23, mit führender Null angezeigt (`09`) |
+| `@il-100u-10` | komplett negative Domäne, das Vorzeichen wird tippbar |
+| `@iu-10` | nach unten unbegrenzt, bis -10 |
+
+Vergleiche mit dem Zahlen-Kit unten: `@nugd7` gruppiert Ziffern und ist vorzeichenlos; `@nd5f2` erlaubt ein Vorzeichen und zwei Dezimalstellen.
+
+<Demo id="integer-kit"/>

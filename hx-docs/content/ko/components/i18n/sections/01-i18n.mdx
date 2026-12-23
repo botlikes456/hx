@@ -1,0 +1,356 @@
+# 국제화 (i18n)
+
+Hx 컴포넌트에는 싱글턴 `HxLanguageContext`와 `~` 접두사 규칙을 기반으로 한 내장 i18n 시스템이 있습니다. 동적 언어 전환, 중첩 번역 키, 자동 폴백을 지원합니다.
+
+---
+
+## 설정
+
+### 언어 팩 설치
+
+렌더링 전에 `StdHxLanguages`로 번역 데이터를 설치하세요. 레지스트리는 비어 있는 상태로 시작합니다. 라이브러리는 어떤 언어 팩도 자동으로 설치하지 **않으므로** 팩을 설치할 때까지 기본 제공 레이블은 키를 렌더링합니다. 번들로 제공되는 영어 레이블을 얻으려면 `HxI18NDefaults`를 설치하세요:
+
+```ts
+import { StdHxLanguages, HxI18NDefaults } from '@hxbl/components';
+
+StdHxLanguages.install('en', HxI18NDefaults);
+```
+
+`StdHxLanguages.create(...)`는 여러 팩을 한 번에 설치합니다. 이 변경 함수들은 `void`를 반환하므로 체이닝할 수 없습니다:
+
+```ts
+import { StdHxLanguages, HxLanguageProvider } from '@hxbl/components';
+
+StdHxLanguages.create({
+  en: {
+    Common: {
+      Save: 'Save',
+      Cancel: 'Cancel',
+      Delete: 'Delete',
+    },
+    App: {
+      Title: 'My Application',
+      Welcome: 'Welcome, {name}',
+    },
+  },
+  'zh-CN': {
+    Common: {
+      Save: '保存',
+      Cancel: '取消',
+      Delete: '删除',
+    },
+    App: {
+      Title: '我的应用',
+      Welcome: '欢迎，{name}',
+    },
+  },
+});
+```
+
+### 앱을 프로바이더로 감싸기
+
+```tsx
+import { HxLanguageProvider } from '@hxbl/components';
+
+<HxLanguageProvider>
+  <App />
+</HxLanguageProvider>
+```
+
+프로바이더는 `localStorage`(키 `HX-LANGUAGE`)에서 언어를 자동으로 초기화하며, 없으면 `configHxRoot().languageCode`(기본값 `"en"`)로 폴백합니다.
+
+---
+
+## 전역 설정
+
+```ts
+import { configHxRoot } from '@hxbl/components';
+
+configHxRoot({
+  languageCode: 'zh-CN',  // default language, used when no saved preference
+});
+```
+
+---
+
+## `~` 접두사 규칙
+
+i18n 콘텐츠를 받는 모든 문자열 prop은 `~` 접두사를 사용하여 번역 키로 표시합니다:
+
+```tsx
+<HxButton text="~Common.Save" />              // resolved to language pack's Common.Save
+<HxLabel text="~App.Title" />                  // resolved to App.Title
+<HxBadge text="~Status.Active" color="success" />
+```
+
+리터럴 `~` 문자를 표시하려면 `\`로 이스케이프하세요:
+
+```tsx
+<HxLabel text="\~literal text" />  // displays "~literal text", not resolved as i18n
+```
+
+### `I18NUtils`
+
+```ts
+import { I18NUtils } from '@hxbl/components';
+
+I18NUtils.isI18NKey('~Common.Save');  // [true, 'Common.Save']
+I18NUtils.isI18NKey('\\~text');       // [false, '~text']
+I18NUtils.isI18NKey('plain');         // [false, 'plain']
+
+I18NUtils.addI18NPrefix('Common.Save');  // '~Common.Save'
+I18NUtils.delI18NPrefix('~Common.Save'); // 'Common.Save'
+```
+
+---
+
+## i18n 지원 컴포넌트
+
+### 텍스트/레이블 Props (자동 해석)
+
+이 props는 `~` 접두사 문자열을 자동으로 해석합니다:
+
+| 컴포넌트 | Prop | 참고 |
+|-----------|------|-------|
+| Button | `text` | `HxLabel`을 통해 렌더링되므로 `~` 접두사만 해석을 트리거 |
+| Label | `text` | `~` 접두사가 i18n 해석을 트리거 |
+| Badge | `text` | Label과 동일 |
+
+### 반응형 i18n (`valueUseI18N`)
+
+`$field`가 지정되고 모델 값에 번역이 필요할 때:
+
+```tsx
+// model.status contains an i18n key like "Status.Active"
+<HxButton $model={form} $field="status" valueUseI18N />
+<HxLabel $model={form} $field="status" valueUseI18N />
+<HxBadge $model={form} $field="status" valueUseI18N />
+```
+
+`valueUseI18N`은 `text`를 직접 사용할 때(`$field` 없이)는 효과가 없습니다.
+
+### 선택 옵션 레이블
+
+`HxSelect`, `HxMCheckbox`, `HxMRadio`의 옵션 레이블은 내부적으로 `HxLabel`로 렌더링되므로 `~` 접두사 레이블이 자동으로 해석됩니다:
+
+```tsx
+const options = [
+  { value: 'active', label: '~Status.Active' },
+  { value: 'inactive', label: '~Status.Inactive' },
+];
+```
+
+### 사용자 지정 가능한 i18n 키
+
+일부 컴포넌트는 기본 제공 레이블을 사용자 지정하기 위한 i18n 키 props를 노출합니다:
+
+**Select**:
+
+| Prop | 기본 키 | 기본 영어 |
+|------|-------------|-----------------|
+| `placeholderKey` | `HxCommon.SelectPlaceholder` | "Please select..." |
+| `filterPlaceholderKey` | `HxCommon.SelectFilterPlaceholder` | "Filter..." |
+| `optionsOnLoadKey` | `HxCommon.SelectOptionsOnLoad` | "Options on loading..." |
+| `noOptionsKey` | `HxCommon.SelectNoOptions` | "No options" |
+
+`HxMSelect`는 같은 네 개의 키 props를 노출합니다.
+
+**Upload**:
+
+| Prop | 기본 키 | 기본 영어 |
+|------|-------------|-----------------|
+| `buttonUploadKey` | `HxCommon.ButtonUpload` | "Upload" |
+| `galleryUploadKey` | `HxCommon.GalleryUpload` | "Upload" |
+| `dndUploadKey` | `HxCommon.DndUpload` | "Click or drag file to this area to upload" |
+| `dndDescKey` | — | — |
+
+**Pagination**:
+
+| 레이블 | 기본 키 |
+|-------|--------------|
+| 페이지당 | `HxCommon.PerPage` ("/ Page") |
+| 전체 항목 | `HxCommon.TotalItems1` ("Total") + `HxCommon.TotalItems2` ("Items") |
+
+**알림 대화상자 버튼**:
+
+| 버튼 | 기본 키 | 기본 영어 |
+|--------|-------------|-----------------|
+| OK | `HxCommon.OkButton` | "Ok" |
+| 취소 | `HxCommon.CancelButton` | "Cancel" |
+| 버리기 | `HxCommon.DiscardButton` | "Discard" |
+| 닫기 | `HxCommon.CloseButton` | "Close" |
+| 해제(토스트) | `HxCommon.DismissButton` | "Dismiss" |
+| 예 | `HxCommon.YesButton` | "Yes" |
+| 아니요 | `HxCommon.NoButton` | "No" |
+
+**일반 키** (`HxI18NDefaults`에 정의됨):
+
+| 키 | 기본 영어 |
+|-----|-----------------|
+| `HxCommon.OkButton` | "Ok" |
+| `HxCommon.SaveButton` | "Save" |
+| `HxCommon.SubmitButton` | "Submit" |
+| `HxCommon.ApplyButton` | "Apply" |
+| `HxCommon.CancelButton` | "Cancel" |
+| `HxCommon.DiscardButton` | "Discard" |
+| `HxCommon.CloseButton` | "Close" |
+| `HxCommon.DismissButton` | "Dismiss" |
+| `HxCommon.YesButton` / `NoButton` | "Yes" / "No" |
+| `HxCommon.ClearButton` | "Clear" |
+| `HxCommon.SortAsc` / `SortDesc` | "Asc" / "Desc" |
+| `HxCommon.InputPlaceholder` | "Input here..." |
+| `HxCommon.SelectOptionNotFound` | "Option not found" |
+
+**DateTimePicker**:
+
+| 키 | 기본 영어 |
+|-----|-----------------|
+| `HxCommon.DtpPlaceholder` | "Pick a..." |
+| `HxCommon.DtpTodayButton` | "Today" |
+| `HxCommon.DtpNowButton` | "Now" |
+| `HxCommon.DtpStartOfDayButton` | "Start" |
+| `HxCommon.DtpNoonOfDayButton` | "Noon" |
+| `HxCommon.DtpEndOfDayButton` | "End" |
+
+**테이블 / 페이지네이션**:
+
+| 키 | 기본 영어 |
+|-----|-----------------|
+| `HxCommon.TableNoData` | "No Data." |
+| `HxCommon.TableFuzzyPlaceholder` | "\"a b,c\" means \"a or (b and c)\", enter to search." |
+| `HxCommon.TableNoSortColumn` | "No sorted column" |
+| `HxCommon.TableAddToSort` | "Pick to sort" |
+| `HxCommon.TableNoMoreSortColumn` | "No more column" |
+| `HxCommon.TableFilterMatch` / `TableFilterNotMatch` | "matches" / "not matches" |
+| `HxCommon.TableFilterBetween` / `TableFilterNotBetween` | "between" / "not between" |
+| `HxCommon.TableNoFilterColumn` | "No filtered column" |
+| `HxCommon.TableFilterMatchPlaceholder` | "\"a b,c\" means \"a or (b and c)\"" |
+| `HxCommon.TableAddToFilter` | "Pick to filter" |
+| `HxCommon.TableNoMoreFilterColumn` | "No more column" |
+| `HxCommon.TableClearCriteria` | "Clear All" |
+| `HxCommon.OfTotalPages` | "/" |
+| `HxCommon.TotalComma` | "," |
+| `HxCommon.PerPage` | "/ Page" |
+| `HxCommon.TotalItems1` / `TotalItems2` | "Total" / "Items" |
+
+**업로드 오류 메시지**:
+
+| 오류 | 기본 키 | 기본 영어 |
+|-------|-------------|-----------------|
+| 최대 크기 초과 | `HxCommon.UploadOverMaxSize` | "Over max file size." |
+| 최대 개수 초과 | `HxCommon.UploadOverMaxCount` | "Over max file count, ignored." |
+| 허용되지 않음 | `HxCommon.UploadNotAcceptable` | "File type not acceptable." |
+| 읽기 오류 | `HxCommon.UploadReadFileError` | "Failed to read file, ignored." |
+| 업로드 실패 | `HxCommon.UploadError` | "Upload failed." |
+
+### 기본 제공 키 재정의
+
+내장 레이블을 사용자 지정하려면 언어 팩에 해당 키를 포함하세요:
+
+```ts
+StdHxLanguages.install('en', {
+  HxCommon: {
+    OkButton: 'Confirm',
+    CancelButton: 'Go Back',
+    SelectPlaceholder: 'Choose an option...',
+    ButtonUpload: 'Add File',
+  },
+});
+```
+
+또는 컴포넌트 prop에 사용자 지정 문자열을 직접 전달하세요:
+
+```tsx
+<HxSelect placeholder="Pick one..." />                         // plain string
+<HxUpload buttonUploadKey="Add Files" />                       // plain string
+<HxUpload buttonUploadKey="~MyApp.UploadLabel" />              // i18n key
+```
+
+---
+
+## 언어 전환
+
+### 프로그래밍 방식 전환
+
+```ts
+import { HxLanguageContext } from '@hxbl/components';
+
+HxLanguageContext.switchTo('zh-CN');
+```
+
+모든 컴포넌트가 새 언어로 다시 렌더링됩니다. 기본 설정은 `localStorage`(키 `HX-LANGUAGE`)에 유지됩니다. 루트 요소의 `data-hx-language` 속성이 자동으로 업데이트됩니다.
+
+### 훅 사용
+
+```tsx
+import { useHxLanguage } from '@hxbl/components';
+
+function LanguageSwitcher() {
+  const lang = useHxLanguage();
+
+  return (
+    <select
+      value={lang.current()}
+      onChange={(e) => lang.switchTo(e.target.value)}
+    >
+      <option value="en">English</option>
+      <option value="zh-CN">中文</option>
+    </select>
+  );
+}
+```
+
+`useHxLanguage()`는 다음을 반환합니다:
+
+| 메서드 | 설명 |
+|--------|-------------|
+| `switchTo(code)` | 지정한 언어 코드로 전환 |
+| `current()` | 현재 언어 코드 가져오기 |
+| `get(key)` | 키의 번역된 콘텐츠 가져오기 (`"Common.Save"` 같은 중첩 경로 지원) |
+| `initialize()` | 초기화 다시 실행 (저장된 기본 설정 → 구성된 기본값) |
+| `on(listener)` | 언어 변경 리스너 등록 |
+| `off(listener)` | 언어 변경 리스너 제거 |
+
+### 언어 변경 듣기
+
+```ts
+import { HxLanguageContext } from '@hxbl/components';
+
+const listener = (languageCode: string, type: string) => {
+  console.log(`Language changed to ${languageCode} (${type})`);
+  // type is 'language-code-change' or 'languages-change'
+};
+HxLanguageContext.on(listener);
+
+// Remember to clean up
+HxLanguageContext.off(listener);
+```
+
+---
+
+## 언어 폴백
+
+번역 키가 현재 언어 팩에서 발견되지 않으면 시스템은 자동으로 폴백합니다:
+
+1. 정확한 언어 코드 시도(예: `"zh-CN"`)
+2. 상위 언어 시도(예: `"zh"`)
+3. 기본 언어 시도(`configHxRoot`에서)
+4. 키 자체를 표시 값으로 반환
+
+따라서 적극적으로 지원하는 언어의 번역만 제공하면 됩니다. 누락된 키는 눈에 보이는 표시로 키 이름을 표시합니다.
+
+---
+
+## 데이터 속성
+
+| 속성 | 설정 위치 | 값 |
+|-----------|--------|-------|
+| `data-hx-language` | `[data-hx-root]`, `[data-hx-portal-root]` | 현재 언어 코드(예: `"zh-CN"`) |
+
+언어별 CSS에 사용하세요:
+
+```css
+[data-hx-language="zh-CN"] [data-hx-button] {
+  /* Chinese-specific button styles */
+}
+```

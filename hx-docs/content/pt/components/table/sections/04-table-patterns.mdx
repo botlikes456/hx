@@ -1,0 +1,35 @@
+## Cabeçalhos com várias linhas
+
+Os cabeçalhos se mesclam em `rows` / `cols`; as células nas linhas de cabeçalho posteriores declaram sua `row` inicial. O grid as mescla em títulos de coluna agrupados.
+
+<Demo id="multiheader"/>
+
+## Linhas aninhadas
+
+Acrescentar uma célula `{nested: true}` transforma cada linha de dados em uma linha expansível. Com `rowIndex` ativado, o operador +/− compartilha a coluna de índice de linha.
+
+<Demo id="nested"/>
+
+## Linhas de grupo
+
+Uma função `columns` pode acrescentar células de grupo sob linhas específicas: células padrão seguem a grade de colunas, células `fullLine` ocupam toda a largura.
+
+<Demo id="groups"/>
+
+## Paginação
+
+`pagination` conecta um paginador de rodapé à tabela. A divisão em páginas ocorre no corpo da tabela; `renderPrepare` retorna as linhas completas (filtradas) e fixa os totais no objeto de critérios no local.
+
+<Demo id="pagination"/>
+
+## Botões de rodapé integrados
+
+`buttons` habilita as ações de rodapé predefinidas — elas são renderizadas como uma barra de botões e atuam diretamente no modelo vinculado: `addInlineRow` (acrescenta uma linha, opcionalmente de uma fábrica), `removeSelectedRows` (a fila de remoção preenchida pelas checkboxes das linhas), `removeRenderedRows` (a página atual) e `removeAllRows`. `custom` insere conteúdo extra ao lado delas.
+
+<Demo id="add-remove"/>
+
+## Rolagem horizontal
+
+Com colunas iniciais fixas, o grid rola horizontalmente enquanto as primeiras colunas permanecem fixas. Uma célula de grupo de linha inteira ocupa a largura da área de rolagem e permanece fixa na borda inicial em linha, de modo que o rótulo permanece visível enquanto o conteúdo rola por baixo dele.
+
+<Demo id="horizontal-scroll"/>

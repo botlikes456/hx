@@ -1,0 +1,7 @@
+## Padrões de data
+
+Os padrões de data usam o prefixo `@d` e controlam a ordem dos campos e os separadores. Durante a edição, `.` é aceito no lugar de `/`, `-`, `:` e `T` substitui o espaço.
+
+Os valores do modelo permanecem em `options.valueFormat` (padrão `y/m/dTh:n:s`), independentemente do padrão de exibição — o campo `@d-mdy` acima ainda lê `2026/12/09` do modelo e o exibe como `12-09-2026`.
+
+<Demo id="date-patterns"/>

@@ -1,0 +1,41 @@
+Одиночная радиокнопка, привязанная к полю модели.
+
+`HxWithCheckRadio` добавляет валидацию (см. [WithCheck](/components/with-check)).
+
+```tsx
+<HxRadio $model={form} $field="gender" values={['male', 'female']} text="Male" />
+
+// Allow deselect by clicking the already-checked radio
+<HxRadio
+  $model={form} $field="option"
+  values={['A', undefined]}
+  allowUnchecked
+  text="Option A"
+/>
+```
+
+## Пропсы
+
+| Проп | Тип | По умолчанию | Описание |
+|------|------|---------|-------------|
+| `$model` | `HxObject<T>` | — | Реактивная модель |
+| `$field` | `ModelPath<T> \| HxDataPath` | — | Путь поля модели |
+| `values` | `[checkedVal, uncheckedVal, checkFn?]` | `[true, false]` | 1-е значение = отмечено, 2-е = не отмечено. Необязательный 3-й элемент `(modelValue) => boolean` вызывается только тогда, когда значение модели не равно ни одному из первых двух |
+| `allowUnchecked` | `boolean` | `false` | Разрешить снятие выбора с уже выбранной радиокнопки; применяется к клику и клавиатуре |
+| `text` | `ReactNode` | — | Текст подписи рядом с радиокнопкой |
+| `enterToSwitchValue` | `boolean` | `false` | Клавиша Enter переключает |
+| `spaceToSwitchValue` | `boolean` | `true` | Клавиша Space переключает |
+| `$visible` | `VisiblePropValue<T>` | `true` | Те же три формы, что и `$disabled`, через `HxEditSingleFieldProps` |
+| `$disabled` | `DisabledPropValue<T>` | — | Блокирует клик и клавиатуру и убирает элемент управления из порядка обхода по Tab |
+| `$change` | `ChangePropValue<T>` | — | Слушатель(и), вызываемые с `(event, model, context)` при изменении отслеживаемого пути |
+
+## Отрисовка и события
+
+Элемент управления отрисовывает ARIA `<span role="radio">`, а не нативный `<input>`. Переключение только вызывает `ERO.setValue` и перерисовывает компонент, поэтому нативное событие `change` не возникает — реагируйте через `$model` / `$field` или `onClick` на корне.
+
+## Глобальная конфигурация
+
+```ts
+import { configHxRadio } from '@hxbl/components';
+configHxRadio({ spaceToSwitchValue: true, allowUnchecked: false });
+```

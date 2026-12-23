@@ -1,0 +1,13 @@
+## Kit Integer
+
+Corak integer menggunakan awalan `@i` dan sengaja lebih ringan daripada kit nombor (`@n`): tiada pengelompokan, tiada perpuluhan, tiada token tanda — hanya had bawah/atas pilihan dan pad sifar. Sekurang-kurangnya satu had (`l` atau `u`) diperlukan; `@i` sahaja akan diturunkan. Had dibandingkan sebagai string, jadi nilai melebihi `Number.MAX_SAFE_INTEGER` kekal tepat.
+
+| Corak | Maksud |
+|---------|---------|
+| `@iu23z` | 0–23, dipaparkan dengan sifar di hadapan (`09`) |
+| `@il-100u-10` | domain semua-negatif, tanda menjadi boleh ditaip |
+| `@iu-10` | tidak terhad di bawah, sehingga -10 |
+
+Bandingkan dengan kit nombor di bawah: `@nugd7` mengelompokkan digit dan tidak bertanda; `@nd5f2` membenarkan tanda dan dua perpuluhan.
+
+<Demo id="integer-kit"/>

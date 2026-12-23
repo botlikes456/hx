@@ -1,0 +1,35 @@
+## Koppen over meerdere rijen
+
+Koppen worden samengevoegd over `rows` / `cols`; cellen in latere koprijen declareren hun start-`row`. Het raster voegt ze samen tot gegroepeerde kolomtitels.
+
+<Demo id="multiheader"/>
+
+## Geneste rijen
+
+Het toevoegen van een cel `{nested: true}` maakt van elke gegevensrij een uitklapbare rij. Met `rowIndex` aan deelt de +/−-bediening de rij-indexkolom.
+
+<Demo id="nested"/>
+
+## Groeprijen
+
+Een `columns`-functie kan groepcellen onder specifieke rijen toevoegen: standaardcellen volgen het kolomraster, `fullLine`-cellen pakken de volledige breedte.
+
+<Demo id="groups"/>
+
+## Paginering
+
+`pagination` koppelt een footerpager aan de tabel. Slicen gebeurt in de tabelbody; `renderPrepare` geeft de volledige (gefilterde) rijen terug en zet de totalen ter plaatse op het criteriaobject.
+
+<Demo id="pagination"/>
+
+## Ingebouwde footerknoppen
+
+`buttons` schakelt de voorgedefinieerde footeracties in — ze worden gerenderd als een knopbalk en werken rechtstreeks op het gebonden model: `addInlineRow` (voegt een rij toe, optioneel vanuit een fabriek), `removeSelectedRows` (de verwijderwachtrij gevuld door de rij-checkboxes), `removeRenderedRows` (de huidige pagina) en `removeAllRows`. `custom` voegt extra inhoud ernaast toe.
+
+<Demo id="add-remove"/>
+
+## Horizontaal scrollen
+
+Met vaste voorloopkolommen scrolt het raster horizontaal terwijl de eerste kolommen vastgezet blijven. Een groepcel over de volledige breedte neemt de breedte van het scrollport over en blijft vastgezet aan de inline-start-rand, zodat het label zichtbaar blijft terwijl de inhoud eronder scrolt.
+
+<Demo id="horizontal-scroll"/>

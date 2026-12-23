@@ -1,0 +1,7 @@
+## Pattern di data
+
+I pattern di data usano il prefisso `@d` e controllano l'ordine dei campi e i separatori. Durante la modifica, `.` è accettato al posto di `/`, `-`, `:` e `T` sostituisce lo spazio.
+
+I valori del modello restano in `options.valueFormat` (predefinito `y/m/dTh:n:s`), indipendentemente dal pattern di visualizzazione — il campo `@d-mdy` qui sopra legge comunque `2026/12/09` dal modello e lo renderizza come `12-09-2026`.
+
+<Demo id="date-patterns"/>

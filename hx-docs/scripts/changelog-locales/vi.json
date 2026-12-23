@@ -1,0 +1,18 @@
+{
+	"title": "Nhật ký thay đổi",
+	"intro": "Ghi chú phát hành cho [`@hxbl/data`](/data/overview), [`@hxbl/components`](/components/overview) và `@hxbl/page`. Cả ba gói được đánh phiên bản và phát hành cùng nhau từ kho lưu trữ này; trang này được tạo từ lịch sử git và tích lũy theo từng bản phát hành.",
+	"empty": "Ghi chú phát hành được tạo từ lịch sử kho lưu trữ và không khả dụng trong bản checkout này.",
+	"noChanges": "Không có thay đổi nào được ghi lại.",
+	"groups": {
+		"feat": "Tính năng",
+		"fix": "Sửa lỗi",
+		"perf": "Hiệu năng",
+		"docs": "Tài liệu",
+		"refactor": "Tái cấu trúc",
+		"build": "Bản dựng",
+		"ci": "CI",
+		"test": "Kiểm thử",
+		"chore": "Việc phụ",
+		"other": "Thay đổi khác"
+	}
+}

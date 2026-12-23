@@ -1,0 +1,18 @@
+{
+	"title": "Registro de cambios",
+	"intro": "Notas de versión de [`@hxbl/data`](/data/overview), [`@hxbl/components`](/components/overview) y `@hxbl/page`. Los tres paquetes se versionan y publican juntos desde este repositorio; esta página se genera a partir del historial de git y se acumula por versión.",
+	"empty": "Las notas de versión se generan a partir del historial del repositorio y no están disponibles en esta copia de trabajo.",
+	"noChanges": "No se registraron cambios.",
+	"groups": {
+		"feat": "Novedades",
+		"fix": "Correcciones",
+		"perf": "Rendimiento",
+		"docs": "Documentación",
+		"refactor": "Refactorización",
+		"build": "Compilación",
+		"ci": "CI",
+		"test": "Pruebas",
+		"chore": "Tareas internas",
+		"other": "Otros cambios"
+	}
+}

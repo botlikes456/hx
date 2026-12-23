@@ -1,0 +1,35 @@
+## Pengepala Berbilang Baris
+
+Pengepala bercantum merentasi `rows` / `cols`; sel dalam baris pengepala kemudian mengisytiharkan `row` permulaannya. Grid mencantumkannya menjadi tajuk lajur berkumpulan.
+
+<Demo id="multiheader"/>
+
+## Baris Bersarang
+
+Menambah sel `{nested: true}` menjadikan setiap baris data sebagai baris boleh dikembangkan. Dengan `rowIndex` dihidupkan, operator +/− berkongsi lajur indeks baris.
+
+<Demo id="nested"/>
+
+## Baris Kumpulan
+
+Fungsi `columns` boleh menambah sel kumpulan di bawah baris tertentu: sel standard mengikut grid lajur, sel `fullLine` merangkul seluruh lebar.
+
+<Demo id="groups"/>
+
+## Penomboran
+
+`pagination` menyambungkan penombor pengaki ke dalam jadual. Pemotongan berlaku dalam badan jadual; `renderPrepare` mengembalikan baris penuh (ditapis) dan membetulkan jumlah pada objek kriteria di tempatnya.
+
+<Demo id="pagination"/>
+
+## Butang Pengaki Terbina Dalam
+
+`buttons` menyertakan tindakan pengaki pratakrif — ia dirender sebagai bar butang dan bertindak terus ke atas model terikat: `addInlineRow` (menambah baris, secara pilihan daripada kilang), `removeSelectedRows` (baris gilir buang yang diisi oleh kotak semak baris), `removeRenderedRows` (halaman semasa) dan `removeAllRows`. `custom` menyisipkan kandungan tambahan di sebelahnya.
+
+<Demo id="add-remove"/>
+
+## Tatal Mendatar
+
+Dengan lajur awal tetap, grid menatal secara mendatar manakala lajur pertama kekal disemat. Sel kumpulan baris penuh mengambil lebar scrollport dan kekal disemat ke tepi inline-start, jadi label kekal kelihatan semasa kandungan menatal di bawahnya.
+
+<Demo id="horizontal-scroll"/>

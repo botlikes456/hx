@@ -1,0 +1,18 @@
+{
+	"title": "Änderungsprotokoll",
+	"intro": "Versionshinweise für [`@hxbl/data`](/data/overview), [`@hxbl/components`](/components/overview) und `@hxbl/page`. Alle drei Pakete werden gemeinsam aus diesem Repository versioniert und veröffentlicht; diese Seite wird aus dem git-Verlauf generiert und pro Version gesammelt.",
+	"empty": "Die Versionshinweise werden aus dem Repository-Verlauf generiert und sind in diesem Checkout nicht verfügbar.",
+	"noChanges": "Keine Änderungen aufgezeichnet.",
+	"groups": {
+		"feat": "Neue Funktionen",
+		"fix": "Fehlerbehebungen",
+		"perf": "Leistung",
+		"docs": "Dokumentation",
+		"refactor": "Refactoring",
+		"build": "Build",
+		"ci": "CI",
+		"test": "Tests",
+		"chore": "Wartung",
+		"other": "Sonstige Änderungen"
+	}
+}

@@ -3,8 +3,9 @@
 // The base file is `change-logs.txt` at the root of the gh-pages branch. It
 // stores the release sections oldest-first (in English); each docs build appends
 // the next release and writes one MDX page per language from the accumulated
-// text. Adding a language only needs an entry in languages.json and a matching
-// content/<lang>/changelog/overview directory.
+// text. Adding a language needs an entry in languages.json, a matching
+// content/<lang>/changelog/overview directory, and its labels in
+// scripts/changelog-locales/<lang>.json (or the built-in strings table).
 //
 // Without CHANGELOG_BASE (local development) the script rebuilds every release
 // from scratch out of the semver tags, starting at 0.1.1. In CI the docs
@@ -153,8 +154,19 @@ const renderCommit = (commit) => {
 	return `- ${scope}${escapeText(commit.text)} (${hash})`;
 };
 
+const loadChangelogStrings = (language) => {
+	if (strings[language] != null) {
+		return strings[language];
+	}
+	const file = join(docsRoot, 'scripts', 'changelog-locales', `${language}.json`);
+	if (!existsSync(file)) {
+		return strings.en;
+	}
+	return JSON.parse(readFileSync(file, 'utf8'));
+};
+
 const renderRelease = (release, language) => {
-	const localized = strings[language] ?? strings.en;
+	const localized = loadChangelogStrings(language);
 	const lines = [`## ${release.version} — ${release.date}`, ''];
 	if (release.groups.size === 0) {
 		lines.push(localized.noChanges, '');
@@ -311,7 +323,7 @@ for (const language of languages) {
 	if (!existsSync(join(pageDir, 'page.json'))) {
 		continue;
 	}
-	const localized = strings[language] ?? strings.en;
+	const localized = loadChangelogStrings(language);
 	const lines = [`# ${localized.title}`, '', localized.intro, ''];
 	if (sections.length === 0) {
 		lines.push(localized.empty, '');

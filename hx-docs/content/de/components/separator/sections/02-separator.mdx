@@ -1,0 +1,35 @@
+Visuelle Trennlinie. Rendert `<div>`.
+
+```tsx
+// Horizontal divider with vertical margin
+<HxSeparator direction="dir-x" color="waive" marginY="md" />
+
+// Vertical divider between inline elements
+<HxFlex direction="dir-x" alignItems="center">
+  <span>Left</span>
+  <HxSeparator direction="dir-y" marginX="sm" />
+  <span>Right</span>
+</HxFlex>
+```
+
+## Props
+
+| Prop | Typ | Standard | Beschreibung |
+|------|------|---------|-------------|
+| `direction` | `'dir-x' \| 'dir-y'` | `'dir-x'` | Ausrichtung. `'dir-x'` = horizontal, `'dir-y'` = vertikal |
+| `color` | `HxColor` | — | Linienfarbe |
+| `size` | Größen-Token | — | Linienlänge (horizontal) oder Höhe (vertikal). Die Dicke ist fest auf 1px |
+| `marginX` | Größen-Token | `none` | Horizontaler Abstand |
+| `marginY` | Größen-Token | `none` | Vertikaler Abstand |
+| `$model` | `HxObject<T>` | — | Reaktives Modell |
+
+## Native DOM-Events
+
+Alle Standard-`<div>`-Events werden weitergeleitet. Als visueller Trenner sind DOM-Event-Listener in der Praxis selten nötig.
+
+## Globale Konfiguration
+
+```ts
+import { configHxSeparator } from '@hxbl/components';
+configHxSeparator({ color: 'waive' });
+```

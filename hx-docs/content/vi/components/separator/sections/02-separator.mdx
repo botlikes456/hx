@@ -1,0 +1,35 @@
+Đường phân cách trực quan. Render `<div>`.
+
+```tsx
+// Horizontal divider with vertical margin
+<HxSeparator direction="dir-x" color="waive" marginY="md" />
+
+// Vertical divider between inline elements
+<HxFlex direction="dir-x" alignItems="center">
+  <span>Left</span>
+  <HxSeparator direction="dir-y" marginX="sm" />
+  <span>Right</span>
+</HxFlex>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `direction` | `'dir-x' \| 'dir-y'` | `'dir-x'` | Hướng. `'dir-x'` = ngang, `'dir-y'` = dọc |
+| `color` | `HxColor` | — | Màu đường |
+| `size` | size token | — | Độ dài đường (ngang) hoặc chiều cao (dọc). Độ dày cố định 1px |
+| `marginX` | size token | `none` | Lề ngang |
+| `marginY` | size token | `none` | Lề dọc |
+| `$model` | `HxObject<T>` | — | Model reactive |
+
+## Sự kiện DOM gốc
+
+Mọi sự kiện `<div>` chuẩn đều được chuyển tiếp. Vì là đường phân cách trực quan, trình lắng nghe sự kiện DOM hiếm khi cần trong thực tế.
+
+## Cấu hình toàn cục
+
+```ts
+import { configHxSeparator } from '@hxbl/components';
+configHxSeparator({ color: 'waive' });
+```

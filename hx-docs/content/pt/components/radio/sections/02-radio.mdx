@@ -1,0 +1,41 @@
+Radio button único vinculado a um campo do modelo.
+
+`HxWithCheckRadio` adiciona validação (veja [WithCheck](/components/with-check)).
+
+```tsx
+<HxRadio $model={form} $field="gender" values={['male', 'female']} text="Male" />
+
+// Allow deselect by clicking the already-checked radio
+<HxRadio
+  $model={form} $field="option"
+  values={['A', undefined]}
+  allowUnchecked
+  text="Option A"
+/>
+```
+
+## Props
+
+| Prop | Tipo | Padrão | Descrição |
+|------|------|---------|-------------|
+| `$model` | `HxObject<T>` | — | Modelo reativo |
+| `$field` | `ModelPath<T> \| HxDataPath` | — | Caminho do campo do modelo |
+| `values` | `[checkedVal, uncheckedVal, checkFn?]` | `[true, false]` | O 1º valor = marcado, o 2º = desmarcado. O 3º elemento opcional `(modelValue) => boolean` só é chamado quando o valor do modelo não é igual a nenhum dos dois primeiros |
+| `allowUnchecked` | `boolean` | `false` | Permite desmarcar um radio já marcado; aplica-se a clique e teclado |
+| `text` | `ReactNode` | — | Texto do rótulo ao lado do radio button |
+| `enterToSwitchValue` | `boolean` | `false` | A tecla Enter alterna |
+| `spaceToSwitchValue` | `boolean` | `true` | A tecla Espaço alterna |
+| `$visible` | `VisiblePropValue<T>` | `true` | As mesmas três formas de `$disabled`, via `HxEditSingleFieldProps` |
+| `$disabled` | `DisabledPropValue<T>` | — | Bloqueia clique e teclado e remove o controle da ordem de tabulação |
+| `$change` | `ChangePropValue<T>` | — | Ouvinte(s) invocado(s) com `(event, model, context)` quando um caminho monitorado muda |
+
+## Renderização e eventos
+
+O controle renderiza um `<span role="radio">` ARIA, não um `<input>` nativo. Alternar apenas chama `ERO.setValue` e re-renderiza, então nenhum evento `change` nativo é disparado — reaja via `$model` / `$field` ou `onClick` na raiz.
+
+## Configuração global
+
+```ts
+import { configHxRadio } from '@hxbl/components';
+configHxRadio({ spaceToSwitchValue: true, allowUnchecked: false });
+```

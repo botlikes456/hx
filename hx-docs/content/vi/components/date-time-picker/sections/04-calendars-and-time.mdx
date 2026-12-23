@@ -1,0 +1,11 @@
+## Nhiều hệ lịch
+
+Popup tuân theo `calendarLocale`; provider của mỗi lịch phi Gregory phải được bật trước (`Date*Utils.enable()`). Mở bất kỳ picker nào để xem tiêu đề đặc thù theo lịch, tên tháng và cách xử lý kỷ nguyên. Input số giữ dạng Gregory `y/m/d` trừ khi `displayFormat` là một hàm.
+
+<Demo id="calendars"/>
+
+## Ngày và giờ
+
+Các phần thời gian được phát hiện từ `displayFormat`. Các popup bên dưới thêm các cột giờ / phút / giây và các lối tắt Start / Noon / End; picker thứ hai dừng ở phút.
+
+<Demo id="time"/>

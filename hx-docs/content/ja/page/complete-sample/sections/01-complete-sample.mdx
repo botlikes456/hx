@@ -1,0 +1,17 @@
+# 完全なサンプル
+
+このページは、DSL のコア機能を1つのページに組み合わせた、完全で実行可能な `@hxbl/page` の例です: ルートにバインドされた `ERO.reactive` モデル、レイアウトコンテナー、ラベル付き・バリデーション付きの入力欄、タブ、テーブル、アクション、ボタンバー、オーバーレイテンプレート、トーストフィードバック。完全なコードを見るには、デモの下にある **ソース** ボタンを使用してください。
+
+<Demo id="complete"/>
+
+## デモの内容
+
+- ルートに `$model` でバインドされたリアクティブな注文モデル。子孫ノードはそれに対して相対的にフィールドをバインドします。
+- `page.flex.vertical`、`flex.horizontal`、`grid.c12`、`panel`、`tabs`、`callout`、`badge` によるレイアウトの構成。
+- `$label`、`$labelTooltip`、`$check`、`alwaysKeepMessageDOM` によるネイティブのラベルとバリデーション。
+- 埋め込みプレフィックスラベルを持つ書式入力（`input.number` と `data-hx-label-input-*` 属性）。
+- モデルの `locked` フラグによって駆動されるリアクティブな `$readonly`、`$disabled`、`$visible` 状態。
+- 行配列にバインドされたデータテーブル。ページコンテンツのセル、行インデックス、書式設定を持ちます。
+- リアクティブな状態変更を伴うアクションメニューとボタンバー。
+- 名前付きハンドル（`dialog.previewOrder`、`alert.question.discardConfirm`、`toast.success.savedToast`）で登録され、`context.overlay.show` を通じてトリガーされるオーバーレイテンプレート。
+- オーバーレイ内のネイティブなページコンテンツ。オーバーレイを開くときに渡されたモデルを受け取ります。

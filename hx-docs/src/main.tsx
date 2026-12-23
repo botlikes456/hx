@@ -19,6 +19,7 @@ import './styles/site.css';
 import {HxFrDefaults} from './lib/hx-fr';
 import {HxLzhDefaults} from './lib/hx-lzh';
 import {HxZhCnDefaults} from './lib/hx-zh-cn';
+import {DOCS_LOCALES} from './locales';
 import {detectLanguage, languageFromPath} from './lib/languages';
 import {CHU_LANGUAGE, CHU_THEME, applyTheme, getStoredTheme, themeForLanguage} from './lib/theme';
 import {router} from './router';
@@ -28,6 +29,9 @@ StdHxLanguages.install('en', HxI18NDefaults);
 StdHxLanguages.install('fr', HxFrDefaults);
 StdHxLanguages.install('zh-CN', HxZhCnDefaults);
 StdHxLanguages.install('lzh', HxLzhDefaults);
+for (const [code, locale] of Object.entries(DOCS_LOCALES)) {
+	StdHxLanguages.install(code, locale.componentDefaults);
+}
 
 // pick the language from the hash before the first render, so demos do not flash English
 const hashPath = window.location.hash.replace(/^#/, '') || '/';

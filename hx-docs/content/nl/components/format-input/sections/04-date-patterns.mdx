@@ -1,0 +1,7 @@
+## Datumpatronen
+
+Datumpatronen gebruiken het voorvoegsel `@d` en bepalen de veldvolgorde en scheidingstekens. Tijdens het bewerken wordt `.` geaccepteerd in plaats van `/`, `-`, `:` en staat `T` voor de spatie.
+
+Modelwaarden blijven in `options.valueFormat` (standaard `y/m/dTh:n:s`), onafhankelijk van het weergavepatroon — het veld `@d-mdy` hierboven leest nog steeds `2026/12/09` uit het model en rendert het als `12-09-2026`.
+
+<Demo id="date-patterns"/>

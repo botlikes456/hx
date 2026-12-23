@@ -1,0 +1,13 @@
+## Kit Integer
+
+Pola integer menggunakan awalan `@i` dan sengaja lebih ringan daripada kit number (`@n`): tanpa pengelompokan, tanpa desimal, tanpa token tanda — hanya batas bawah/atas opsional dan padding nol. Setidaknya satu batas (`l` atau `u`) wajib; `@i` kosong akan diturunkan. Batas dibandingkan sebagai string, sehingga nilai di luar `Number.MAX_SAFE_INTEGER` tetap eksak.
+
+| Pola | Arti |
+|---------|---------|
+| `@iu23z` | 0–23, ditampilkan dengan nol di depan (`09`) |
+| `@il-100u-10` | domain semuanya negatif, tandanya menjadi dapat diketik |
+| `@iu-10` | tanpa batas bawah, hingga -10 |
+
+Bandingkan dengan kit number di bawah: `@nugd7` mengelompokkan digit dan tidak bertanda; `@nd5f2` mengizinkan tanda dan dua desimal.
+
+<Demo id="integer-kit"/>

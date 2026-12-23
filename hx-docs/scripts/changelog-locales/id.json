@@ -1,0 +1,18 @@
+{
+	"title": "Log Perubahan",
+	"intro": "Catatan rilis untuk [`@hxbl/data`](/data/overview), [`@hxbl/components`](/components/overview) dan `@hxbl/page`. Ketiga paket diberi versi dan diterbitkan bersama dari repositori ini; halaman ini dihasilkan dari riwayat git dan diakumulasikan per rilis.",
+	"empty": "Catatan rilis dihasilkan dari riwayat repositori dan tidak tersedia di checkout ini.",
+	"noChanges": "Tidak ada perubahan yang tercatat.",
+	"groups": {
+		"feat": "Fitur",
+		"fix": "Perbaikan",
+		"perf": "Kinerja",
+		"docs": "Dokumentasi",
+		"refactor": "Refaktorisasi",
+		"build": "Build",
+		"ci": "CI",
+		"test": "Pengujian",
+		"chore": "Tugas Rutin",
+		"other": "Perubahan Lainnya"
+	}
+}

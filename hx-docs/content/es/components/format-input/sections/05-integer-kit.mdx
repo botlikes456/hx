@@ -1,0 +1,14 @@
+## Kit de enteros
+
+Los patrones de entero usan el prefijo `@i` y son deliberadamente más ligeros que el kit numérico (`@n`): sin agrupación, sin decimales, sin tokens de signo, solo un límite inferior/superior opcional y relleno con ceros. Se requiere al menos un límite (`l` o `u`); un `@i` simple se degrada. Los límites se comparan como cadenas, por lo que los valores más allá de `Number.MAX_SAFE_INTEGER` son exactos.
+
+| Patrón | Significado |
+|---------|---------|
+| `@iu23z` | 0–23, mostrado con cero inicial (`09`) |
+| `@il-100u-10` | dominio totalmente negativo, el signo se vuelve tecleable |
+| `@iu-10` | sin límite por debajo, hasta -10 |
+
+Compáralo con el kit numérico de abajo: `@nugd7` agrupa dígitos y no tiene signo; `@nd5f2` permite signo y dos decimales.
+
+<Demo id="integer-kit"/>
+

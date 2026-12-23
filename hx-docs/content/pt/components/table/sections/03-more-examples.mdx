@@ -1,0 +1,11 @@
+## Larguras de coluna
+
+Cada coluna declara uma `width` e a tabela não declara nenhuma: a tabela tem exatamente a soma das larguras das colunas (48 + 90 + 140 + 160 + 80 = 518) e não se estica até o contêiner.
+
+<Demo id="advanced"/>
+
+## Largura fixa da tabela
+
+As mesmas colunas, mas a própria tabela declara `width: 700px`. As larguras declaradas tornam-se mínimos: os 180px restantes são divididos igualmente entre as quatro colunas de dados (cada uma +45), enquanto a coluna de índice de linha permanece limitada a 48.
+
+<Demo id="fixed-table-width"/>

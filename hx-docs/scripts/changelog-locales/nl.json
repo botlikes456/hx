@@ -1,0 +1,18 @@
+{
+	"title": "Wijzigingslog",
+	"intro": "Release-opmerkingen voor [`@hxbl/data`](/data/overview), [`@hxbl/components`](/components/overview) en `@hxbl/page`. Alle drie de pakketten worden samen versioneerd en gepubliceerd vanuit deze repository; deze pagina wordt gegenereerd uit de git-geschiedenis en per release opgebouwd.",
+	"empty": "Release-opmerkingen worden gegenereerd uit de repositorygeschiedenis en zijn niet beschikbaar in deze checkout.",
+	"noChanges": "Geen wijzigingen vastgelegd.",
+	"groups": {
+		"feat": "Nieuwe functies",
+		"fix": "Oplossingen",
+		"perf": "Prestaties",
+		"docs": "Documentatie",
+		"refactor": "Refactoring",
+		"build": "Build",
+		"ci": "CI",
+		"test": "Tests",
+		"chore": "Onderhoud",
+		"other": "Overige wijzigingen"
+	}
+}

@@ -1,0 +1,17 @@
+# Esempio completo
+
+Questa pagina è un esempio completo ed eseguibile di `@hxbl/page` che combina le funzionalità principali del DSL in un'unica pagina: un modello `ERO.reactive` collegato alla radice, contenitori di layout, input con etichetta e validazione, schede, una tabella, azioni, una barra di bottoni, modelli di overlay e feedback tramite toast. Usa il bottone **Source** sotto la demo per vedere il codice completo.
+
+<Demo id="complete"/>
+
+## Cosa dimostra
+
+- Un modello reattivo d'ordine collegato alla radice con `$model`; i nodi discendenti collegano i campi relativi ad esso.
+- Composizione del layout con `page.flex.vertical`, `flex.horizontal`, `grid.c12`, `panel`, `tabs`, `callout` e `badge`.
+- Etichette native e validazione tramite `$label`, `$labelTooltip`, `$check` e `alwaysKeepMessageDOM`.
+- Input formattato con un'etichetta di prefisso embedded (`input.number` e attributi `data-hx-label-input-*`).
+- Stati reattivi `$readonly`, `$disabled` e `$visible` guidati dal flag `locked` del modello.
+- Una tabella dati collegata a un array di righe, con celle di contenuto di pagina, indice di riga e formattazione.
+- Menu di azioni e barra di bottoni con mutazioni reattive dello stato.
+- Modelli di overlay registrati con handle con nome (`dialog.previewOrder`, `alert.question.discardConfirm`, `toast.success.savedToast`) e attivati tramite `context.overlay.show`.
+- Contenuto di pagina nativo dentro gli overlay, che riceve il modello passato all'apertura dell'overlay.

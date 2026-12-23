@@ -1,0 +1,35 @@
+## Intestazioni multi-riga
+
+Le intestazioni si uniscono attraverso `rows` / `cols`; le celle nelle righe di intestazione successive dichiarano la propria `row` di partenza. La griglia le unisce in titoli di colonna raggruppati.
+
+<Demo id="multiheader"/>
+
+## Righe annidate
+
+Aggiungere una cella `{nested: true}` trasforma ogni riga dati in una riga espandibile. Con `rowIndex` attivo, l'operatore +/− condivide la colonna dell'indice di riga.
+
+<Demo id="nested"/>
+
+## Righe di gruppo
+
+Una funzione `columns` può aggiungere celle di gruppo sotto righe specifiche: le celle standard seguono la griglia delle colonne, le celle `fullLine` occupano l'intera larghezza.
+
+<Demo id="groups"/>
+
+## Paginazione
+
+`pagination` collega un paginatore di piè di pagina alla tabella. Lo slicing avviene nel corpo della tabella; `renderPrepare` restituisce le righe complete (filtrate) e fissa i totali sull'oggetto criteri sul posto.
+
+<Demo id="pagination"/>
+
+## Bottoni di piè di pagina integrati
+
+`buttons` abilita le azioni predefinite di piè di pagina — vengono renderizzate come barra di bottoni e agiscono direttamente sul modello collegato: `addInlineRow` (aggiunge una riga, facoltativamente da una factory), `removeSelectedRows` (la coda di rimozione riempita dalle checkbox delle righe), `removeRenderedRows` (la pagina corrente) e `removeAllRows`. `custom` inserisce contenuto extra accanto ad esse.
+
+<Demo id="add-remove"/>
+
+## Scorrimento orizzontale
+
+Con colonne iniziali fisse, la griglia scorre orizzontalmente mentre le prime colonne restano fisse. Una cella di gruppo a riga intera occupa la larghezza dello scrollport e resta fissa al bordo inline-start, così l'etichetta rimane visibile mentre il contenuto scorre sotto di essa.
+
+<Demo id="horizontal-scroll"/>

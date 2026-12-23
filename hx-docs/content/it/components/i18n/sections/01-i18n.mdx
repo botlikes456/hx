@@ -1,0 +1,356 @@
+# Internazionalizzazione (i18n)
+
+I componenti Hx hanno un sistema i18n integrato basato su un singleton `HxLanguageContext` e la convenzione del prefisso `~`. Supporta il cambio dinamico della lingua, chiavi di traduzione annidate e fallback automatico.
+
+---
+
+## Configurazione
+
+### Installare i pacchetti di lingua
+
+Usa `StdHxLanguages` per installare i dati di traduzione prima del render. Il registro parte vuoto: la libreria **non** installa automaticamente alcun pacchetto di lingua, quindi le etichette integrate renderizzano la propria chiave finché non installi un pacchetto. Per ottenere le etichette inglesi incluse, installa `HxI18NDefaults`:
+
+```ts
+import { StdHxLanguages, HxI18NDefaults } from '@hxbl/components';
+
+StdHxLanguages.install('en', HxI18NDefaults);
+```
+
+`StdHxLanguages.create(...)` installa più pacchetti in una volta. Questi mutatori restituiscono `void` — non si possono concatenare:
+
+```ts
+import { StdHxLanguages, HxLanguageProvider } from '@hxbl/components';
+
+StdHxLanguages.create({
+  en: {
+    Common: {
+      Save: 'Save',
+      Cancel: 'Cancel',
+      Delete: 'Delete',
+    },
+    App: {
+      Title: 'My Application',
+      Welcome: 'Welcome, {name}',
+    },
+  },
+  'zh-CN': {
+    Common: {
+      Save: '保存',
+      Cancel: '取消',
+      Delete: '删除',
+    },
+    App: {
+      Title: '我的应用',
+      Welcome: '欢迎，{name}',
+    },
+  },
+});
+```
+
+### Avvolgere l'app con il provider
+
+```tsx
+import { HxLanguageProvider } from '@hxbl/components';
+
+<HxLanguageProvider>
+  <App />
+</HxLanguageProvider>
+```
+
+Il provider inizializza automaticamente la lingua da `localStorage` (chiave `HX-LANGUAGE`), ripiegando su `configHxRoot().languageCode` (predefinito `"en"`).
+
+---
+
+## Configurazione globale
+
+```ts
+import { configHxRoot } from '@hxbl/components';
+
+configHxRoot({
+  languageCode: 'zh-CN',  // default language, used when no saved preference
+});
+```
+
+---
+
+## La convenzione del prefisso `~`
+
+Qualsiasi prop stringa che accetta contenuto i18n usa il prefisso `~` per marcarlo come chiave di traduzione:
+
+```tsx
+<HxButton text="~Common.Save" />              // resolved to language pack's Common.Save
+<HxLabel text="~App.Title" />                  // resolved to App.Title
+<HxBadge text="~Status.Active" color="success" />
+```
+
+Per visualizzare un carattere `~` letterale, eseguine l'escape con `\`:
+
+```tsx
+<HxLabel text="\~literal text" />  // displays "~literal text", not resolved as i18n
+```
+
+### `I18NUtils`
+
+```ts
+import { I18NUtils } from '@hxbl/components';
+
+I18NUtils.isI18NKey('~Common.Save');  // [true, 'Common.Save']
+I18NUtils.isI18NKey('\\~text');       // [false, '~text']
+I18NUtils.isI18NKey('plain');         // [false, 'plain']
+
+I18NUtils.addI18NPrefix('Common.Save');  // '~Common.Save'
+I18NUtils.delI18NPrefix('~Common.Save'); // 'Common.Save'
+```
+
+---
+
+## Componenti con supporto i18n
+
+### Prop di testo/etichetta (risoluzione automatica)
+
+Queste prop risolvono automaticamente le stringhe con prefisso `~`:
+
+| Componente | Prop | Note |
+|-----------|------|-------|
+| Button | `text` | Renderizzato tramite `HxLabel`, quindi solo un prefisso `~` attiva la risoluzione |
+| Label | `text` | Il prefisso `~` attiva la risoluzione i18n |
+| Badge | `text` | Come Label |
+
+### i18n reattivo (`valueUseI18N`)
+
+Quando `$field` è specificato e il valore del modello deve essere tradotto:
+
+```tsx
+// model.status contains an i18n key like "Status.Active"
+<HxButton $model={form} $field="status" valueUseI18N />
+<HxLabel $model={form} $field="status" valueUseI18N />
+<HxBadge $model={form} $field="status" valueUseI18N />
+```
+
+`valueUseI18N` non ha effetto quando `text` è usato direttamente (senza `$field`).
+
+### Etichette delle opzioni di select
+
+Le etichette delle opzioni in `HxSelect`, `HxMCheckbox`, `HxMRadio` sono renderizzate internamente come `HxLabel`, quindi le etichette con prefisso `~` vengono risolte automaticamente:
+
+```tsx
+const options = [
+  { value: 'active', label: '~Status.Active' },
+  { value: 'inactive', label: '~Status.Inactive' },
+];
+```
+
+### Chiavi i18n personalizzabili
+
+Alcuni componenti espongono prop di chiavi i18n per personalizzare le etichette integrate:
+
+**Select**:
+
+| Prop | Chiave predefinita | Inglese predefinito |
+|------|-------------|-----------------|
+| `placeholderKey` | `HxCommon.SelectPlaceholder` | "Please select..." |
+| `filterPlaceholderKey` | `HxCommon.SelectFilterPlaceholder` | "Filter..." |
+| `optionsOnLoadKey` | `HxCommon.SelectOptionsOnLoad` | "Options on loading..." |
+| `noOptionsKey` | `HxCommon.SelectNoOptions` | "No options" |
+
+`HxMSelect` espone le stesse quattro prop di chiave.
+
+**Upload**:
+
+| Prop | Chiave predefinita | Inglese predefinito |
+|------|-------------|-----------------|
+| `buttonUploadKey` | `HxCommon.ButtonUpload` | "Upload" |
+| `galleryUploadKey` | `HxCommon.GalleryUpload` | "Upload" |
+| `dndUploadKey` | `HxCommon.DndUpload` | "Click or drag file to this area to upload" |
+| `dndDescKey` | — | — |
+
+**Pagination**:
+
+| Etichetta | Chiavi predefinite |
+|-------|--------------|
+| Per pagina | `HxCommon.PerPage` ("/ Page") |
+| Totale elementi | `HxCommon.TotalItems1` ("Total") + `HxCommon.TotalItems2` ("Items") |
+
+**Bottoni dei dialoghi di alert**:
+
+| Bottone | Chiave predefinita | Inglese predefinito |
+|--------|-------------|-----------------|
+| OK | `HxCommon.OkButton` | "Ok" |
+| Cancel | `HxCommon.CancelButton` | "Cancel" |
+| Discard | `HxCommon.DiscardButton` | "Discard" |
+| Close | `HxCommon.CloseButton` | "Close" |
+| Dismiss (Toast) | `HxCommon.DismissButton` | "Dismiss" |
+| Yes | `HxCommon.YesButton` | "Yes" |
+| No | `HxCommon.NoButton` | "No" |
+
+**Chiavi generali** (definite in `HxI18NDefaults`):
+
+| Chiave | Inglese predefinito |
+|-----|-----------------|
+| `HxCommon.OkButton` | "Ok" |
+| `HxCommon.SaveButton` | "Save" |
+| `HxCommon.SubmitButton` | "Submit" |
+| `HxCommon.ApplyButton` | "Apply" |
+| `HxCommon.CancelButton` | "Cancel" |
+| `HxCommon.DiscardButton` | "Discard" |
+| `HxCommon.CloseButton` | "Close" |
+| `HxCommon.DismissButton` | "Dismiss" |
+| `HxCommon.YesButton` / `NoButton` | "Yes" / "No" |
+| `HxCommon.ClearButton` | "Clear" |
+| `HxCommon.SortAsc` / `SortDesc` | "Asc" / "Desc" |
+| `HxCommon.InputPlaceholder` | "Input here..." |
+| `HxCommon.SelectOptionNotFound` | "Option not found" |
+
+**DateTimePicker**:
+
+| Chiave | Inglese predefinito |
+|-----|-----------------|
+| `HxCommon.DtpPlaceholder` | "Pick a..." |
+| `HxCommon.DtpTodayButton` | "Today" |
+| `HxCommon.DtpNowButton` | "Now" |
+| `HxCommon.DtpStartOfDayButton` | "Start" |
+| `HxCommon.DtpNoonOfDayButton` | "Noon" |
+| `HxCommon.DtpEndOfDayButton` | "End" |
+
+**Table / Pagination**:
+
+| Chiave | Inglese predefinito |
+|-----|-----------------|
+| `HxCommon.TableNoData` | "No Data." |
+| `HxCommon.TableFuzzyPlaceholder` | "\"a b,c\" means \"a or (b and c)\", enter to search." |
+| `HxCommon.TableNoSortColumn` | "No sorted column" |
+| `HxCommon.TableAddToSort` | "Pick to sort" |
+| `HxCommon.TableNoMoreSortColumn` | "No more column" |
+| `HxCommon.TableFilterMatch` / `TableFilterNotMatch` | "matches" / "not matches" |
+| `HxCommon.TableFilterBetween` / `TableFilterNotBetween` | "between" / "not between" |
+| `HxCommon.TableNoFilterColumn` | "No filtered column" |
+| `HxCommon.TableFilterMatchPlaceholder` | "\"a b,c\" means \"a or (b and c)\"" |
+| `HxCommon.TableAddToFilter` | "Pick to filter" |
+| `HxCommon.TableNoMoreFilterColumn` | "No more column" |
+| `HxCommon.TableClearCriteria` | "Clear All" |
+| `HxCommon.OfTotalPages` | "/" |
+| `HxCommon.TotalComma` | "," |
+| `HxCommon.PerPage` | "/ Page" |
+| `HxCommon.TotalItems1` / `TotalItems2` | "Total" / "Items" |
+
+**Messaggi di errore di upload**:
+
+| Errore | Chiave predefinita | Inglese predefinito |
+|-------|-------------|-----------------|
+| Oltre la dimensione massima | `HxCommon.UploadOverMaxSize` | "Over max file size." |
+| Oltre il numero massimo | `HxCommon.UploadOverMaxCount` | "Over max file count, ignored." |
+| Non accettabile | `HxCommon.UploadNotAcceptable` | "File type not acceptable." |
+| Errore di lettura | `HxCommon.UploadReadFileError` | "Failed to read file, ignored." |
+| Upload fallito | `HxCommon.UploadError` | "Upload failed." |
+
+### Override delle chiavi integrate
+
+Per personalizzare qualsiasi etichetta integrata, includi la chiave corrispondente nel tuo pacchetto di lingua:
+
+```ts
+StdHxLanguages.install('en', {
+  HxCommon: {
+    OkButton: 'Confirm',
+    CancelButton: 'Go Back',
+    SelectPlaceholder: 'Choose an option...',
+    ButtonUpload: 'Add File',
+  },
+});
+```
+
+In alternativa, passa una stringa personalizzata direttamente alla prop del componente:
+
+```tsx
+<HxSelect placeholder="Pick one..." />                         // plain string
+<HxUpload buttonUploadKey="Add Files" />                       // plain string
+<HxUpload buttonUploadKey="~MyApp.UploadLabel" />              // i18n key
+```
+
+---
+
+## Cambio di lingua
+
+### Cambio programmatico
+
+```ts
+import { HxLanguageContext } from '@hxbl/components';
+
+HxLanguageContext.switchTo('zh-CN');
+```
+
+Tutti i componenti si ri-renderizzano con la nuova lingua. La preferenza viene salvata in `localStorage` (chiave `HX-LANGUAGE`). L'attributo `data-hx-language` sugli elementi radice viene aggiornato automaticamente.
+
+### Uso dell'hook
+
+```tsx
+import { useHxLanguage } from '@hxbl/components';
+
+function LanguageSwitcher() {
+  const lang = useHxLanguage();
+
+  return (
+    <select
+      value={lang.current()}
+      onChange={(e) => lang.switchTo(e.target.value)}
+    >
+      <option value="en">English</option>
+      <option value="zh-CN">中文</option>
+    </select>
+  );
+}
+```
+
+`useHxLanguage()` restituisce:
+
+| Metodo | Descrizione |
+|--------|-------------|
+| `switchTo(code)` | Passa al codice di lingua indicato |
+| `current()` | Ottiene il codice di lingua corrente |
+| `get(key)` | Ottiene il contenuto tradotto per una chiave (supporta percorsi annidati come `"Common.Save"`) |
+| `initialize()` | Riesegue l'inizializzazione (preferenza salvata → predefinito configurato) |
+| `on(listener)` | Registra un listener di cambiamento di lingua |
+| `off(listener)` | Rimuove un listener di cambiamento di lingua |
+
+### Ascolto dei cambiamenti di lingua
+
+```ts
+import { HxLanguageContext } from '@hxbl/components';
+
+const listener = (languageCode: string, type: string) => {
+  console.log(`Language changed to ${languageCode} (${type})`);
+  // type is 'language-code-change' or 'languages-change'
+};
+HxLanguageContext.on(listener);
+
+// Remember to clean up
+HxLanguageContext.off(listener);
+```
+
+---
+
+## Fallback della lingua
+
+Quando una chiave di traduzione non viene trovata nel pacchetto di lingua corrente, il sistema ripiega automaticamente:
+
+1. Prova il codice di lingua esatto (ad esempio `"zh-CN"`)
+2. Prova la lingua genitore (ad esempio `"zh"`)
+3. Prova la lingua predefinita (da `configHxRoot`)
+4. Restituisce la chiave stessa come valore visualizzato
+
+Ciò significa che devi fornire traduzioni solo per le lingue che supporti attivamente. Le chiavi mancanti mostreranno i propri nomi come indicatore visibile.
+
+---
+
+## Attributi data
+
+| Attributo | Impostato su | Valore |
+|-----------|--------|-------|
+| `data-hx-language` | `[data-hx-root]`, `[data-hx-portal-root]` | Codice della lingua corrente (ad esempio `"zh-CN"`) |
+
+Usalo per CSS specifici della lingua:
+
+```css
+[data-hx-language="zh-CN"] [data-hx-button] {
+  /* Chinese-specific button styles */
+}
+```

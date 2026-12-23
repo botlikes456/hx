@@ -1,0 +1,11 @@
+## Spaltenbreiten
+
+Jede Spalte deklariert eine `width` und die Tabelle deklariert keine: Die Tabelle ist genau die Summe der Spaltenbreiten (48 + 90 + 140 + 160 + 80 = 518) und dehnt sich nicht auf den Container aus.
+
+<Demo id="advanced"/>
+
+## Feste Tabellenbreite
+
+Dieselben Spalten, aber die Tabelle selbst deklariert `width: 700px`. Die deklarierten Breiten werden zu Mindestbreiten: Die verbleibenden 180px werden gleichmäßig auf die vier Datenspalten verteilt (je +45), während die Zeilenindex-Spalte bei 48 gedeckelt bleibt.
+
+<Demo id="fixed-table-width"/>

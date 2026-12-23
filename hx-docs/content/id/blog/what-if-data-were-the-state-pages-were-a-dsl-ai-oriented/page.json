@@ -1,0 +1,4 @@
+{
+  "title": "Bagaimana jika data adalah state, halaman adalah DSL, dan seluruh stack berorientasi AI?",
+  "description": "Empat gagasan HX — model reaktif, pengikatan otomatis, React tanpa state, dan DSL halaman — serta mengapa gagasan-gagasan itu membuat halaman dapat dibaca oleh manusia maupun agen AI."
+}

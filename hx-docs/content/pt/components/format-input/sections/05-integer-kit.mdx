@@ -1,0 +1,13 @@
+## Kit de inteiros
+
+Os padrões de inteiro usam o prefixo `@i` e são deliberadamente mais leves que o kit numérico (`@n`): sem agrupamento, sem decimais, sem tokens de sinal — apenas um limite inferior/superior opcional e preenchimento com zeros. Pelo menos um limite (`l` ou `u`) é obrigatório; um `@i` isolado é rebaixado. Os limites são comparados como strings, de modo que valores além de `Number.MAX_SAFE_INTEGER` permanecem exatos.
+
+| Padrão | Significado |
+|---------|---------|
+| `@iu23z` | 0–23, exibido com zero à esquerda (`09`) |
+| `@il-100u-10` | domínio totalmente negativo, o sinal se torna digitável |
+| `@iu-10` | sem limite inferior, até -10 |
+
+Compare com o kit numérico abaixo: `@nugd7` agrupa dígitos e não tem sinal; `@nd5f2` permite um sinal e dois decimais.
+
+<Demo id="integer-kit"/>

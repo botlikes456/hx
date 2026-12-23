@@ -1,0 +1,41 @@
+Enkele radioknop gebonden aan een modelfeld.
+
+`HxWithCheckRadio` voegt validatie toe (zie [WithCheck](/components/with-check)).
+
+```tsx
+<HxRadio $model={form} $field="gender" values={['male', 'female']} text="Male" />
+
+// Allow deselect by clicking the already-checked radio
+<HxRadio
+  $model={form} $field="option"
+  values={['A', undefined]}
+  allowUnchecked
+  text="Option A"
+/>
+```
+
+## Props
+
+| Prop | Type | Standaard | Beschrijving |
+|------|------|---------|-------------|
+| `$model` | `HxObject<T>` | — | Reactief model |
+| `$field` | `ModelPath<T> \| HxDataPath` | — | Pad naar een modelfeld |
+| `values` | `[checkedVal, uncheckedVal, checkFn?]` | `[true, false]` | De 1e waarde = aangevinkt, de 2e = niet aangevinkt. Het optionele 3e element `(modelValue) => boolean` wordt alleen aangeroepen wanneer de modelwaarde gelijk is aan geen van de eerste twee |
+| `allowUnchecked` | `boolean` | `false` | Sta toe dat een al aangevinkte radio wordt gedeselecteerd; geldt voor klikken en toetsenbord |
+| `text` | `ReactNode` | — | Labeltekst naast de radioknop |
+| `enterToSwitchValue` | `boolean` | `false` | Enter-toets schakelt |
+| `spaceToSwitchValue` | `boolean` | `true` | Spatiebalk schakelt |
+| `$visible` | `VisiblePropValue<T>` | `true` | Dezelfde drie vormen als `$disabled`, via `HxEditSingleFieldProps` |
+| `$disabled` | `DisabledPropValue<T>` | — | Blokkeert klikken en toetsenbord en verwijdert het besturingselement uit de tabvolgorde |
+| `$change` | `ChangePropValue<T>` | — | Listener(s) die met `(event, model, context)` worden aangeroepen wanneer een bewaakt pad verandert |
+
+## Rendering en events
+
+Het besturingselement rendert een ARIA `<span role="radio">`, geen native `<input>`. Schakelen roept alleen `ERO.setValue` aan en rendert opnieuw, dus er wordt geen native `change`-event afgevuurd — reageer via `$model` / `$field` of `onClick` op de root.
+
+## Globale configuratie
+
+```ts
+import { configHxRadio } from '@hxbl/components';
+configHxRadio({ spaceToSwitchValue: true, allowUnchecked: false });
+```

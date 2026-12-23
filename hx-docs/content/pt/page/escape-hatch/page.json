@@ -1,0 +1,4 @@
+{
+  "title": "Mecanismos de escape",
+  "description": "Renderize componentes HX e componentes React arbitrários com hxc e rc."
+}

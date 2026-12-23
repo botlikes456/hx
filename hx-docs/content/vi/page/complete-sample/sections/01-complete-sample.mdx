@@ -1,0 +1,17 @@
+# Ví dụ hoàn chỉnh
+
+Trang này là một ví dụ `@hxbl/page` hoàn chỉnh, chạy được, kết hợp các tính năng cốt lõi của DSL trong một trang: một model `ERO.reactive` được liên kết ở gốc, các container bố cục, input có nhãn và kiểm tra hợp lệ, tab, bảng, hành động, thanh nút, mẫu overlay và phản hồi toast. Dùng nút **Source** dưới demo để xem toàn bộ mã.
+
+<Demo id="complete"/>
+
+## Những gì được minh họa
+
+- Một model đơn hàng reactive được liên kết ở gốc với `$model`; các node hậu duệ liên kết các trường tương đối với nó.
+- Kết hợp bố cục với `page.flex.vertical`, `flex.horizontal`, `grid.c12`, `panel`, `tabs`, `callout` và `badge`.
+- Nhãn native và kiểm tra hợp lệ qua `$label`, `$labelTooltip`, `$check` và `alwaysKeepMessageDOM`.
+- Input định dạng với nhãn tiền tố nhúng (`input.number` và thuộc tính `data-hx-label-input-*`).
+- Trạng thái reactive `$readonly`, `$disabled` và `$visible` được điều khiển bởi cờ `locked` của model.
+- Một bảng dữ liệu liên kết với mảng hàng, với các ô nội dung trang, chỉ số hàng và định dạng.
+- Menu hành động và thanh nút với các thay đổi trạng thái reactive.
+- Mẫu overlay được đăng ký bằng các handle đặt tên (`dialog.previewOrder`, `alert.question.discardConfirm`, `toast.success.savedToast`) và kích hoạt qua `context.overlay.show`.
+- Nội dung trang native bên trong overlay, nhận model được truyền khi overlay mở.

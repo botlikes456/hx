@@ -1,0 +1,36 @@
+## Encabezados de varias filas
+
+Los encabezados se fusionan a través de `rows` / `cols`; las celdas en filas de encabezado posteriores declaran su `row` inicial. La cuadrícula las fusiona en títulos de columna agrupados.
+
+<Demo id="multiheader"/>
+
+## Filas anidadas
+
+Añadir una celda `{nested: true}` convierte cada fila de datos en una fila expandible. Con `rowIndex` activado, el operador +/− comparte la columna de índice de fila.
+
+<Demo id="nested"/>
+
+## Filas de grupo
+
+Una función `columns` puede añadir celdas de grupo bajo filas específicas: las celdas estándar siguen la cuadrícula de columnas, las celdas `fullLine` ocupan todo el ancho.
+
+<Demo id="groups"/>
+
+## Paginación
+
+`pagination` conecta un paginador de pie en la tabla. El corte ocurre en el cuerpo de la tabla; `renderPrepare` devuelve las filas completas (filtradas) y corrige los totales en el objeto de criterios en su lugar.
+
+<Demo id="pagination"/>
+
+## Botones integrados del pie
+
+`buttons` opta por las acciones predefinidas del pie: se renderizan como una barra de botones y actúan directamente sobre el modelo enlazado: `addInlineRow` (añade una fila, opcionalmente desde una fábrica), `removeSelectedRows` (la cola de eliminación llenada por las casillas de fila), `removeRenderedRows` (la página actual) y `removeAllRows`. `custom` inserta contenido extra a su lado.
+
+<Demo id="add-remove"/>
+
+## Desplazamiento horizontal
+
+Con columnas iniciales fijas, la cuadrícula se desplaza horizontalmente mientras las primeras columnas permanecen fijadas. Una celda de grupo de línea completa toma el ancho del viewport de desplazamiento y permanece fijada al borde de inicio en línea, de modo que la etiqueta sigue visible mientras el contenido se desplaza por debajo.
+
+<Demo id="horizontal-scroll"/>
+

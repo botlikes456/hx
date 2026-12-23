@@ -1,0 +1,82 @@
+ヘッダーナビゲーションとボディ切り替えを備えたタブ付きコンテンツ。各タブは `content` 配列内のオブジェクトとして定義されます。
+
+アクティブタブのインジケーターとヘッダースクロールは論理オフセットを使用します。RTL 方向では、タブは右から左にレイアウトされ、インジケーターはインライン開始（右）端から位置決めされ、オーバーフローの more タブドロップダウンはインライン終了（左）端に固定されます。
+
+```tsx
+<HxTabs
+  $model={form}
+  content={[
+    { mark: 'general', header: 'General', body: <GeneralTab />, defaultActive: true },
+    { mark: 'security', header: 'Security', body: <SecurityTab /> },
+    { mark: 'billing', header: 'Billing', body: <BillingTab />,
+      $disabled: {on: 'canBill', handle: (_ev, m) => !m.canBill, default: (m) => !m.canBill} },
+  ]}
+  border
+  borderRadius="md"
+  contentPaddingX="lg"
+  restoreScroll
+/>
+```
+
+## Props
+
+| Prop | 型 | デフォルト | 説明 |
+|------|------|---------|-------------|
+| `$model` | `HxObject<T>` | — | リアクティブモデル、すべてのタブボディに渡されます |
+| `$field` | `ModelPath<T> \| HxDataPath` | — | ネストされたモデルフィールドパス |
+| `content` | `HxTab[]` | **必須** | タブ定義の配列 |
+| `border` | `boolean` | `false` | ヘッダーストリップとコンテンツ領域の周りにボーダーを表示; オンのとき、スライドするアクティブインジケーターは隠れます |
+| `borderRadius` | `HxTabsBorderRadius` | — | 角の丸み |
+| `contentPaddingX` | `HxTabsPaddingX` | — | ボディの水平 padding。12px のフォールバックは `padding-x` も `padding-y` も設定されていない場合にのみ適用されます |
+| `contentPaddingT` | `HxTabsPaddingT` | — | ボディの上方向の padding |
+| `contentPaddingB` | `HxTabsPaddingB` | — | ボディの下方向の padding |
+| `contentContainerType` | `'block' \| 'flex' \| 'grid'` | `'grid'` | タブボディコンテンツの CSS display |
+| `restoreScroll` | `boolean` | `true` | 以前に表示したタブに戻ったときにスクロール位置を復元 |
+
+## HxTab の定義
+
+`content` の各要素:
+
+| Prop | 型 | 必須 | 説明 |
+|------|------|----------|-------------|
+| `mark` | `string` | いいえ | プログラムによるナビゲーションに使用され、`data-hx-tab-mark` の値としても使用される一意の識別子 |
+| `header` | `ReactNode` | いいえ | タブヘッダーにレンダリングされるコンテンツ |
+| `body` | `ReactNode` | いいえ | このタブがアクティブなときにレンダリングされるコンテンツ |
+| `defaultActive` | `boolean` | いいえ | 最初にアクティブなタブ; なければ最初のタブがアクティブ |
+| `$visible` | `VisiblePropValue<T>` | いいえ | 真偽値、マウント時/親の再レンダリング時に評価される関数、または `{on, handle}` モニター。非表示のタブは `data-hx-visible="no"` でレンダリングされます; ボディはマウントされたまま（非アクティブのボディは `display: none`）なので、タブの状態は保持されます。非表示のタブはオーバーフローの more ドロップダウンに入らず、`active()` を含めアクティブ化できません。アクティブなタブが非表示になると、アクティベーションは利用可能な最も近いタブへ自動的に進みます |
+| `$disabled` | `DisabledPropValue<T>` | いいえ | 真偽値、マウント時/親の再レンダリング時に評価される関数、または `{on, handle}` モニター — 選択できません; アクティブなタブが無効になると同じように自動的に進みます |
+
+## サブコンポーネント
+
+内部の `HxTabsHeader` / `HxTabsBody` / `HxTabHeader` / `HxTabBody` はパッケージの barrel から**エクスポートされません**。
+
+- **`HxTabsHeader`** — タブヘッダーの行。スライドするアクティブインジケーターとオーバーフローの「more」セレクターを含みます
+- **`HxTabsBody`** — すべてのタブボディのコンテナ
+- **`HxTabHeader`** — 個々のタブヘッダー（クリックまたはキーボードで切り替え）
+- **`HxTabBody`** — 個々のタブボディ; 非アクティブのボディはマウントされたままで `display: none` で隠されます
+
+## キーボード操作
+
+- **Enter / Space** — フォーカスされたタブヘッダーをアクティブ化
+- **Tab** — ブラウザの通常の順序でヘッダー行 / アクティブタブコンテンツにフォーカスを移動
+
+グループレベルの Arrow Left / Right ナビゲーションはありません。各ヘッダーが独自のタブストップです。
+
+## Hooks
+
+- `useHxTabs()` — イベント駆動のコンテナコンテキスト: `getActiveMarkAndIndex`、`checkActive`、`checkActiveable`、`active`、`doActive`、`activeChanged`、それぞれに `on…` / `off…` リスナー
+- `useHxTabHeader()` — イベント駆動のタブヘッダーコンテキスト: `checkActive`、`active`、リスナー登録のみ
+- `useHxTabBody()` — イベント駆動のタブボディコンテキスト: `checkActive`、`checkActiveable`、`active({markOrIndex, activeCheck?, activeableCheck?})` — タブ内のコンポーネントが自身でタブをアクティブ化できるようにします
+
+これらのフックはパッケージの barrel からエクスポートされます。タブのサブツリー外からは階層を通じて到達します: `findClosestHxTabs(useHxContext())` / `findClosestHxTabBody(useHxContext())`（[Hooks](/components/hooks#usehxhierarchy) を参照）。
+
+## ネイティブ DOM イベント
+
+すべてのイベントが転送されます。実際には、タブの切り替えはヘッダーのクリックとキーボード操作を通じて内部的に処理されます。タブヘッダーの `onClick` は利用可能ですが通常不要です — 代わりに `$model` バインディングまたは共有コンテキストを通じて反応してください。
+
+## グローバル設定
+
+```ts
+import { configHxTabs } from '@hxbl/components';
+configHxTabs({ restoreScroll: true, containerType: 'grid' });
+```

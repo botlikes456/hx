@@ -1,0 +1,13 @@
+## Bộ số nguyên
+
+Mẫu số nguyên dùng tiền tố `@i` và cố ý nhẹ hơn bộ số (`@n`): không nhóm, không số thập phân, không token dấu — chỉ có giới hạn dưới/trên tùy chọn và đệm số 0. Bắt buộc phải có ít nhất một giới hạn (`l` hoặc `u`); `@i` trần sẽ bị hạ cấp. Các giới hạn so sánh như chuỗi, nên các giá trị vượt `Number.MAX_SAFE_INTEGER` vẫn chính xác.
+
+| Mẫu | Ý nghĩa |
+|---------|---------|
+| `@iu23z` | 0–23, hiển thị với số 0 đứng đầu (`09`) |
+| `@il-100u-10` | miền hoàn toàn âm, dấu trở nên có thể nhập |
+| `@iu-10` | không giới hạn phía dưới, tối đa -10 |
+
+So sánh với bộ số bên dưới: `@nugd7` nhóm chữ số và không dấu; `@nd5f2` cho phép dấu và hai số thập phân.
+
+<Demo id="integer-kit"/>

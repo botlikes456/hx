@@ -1,0 +1,13 @@
+## Kit interi
+
+I pattern interi usano il prefisso `@i` e sono volutamente più leggeri del kit numerico (`@n`): niente raggruppamento, niente decimali, niente token di segno — solo un limite inferiore/superiore facoltativo e il padding con zeri. È richiesto almeno un limite (`l` o `u`); un `@i` da solo viene declassato. I limiti vengono confrontati come stringhe, quindi i valori oltre `Number.MAX_SAFE_INTEGER` restano esatti.
+
+| Pattern | Significato |
+|---------|---------|
+| `@iu23z` | 0–23, visualizzato con zero iniziale (`09`) |
+| `@il-100u-10` | dominio tutto negativo, il segno diventa digitabile |
+| `@iu-10` | senza limite inferiore, fino a -10 |
+
+Confronta con il kit numerico qui sotto: `@nugd7` raggruppa le cifre e non ha segno; `@nd5f2` consente un segno e due decimali.
+
+<Demo id="integer-kit"/>

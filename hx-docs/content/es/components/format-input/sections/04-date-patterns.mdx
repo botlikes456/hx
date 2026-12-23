@@ -1,0 +1,8 @@
+## Patrones de fecha
+
+Los patrones de fecha usan el prefijo `@d` y controlan el orden de los campos y los separadores. Mientras se edita, se acepta `.` en lugar de `/`, `-`, `:` y `T` en lugar del espacio.
+
+Los valores del modelo permanecen en `options.valueFormat` (`y/m/dTh:n:s` por defecto), independientemente del patrón de visualización: el campo `@d-mdy` anterior sigue leyendo `2026/12/09` del modelo y lo renderiza como `12-09-2026`.
+
+<Demo id="date-patterns"/>
+

@@ -1,0 +1,7 @@
+## Pola Tanggal
+
+Pola tanggal menggunakan awalan `@d` dan mengontrol urutan field serta pemisah. Saat mengedit, `.` diterima sebagai pengganti `/`, `-`, `:`, dan `T` menggantikan spasi.
+
+Nilai model tetap dalam `options.valueFormat` (default `y/m/dTh:n:s`), terlepas dari pola tampilan — field `@d-mdy` di atas tetap membaca `2026/12/09` dari model dan merendernya sebagai `12-09-2026`.
+
+<Demo id="date-patterns"/>

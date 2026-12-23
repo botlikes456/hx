@@ -1,0 +1,17 @@
+# Contoh Lengkap
+
+Halaman ini adalah contoh `@hxbl/page` lengkap yang dapat dijalankan dan menggabungkan fitur inti DSL dalam satu halaman: model `ERO.reactive` yang terikat di root, kontainer tata letak, input berlabel dan tervalidasi, tab, tabel, aksi, button bar, templat overlay, dan umpan balik toast. Gunakan tombol **Source** di bawah demo untuk melihat kode lengkapnya.
+
+<Demo id="complete"/>
+
+## Yang Ditunjukkan
+
+- Model pesanan reaktif yang terikat di root dengan `$model`; node turunan mengikat field relatif terhadapnya.
+- Komposisi tata letak dengan `page.flex.vertical`, `flex.horizontal`, `grid.c12`, `panel`, `tabs`, `callout`, dan `badge`.
+- Label native dan validasi melalui `$label`, `$labelTooltip`, `$check`, dan `alwaysKeepMessageDOM`.
+- Input terformat dengan label prefix tertanam (`input.number` dan atribut `data-hx-label-input-*`).
+- State reaktif `$readonly`, `$disabled`, dan `$visible` yang digerakkan oleh flag `locked` milik model.
+- Tabel data yang terikat ke array baris, dengan sel konten halaman, indeks baris, dan pemformatan.
+- Menu actions dan button bar dengan mutasi state reaktif.
+- Templat overlay yang didaftarkan dengan handle bernama (`dialog.previewOrder`, `alert.question.discardConfirm`, `toast.success.savedToast`) dan dipicu melalui `context.overlay.show`.
+- Konten halaman native di dalam overlay, yang menerima model yang diteruskan saat overlay dibuka.

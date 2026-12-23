@@ -1,0 +1,11 @@
+## Vários sistemas de calendário
+
+O popup segue `calendarLocale`; o provedor de cada calendário não gregoriano precisa ser habilitado antes (`Date*Utils.enable()`). Abra qualquer seletor para ver o cabeçalho específico do calendário, os nomes dos meses e o tratamento de eras. A entrada numérica mantém o formato gregoriano `y/m/d`, a menos que `displayFormat` seja uma função.
+
+<Demo id="calendars"/>
+
+## Data e hora
+
+As partes de hora são detectadas a partir de `displayFormat`. Os popups abaixo adicionam colunas de hora / minuto / segundo e os atalhos Início / Meio-dia / Fim; o segundo seletor para nos minutos.
+
+<Demo id="time"/>

@@ -1,5 +1,7 @@
 // Site navigation. The structure is shared by every language; area and group
 // labels are translated, while page titles come from each language's page.json.
+import {DOCS_LOCALES} from './locales';
+
 export interface NavGroup {
 	label: string;
 	slugs: string[];
@@ -142,6 +144,10 @@ const NAV_TRANSLATIONS: Record<string, NavTranslations> = {
 		}
 	}
 };
+
+for (const [code, locale] of Object.entries(DOCS_LOCALES)) {
+	NAV_TRANSLATIONS[code] = locale.nav;
+}
 
 /** Navigation for a language, falling back to the English labels for missing entries. */
 export const getNavAreas = (lang: string): NavArea[] => {

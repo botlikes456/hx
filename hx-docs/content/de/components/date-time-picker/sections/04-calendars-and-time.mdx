@@ -1,0 +1,11 @@
+## Mehrere Kalendersysteme
+
+Das Popup folgt `calendarLocale`; der Provider jedes nicht-gregorianischen Kalenders muss zuerst aktiviert werden (`Date*Utils.enable()`). Öffne einen beliebigen Picker, um die kalenderspezifische Kopfzeile, Monatsnamen und Epochenbehandlung zu sehen. Das numerische Eingabefeld behält den gregorianischen `y/m/d`, sofern `displayFormat` keine Funktion ist.
+
+<Demo id="calendars"/>
+
+## Datum und Uhrzeit
+
+Uhrzeitteile werden aus `displayFormat` erkannt. Die Popups unten ergänzen Stunden-/Minuten-/Sekundenspalten und die Kurzbefehle Start / Mittag / Ende; der zweite Picker endet bei Minuten.
+
+<Demo id="time"/>

@@ -1,0 +1,7 @@
+## Datumsmuster
+
+Datumsmuster verwenden das Präfix `@d` und steuern Feldreihenfolge und Trennzeichen. Beim Bearbeiten wird `.` für `/`, `-`, `:` akzeptiert und `T` steht für das Leerzeichen.
+
+Modellwerte bleiben in `options.valueFormat` (Standard `y/m/dTh:n:s`) unabhängig vom Anzeigemuster — das Feld `@d-mdy` oben liest trotzdem `2026/12/09` aus dem Modell und rendert es als `12-09-2026`.
+
+<Demo id="date-patterns"/>

@@ -1,4 +1,5 @@
 import type {DocsTheme} from './theme';
+import {DOCS_LOCALES} from '../locales';
 
 export interface DocsStrings {
 	searchTrigger: string;
@@ -141,6 +142,9 @@ const lzh: DocsStrings = {
 };
 
 const translations: Record<string, Partial<DocsStrings>> = {en, fr, 'zh-CN': zhCN, lzh};
+for (const [code, locale] of Object.entries(DOCS_LOCALES)) {
+	translations[code] = locale.docsStrings;
+}
 
 /** UI strings for a language, falling back to English for missing keys. */
 export const getDocsStrings = (lang: string): DocsStrings => ({
