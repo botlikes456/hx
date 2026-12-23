@@ -1,1 +1,0 @@
-import{nt as e,t,zt as n}from"./index-D1n5frIp.js";var r=t(),i=()=>(0,r.jsx)(e,{border:!0,borderRadius:`md`,paddingX:`md`,paddingT:`md`,paddingB:`md`,style:{width:240},children:(0,r.jsx)(n,{text:`Boxed content`})});export{i as default};

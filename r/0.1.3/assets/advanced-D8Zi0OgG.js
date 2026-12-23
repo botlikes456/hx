@@ -1,1 +1,0 @@
-import{cr as e,rt as t,t as n,vt as r}from"./index-D1n5frIp.js";var i=n(),a=e.reactive({locked:!0}),o=()=>(0,i.jsxs)(r,{direction:`dir-x`,gapX:`sm`,children:[(0,i.jsx)(t,{$model:a,text:`Save`,$disabled:{on:`locked`,handle:(e,t)=>!!t.locked,default:e=>!!e.locked}}),(0,i.jsx)(t,{text:`Force save`,variant:`outline`})]});export{o as default};

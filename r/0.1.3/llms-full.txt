@@ -1,4 +1,294 @@
 ---
+# Blog (/en/blog/overview)
+
+# Blog
+
+Articles and notes about HX, its design decisions and the ideas behind it.
+
+- [What if data were the state, pages were a DSL, and the whole stack was AI-oriented?](/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented) — Why HX exists, and what changes when the model owns state, pages are plain data, and the whole stack is designed to be read by AI agents.
+
+---
+# What if data were the state, pages were a DSL, and the whole stack was AI-oriented? (/en/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented)
+
+# What if data were the state, pages were a DSL, and the whole stack was AI-oriented?
+
+*No useState copies. No useEffect syncing. No useRef plumbing. Just reactive models, automatic binding, a page DSL — and a vocabulary AI agents can read.*
+
+*Also published on [Medium](https://medium.com/@bradwoo8621/what-if-data-were-the-state-pages-were-a-dsl-and-the-whole-stack-was-ai-oriented-0b1f3763d6ad).*
+
+There are already many React component libraries. Some are beautifully designed, some have hundreds of components, some ship every accessibility primitive you could ask for. Adding another one needs a reason better than "the existing ones did not fit our taste."
+
+HX is our answer to that question: **data is the state, and a page is a DSL.** It exists for one reason — **most React component libraries leave the hard part to the application.**
+
+They give you a button, an input, a table and a dialog. Then the application has to decide where the data lives, how a form field reaches it, how a validation message reaches the field, how a disabled button knows the form is invalid, how a table and a form stay in sync, and how to keep the whole thing from turning into a pile of `useState`, `onChange` and `useEffect` hooks. That glue code is where most enterprise React applications spend their time — and where most of their bugs live.
+
+HX takes a position on that question instead of leaving it open. It is not just a set of widgets; it is a small stack of four connected ideas:
+
+1. **Reactive Model** — a framework-agnostic data layer with path-addressed change events.
+2. **Auto Binding** — components read and write the model through `$model` and `$field`.
+3. **Stateless React** — business state lives in the model, not in components.
+4. **DSLilize** — a whole page can be described as a readable tree of data.
+
+The four ideas are the reason the library exists. Everything else follows from them — including the AI-oriented layer: because a page is a data tree with a shipped, tested vocabulary, a human or an agent can generate and validate it against the same contract. They also change how enterprise teams split the work: a designer or business analyst can describe a page in the same tree a programmer later deepens in place, without rewriting it.
+
+## The glue code problem
+
+Here is the typical React form — the pattern every React developer has written a hundred times:
+
+```tsx
+const [user, setUser] = useState({name: '', email: ''});
+
+<Input
+  value={user.name}
+  onChange={event => setUser({...user, name: event.target.value})}
+/>
+<Input
+  value={user.email}
+  onChange={event => setUser({...user, email: event.target.value})}
+/>
+```
+
+It starts small. Then you add a form library to handle validation, a shared store to sync two panels, a derived state or `useEffect` to disable a button when a field is empty, a copy of the row data for the table, and a reset action that has to remember every field. Each copy of the state is another place where the value can drift.
+
+None of this is a criticism of React. React's controlled-component model is simple and predictable. But it means every component library built on top of it has to hand the application the same wiring problem back.
+
+HX solves it in the data layer.
+
+## 01 — Reactive Model
+
+`@hxbl/data` is a proxy-based reactive model with **path-addressed change events**. You create a plain object, wrap it with `reactive()`, and mutate it like ordinary JavaScript:
+
+```ts
+import {reactive, ERO} from '@hxbl/data';
+
+const order = reactive({
+  customer: {name: 'Ada Lovelace', email: 'ada@example.com'},
+  amount: 1250.5
+});
+
+ERO.on(order, 'customer.name', event => {
+  console.log(`${event.pathToRoot}: ${event.oldValue} -> ${event.newValue}`);
+});
+
+order.customer.name = 'Grace Hopper';
+```
+
+The event carries the path (`customer.name` or `items.[0].quantity`), the old value and the new value. Wildcards work too: `customer.*` watches the whole subtree, `*` watches everything. Arrays are reactive as well, so `push`, `splice`, `sort` and friends emit changes.
+
+There is no React state involved at this level. The model is a mutable store that can be read synchronously from anywhere — an event handler, a validation function, a service, a test — without asking React for the current value.
+
+## 02 — Auto Binding
+
+The components bind to that model directly:
+
+```tsx
+<HxInput $model={order} $field="customer.name" />
+<HxLabel $model={order} $field="customer.name" />
+```
+
+There is no `value` / `onChange` pair to write. Typing in the input writes through the proxy, and every component subscribed to that path updates — whether it sits next to the input, in another tab, in a table cell, or in a toolbar that depends on it. No shared context, event bus or parent re-render is needed; cross-component sync falls out of the model's event system.
+
+`$model` also **inherits down the tree**. Set it once on a container and descendants only need `$field`:
+
+```tsx
+<HxPanel $model={order} $field="customer">
+  <HxInput $field="name" />
+  <HxInput $field="email" />
+</HxPanel>
+```
+
+Reactive states are part of the same binding story. `$visible`, `$disabled` and `$readonly` accept a boolean, a function, or an `{on, handle}` monitor that re-evaluates when the watched path changes. A button can depend on `customer.name` being non-empty; a field can become read-only when `order.locked` flips. Validation is declared with `$check` and runs through the same reactive model.
+
+The result is one model, one binding style, and no wiring layer between them.
+
+## 03 — Stateless React
+
+This is the idea people usually misunderstand, so it is worth being precise: **data is state**.
+
+"Stateless React" does not mean a React app has no state at all. It means **business state does not live inside component state**. The model owns it. Components are small renderers that subscribe to the paths they display and write to the paths they edit. A React `useState` is reserved for UI-only concerns such as an open popup or a hovered row.
+
+That has practical consequences:
+
+- A form does not hold a copy of the record being edited.
+- A table does not hold a copy of the rows it renders.
+- A toolbar does not need props drilled through four layers just to know whether the form is valid.
+- Reset is a mutation of the model, not a tour through every component's local state.
+
+The library still uses React normally: it is ordinary React 18/19 components, rendered by React, with hooks and contexts where the implementation needs them. The difference is where the source of truth sits. React's render model is unchanged; components subscribe to paths explicitly and update only when the paths they care about change.
+
+This also makes the model easy to test. You can mutate it, call a validator and assert on the result without mounting a component tree.
+
+## 04 — DSLilize
+
+If data is the state, the next question is natural: why should the page itself be hand-wired JSX?
+
+HX ships a second package, `@hxbl/page`, which describes a page as a **readable tree of plain data**. A page looks like the page:
+
+```ts
+import {page, flex, grid, input, select, table, button, label, renderPage} from '@hxbl/page';
+
+const tree = page.flex.vertical({gapY: 'md', $model: order}, [
+  grid.c12({gapX: 'md'}, [
+    input({$field: 'customer.name', $label: 'Customer', gridColumnSpan: 6}),
+    select({$field: 'priority', $label: 'Priority', gridColumnSpan: 6, options: priorityOptions}),
+    table({
+      $field: 'items',
+      gridColumnSpan: 12,
+      headers: [{title: 'SKU'}, {title: 'Item'}, {title: 'Qty'}],
+      columns: [
+        {content: label({$field: 'sku'})},
+        {content: label({$field: 'name'})},
+        {content: label({$field: 'quantity'})}
+      ]
+    })
+  ]),
+  button('Submit', {color: 'primary', $events: {onClick: submit}})
+]);
+
+const element = renderPage(tree);
+```
+
+The same names you already know from the component library — `$model`, `$field`, `$visible`, `$disabled`, `$check`, `$change` — work at the tree level. Constructors return plain objects and never render anything themselves. The runtime validates the tree and renders it through the same real `@hxbl/components` components.
+
+"DSLilize" is the verb we use for this: turning a page into a readable, serializable description. It is still TypeScript, still checked by the compiler, still React under the hood — but the composition layer is data.
+
+Why does that matter?
+
+- **The page reads like the result.** Layout, fields, tables and actions are visible in one indented tree instead of being scattered across component files.
+- **The whole page shares one model.** Binding, validation, reactive states and actions inherit from the root.
+- **It is inspectable as data.** Because the tree is plain objects, tooling can walk it, validate it, or generate it.
+- **It is designed to be read by tools.** Because the tree is plain data, it can be inspected, validated, serialized or generated — including by an AI agent. The next section explains how that works.
+
+We would not argue every application must write pages as trees. `@hxbl/components` remains a normal React component library, and the DSL has an escape hatch (`hxc` / `rc`) for any React component or native tag. But for form-heavy, table-heavy enterprise pages, describing the page as data removes another layer of glue.
+
+## From designer or BA to production, without a rewrite
+
+One of the most expensive hand-offs in an enterprise software team happens between the people who understand the business page and the people who implement it.
+
+A business analyst or designer knows what the order screen should contain: which fields belong together, which ones are read-only after submission, how the table sits under the form, which action opens a confirmation dialog, what validation message appears when the customer name is too short. They express that in a ticket, a Figma frame, a spreadsheet or a meeting. A developer then translates it into React: component tree, state, handlers, validation, overlays. Requirements change, the Figma frame changes, the ticket is updated — and the React implementation is translated again. Every translation step loses detail, and the people who care about the business rules cannot read the code where those rules live.
+
+HX changes the medium of that hand-off.
+
+Because a page is a plain tree of documented nodes, a designer or BA can describe it directly — by hand, by editing a design JSON artifact, or with an AI assistant reading the shipped vocabulary. They work with the same concepts the implementation uses: `flex.vertical`, `grid.c12`, `input` with `$label`, `table` with column definitions, a `button` whose `$events` opens a dialog. The result is not a mockup that must be rewritten later. It is a readable page description that already expresses structure, labels, layout and interaction intent.
+
+Then the programmer takes the same tree and deepens it in place:
+
+- bind a root `$model` and add `$field` paths;
+- add `$check` validation, `$visible` / `$disabled` / `$readonly` rules and `$change` monitors;
+- attach real event handlers through `$events` and the `context` API (`overlay`, `checks`, `language`, `theme`);
+- replace placeholder options with dynamic sources, connect pagination, wire overlays and toasts;
+- add `hxc` / `rc` escape hatches where a custom React component is needed.
+
+Nothing is thrown away between the two stages. The diff between "the BA's description" and "the production page" is the business logic itself — bindings, validation, handlers, data — not a rewrite from a visual artifact into a different programming model. A designer can still read the tree after the programmer is done. A BA can review whether the rule they asked for is actually where they meant it to be. When requirements change, the change happens in one readable place, and `validatePage(tree)` reports structural mistakes with exact node paths before anyone opens a browser.
+
+This division of labour is not about replacing designers or developers. Designers still own visual design, interaction nuance and design systems; developers still own architecture, data flow, performance and production quality. What disappears is the lossy translation layer between "what the page means" and "what the page is". The page tree is both. That is the part many enterprise teams have been missing: a shared, executable description of the screen that survives the hand-off from business language to production code.
+
+
+## AI-oriented by design
+
+A lot of libraries are now adding "AI support" as a thin wrapper: a prompt, a docs page, maybe an MCP server. HX treats AI agents as a first-class consumer of the same architecture, because the four ideas above already produce something agents are unusually good at working with: **a finite vocabulary and a data tree that can be validated before it renders.**
+
+The AI-facing layer ships inside `@hxbl/page` as a single JSON asset, exported at `@hxbl/page/ai/vocabulary.json`. It is not documentation prose generated after the fact; it is the contract the tests check against. It contains:
+
+- **`nodes`** — every page node and its exact factories, fields, types, defaults, validation rules and content rules.
+- **`guide`** — how to read the tree: node shape, DOM groups, `$model` propagation, overlay templates and references.
+- **`patterns`** — task-shaped recipes ("when you need X, combine nodes like this"), including the end-to-end workflow from a user request to a verified page: calibrate the audience, ask clarifying questions with defaults, write a structured design JSON first, derive the ERO model and page tree, cover loading/empty/error states and accessibility, then visually verify the rendered result in a browser.
+- **`reference`** — exact lookup material: tokens, spacing metrics, grid rules, field semantics, data-model rules, i18n, theming, runtime behavior and native host APIs.
+- **`page_examples`** — complete examples pairing a structured design JSON with the validated page DSL for list, detail/edit, create-form and dashboard pages.
+- **`skill_materialization`** — guidance for turning patterns and reference entries into host-project skills.
+
+Alongside it, the package ships an `AGENTS.md` checklist that tells an agent to read the vocabulary first, lists the pitfalls that are easiest to get wrong (`gridColumnSpan` only on direct grid children, monitor objects for model-driven `$visible`/`$disabled`, date/time `valueFormat` rules, `hxc` vs `rc`, and so on), and documents how to verify a page.
+
+Why does this work better than giving an agent a large component library and hoping?
+
+1. **The grammar is closed and explicit.** An agent does not have to guess whether a prop is `paddingY` or `paddingT`, whether a value is a token or a pixel number, or which `data-hx-*` attributes are library-managed. The vocabulary lists the accepted fields and valid values for every node.
+2. **Pages are serializable.** Because a page is a tree of plain objects, an agent can produce a structured design JSON, then turn it into a page tree, validate it, and explain its choices. The shape on screen stays the shape in the data.
+3. **Errors are structured, not exceptions.** `validatePage(tree)` returns a collector whose `.result()` yields `{valid, errors}`; `renderPage` / `renderRoot` render a numbered `Path=..., Message=...` list when a tree is invalid instead of leaving the agent with a blank screen or a stack trace. Validation is on by default outside production and can be toggled explicitly.
+4. **The runtime points agents back to the source of truth.** Each validation or render logs a development-only guidance message pointing to the vocabulary and the agent guide (configurable via `configHxPageAiGuidance`), so an agent can discover the contract from a failing page instead of searching the internet.
+5. **The vocabulary is tested, not aspirational.** `test/ai-spec.test.ts` asserts that the field tables, shared fields and DOM groups stay in sync with the runtime nodes, and that every pattern is well-formed. The acceptance standard is explicit: an agent must be able to use every node correctly, discover native capabilities, lay out pages without trial and error, and follow the delivery workflow from `vocabulary.json` alone.
+
+Binding works in the same direction. `$model` and `$field` are strings carrying paths into a plain object (`order.customer`, `items.[0].quantity`), so an agent can read and write the same model with ordinary JSON operations, and every component bound to a path updates itself. The shared vocabulary across `@hxbl/components`, `@hxbl/data` and `@hxbl/page` means an agent learns the rules once and applies them to inputs, tables, pickers, layout containers and overlays alike.
+
+This does not mean HX pages are "AI-generated" or that an agent replaces the developer. It means the library exposes a machine-readable contract, deterministic validation and a small set of composable primitives instead of hiding behaviour behind implicit component conventions. That is useful for humans reading an unfamiliar codebase too — the same vocabulary that lets an agent build a page correctly is what makes the page tree readable to a new teammate.
+
+
+## Styling without a fight
+
+React state is not the only place component libraries create friction. Styling is the other one.
+
+HX does not use CSS-in-JS. Components render plain DOM and expose their styling surface through `data-hx-*` attributes:
+
+```html
+<button
+  data-hx-button
+  data-hx-color="danger"
+  data-hx-button-variant="solid"
+  data-hx-disabled=""
+>
+  Delete
+</button>
+```
+
+State such as hover, focus, active, disabled and checked is an attribute too, so CSS reacts to state natively — the same rule covers mouse focus and keyboard focus.
+
+Two more decisions make overrides boring:
+
+- **Slot custom properties.** Every visual value is a `--hx-*` custom property. Restyling usually means redefining a token or a slot (`--hx-button-font-family`, `--hx-bg-color-this-default`) instead of fighting a specificity chain.
+- **One cascade layer.** Every HX stylesheet lives in `@layer hx`. Unlayered application CSS always wins regardless of specificity — no `!important`, no `:where()` tricks, no code-generation time arms race.
+
+The library also resets only what it owns: `box-sizing` and `position: relative` are scoped to `[data-hx-root]` / `[data-hx-portal-root]`, and the `html` / `body` reset is opt-in. Dropping HX into an existing app cannot silently change the host page's box model.
+
+These choices are part of the API. If you prefer `sx` props and runtime style objects, HX will feel opinionated and low-level. If you prefer predictable CSS you can read in devtools, it will feel like a relief.
+
+## What is in the box
+
+The stack currently ships three packages:
+
+- **`@hxbl/data`** — the reactive model with path-addressed change events and no runtime dependencies.
+- **`@hxbl/components`** — React components: inputs and formatted inputs, checkboxes and radios, selects, a multi-calendar date-time picker, buttons and action bars, layout primitives, panels, tabs, tables and pagination, overlays (dialog, drawer, alert, toast, popup), upload, tooltips, hooks and utilities. Around 35 components, all using the same prop vocabulary, `data-hx-*` attributes and cascade layer.
+- **`@hxbl/page`** — the page DSL, runtime validation, overlays and layout constructors, plus the AI vocabulary.
+
+A few features deserve a special mention:
+
+- **Multi-calendar date-time picker.** Beyond the Gregorian calendar, the picker supports calendar providers such as Japanese era, Buddhist, Chinese, Hebrew, Ethiopic, Islamic and Persian calendars, with per-calendar headers, month names and era handling. Each provider is enabled explicitly, and keyboard and pointer navigation share one highlight state so the mouse never has an interaction path the keyboard lacks.
+- **Tables that bind to the model.** Row arrays, column definitions and cells bind through the same `$field` mechanism as inputs. Editing a field in a form and displaying it in another panel or table needs no synchronization code.
+- **Typed design tokens.** Props use token unions (`paddingX="md"`, `color="primary"`, `borderRadius="md"`) that map 1:1 to CSS custom properties. Ad-hoc pixel values go through `style`, not through the token API.
+- **Provider-scoped event channels.** Popups, selects, pickers, upload and actions communicate internally through scoped event emitters instead of lifting state to a root provider.
+
+## The trade-offs
+
+HX is not a drop-in replacement for a controlled component library, and it is not trying to be. Adopting it means adopting its opinions:
+
+- **The model is opinionated.** HX ships its own data layer and binding style. If your application already has a state container you love, HX does not plug into it as a form library would.
+- **The model lives outside React's render cycle.** Mutating the model does not re-render the tree by itself; components subscribe to paths explicitly. This is what makes updates targeted and logic testable, but it is a different mental model from `useState`.
+- **CSS is part of the API.** Restyling means writing CSS against documented attributes and custom properties. There is no JavaScript styling prop to fall back on.
+- **The ecosystem is young.** HX is at version 0.1.x. The component surface is substantial, but the community and third-party integrations are still forming.
+- **It is a full stack, not a widget pack.** The four ideas are more useful together than separately. If you only need a button, a larger ecosystem may be the better choice.
+
+The license is also worth reading before adopting: non-commercial use is licensed under MIT terms, while commercial use requires free registration and certification per project. Commercial registration is free; see the repository `LICENSE` for the exact terms.
+
+## Who is it for?
+
+HX is built for teams writing data-heavy internal applications in React: order management, back-office forms, configurable tables, multi-step workflows, and pages that combine a model, validation, actions and overlays. It is also an experiment in what a component library looks like when the data layer, the binding contract and the page description are designed together instead of bolted on in three separate libraries.
+
+It is also for teams where designers, business analysts and developers have to work on the same enterprise page: the page tree is readable by all three, and the developer can deepen what the BA or designer described instead of starting over from a screenshot.
+
+If you have ever copied a record into React state just so a form could edit it, written a `useEffect` to disable a button based on a field, or fought `!important` to restyle a third-party component, HX is worth a look.
+
+## Links
+
+- **Landing page:** [https://hxbl.vercel.app/](https://hxbl.vercel.app/)
+- **Documentation:** [https://botlikes456.github.io/hx/](https://botlikes456.github.io/hx/)
+- **Storybook (components):** [https://hxbl-storybook.vercel.app/components/](https://hxbl-storybook.vercel.app/components/)
+- **Storybook (page DSL):** [https://hxbl-storybook.vercel.app/page/](https://hxbl-storybook.vercel.app/page/)
+- **GitHub:** [https://github.com/botlikes456/hx](https://github.com/botlikes456/hx)
+- **npm:** [`@hxbl/data`](https://www.npmjs.com/package/@hxbl/data) · [`@hxbl/components`](https://www.npmjs.com/package/@hxbl/components) · [`@hxbl/page`](https://www.npmjs.com/package/@hxbl/page)
+
+```bash
+npm install @hxbl/components
+```
+
+---
 # Changelog (/en/changelog/overview)
 
 # Changelog
@@ -12762,6 +13052,294 @@ export default () => renderPage(
 ```
 
 ---
+# Blog (/fr/blog/overview)
+
+# Blog
+
+Articles et notes sur HX, ses décisions de conception et les idées qui la sous-tendent.
+
+- [Et si les données étaient l'état, les pages un DSL, et toute la stack pensée pour l'IA ?](/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented) — Pourquoi HX existe, et ce qui change lorsque le modèle détient l'état, que les pages sont de simples données et que toute la stack est conçue pour être lue par des agents IA.
+
+---
+# Et si les données étaient l'état, les pages un DSL, et toute la stack pensée pour l'IA ? (/fr/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented)
+
+# Et si les données étaient l'état, les pages un DSL, et toute la stack pensée pour l'IA ?
+
+*Plus de copies useState. Plus de synchronisation useEffect. Plus de plomberie useRef. Juste des modèles réactifs, une liaison automatique, un DSL de page — et un vocabulaire que les agents IA savent lire.*
+
+*Également publié sur [Medium](https://medium.com/@bradwoo8621/what-if-data-were-the-state-pages-were-a-dsl-and-the-whole-stack-was-ai-oriented-0b1f3763d6ad).*
+
+Les bibliothèques de composants React sont déjà nombreuses. Certaines sont magnifiquement conçues, d'autres comptent des centaines de composants, d'autres encore fournissent toutes les primitives d'accessibilité imaginables. En ajouter une nouvelle demande une meilleure raison que « celles qui existent ne correspondaient pas à nos goûts ».
+
+La réponse de HX à cette question : **les données sont l'état, et une page est un DSL.** Elle n'existe que pour une raison — **la plupart des bibliothèques de composants React laissent la partie difficile à l'application.**
+
+Elles vous donnent un bouton, un champ, un tableau et une boîte de dialogue. Ensuite, l'application doit décider où vivent les données, comment un champ de formulaire y parvient, comment un message de validation atteint le champ, comment un bouton désactivé sait que le formulaire est invalide, comment un tableau et un formulaire restent synchronisés, et comment éviter que tout cela ne devienne un tas de hooks `useState`, `onChange` et `useEffect`. Ce code de colle est là où les applications React d'entreprise passent leur temps — et où vivent la plupart de leurs bugs.
+
+HX prend position sur cette question au lieu de la laisser ouverte. Ce n'est pas qu'un ensemble de widgets ; c'est une petite stack de quatre idées liées :
+
+1. **Modèle réactif** — une couche de données indépendante du framework, avec des événements de changement adressés par chemin.
+2. **Liaison automatique** — les composants lisent et écrivent le modèle via `$model` et `$field`.
+3. **React sans état** — l'état métier vit dans le modèle, pas dans les composants.
+4. **DSLiliser** — une page entière peut être décrite comme un arbre de données lisible.
+
+Ces quatre idées sont la raison d'être de la bibliothèque. Tout le reste en découle — y compris la couche orientée IA : comme une page est un arbre de données doté d'un vocabulaire livré et testé, un humain ou un agent peut le générer et le valider selon le même contrat. Elles changent aussi la répartition du travail en entreprise : un designer ou un analyste métier peut décrire une page dans le même arbre qu'un programmeur approfondit ensuite sur place, sans réécriture.
+
+## Le problème du code de colle
+
+Voici le formulaire React typique — le schéma que chaque développeur React a écrit une centaine de fois :
+
+```tsx
+const [user, setUser] = useState({name: '', email: ''});
+
+<Input
+  value={user.name}
+  onChange={event => setUser({...user, name: event.target.value})}
+/>
+<Input
+  value={user.email}
+  onChange={event => setUser({...user, email: event.target.value})}
+/>
+```
+
+Ça commence petit. Puis on ajoute une bibliothèque de formulaires pour la validation, un store partagé pour synchroniser deux panneaux, un état dérivé ou un `useEffect` pour désactiver un bouton lorsqu'un champ est vide, une copie des lignes pour le tableau, et une action de réinitialisation qui doit se souvenir de chaque champ. Chaque copie de l'état est un endroit de plus où la valeur peut dériver.
+
+Rien de tout cela n'est une critique de React. Le modèle des composants contrôlés est simple et prévisible. Mais cela signifie que chaque bibliothèque de composants construite par-dessus doit renvoyer le même problème de câblage à l'application.
+
+HX le résout dans la couche de données.
+
+## 01 — Modèle réactif
+
+`@hxbl/data` est un modèle réactif basé sur un proxy, avec des **événements de changement adressés par chemin**. Vous créez un objet simple, l'enveloppez avec `reactive()`, puis le modifiez comme du JavaScript ordinaire :
+
+```ts
+import {reactive, ERO} from '@hxbl/data';
+
+const order = reactive({
+  customer: {name: 'Ada Lovelace', email: 'ada@example.com'},
+  amount: 1250.5
+});
+
+ERO.on(order, 'customer.name', event => {
+  console.log(`${event.pathToRoot}: ${event.oldValue} -> ${event.newValue}`);
+});
+
+order.customer.name = 'Grace Hopper';
+```
+
+L'événement porte le chemin (`customer.name` ou `items.[0].quantity`), l'ancienne et la nouvelle valeur. Les jokers fonctionnent aussi : `customer.*` surveille tout un sous-arbre, `*` surveille tout. Les tableaux sont réactifs également, donc `push`, `splice`, `sort` et leurs amis émettent des changements.
+
+Aucun état React n'intervient à ce niveau. Le modèle est un store mutable que l'on peut lire de manière synchrone depuis n'importe où — un gestionnaire d'événement, une fonction de validation, un service, un test — sans demander sa valeur courante à React.
+
+## 02 — Liaison automatique
+
+Les composants se lient directement à ce modèle :
+
+```tsx
+<HxInput $model={order} $field="customer.name" />
+<HxLabel $model={order} $field="customer.name" />
+```
+
+Pas de paire `value` / `onChange` à écrire. La saisie dans le champ écrit à travers le proxy, et chaque composant abonné à ce chemin se met à jour — qu'il se trouve à côté du champ, dans un autre onglet, dans une cellule de tableau ou dans une barre d'outils qui en dépend. Aucun contexte partagé, bus d'événements ou nouveau rendu du parent n'est nécessaire ; la synchronisation entre composants découle du système d'événements du modèle.
+
+`$model` **s'hérite aussi dans l'arbre**. Définissez-le une fois sur un conteneur et les descendants n'ont plus besoin que de `$field` :
+
+```tsx
+<HxPanel $model={order} $field="customer">
+  <HxInput $field="name" />
+  <HxInput $field="email" />
+</HxPanel>
+```
+
+Les états réactifs font partie de la même histoire de liaison. `$visible`, `$disabled` et `$readonly` acceptent un booléen, une fonction, ou un moniteur `{on, handle}` qui se réévalue lorsque le chemin surveillé change. Un bouton peut dépendre du fait que `customer.name` soit non vide ; un champ peut devenir en lecture seule lorsque `order.locked` bascule. La validation se déclare avec `$check` et s'exécute via le même modèle réactif.
+
+Le résultat est un modèle, un style de liaison, et aucune couche de câblage entre les deux.
+
+## 03 — React sans état
+
+C'est l'idée que les gens comprennent généralement mal, il vaut donc la peine d'être précis : **les données sont l'état.**
+
+« React sans état » ne signifie pas qu'une application React n'a aucun état. Cela signifie que **l'état métier ne vit pas dans l'état des composants**. Le modèle en est propriétaire. Les composants sont de petits moteurs de rendu qui s'abonnent aux chemins qu'ils affichent et écrivent dans ceux qu'ils modifient. Un `useState` React est réservé aux préoccupations purement visuelles, comme un popup ouvert ou une ligne survolée.
+
+Cela a des conséquences pratiques :
+
+- Un formulaire ne détient pas de copie de l'enregistrement en cours d'édition.
+- Un tableau ne détient pas de copie des lignes qu'il affiche.
+- Une barre d'outils n'a pas besoin de props transmises sur quatre niveaux juste pour savoir si le formulaire est valide.
+- La réinitialisation est une mutation du modèle, pas un tour dans l'état local de chaque composant.
+
+La bibliothèque utilise toujours React normalement : ce sont des composants React 18/19 ordinaires, rendus par React, avec des hooks et des contextes là où l'implémentation en a besoin. La différence réside dans l'emplacement de la source de vérité. Le modèle de rendu de React est inchangé ; les composants s'abonnent explicitement aux chemins et ne se mettent à jour que lorsque les chemins qui les concernent changent.
+
+Cela rend aussi la logique facile à tester. Vous pouvez modifier le modèle, appeler un validateur et vérifier le résultat sans monter d'arbre de composants.
+
+## 04 — DSLiliser
+
+Si les données sont l'état, la question suivante est naturelle : pourquoi la page elle-même devrait-elle être du JSX câblé à la main ?
+
+HX livre un second paquet, `@hxbl/page`, qui décrit une page comme un **arbre lisible de données simples**. Une page ressemble à la page :
+
+```ts
+import {page, flex, grid, input, select, table, button, label, renderPage} from '@hxbl/page';
+
+const tree = page.flex.vertical({gapY: 'md', $model: order}, [
+  grid.c12({gapX: 'md'}, [
+    input({$field: 'customer.name', $label: 'Customer', gridColumnSpan: 6}),
+    select({$field: 'priority', $label: 'Priority', gridColumnSpan: 6, options: priorityOptions}),
+    table({
+      $field: 'items',
+      gridColumnSpan: 12,
+      headers: [{title: 'SKU'}, {title: 'Item'}, {title: 'Qty'}],
+      columns: [
+        {content: label({$field: 'sku'})},
+        {content: label({$field: 'name'})},
+        {content: label({$field: 'quantity'})}
+      ]
+    })
+  ]),
+  button('Submit', {color: 'primary', $events: {onClick: submit}})
+]);
+
+const element = renderPage(tree);
+```
+
+Les mêmes noms que vous connaissez déjà dans la bibliothèque de composants — `$model`, `$field`, `$visible`, `$disabled`, `$check`, `$change` — fonctionnent au niveau de l'arbre. Les constructeurs renvoient des objets simples et ne rendent jamais rien eux-mêmes. Le runtime valide l'arbre et le rend via les mêmes vrais composants `@hxbl/components`.
+
+« DSLiliser » est le verbe que nous employons pour cela : transformer une page en une description lisible et sérialisable. C'est toujours du TypeScript, toujours vérifié par le compilateur, toujours React sous le capot — mais la couche de composition est faite de données.
+
+Pourquoi est-ce important ?
+
+- **La page se lit comme le résultat.** Mise en page, champs, tableaux et actions sont visibles dans un seul arbre indenté au lieu d'être éparpillés dans des fichiers de composants.
+- **La page entière partage un modèle.** Liaison, validation, états réactifs et actions héritent de la racine.
+- **Elle est inspectable en tant que données.** Comme l'arbre est constitué d'objets simples, les outils peuvent le parcourir, le valider ou le générer.
+- **Elle est conçue pour être lue par des outils.** Comme l'arbre est de simples données, il peut être inspecté, validé, sérialisé ou généré — y compris par un agent IA. La section suivante explique comment.
+
+Nous ne prétendons pas que chaque application doit écrire ses pages sous forme d'arbres. `@hxbl/components` reste une bibliothèque de composants React normale, et le DSL dispose d'une échappatoire (`hxc` / `rc`) pour n'importe quel composant React ou balise native. Mais pour les pages d'entreprise riches en formulaires et en tableaux, décrire la page comme des données retire une couche de colle supplémentaire.
+
+## Du designer ou de l'analyste métier à la production, sans réécriture
+
+L'une des passations les plus coûteuses dans une équipe logicielle d'entreprise se produit entre les personnes qui comprennent la page métier et celles qui l'implémentent.
+
+Un analyste métier ou un designer sait ce que doit contenir l'écran de commande : quels champs vont ensemble, lesquels sont en lecture seule après soumission, comment le tableau se place sous le formulaire, quelle action ouvre une boîte de confirmation, quel message de validation apparaît lorsque le nom du client est trop court. Ils l'expriment dans un ticket, une maquette Figma, un tableur ou une réunion. Un développeur le traduit ensuite en React : arbre de composants, état, gestionnaires, validation, superpositions. Les exigences changent, la maquette change, le ticket est mis à jour — et l'implémentation React est traduite à nouveau. Chaque étape de traduction perd des détails, et les personnes qui se soucient des règles métier ne peuvent pas lire le code où ces règles vivent.
+
+HX change le médium de cette passation.
+
+Parce qu'une page est un arbre simple de nœuds documentés, un designer ou un analyste métier peut la décrire directement — à la main, en éditant un artefact JSON de conception, ou avec un assistant IA lisant le vocabulaire livré. Ils travaillent avec les mêmes concepts que l'implémentation utilise : `flex.vertical`, `grid.c12`, `input` avec `$label`, `table` avec ses définitions de colonnes, un `button` dont `$events` ouvre une boîte de dialogue. Le résultat n'est pas une maquette à réécrire plus tard. C'est une description de page lisible qui exprime déjà la structure, les libellés, la mise en page et l'intention d'interaction.
+
+Le programmeur reprend ensuite le même arbre et l'approfondit sur place :
+
+- lier un `$model` racine et ajouter les chemins `$field` ;
+- ajouter la validation `$check`, les règles `$visible` / `$disabled` / `$readonly` et les moniteurs `$change` ;
+- attacher de vrais gestionnaires d'événements via `$events` et l'API `context` (`overlay`, `checks`, `language`, `theme`) ;
+- remplacer les options d'exemple par des sources dynamiques, brancher la pagination, relier superpositions et toasts ;
+- ajouter des échappatoires `hxc` / `rc` lorsqu'un composant React personnalisé est nécessaire.
+
+Rien n'est jeté entre les deux étapes. Le diff entre « la description de l'analyste » et « la page de production » est la logique métier elle-même — liaisons, validation, gestionnaires, données — et non une réécriture d'un artefact visuel vers un autre modèle de programmation. Un designer peut toujours lire l'arbre une fois le programmeur terminé. Un analyste peut vérifier si la règle demandée se trouve bien là où il l'entendait. Quand les exigences changent, la modification a lieu à un seul endroit lisible, et `validatePage(tree)` signale les erreurs structurelles avec les chemins de nœuds exacts avant même que quiconque ouvre un navigateur.
+
+Cette division du travail ne vise pas à remplacer designers ou développeurs. Les designers possèdent toujours la conception visuelle, les nuances d'interaction et les design systems ; les développeurs possèdent toujours l'architecture, le flux de données, les performances et la qualité de production. Ce qui disparaît, c'est la couche de traduction avec pertes entre « ce que la page signifie » et « ce qu'est la page ». L'arbre de page est les deux. C'est ce qui manquait à beaucoup d'équipes d'entreprise : une description de l'écran partagée et exécutable qui survit à la passation du langage métier au code de production.
+
+## Conçu pour l'IA
+
+Beaucoup de bibliothèques ajoutent aujourd'hui un « support IA » sous forme de fine enveloppe : un prompt, une page de documentation, peut-être un serveur MCP. HX traite les agents IA comme un consommateur de premier ordre de la même architecture, car les quatre idées ci-dessus produisent déjà quelque chose que les agents manipulent avec une aisance inhabituelle : **un vocabulaire fini et un arbre de données que l'on peut valider avant de le rendre.**
+
+La couche orientée IA est livrée dans `@hxbl/page` sous la forme d'un seul actif JSON, exporté à `@hxbl/page/ai/vocabulary.json`. Ce n'est pas de la prose de documentation générée après coup ; c'est le contrat que les tests vérifient. Il contient :
+
+- **`nodes`** — chaque nœud de page et ses fabriques, champs, types, valeurs par défaut, règles de validation et règles de contenu exacts.
+- **`guide`** — comment lire l'arbre : forme des nœuds, groupes DOM, propagation de `$model`, modèles de superposition et références.
+- **`patterns`** — des recettes par tâche (« quand il vous faut X, combinez les nœuds ainsi »), y compris le flux de bout en bout d'une demande utilisateur à une page vérifiée : cadrer le public, poser des questions de clarification avec des valeurs par défaut, écrire d'abord un JSON de conception structuré, dériver le modèle ERO et l'arbre de page, couvrir les états chargement/vide/erreur et l'accessibilité, puis vérifier visuellement le rendu dans un navigateur.
+- **`reference`** — le matériel de référence exact : tokens, métriques d'espacement, règles de grille, sémantique des champs, règles du modèle de données, i18n, thèmes, comportement du runtime et API natives de l'hôte.
+- **`page_examples`** — des exemples complets associant un JSON de conception structuré au DSL de page validé pour des pages de liste, de détail/édition, de création et de tableau de bord.
+- **`skill_materialization`** — des conseils pour transformer les patterns et les entrées de référence en skills du projet hôte.
+
+À côté, le paquet livre une liste de contrôle `AGENTS.md` qui dit à un agent de lire le vocabulaire d'abord, énumère les pièges les plus faciles à manquer (`gridColumnSpan` uniquement sur les enfants directs d'une grille, objets moniteurs pour `$visible`/`$disabled` pilotés par le modèle, règles de `valueFormat` date/heure, `hxc` contre `rc`, etc.), et explique comment vérifier une page.
+
+Pourquoi cela fonctionne-t-il mieux que de donner à un agent une grande bibliothèque de composants en espérant que ça passe ?
+
+1. **La grammaire est fermée et explicite.** Un agent n'a pas à deviner si une prop est `paddingY` ou `paddingT`, si une valeur est un token ou un nombre de pixels, ou quels attributs `data-hx-*` sont gérés par la bibliothèque. Le vocabulaire liste les champs acceptés et les valeurs valides pour chaque nœud.
+2. **Les pages sont sérialisables.** Comme une page est un arbre d'objets simples, un agent peut produire un JSON de conception structuré, puis le transformer en arbre de page, le valider et expliquer ses choix. La forme à l'écran reste la forme dans les données.
+3. **Les erreurs sont structurées, pas des exceptions.** `validatePage(tree)` renvoie un collecteur dont `.result()` produit `{valid, errors}` ; `renderPage` / `renderRoot` affichent une liste numérotée `Path=..., Message=...` lorsqu'un arbre est invalide, au lieu de laisser l'agent devant un écran vide ou une trace de pile. La validation est activée par défaut hors production et peut être basculée explicitement.
+4. **Le runtime renvoie les agents vers la source de vérité.** Chaque validation ou rendu journalise un message d'orientation réservé au développement, pointant vers le vocabulaire et le guide de l'agent (configurable via `configHxPageAiGuidance`), afin qu'un agent puisse découvrir le contrat à partir d'une page en échec au lieu de chercher sur Internet.
+5. **Le vocabulaire est testé, pas aspirationnel.** `test/ai-spec.test.ts` vérifie que les tables de champs, les champs partagés et les groupes DOM restent synchronisés avec les nœuds du runtime, et que chaque pattern est bien formé. Le critère d'acceptation est explicite : un agent doit pouvoir utiliser correctement chaque nœud, découvrir les capacités natives, disposer les pages sans essais-erreurs, et suivre le flux de livraison à partir de `vocabulary.json` seul.
+
+La liaison fonctionne dans le même sens. `$model` et `$field` sont des chaînes portant des chemins dans un objet simple (`order.customer`, `items.[0].quantity`), de sorte qu'un agent peut lire et écrire le même modèle avec des opérations JSON ordinaires, et chaque composant lié à un chemin se met à jour tout seul. Le vocabulaire partagé entre `@hxbl/components`, `@hxbl/data` et `@hxbl/page` signifie qu'un agent apprend les règles une fois et les applique aussi bien aux champs, aux tableaux, aux sélecteurs, aux conteneurs de mise en page qu'aux superpositions.
+
+Cela ne signifie pas que les pages HX sont « générées par IA » ni qu'un agent remplace le développeur. Cela signifie que la bibliothèque expose un contrat lisible par machine, une validation déterministe et un petit ensemble de primitives composables plutôt que de cacher les comportements derrière des conventions implicites de composants. C'est utile aussi pour les humains qui découvrent une base de code inconnue — le même vocabulaire qui permet à un agent de construire une page correctement est ce qui rend l'arbre de page lisible pour un nouveau collègue.
+
+## Styliser sans se battre
+
+L'état React n'est pas le seul endroit où les bibliothèques de composants créent des frictions. Le style est l'autre.
+
+HX n'utilise pas de CSS-in-JS. Les composants rendent du DOM simple et exposent leur surface de style via des attributs `data-hx-*` :
+
+```html
+<button
+  data-hx-button
+  data-hx-color="danger"
+  data-hx-button-variant="solid"
+  data-hx-disabled=""
+>
+  Delete
+</button>
+```
+
+Des états comme survol, focus, actif, désactivé et coché sont aussi des attributs, si bien que le CSS réagit nativement à l'état — la même règle couvre le focus à la souris et au clavier.
+
+Deux autres décisions rendent les surcharges ennuyeuses :
+
+- **Propriétés personnalisées par slot.** Chaque valeur visuelle est une propriété personnalisée `--hx-*`. Restyler signifie généralement redéfinir un token ou un slot (`--hx-button-font-family`, `--hx-bg-color-this-default`) plutôt que de se battre contre une chaîne de spécificité.
+- **Une seule couche de cascade.** Chaque feuille de style HX vit dans `@layer hx`. Le CSS d'application non stratifié gagne toujours, quelle que soit la spécificité — pas de `!important`, pas d'astuce `:where()`, pas de course aux armements au moment de la génération de code.
+
+La bibliothèque ne réinitialise que ce qui lui appartient : `box-sizing` et `position: relative` sont limités à `[data-hx-root]` / `[data-hx-portal-root]`, et la réinitialisation de `html` / `body` est optionnelle. Intégrer HX dans une application existante ne peut pas modifier silencieusement le modèle de boîte de la page hôte.
+
+Ces choix font partie de l'API. Si vous préférez les props `sx` et les objets de style à l'exécution, HX vous paraîtra opinionné et bas niveau. Si vous préférez un CSS prévisible lisible dans les devtools, vous serez soulagé.
+
+## Ce qui est fourni
+
+La stack livre actuellement trois paquets :
+
+- **`@hxbl/data`** — le modèle réactif avec événements de changement adressés par chemin et sans dépendance d'exécution.
+- **`@hxbl/components`** — des composants React : champs et champs formatés, cases à cocher et boutons radio, sélecteurs, sélecteur de date et heure multi-calendrier, boutons et barres d'action, primitives de mise en page, panneaux, onglets, tableaux et pagination, superpositions (dialogue, tiroir, alerte, toast, popup), téléversement, infobulles, hooks et utilitaires. Environ 35 composants, tous utilisant le même vocabulaire de props, les attributs `data-hx-*` et la couche de cascade.
+- **`@hxbl/page`** — le DSL de page, la validation du runtime, les constructeurs de superpositions et de mise en page, ainsi que le vocabulaire IA.
+
+Quelques fonctionnalités méritent une mention spéciale :
+
+- **Sélecteur de date et heure multi-calendrier.** Au-delà du calendrier grégorien, le sélecteur prend en charge des fournisseurs de calendriers tels que l'ère japonaise, le calendrier bouddhiste, chinois, hébreu, éthiopien, islamique et perse, avec des en-têtes, des noms de mois et une gestion des ères par calendrier. Chaque fournisseur est activé explicitement, et la navigation clavier et pointeur partagent un même état de surbrillance afin que la souris n'ait jamais de chemin d'interaction qui manque au clavier.
+- **Des tableaux liés au modèle.** Les tableaux de lignes, les définitions de colonnes et les cellules se lient via le même mécanisme `$field` que les champs. Modifier un champ dans un formulaire et l'afficher dans un autre panneau ou tableau ne demande aucun code de synchronisation.
+- **Des tokens de design typés.** Les props utilisent des unions de tokens (`paddingX="md"`, `color="primary"`, `borderRadius="md"`) qui correspondent 1:1 aux propriétés personnalisées CSS. Les valeurs en pixels ponctuelles passent par `style`, pas par l'API des tokens.
+- **Des canaux d'événements limités au fournisseur.** Popups, sélecteurs, sélecteurs de date, téléversement et actions communiquent en interne via des émetteurs d'événements limités à un périmètre au lieu de remonter l'état jusqu'à un fournisseur racine.
+
+## Les compromis
+
+HX n'est pas un remplaçant direct d'une bibliothèque de composants contrôlés, et ne cherche pas à l'être. L'adopter, c'est adopter ses opinions :
+
+- **Le modèle est opinionné.** HX livre sa propre couche de données et son propre style de liaison. Si votre application possède déjà un conteneur d'état que vous adorez, HX ne s'y branche pas comme le ferait une bibliothèque de formulaires.
+- **Le modèle vit hors du cycle de rendu de React.** Modifier le modèle ne déclenche pas à lui seul un nouveau rendu de l'arbre ; les composants s'abonnent explicitement aux chemins. C'est ce qui rend les mises à jour ciblées et la logique testable, mais c'est un modèle mental différent de `useState`.
+- **Le CSS fait partie de l'API.** Restyler signifie écrire du CSS contre des attributs et des propriétés personnalisées documentés. Il n'y a pas de prop de style JavaScript pour se rabattre.
+- **L'écosystème est jeune.** HX est en version 0.1.x. La surface de composants est substantielle, mais la communauté et les intégrations tierces se forment encore.
+- **C'est une stack complète, pas un pack de widgets.** Les quatre idées sont plus utiles ensemble que séparément. Si vous n'avez besoin que d'un bouton, un écosystème plus vaste sera peut-être le meilleur choix.
+
+La licence mérite aussi d'être lue avant d'adopter : l'utilisation non commerciale est sous licence MIT, tandis que l'utilisation commerciale nécessite un enregistrement et une certification gratuits par projet. L'enregistrement commercial est gratuit ; voir le fichier `LICENSE` du dépôt pour les termes exacts.
+
+## Pour qui ?
+
+HX est conçu pour les équipes qui écrivent des applications internes riches en données en React : gestion de commandes, formulaires de back-office, tableaux configurables, flux de travail multi-étapes, et pages combinant modèle, validation, actions et superpositions. C'est aussi une expérience sur ce à quoi ressemble une bibliothèque de composants lorsque la couche de données, le contrat de liaison et la description de page sont conçus ensemble au lieu d'être boulonnés dans trois bibliothèques séparées.
+
+C'est aussi pour les équipes où designers, analystes métier et développeurs doivent travailler sur la même page d'entreprise : l'arbre de page est lisible par les trois, et le développeur peut approfondir ce que l'analyste ou le designer a décrit au lieu de repartir d'une capture d'écran.
+
+Si vous avez déjà copié un enregistrement dans l'état React juste pour qu'un formulaire puisse le modifier, écrit un `useEffect` pour désactiver un bouton en fonction d'un champ, ou lutté contre `!important` pour restyler un composant tiers, HX vaut un coup d'œil.
+
+## Liens
+
+- **Site vitrine :** [https://hxbl.vercel.app/](https://hxbl.vercel.app/)
+- **Documentation :** [https://botlikes456.github.io/hx/](https://botlikes456.github.io/hx/)
+- **Storybook (composants) :** [https://hxbl-storybook.vercel.app/components/](https://hxbl-storybook.vercel.app/components/)
+- **Storybook (DSL de page) :** [https://hxbl-storybook.vercel.app/page/](https://hxbl-storybook.vercel.app/page/)
+- **GitHub :** [https://github.com/botlikes456/hx](https://github.com/botlikes456/hx)
+- **npm :** [`@hxbl/data`](https://www.npmjs.com/package/@hxbl/data) · [`@hxbl/components`](https://www.npmjs.com/package/@hxbl/components) · [`@hxbl/page`](https://www.npmjs.com/package/@hxbl/page)
+
+```bash
+npm install @hxbl/components
+```
+
+---
 # Journal des modifications (/fr/changelog/overview)
 
 # Journal des modifications
@@ -25452,6 +26030,294 @@ export default () => renderPage(
 ```
 
 ---
+# 文集 (/lzh/blog/overview)
+
+# 文集
+
+论 HX 之文与札记，及其设计之由。
+
+- [若数据为态，页面为式，全栈皆向 AI 而构，则何如？](/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented) — HX 为何而生；模型持态、页面为纯数据、全栈皆为 AI agent 而构，其变若何。
+
+---
+# 若数据为态，页面为式，全栈皆向 AI 而构，则何如？ (/lzh/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented)
+
+# 若数据为态，页面为式，全栈皆向 AI 而构，则何如？
+
+*不复抄 useState，不复以 useEffect 相齐，不复以 useRef 为系。惟响应式模型、自动绑定、页面 DSL，及一统词汇，为 AI agent 所可读。*
+
+*亦刊于 [Medium](https://medium.com/@bradwoo8621/what-if-data-were-the-state-pages-were-a-dsl-and-the-whole-stack-was-ai-oriented-0b1f3763d6ad)。*
+
+React 组件库已多矣。或设计精妙，或含组件数百，或备尽无障碍之原语。更立一新者，其由不可止于“旧者不合吾意”。
+
+HX 答此问曰：**数据为态，页面为式。** 其立也，惟为一由——**多数 React 组件库以难处归于应用。**
+
+彼与汝以按钮、输入、表格、对话框。既而应用须自决：数据居于何处，表单字段何以达之，校验之辞何以达于字段，禁用之钮何以知表单之无效，表格与表单何以相齐，又何以不使斯事成堆 `useState`、`onChange`、`useEffect` 之钩。企业 React 应用耗其时于此胶漆之中——其 bug 亦多生于此。
+
+HX 于此问有所主，而不付之阙如。非徒控件之属，乃四义相连之小栈也：
+
+1. **响应式模型（Reactive Model）** — 不系于框架之数据层，以路径寻址其变更事件。
+2. **自动绑定（Auto Binding）** — 组件以 `$model` 与 `$field` 读写模型。
+3. **无态 React（Stateless React）** — 业务之态存于模型，不在组件。
+4. **式化（DSLilize）** — 全页可述为一棵可读之数据树。
+
+此四义者，库之所以立也。其余皆由之而生——包括向 AI 之层：页面既为数据树，附以已布之、已验之词汇，则人或 agent 可依同一契而生成、校验之。四义亦改企业分工之式：设计师或业务分析师述页面于前，程序员后于同树就地深之，无须重写。
+
+## 胶漆之弊
+
+此常式 React 表单也——凡 React 开发者皆写过百遍：
+
+```tsx
+const [user, setUser] = useState({name: '', email: ''});
+
+<Input
+  value={user.name}
+  onChange={event => setUser({...user, name: event.target.value})}
+/>
+<Input
+  value={user.email}
+  onChange={event => setUser({...user, email: event.target.value})}
+/>
+```
+
+初则小矣。继而加表单库以司校验，加共用 store 以齐二面板，加派生之态或 `useEffect` 以空字段而禁用按钮，加表格行数据之副本，加重置之动作须记每字段。态之每一副本，皆值可漂移之处也。
+
+是非责 React 也。React 受控组件之制简而可期。然凡建于其上之组件库，皆须以同一接线之难还于应用。
+
+HX 解之于数据层。
+
+## 01 — 响应式模型
+
+`@hxbl/data` 乃基于代理之响应式模型，具**路径寻址之变更事件**。汝造一寻常对象，以 `reactive()` 裹之，然后如恒常 JavaScript 而改之：
+
+```ts
+import {reactive, ERO} from '@hxbl/data';
+
+const order = reactive({
+  customer: {name: 'Ada Lovelace', email: 'ada@example.com'},
+  amount: 1250.5
+});
+
+ERO.on(order, 'customer.name', event => {
+  console.log(`${event.pathToRoot}: ${event.oldValue} -> ${event.newValue}`);
+});
+
+order.customer.name = 'Grace Hopper';
+```
+
+事件载路径（`customer.name` 或 `items.[0].quantity`）、旧值、新值。通配亦可行：`customer.*` 观其全子树，`*` 观一切。数组亦响应，故 `push`、`splice`、`sort` 之属皆发变更。
+
+此层不涉 React state。模型者，可变之储也，可从任处同步读之——事件处理器、校验之函数、服务、测试——无须问 React 以当前之值。
+
+## 02 — 自系
+
+组件直系于此模型：
+
+```tsx
+<HxInput $model={order} $field="customer.name" />
+<HxLabel $model={order} $field="customer.name" />
+```
+
+无须书 `value` / `onChange` 之对。输于输入则经代理而书，凡订阅此路径之组件皆更新——无论在输入之侧、在别页、在表格之格，或在倚之之工具栏。无须共用 context、事件总线或父级重渲染；跨组件之齐，皆出模型事件之系。
+
+`$model` 亦**沿树而下承**。设于容器一，则后裔惟须 `$field`：
+
+```tsx
+<HxPanel $model={order} $field="customer">
+  <HxInput $field="name" />
+  <HxInput $field="email" />
+</HxPanel>
+```
+
+响应式之态亦属同一绑定之事。`$visible`、`$disabled`、`$readonly` 受布尔、函数，或 `{on, handle}` 监视之器，所观路径变则复估之。按钮可依 `customer.name` 之非空；`order.locked` 翻则字段可成只读。校验以 `$check` 声明，行于同一响应式模型之上。
+
+其果也：一模型、一绑定之式，其间无接线之层。
+
+## 03 — 无态之 React
+
+此义常为人所误，故不可不明：**数据即态。**
+
+“无态 React”非谓 React 应用全无态也。谓**业务之态不居于组件之态**。模型主之。组件者，小渲染之器也，订阅其所显之路径，书其所编之路径。React 之 `useState` 惟留于纯界面之事，如启一弹窗、悬一行耳。
+
+其于实用有果：
+
+- 表单不持所编记录之副本。
+- 表格不持所渲行数据之副本。
+- 工具栏无须穿四层传 props，只为知表单之有效否。
+- 重置者，改模型一也，非遍历每组件之局部态。
+
+库仍常以 React 用之：普通 React 18/19 组件也，由 React 渲染，实现所需则用 hooks 与 contexts。其别在乎真源之所居。React 渲染之制未变；组件明订路径而订阅，惟其所关心之路径变则更新。
+
+此亦令模型易验。可改模型、呼校验之器而断其果，无须挂载组件之树。
+
+## 04 — 式化
+
+若数据即态，则次问自然：页面本身何为手接之 JSX？
+
+HX 布第二包 `@hxbl/page`，以页面述为**可读之纯数据树**。页面之状，即如页面：
+
+```ts
+import {page, flex, grid, input, select, table, button, label, renderPage} from '@hxbl/page';
+
+const tree = page.flex.vertical({gapY: 'md', $model: order}, [
+  grid.c12({gapX: 'md'}, [
+    input({$field: 'customer.name', $label: 'Customer', gridColumnSpan: 6}),
+    select({$field: 'priority', $label: 'Priority', gridColumnSpan: 6, options: priorityOptions}),
+    table({
+      $field: 'items',
+      gridColumnSpan: 12,
+      headers: [{title: 'SKU'}, {title: 'Item'}, {title: 'Qty'}],
+      columns: [
+        {content: label({$field: 'sku'})},
+        {content: label({$field: 'name'})},
+        {content: label({$field: 'quantity'})}
+      ]
+    })
+  ]),
+  button('Submit', {color: 'primary', $events: {onClick: submit}})
+]);
+
+const element = renderPage(tree);
+```
+
+汝于组件库已识之名——`$model`、`$field`、`$visible`、`$disabled`、`$check`、`$change`——于树之层亦效。构造函数归寻常对象，其自不渲一物。运行时校此树，而以同一真实之 `@hxbl/components` 组件渲之。
+
+“式化”者，吾等之动词也：转页面为可读、可序列之述。仍 TypeScript，仍为编译器所校，底层仍 React——然其组合之层，乃数据也。
+
+此何以要？
+
+- **页面读之即如所成。** 布局、字段、表格、动作皆见于一株缩进之树，非散于多个组件文件。
+- **全页共一模型。** 绑定、校验、响应式之态与动作皆承于根。
+- **可作数据而审。** 树既为寻常对象，工具可行、可校、可生。
+- **为工具所读而设。** 树既为纯数据，可审、可校、可序列、可生成——包括由 AI agent 为之。下节述其如何。
+
+吾等不谓凡应用必以树书页。`@hxbl/components` 仍为寻常 React 组件库，DSL 亦有逃生之径（`hxc` / `rc`）以纳任意 React 组件或原生标签。然于表单稠密、表格稠密之企业页面，述页面为数据，去胶漆又一层矣。
+
+## 由设计师或业务分析师至成器，无须重写
+
+企业软件团队中最费之交接，其一在于知业务页面者与行其实者之间。
+
+业务分析师或设计师知订单之屏当有何物：何字段同属一处，何字段提交后只读，表格如何居表单之下，何动作启确认之框，客户之名过短则见何校验之辞。彼述之于工单、Figma 之框、表格或会议。开发者乃译之为 React：组件之树、态、处理器、校验、浮层。需求变，Figma 之框变，工单更——而 React 之实现复译焉。每一译皆失其细，而重业务之规者，不能读规所居之代码。
+
+HX 易此交接之媒。
+
+页面既为有述节点之寻常树，设计师或业务分析师可直述之——手书、编一设计 JSON 之件，或借读已布词汇之 AI 助手。其所用，与实现同其概念：`flex.vertical`、`grid.c12`、带 `$label` 之 `input`、带列定义之 `table`、`$events` 启框之 `button`。其果非后必重写之原型，乃可读之页面述，已表其结构、标签、布局与交互之意。
+
+继而程序员取同一树，就地深之：
+
+- 系根 `$model` 而加 `$field` 之路径；
+- 加 `$check` 校验、`$visible` / `$disabled` / `$readonly` 之规与 `$change` 之监视；
+- 经 `$events` 与 `context` API（`overlay`、`checks`、`language`、`theme`）系真实之事件处理器；
+- 以动态之源易占位之选项，接分页，连浮层与 toast；
+- 需自定义 React 组件处，加 `hxc` / `rc` 之逃生径。
+
+二阶段之间无所弃。 “分析师之述”与“生产之页”之差，即业务之理——绑定、校验、处理器、数据——非自视觉之件重写为别一编程之模也。程序员既毕，设计师仍可读此树。分析师可审其所求之规是否果在其意之处。需求变，则改于一可读之处，而 `validatePage(tree)` 于任何人启浏览器之前，以精确之节点路径报其结构之误。
+
+此分工非以代设计师或开发者也。设计师仍主视觉之设、交互之微与设计系统；开发者仍主架构、数据之流、性能与产品质量。其所失者，“页面之意”与“页面之实”间有损之译层也。页面之树二者兼之。此多数企业团队所缺者：一共用、可执行之界面之述，能越自业务之言至生产之码之交接。
+
+## 为 AI 而构
+
+今多库加“AI 支持”，然多为薄裹：一 prompt、一文档之页，或一 MCP server。HX 以 AI agent 为同一架构之一等用者，盖上四义已生 agent 所善御之物：**有限之词汇，与可于渲染前校验之数据树。**
+
+向 AI 之层随 `@hxbl/page` 以一 JSON 之件而布，导出为 `@hxbl/page/ai/vocabulary.json`。非事后所生之文档文辞；乃测试所校之契也。其含：
+
+- **`nodes`** — 每一页面节点及其确切之工厂、字段、类型、默认、校验之规与内容之规。
+- **`guide`** — 如何读树：节点之形、DOM 之组、`$model` 之传、浮层之模与引。
+- **`patterns`** — 按事而成之方（“需 X 时，如是合节点”），包括自用户之求至已验页面之端到端之流：定其受众，以默认设问而明之，先书结构化之设计 JSON，推 ERO 模型与页面之树，备加载/空/错误之态与无障碍，然后于浏览器中目验渲染之果。
+- **`reference`** — 精确之查考：tokens、间距之度、栅格之规、字段之义、数据模型之规、i18n、主题、运行时之行与原生宿主 API。
+- **`page_examples`** — 完整之例，配结构化之设计 JSON 与已验之页面 DSL，为列表、详情/编辑、创建表单、仪表板之页。
+- **`skill_materialization`** — 转 patterns 与 reference 之目为宿主项目 skills 之指南。
+
+旁有 `AGENTS.md` 之清册，告 agent 先读词汇，列最易误之阱（`gridColumnSpan` 惟用于直接栅格之子、模型驱动之 `$visible`/`$disabled` 须监视之器、日期/时间 `valueFormat` 之规、`hxc` 与 `rc` 之别等），且述如何验一页面。
+
+此何以胜于与 agent 一大组件库而望其自成？
+
+1. **语法闭而明。** agent 无须猜 prop 为 `paddingY` 或 `paddingT`，值为 token 或像素之数，或何 `data-hx-*` 属性为库所主。词汇列每节点所受之字段与有效之值。
+2. **页面可序列。** 页面既为寻常对象之树，agent 可生结构化之设计 JSON，转为页面之树，校之，且释其择。屏上之形即数据之形也。
+3. **误为结构，非异常。** `validatePage(tree)` 归一收集之器，其 `.result()` 出 `{valid, errors}`；树无效时，`renderPage` / `renderRoot` 渲一带号之 `Path=..., Message=...` 之列，不以空白之屏或堆栈之迹留于 agent。生产之外默认启校验，亦可显而切换。
+4. **运行时引 agent 归其真源。** 每校验或渲染，记一唯开发所见的指引之辞，指词汇与 agent 之指南（可由 `configHxPageAiGuidance` 配之），使 agent 可自败页而识其契，无须搜于网络。
+5. **词汇经试，非空言也。** `test/ai-spec.test.ts` 断字段之表、共字段与 DOM 之组与运行时之节点相齐，且每一 pattern 皆合其式。验收之准明矣：agent 必能正用每节点，识原生之能，无试错而布其页，且独依 `vocabulary.json` 行其交付之流。
+
+绑定亦向同向。`$model` 与 `$field` 为载寻常对象路径之字串（`order.customer`、`items.[0].quantity`），故 agent 可以寻常 JSON 之操作读写同一模型，而凡系于路径之组件皆自更新。`@hxbl/components`、`@hxbl/data` 与 `@hxbl/page` 共用之词汇，谓 agent 学其规一，而施于输入、表格、选择器、布局之容器与浮层皆同。
+
+是非谓 HX 之页“由 AI 生”，亦非谓 agent 代开发者。谓库露一机器可读之契、确定之校验与少数可合之原语，而不匿其行于隐式之组件常例。此于读陌生代码之凡人亦有用——使 agent 正建页面之词汇，亦即令页面之树为新闻事所可读者。
+
+## 文饰不争
+
+React 之态，非组件库生摩擦之独处也。文饰亦其一。
+
+HX 不用 CSS-in-JS。组件渲寻常 DOM，而以 `data-hx-*` 属性露其文饰之面：
+
+```html
+<button
+  data-hx-button
+  data-hx-color="danger"
+  data-hx-button-variant="solid"
+  data-hx-disabled=""
+>
+  Delete
+</button>
+```
+
+悬、聚、活、禁、选之态亦为属性，故 CSS 天然应态——同一规兼覆鼠聚与键聚。
+
+更二决，令覆写无趣：
+
+- **插槽之自定义属性。** 每一视觉之值皆 `--hx-*` 自定义属性。重饰常谓重定义一 token 或一插槽（`--hx-button-font-family`、`--hx-bg-color-this-default`），而非与优先级之链争。
+- **单一级联之层。** 凡 HX 之样式表皆居 `@layer hx`。未层之应用 CSS 恒胜，不论优先级——无须 `!important`，无须 `:where()` 之术，无须代码生成时之竞备。
+
+库亦惟重置其所主：`box-sizing` 与 `position: relative` 限于 `[data-hx-root]` / `[data-hx-portal-root]`，而 `html` / `body` 之重置乃可选。置 HX 于既有之应用，不能默改宿主之盒模型。
+
+此择亦 API 之一部。若汝好 `sx` props 与运行时样式之对象，HX 将有主而低层。若汝好可于 devtools 中读之、可期之 CSS，则如释重负。
+
+## 囊中之物
+
+此栈今布三包：
+
+- **`@hxbl/data`** — 具路径寻址变更事件、无运行时依赖之响应式模型。
+- **`@hxbl/components`** — React 组件：输入与格式化输入、复选与单选、选择器、多历日期时间选择器、按钮与动作栏、布局原语、面板、标签页、表格与分页、浮层（对话框、抽屉、提示、toast、弹出层）、上传、工具提示、hooks 与工具。约 35 组件，皆用同一 prop 词汇、`data-hx-*` 属性与级联之层。
+- **`@hxbl/page`** — 页面 DSL、运行时校验、浮层与布局之构造，及 AI 词汇。
+
+数事可特述：
+
+- **多历日期时间选择器。** 除公历外，选择器支历之供者，如日本年号、佛历、中国历、希伯来历、埃塞俄比亚历、伊斯兰历与波斯历，具按历之题、月名与纪元之治。每供者须显启之，键与指针之导共一高亮之态，故鼠无键所缺之交互之径。
+- **系于模型之表格。** 行之数组、列之定义与格，皆以与输入同之 `$field` 机而系。于表单改一字段，而显之于别面板或表格，无须同步之码。
+- **有类型之设计 token。** Props 用 token 之联合（`paddingX="md"`、`color="primary"`、`borderRadius="md"`），与 CSS 自定义属性一一相应。临时之像素值经 `style`，不经 token API。
+- **供者作用域之事件通道。** 弹出层、选择器、日期选择器、上传与动作，内以作用域之事件发射器通，不以态升于根供者。
+
+## 取舍
+
+HX 非受控组件库之即插即用者，亦不欲为之。用之道，在用其主：
+
+- **模型有主。** HX 自具数据之层与绑定之式。若汝之应用已有汝所爱之态容器，HX 不如表单库之接入之。
+- **模型居 React 渲染之环外。** 改模型不独令树重渲；组件明订路径而订阅。此令更新精而逻辑可验，然与 `useState` 为别一心智之模。
+- **CSS 为 API 之一部。** 重饰谓对有述之属性与自定义属性书 CSS。无 JavaScript 样式之 prop 可退。
+- **生态尚幼。** HX 今为 0.1.x。组件之面已可观，然社群与三方之集成尚在形成。
+- **此为一全栈，非控件之包。** 四义合则胜于分。若汝惟需一按钮，更大之生态或为善择。
+
+用前亦当读其许可：非商业之用依 MIT 之条，商业之用则须按项目免费登记与认证。商业登记免费；确切之条见仓库之 `LICENSE`。
+
+## 为谁而作？
+
+HX 为以 React 书数据稠密内部应用之团队而作：订单之管、后台之表单、可配之表格、多步之流，及合模型、校验、动作与浮层之页。亦为一实验：当数据之层、绑定之契与页面之述合而设计，非钉于三独立之库，组件库当为何状。
+
+亦为设计师、业务分析师与开发者须共治同一企业页面之团队：页面之树三者皆可读，而开发者可于分析师或设计师所述之上深之，无须自截屏重始。
+
+若汝曾为表单之编而抄记录于 React state，曾书 `useEffect` 以据字段禁用按钮，或曾与 `!important` 争以重饰三方组件，则 HX 值得一观。
+
+## 链接
+
+- **官网：** [https://hxbl.vercel.app/](https://hxbl.vercel.app/)
+- **文档：** [https://botlikes456.github.io/hx/](https://botlikes456.github.io/hx/)
+- **Storybook（组件）：** [https://hxbl-storybook.vercel.app/components/](https://hxbl-storybook.vercel.app/components/)
+- **Storybook（页面 DSL）：** [https://hxbl-storybook.vercel.app/page/](https://hxbl-storybook.vercel.app/page/)
+- **GitHub：** [https://github.com/botlikes456/hx](https://github.com/botlikes456/hx)
+- **npm：** [`@hxbl/data`](https://www.npmjs.com/package/@hxbl/data) · [`@hxbl/components`](https://www.npmjs.com/package/@hxbl/components) · [`@hxbl/page`](https://www.npmjs.com/package/@hxbl/page)
+
+```bash
+npm install @hxbl/components
+```
+
+---
 # 更定录 (/lzh/changelog/overview)
 
 # 更定录
@@ -38137,6 +39003,294 @@ export default () => renderPage(
 		})))
 	])
 );
+```
+
+---
+# 博客 (/zh-CN/blog/overview)
+
+# 博客
+
+关于 HX、其设计决策及背后理念的文章与笔记。
+
+- [如果数据就是状态，页面就是 DSL，整个技术栈都为 AI 而设计会怎样？](/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented) — HX 为何存在，以及当模型持有状态、页面变成纯数据、整个技术栈都为 AI agent 而设计时，会发生什么变化。
+
+---
+# 如果数据就是状态，页面就是 DSL，整个技术栈都为 AI 而设计会怎样？ (/zh-CN/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented)
+
+# 如果数据就是状态，页面就是 DSL，整个技术栈都为 AI 而设计会怎样？
+
+*不再复制 useState，不再用 useEffect 同步，不再折腾 useRef。只需要响应式模型、自动绑定、页面 DSL，以及一套 AI agent 读得懂的统一词汇。*
+
+*同时发布于 [Medium](https://medium.com/@bradwoo8621/what-if-data-were-the-state-pages-were-a-dsl-and-the-whole-stack-was-ai-oriented-0b1f3763d6ad)。*
+
+React 组件库已经有很多了。有些设计精美，有些拥有上百个组件，有些提供了你能想到的每一种无障碍原语。再做一个新的，理由不能只是“现有那些不合我们的口味”。
+
+HX 对这个问题的回答是：**数据就是状态，页面就是 DSL。** 它存在的理由只有一个——**大多数 React 组件库都把最难的部分留给了应用。**
+
+它们给了你按钮、输入框、表格和对话框。接下来应用必须自己决定数据放在哪里、表单字段如何到达数据、校验消息如何到达字段、禁用按钮如何知道表单无效、表格和表单如何保持同步，以及如何避免整件事变成一堆 `useState`、`onChange` 和 `useEffect` 钩子。企业级 React 应用的时间大多花在这层胶水代码上，大多数 bug 也出在这里。
+
+HX 对这个问题给出了自己的立场，而不是把它留给应用。它不仅是一组控件，而是一套由四个相互关联的理念组成的小型技术栈：
+
+1. **响应式模型（Reactive Model）** — 一个与框架无关、带路径寻址变更事件的数据层。
+2. **自动绑定（Auto Binding）** — 组件通过 `$model` 与 `$field` 读写模型。
+3. **无状态 React（Stateless React）** — 业务状态存在于模型中，而非组件中。
+4. **DSL 化（DSLilize）** — 整个页面都可以描述为一棵可读的数据树。
+
+这四个理念正是这个库存在的理由，其余一切都由此而来——包括面向 AI 的层：因为页面是一棵带有已发布、经过测试的词汇表的数据树，人或 agent 可以依照同一份契约去生成和校验它。它们也改变了企业团队的协作方式：设计师或业务分析师可以先描述页面，程序员之后在同一棵树上就地深化，而无需重写。
+
+## 胶水代码问题
+
+这是典型的 React 表单——每个 React 开发者都写过上百遍的模式：
+
+```tsx
+const [user, setUser] = useState({name: '', email: ''});
+
+<Input
+  value={user.name}
+  onChange={event => setUser({...user, name: event.target.value})}
+/>
+<Input
+  value={user.email}
+  onChange={event => setUser({...user, email: event.target.value})}
+/>
+```
+
+一开始规模很小。后来你加了一个表单库来处理校验，加了一个共享 store 来同步两个面板，加了派生状态或 `useEffect` 在字段为空时禁用按钮，加了表格行数据的副本，还加了一个必须记住每个字段的重置操作。每一份状态副本，都是值可能发生偏差的又一个地方。
+
+这并不是在批评 React。React 的受控组件模型简单且可预测。但这意味着每一个构建在它之上的组件库，都必须把同一套接线问题再交还给应用。
+
+HX 在数据层解决了这个问题。
+
+## 01 — 响应式模型
+
+`@hxbl/data` 是一个基于代理的响应式模型，带有**路径寻址的变更事件**。你创建一个普通对象，用 `reactive()` 包起来，然后像普通 JavaScript 一样修改它：
+
+```ts
+import {reactive, ERO} from '@hxbl/data';
+
+const order = reactive({
+  customer: {name: 'Ada Lovelace', email: 'ada@example.com'},
+  amount: 1250.5
+});
+
+ERO.on(order, 'customer.name', event => {
+  console.log(`${event.pathToRoot}: ${event.oldValue} -> ${event.newValue}`);
+});
+
+order.customer.name = 'Grace Hopper';
+```
+
+事件携带路径（`customer.name` 或 `items.[0].quantity`）、旧值和新值。通配符同样可用：`customer.*` 监听整个子树，`*` 监听一切。数组也是响应式的，因此 `push`、`splice`、`sort` 等操作都会发出变更。
+
+这一层完全不涉及 React state。模型是一个可变存储，你可以从任何地方同步读取它——事件处理器、校验函数、服务、测试——无需向 React 询问当前值。
+
+## 02 — 自动绑定
+
+组件直接绑定到这个模型：
+
+```tsx
+<HxInput $model={order} $field="customer.name" />
+<HxLabel $model={order} $field="customer.name" />
+```
+
+不需要编写 `value` / `onChange` 配对。在输入框中输入会通过代理写入，所有订阅该路径的组件都会更新——无论它在输入框旁边、另一个标签页、表格单元格，还是依赖它的工具栏中。不需要共享 context、事件总线或父级重渲染；跨组件同步直接来自模型的事件系统。
+
+`$model` 还会**沿树向下继承**。在容器上设置一次，后代只需要 `$field`：
+
+```tsx
+<HxPanel $model={order} $field="customer">
+  <HxInput $field="name" />
+  <HxInput $field="email" />
+</HxPanel>
+```
+
+响应式状态也属于同一套绑定机制。`$visible`、`$disabled` 和 `$readonly` 接受布尔值、函数，或一个 `{on, handle}` 监视器，在被监视路径变化时重新求值。按钮可以依赖 `customer.name` 非空；当 `order.locked` 翻转时，字段可以变为只读。校验通过 `$check` 声明，并运行在同一响应式模型之上。
+
+最终结果是：一个模型、一种绑定方式，中间没有接线层。
+
+## 03 — 无状态 React
+
+这是人们通常容易误解的理念，所以值得说清楚：**数据就是状态。**
+
+“无状态 React”并不意味着 React 应用完全没有状态。它意味着**业务状态不活在组件状态里**。模型持有它。组件只是小型的渲染器，订阅它们显示的路径，写入它们编辑的路径。React 的 `useState` 只保留给纯 UI 关注点，比如打开一个弹窗或悬停在某一行上。
+
+这会带来实际影响：
+
+- 表单不持有正在编辑记录的副本。
+- 表格不持有它渲染的行的副本。
+- 工具栏不需要把 props 穿透四层，只为知道表单是否有效。
+- 重置是对模型的一次修改，而不是遍历每个组件的局部状态。
+
+这个库依然正常使用 React：它就是普通的 React 18/19 组件，由 React 渲染，在实现需要时使用 hooks 和 context。区别在于事实来源放在哪里。React 的渲染模型没有改变；组件显式订阅路径，只在它们关心的路径变化时更新。
+
+这也让模型易于测试。你可以修改模型、调用校验器并断言结果，无需挂载组件树。
+
+## 04 — DSL 化
+
+如果数据就是状态，下一个问题就很自然：为什么页面本身要手写 JSX？
+
+HX 发布了第二个包 `@hxbl/page`，它把页面描述为一棵**可读的纯数据树**。页面看起来就像页面：
+
+```ts
+import {page, flex, grid, input, select, table, button, label, renderPage} from '@hxbl/page';
+
+const tree = page.flex.vertical({gapY: 'md', $model: order}, [
+  grid.c12({gapX: 'md'}, [
+    input({$field: 'customer.name', $label: 'Customer', gridColumnSpan: 6}),
+    select({$field: 'priority', $label: 'Priority', gridColumnSpan: 6, options: priorityOptions}),
+    table({
+      $field: 'items',
+      gridColumnSpan: 12,
+      headers: [{title: 'SKU'}, {title: 'Item'}, {title: 'Qty'}],
+      columns: [
+        {content: label({$field: 'sku'})},
+        {content: label({$field: 'name'})},
+        {content: label({$field: 'quantity'})}
+      ]
+    })
+  ]),
+  button('Submit', {color: 'primary', $events: {onClick: submit}})
+]);
+
+const element = renderPage(tree);
+```
+
+你从组件库中已经熟悉的那些名字——`$model`、`$field`、`$visible`、`$disabled`、`$check`、`$change`——在树这一层同样有效。构造函数返回普通对象，自身从不渲染任何内容。运行时校验这棵树，并通过同样真实的 `@hxbl/components` 组件渲染它。
+
+“DSL 化”是我们用来描述这件事的动词：把一个页面变成可读、可序列化的描述。它仍然是 TypeScript，仍然由编译器检查，底层仍然是 React——但组合层是数据。
+
+为什么这很重要？
+
+- **页面读起来就像结果。** 布局、字段、表格和操作都在一棵缩进的树中可见，而不是分散在多个组件文件里。
+- **整个页面共享一个模型。** 绑定、校验、响应式状态和操作都从根节点继承。
+- **它可以作为数据被检查。** 因为树是普通对象，工具可以遍历它、校验它或生成它。
+- **它被设计为可供工具读取。** 因为树是纯数据，它可以被检查、校验、序列化或生成——包括由 AI agent 完成。下一节会解释具体如何运作。
+
+我们并不主张每个应用都必须用树来编写页面。`@hxbl/components` 仍然是一个普通的 React 组件库，DSL 也提供了逃生舱（`hxc` / `rc`）以使用任何 React 组件或原生标签。但对于表单密集、表格密集的企业级页面，把页面描述为数据能再少一层胶水。
+
+## 从设计师或业务分析师到上线，无需重写
+
+企业软件团队中最昂贵的一次交接之一，发生在理解业务页面的人与实现它的人之间。
+
+业务分析师或设计师知道订单界面应该包含什么：哪些字段属于一组，哪些在提交后只读，表格如何放在表单下方，哪个操作会打开确认对话框，客户名称太短时显示什么校验消息。他们把这些写在工单、Figma 画板、表格或会议里。然后开发者把它翻译成 React：组件树、状态、处理器、校验、浮层。需求变了，Figma 画板变了，工单更新了——React 实现又要再翻译一次。每一次翻译都会丢失细节，而关心业务规则的人无法读懂规则所在的代码。
+
+HX 改变了这次交接的媒介。
+
+因为页面是一棵由有文档的节点组成的普通树，设计师或业务分析师可以直接描述它——手写、编辑一份设计 JSON 产物，或者让阅读已发布词汇表的 AI 助手协助。他们使用的概念与实现完全一致：`flex.vertical`、`grid.c12`、带 `$label` 的 `input`、带列定义的 `table`、`$events` 打开对话框的 `button`。结果不是稍后必须重写的原型图，而是一份可读的页面描述，已经表达了结构、标签、布局和交互意图。
+
+然后程序员拿过同一棵树，就地深化它：
+
+- 绑定根 `$model` 并添加 `$field` 路径；
+- 添加 `$check` 校验、`$visible` / `$disabled` / `$readonly` 规则以及 `$change` 监视器；
+- 通过 `$events` 和 `context` API（`overlay`、`checks`、`language`、`theme`）挂接真实事件处理器；
+- 把占位选项替换为动态数据源，接入分页，连接浮层与 toast；
+- 在需要自定义 React 组件的地方添加 `hxc` / `rc` 逃生舱。
+
+两个阶段之间不会丢弃任何东西。“业务分析师的描述”与“生产页面”之间的差异就是业务逻辑本身——绑定、校验、处理器、数据——而不是从视觉产物到另一种编程模型的重写。程序员完成后，设计师仍然能读懂这棵树。业务分析师可以审查自己要求的规则是否确实落在预期位置。需求变更时，改动发生在一个可读的地方，而 `validatePage(tree)` 会在任何人打开浏览器之前，用精确的节点路径报告结构错误。
+
+这种分工并不是要取代设计师或开发者。设计师仍然负责视觉设计、交互细节和设计系统；开发者仍然负责架构、数据流、性能和产品质量。消失的是“页面的意义”与“页面本身”之间那条有损的翻译层。页面树同时是两者。这正是许多企业团队缺少的东西：一份共享的、可执行的界面描述，能够跨越从业务语言到生产代码的交接。
+
+## 为 AI 而设计
+
+很多库现在都在加“AI 支持”，但往往只是一层薄包装：一段 prompt、一个文档页，或许还有一个 MCP server。HX 把 AI agent 当作同一架构的一等消费者，因为上面四个理念已经产生了 agent 特别擅长处理的东西：**一套有限的词汇表，以及一棵可以在渲染前校验的数据树。**
+
+面向 AI 的层以单个 JSON 资产的形式随 `@hxbl/page` 发布，导出路径为 `@hxbl/page/ai/vocabulary.json`。它不是事后生成的文档散文；它是测试所校验的契约。它包含：
+
+- **`nodes`** — 每个页面节点及其确切的工厂、字段、类型、默认值、校验规则和内容规则。
+- **`guide`** — 如何读取这棵树：节点形状、DOM 分组、`$model` 传递、浮层模板与引用。
+- **`patterns`** — 按任务组织的方法（“当你需要 X 时，这样组合节点”），包括从用户请求到已验证页面的端到端流程：校准受众，带默认值提出澄清问题，先写结构化的设计 JSON，推导 ERO 模型和页面树，覆盖加载/空/错误状态与无障碍，然后在浏览器中可视化验证渲染结果。
+- **`reference`** — 精确的查找资料：token、间距度量、栅格规则、字段语义、数据模型规则、i18n、主题、运行时行为以及原生宿主 API。
+- **`page_examples`** — 完整示例，为列表、详情/编辑、创建表单和仪表板页面提供结构化设计 JSON 与经过校验的页面 DSL 配对。
+- **`skill_materialization`** — 将 patterns 与 reference 条目转化为宿主项目 skills 的指南。
+
+除此之外，该包还附带一份 `AGENTS.md` 清单，告诉 agent 先读词汇表，列出最容易出错的陷阱（`gridColumnSpan` 只能用于直接栅格子节点、模型驱动的 `$visible`/`$disabled` 需要监视器对象、日期/时间 `valueFormat` 规则、`hxc` 与 `rc` 的区别等），并说明如何验证页面。
+
+为什么这比给 agent 一个庞大的组件库然后祈祷有效？
+
+1. **语法是封闭且明确的。** agent 不必猜 prop 是 `paddingY` 还是 `paddingT`，值是 token 还是像素数字，或者哪些 `data-hx-*` 属性由库管理。词汇表列出了每个节点可接受的字段和有效值。
+2. **页面可序列化。** 因为页面是普通对象的树，agent 可以产出结构化设计 JSON，再把它变成页面树、校验它，并解释自己的选择。屏幕上的形状与数据中的形状保持一致。
+3. **错误是结构化的，而不是异常。** `validatePage(tree)` 返回一个收集器，其 `.result()` 产出 `{valid, errors}`；当树无效时，`renderPage` / `renderRoot` 会渲染一份带编号的 `Path=..., Message=...` 列表，而不是留给 agent 一块空白屏幕或一堆堆栈。生产环境之外默认开启校验，也可以显式切换。
+4. **运行时会引导 agent 回到事实来源。** 每次校验或渲染都会输出一条仅开发环境可见的指引消息，指向词汇表和 agent 指南（可通过 `configHxPageAiGuidance` 配置），这样 agent 可以从失败的页面中发现契约，而不是去搜索互联网。
+5. **词汇表经过测试，而不是一厢情愿。** `test/ai-spec.test.ts` 断言字段表、共享字段和 DOM 分组与运行时节点保持同步，且每个 pattern 都格式正确。验收标准是明确的：agent 必须能正确使用每个节点、发现原生能力、无需试错地布局页面，并仅凭 `vocabulary.json` 遵循交付流程。
+
+绑定也朝同一个方向工作。`$model` 和 `$field` 是承载普通对象路径的字符串（`order.customer`、`items.[0].quantity`），因此 agent 可以用普通 JSON 操作读写同一个模型，而每个绑定到路径的组件都会自行更新。跨 `@hxbl/components`、`@hxbl/data` 和 `@hxbl/page` 的共享词汇意味着 agent 学一次规则，就能把它应用于输入框、表格、选择器、布局容器和浮层。
+
+这并不意味着 HX 页面是“AI 生成的”，也不意味着 agent 取代开发者。它意味着这个库暴露了一份机器可读的契约、确定性的校验和少量可组合的原语，而不是把行为隐藏在隐式的组件约定中。对于阅读陌生代码库的人来说，这同样有用——让 agent 正确构建页面的同一套词汇，也让页面树对新同事而言可读。
+
+## 样式不再纠缠
+
+React 状态并不是组件库制造摩擦的唯一地方。样式是另一个。
+
+HX 不使用 CSS-in-JS。组件渲染普通 DOM，并通过 `data-hx-*` 属性暴露其样式表面：
+
+```html
+<button
+  data-hx-button
+  data-hx-color="danger"
+  data-hx-button-variant="solid"
+  data-hx-disabled=""
+>
+  Delete
+</button>
+```
+
+悬停、聚焦、激活、禁用和选中这类状态也是属性，因此 CSS 可以原生地响应状态——同一条规则同时覆盖鼠标聚焦和键盘聚焦。
+
+还有两个决定让覆盖样式变得乏味：
+
+- **插槽自定义属性。** 每个视觉值都是一个 `--hx-*` 自定义属性。重新定制样式通常意味着重定义某个 token 或插槽（`--hx-button-font-family`、`--hx-bg-color-this-default`），而不是与优先级链搏斗。
+- **单一级联层。** 每个 HX 样式表都位于 `@layer hx` 中。无论优先级如何，未分层的应用 CSS 总是胜出——不需要 `!important`，不需要 `:where()` 技巧，也不需要代码生成时期的军备竞赛。
+
+这个库也只重置属于自己的东西：`box-sizing` 和 `position: relative` 限定在 `[data-hx-root]` / `[data-hx-portal-root]` 下，而 `html` / `body` 重置是可选的。把 HX 放进现有应用，不会悄悄改变宿主页面的盒模型。
+
+这些选择本身就是 API 的一部分。如果你更喜欢 `sx` props 和运行时样式对象，HX 会显得有主见且偏底层。如果你更喜欢能在 devtools 里读懂的、可预测的 CSS，它会让你松一口气。
+
+## 箱子里有什么
+
+这套技术栈目前发布三个包：
+
+- **`@hxbl/data`** — 带路径寻址变更事件、无运行时依赖的响应式模型。
+- **`@hxbl/components`** — React 组件：输入框与格式化输入、复选框与单选按钮、选择器、多日历日期时间选择器、按钮与操作栏、布局原语、面板、标签页、表格与分页、浮层（对话框、抽屉、提示、toast、弹出层）、上传、工具提示、hooks 与工具函数。约 35 个组件，全部使用相同的 prop 词汇、`data-hx-*` 属性和级联层。
+- **`@hxbl/page`** — 页面 DSL、运行时校验、浮层与布局构造函数，以及 AI 词汇表。
+
+有几项特性值得特别一提：
+
+- **多日历日期时间选择器。** 除了公历，选择器还支持日历提供者，例如日本年号、佛历、中国农历、希伯来历、埃塞俄比亚历、伊斯兰历和波斯历，并支持按日历定制的标题、月份名和纪元处理。每个提供者都需要显式启用，键盘与指针导航共享同一个高亮状态，因此鼠标不会拥有键盘不具备的交互路径。
+- **绑定到模型的表格。** 行数组、列定义和单元格通过输入框相同的 `$field` 机制绑定。在表单中编辑字段并在另一个面板或表格中显示它，不需要任何同步代码。
+- **类型化设计 token。** Props 使用 token 联合类型（`paddingX="md"`、`color="primary"`、`borderRadius="md"`），与 CSS 自定义属性一一对应。临时的像素值通过 `style` 传入，而不是 token API。
+- **提供者作用域的事件通道。** 弹出层、选择器、日期选择器、上传和操作在内部通过作用域事件发射器通信，而不是把状态提升到根提供者。
+
+## 权衡
+
+HX 不是受控组件库的即插即用替代品，也不想成为。采用它意味着接受它的观点：
+
+- **模型是有主见的。** HX 自带数据层和绑定风格。如果你的应用已经有一个你喜爱的状态容器，HX 不会像表单库那样接入它。
+- **模型活在 React 渲染周期之外。** 修改模型本身不会导致树重渲染；组件显式订阅路径。这让更新更加精准、逻辑更容易测试，但与 `useState` 是不同的一套心智模型。
+- **CSS 是 API 的一部分。** 重新定制样式意味着针对有文档的属性和自定义属性编写 CSS。没有可以退而求其次的 JavaScript 样式 prop。
+- **生态尚年轻。** HX 目前是 0.1.x 版本。组件面已经相当可观，但社区和第三方集成仍在形成中。
+- **它是一套完整技术栈，不是控件包。** 四个理念结合在一起比分开更有用。如果你只需要一个按钮，更大的生态可能是更好的选择。
+
+采用前也值得读一下许可证：非商业使用按 MIT 条款授权，商业使用则要求按项目免费注册与认证。商业注册是免费的；具体条款见仓库的 `LICENSE`。
+
+## 它适合谁？
+
+HX 面向在 React 中编写数据密集型内部应用的团队：订单管理、后台表单、可配置表格、多步工作流，以及结合模型、校验、操作和浮层的页面。它也是一次实验：当数据层、绑定契约和页面描述被放在一起设计，而不是分别塞进三个独立的库时，组件库会变成什么样子。
+
+它也面向那些需要设计师、业务分析师和开发者共同处理同一个企业页面的团队：页面树三人都能读懂，开发者可以在业务分析师或设计师描述的基础上深化，而不是从截图重新开始。
+
+如果你曾为了表单编辑而把一条记录复制进 React state，曾写过一个 `useEffect` 来根据字段禁用按钮，或者曾为重新定制第三方组件样式而与 `!important` 搏斗，HX 值得一看。
+
+## 链接
+
+- **官网：** [https://hxbl.vercel.app/](https://hxbl.vercel.app/)
+- **文档：** [https://botlikes456.github.io/hx/](https://botlikes456.github.io/hx/)
+- **Storybook（组件）：** [https://hxbl-storybook.vercel.app/components/](https://hxbl-storybook.vercel.app/components/)
+- **Storybook（页面 DSL）：** [https://hxbl-storybook.vercel.app/page/](https://hxbl-storybook.vercel.app/page/)
+- **GitHub：** [https://github.com/botlikes456/hx](https://github.com/botlikes456/hx)
+- **npm：** [`@hxbl/data`](https://www.npmjs.com/package/@hxbl/data) · [`@hxbl/components`](https://www.npmjs.com/package/@hxbl/components) · [`@hxbl/page`](https://www.npmjs.com/package/@hxbl/page)
+
+```bash
+npm install @hxbl/components
 ```
 
 ---

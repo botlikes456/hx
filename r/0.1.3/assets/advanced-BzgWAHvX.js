@@ -1,0 +1,1 @@
+import{cr as e,qt as t,t as n}from"./index-BfIl5Gmr.js";var r=n(),i=[{value:`design`,label:`Design`},{value:`marketing`,label:`Marketing`}],a=e.reactive({departments:[`design`,`marketing`]}),o=()=>(0,r.jsx)(t,{$model:a,$field:`departments`,options:i});export{o as default};

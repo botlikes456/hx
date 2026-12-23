@@ -1,0 +1,1 @@
+import{En as e,cr as t,t as n}from"./index-BfIl5Gmr.js";var r=n(),i=t.reactive({email:`user@example.com`}),a=()=>(0,r.jsx)(`div`,{style:{width:280},children:(0,r.jsx)(e,{$model:i,$field:`email`,placeholder:`you@example.com`,$check:{handle:(e,t)=>t.email?.includes(`@`)?void 0:`Email must contain @`}})});export{a as default};

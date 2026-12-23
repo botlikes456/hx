@@ -1,0 +1,1 @@
+import{cr as e,jn as t,t as n}from"./index-BfIl5Gmr.js";var r=n(),i=e.reactive({country:`cn`}),a=()=>(0,r.jsx)(`div`,{style:{width:280},children:(0,r.jsx)(t,{$model:i,$field:`country`,clearable:!0,options:[{value:`cn`,label:`China`},{value:`us`,label:`United States`}],$check:{handle:(e,t)=>t.country?void 0:`Country is required`}})});export{a as default};

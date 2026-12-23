@@ -1,0 +1,1 @@
+import{Tn as e,cr as t,t as n}from"./index-BfIl5Gmr.js";var r=n(),i=t.reactive({amount:10}),a=()=>(0,r.jsx)(`div`,{style:{width:280},children:(0,r.jsx)(e,{$model:i,$field:`amount`,pattern:`@nugd7`,$check:{handle:(e,t)=>(t.amount??0)>0?void 0:`Amount must be greater than zero`}})});export{a as default};

@@ -1,1 +1,0 @@
-import{rt as e,t,vt as n}from"./index-D1n5frIp.js";var r=t(),i=()=>(0,r.jsxs)(n,{direction:`dir-x`,gapX:`sm`,children:[(0,r.jsx)(e,{text:`Top`,tooltip:`A short hint`}),(0,r.jsx)(e,{text:`Bottom`,tooltip:{content:`Below the button`,position:`bottom`}})]});export{i as default};

@@ -1,1 +1,0 @@
-import{cr as e,qt as t,t as n}from"./index-D1n5frIp.js";var r=n(),i=[{value:1,label:`Odd`},{value:2,label:`Even`}],a=e.reactive({value:1}),o=()=>(0,r.jsx)(t,{$model:a,$field:`value`,options:i});export{o as default};

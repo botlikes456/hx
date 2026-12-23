@@ -1,1 +1,0 @@
-import{X as e,cr as t,rt as n,t as r}from"./index-D1n5frIp.js";var i=r(),a=t.reactive({}),o=()=>(0,i.jsx)(e,{$model:a,leading:(0,i.jsx)(n,{text:`Actions`}),tailing:[(0,i.jsx)(n,{text:`Edit`}),(0,i.jsx)(n,{text:`Duplicate`}),[(0,i.jsx)(n,{text:`Delete`,color:`danger`})]],color:`primary`,variant:`outline`});export{o as default};

@@ -2,6 +2,8 @@
 
 Lightweight design-system driven React component libraries for enterprise applications.
 
+- [Blog](/en/blog/overview.md): Articles and notes about HX.
+- [What if data were the state, pages were a DSL, and the whole stack was AI-oriented?](/en/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): HX's four ideas — a reactive model, auto binding, stateless React and a page DSL — and why they make pages readable by both humans and AI agents.
 - [Changelog](/en/changelog/overview.md): Release notes for @hxbl/data, @hxbl/components and @hxbl/page.
 - [Actions](/en/components/actions.md)
 - [Alert](/en/components/alert.md)
@@ -70,6 +72,8 @@ Lightweight design-system driven React component libraries for enterprise applic
 - [Overlays](/en/page/overlays.md): Overlay templates, dialogs, drawers, alerts and toasts.
 - [@hxbl/page](/en/page/overview.md): A readable, tree-shaped page DSL for the HX design system.
 - [Runtime and Validation](/en/page/runtime.md): validatePage, renderRoot, renderPage and the exported page runtime.
+- [Blog](/fr/blog/overview.md): Articles et notes sur HX.
+- [Et si les données étaient l'état, les pages un DSL, et toute la stack pensée pour l'IA ?](/fr/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): Les quatre idées de HX — modèle réactif, liaison automatique, React sans état et DSL de page — et pourquoi elles rendent les pages lisibles à la fois par les humains et par les agents IA.
 - [Journal des modifications](/fr/changelog/overview.md): Notes de version pour @hxbl/data, @hxbl/components et @hxbl/page.
 - [Actions](/fr/components/actions.md)
 - [Alert](/fr/components/alert.md)
@@ -138,6 +142,8 @@ Lightweight design-system driven React component libraries for enterprise applic
 - [Superpositions](/fr/page/overlays.md): Modèles de superposition, dialogues, tiroirs, alertes et toasts.
 - [@hxbl/page](/fr/page/overview.md): Un DSL de page lisible et en forme d'arbre pour le système de design HX.
 - [Exécution et validation](/fr/page/runtime.md): validatePage, renderRoot, renderPage et le runtime de page exporté.
+- [文集](/lzh/blog/overview.md): 论 HX 之文与札记。
+- [若数据为态，页面为式，全栈皆向 AI 而构，则何如？](/lzh/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): HX 之四义——响应式模型、自动绑定、无态 React 与页面 DSL——及其何以令页面既为人所读，亦为 AI agent 所读。
 - [更定录](/lzh/changelog/overview.md): 为 @hxbl/data、@hxbl/components 与 @hxbl/page 之发布记。
 - [操作菜单](/lzh/components/actions.md)
 - [警示](/lzh/components/alert.md)
@@ -206,6 +212,8 @@ Lightweight design-system driven React component libraries for enterprise applic
 - [浮幕](/lzh/page/overlays.md): 浮幕模板、对话框、抽屉、警示与轻示。
 - [@hxbl/page](/lzh/page/overview.md): 为 HX 设计系统而设、可读而树形之页面 DSL。
 - [行时与校验](/lzh/page/runtime.md): validatePage、renderRoot、renderPage 及所出之页面运行时。
+- [博客](/zh-CN/blog/overview.md): 关于 HX 的文章与笔记。
+- [如果数据就是状态，页面就是 DSL，整个技术栈都为 AI 而设计会怎样？](/zh-CN/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): HX 的四个核心理念——响应式模型、自动绑定、无状态 React 与页面 DSL——以及它们为何能让页面同时被人和 AI agent 读懂。
 - [更新日志](/zh-CN/changelog/overview.md): @hxbl/data、@hxbl/components 和 @hxbl/page 的发布说明。
 - [操作菜单](/zh-CN/components/actions.md)
 - [警告弹窗](/zh-CN/components/alert.md)

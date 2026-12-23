@@ -1,1 +1,0 @@
-import{cr as e,t,vt as n,zt as r}from"./index-D1n5frIp.js";var i=t(),a=e.reactive({price:1234.5}),o=()=>(0,i.jsxs)(n,{direction:`dir-y`,gapY:`xs`,alignItems:`start`,children:[(0,i.jsx)(r,{$model:a,$field:`price`,format:`nf2`}),(0,i.jsx)(r,{text:`Clickable`,clickable:!0}),(0,i.jsx)(r,{text:`Selected`,active:!0})]});export{o as default};

@@ -1,1 +1,0 @@
-import{Rt as e,cr as t,t as n,vt as r}from"./index-D1n5frIp.js";var i=n(),a=t.reactive({name:``,email:``}),o=()=>(0,i.jsxs)(r,{direction:`dir-y`,gapY:`sm`,style:{width:240},children:[(0,i.jsx)(e,{$model:a,$field:`name`,placeholder:`Name`}),(0,i.jsx)(e,{$model:a,$field:`email`,placeholder:`Email`})]});export{o as default};

@@ -1,0 +1,1 @@
+import{On as e,cr as t,t as n}from"./index-BfIl5Gmr.js";var r=n(),i=t.reactive({size:`s`}),a=()=>(0,r.jsx)(`div`,{style:{width:280},children:(0,r.jsx)(e,{$model:i,$field:`size`,options:[{value:`s`,label:`Small`},{value:`m`,label:`Medium`},{value:`l`,label:`Large`}],$check:{handle:(e,t)=>t.size===`l`?`Large is out of stock`:void 0}})});export{a as default};
