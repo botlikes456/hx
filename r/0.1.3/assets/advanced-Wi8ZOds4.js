@@ -1,1 +1,0 @@
-import{Ct as e,cr as t,t as n}from"./index-BfIl5Gmr.js";var r=n(),i=t.reactive({total:98.5,price:123.456}),a=()=>(0,r.jsxs)(`div`,{style:{display:`flex`,flexDirection:`column`,gap:10,width:240},children:[(0,r.jsx)(e,{$model:i,$field:`total`,pattern:`@nugd7f2x`}),(0,r.jsx)(e,{$model:i,$field:`price`,pattern:`@nd5f2`})]});export{a as default};

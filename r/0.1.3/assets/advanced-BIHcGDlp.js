@@ -1,0 +1,1 @@
+import{cr as e,or as t,rt as n,t as r,vn as i}from"./index-CXtlMkcC.js";var a=r(),o=e.reactive({}),s=()=>{let e=t();return(0,a.jsxs)(a.Fragment,{children:[(0,a.jsx)(n,{text:`Show 10s warning`,color:`warn`,onClick:()=>e.show(`demo-toast-warn`,o)}),(0,a.jsx)(i,{id:`demo-toast-warn`,type:`warn`,message:`Session expires soon`,dismissDelay:1e4})]})};export{s as default};

@@ -1,1 +1,0 @@
-import{t as e,zt as t}from"./index-BfIl5Gmr.js";var n=e(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:16,alignItems:`center`},children:[(0,n.jsx)(t,{text:`Username`}),(0,n.jsx)(t,{text:`Clickable`,clickable:!0}),(0,n.jsx)(t,{text:`Selected`,active:!0})]});export{r as default};

@@ -1,1 +1,0 @@
-import{rt as e,t,vt as n}from"./index-BfIl5Gmr.js";var r=t(),i=()=>(0,r.jsxs)(n,{direction:`dir-x`,gapX:`sm`,alignItems:`center`,children:[(0,r.jsx)(e,{text:`Cancel`,variant:`outline`}),(0,r.jsx)(e,{text:`Save`})]});export{i as default};

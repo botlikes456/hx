@@ -1,0 +1,1 @@
+import{cr as e,gn as t,t as n}from"./index-CXtlMkcC.js";var r=n(),i=e.reactive({notes:``}),a=()=>(0,r.jsx)(`div`,{style:{width:300},children:(0,r.jsx)(t,{$model:i,$field:`notes`,autoRows:10,charLimit:500,placeholder:`Type more…`})});export{a as default};

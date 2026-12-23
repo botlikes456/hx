@@ -1,0 +1,1 @@
+import{on as e,t,vt as n}from"./index-CXtlMkcC.js";var r=t(),i=()=>(0,r.jsxs)(n,{direction:`dir-x`,alignItems:`center`,gapX:`sm`,style:{width:240},children:[(0,r.jsx)(`span`,{children:`Left`}),(0,r.jsx)(e,{direction:`dir-y`}),(0,r.jsx)(`span`,{children:`Middle`}),(0,r.jsx)(e,{direction:`dir-y`}),(0,r.jsx)(`span`,{children:`Right`})]});export{i as default};

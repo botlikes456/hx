@@ -1,1 +1,0 @@
-import{Ft as e,Wt as t,Yt as n,cr as r,in as i,kt as a,t as o}from"./index-BfIl5Gmr.js";var s=o(),c=r.reactive({}),l=()=>(0,s.jsxs)(t,{$model:c,style:{width:360},children:[(0,s.jsx)(e,{children:(0,s.jsx)(a,{children:`Dashboard`})}),(0,s.jsx)(i,{style:{paddingInline:16},children:(0,s.jsx)(n,{children:`Welcome back.`})})]});export{l as default};

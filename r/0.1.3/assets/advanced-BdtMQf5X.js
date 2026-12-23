@@ -1,1 +1,0 @@
-import{cr as e,nn as t,t as n}from"./index-BfIl5Gmr.js";var r=n(),i=e.reactive({option:`A`}),a=()=>(0,r.jsxs)(`div`,{style:{display:`flex`,gap:16},children:[(0,r.jsx)(t,{$model:i,$field:`option`,values:[`A`,void 0],allowUnchecked:!0,text:`Option A`}),(0,r.jsx)(t,{$model:i,$field:`option`,values:[`B`,void 0],allowUnchecked:!0,text:`Option B`})]});export{a as default};

@@ -1,1 +1,0 @@
-import{Dn as e,cr as t,t as n}from"./index-BfIl5Gmr.js";var r=n(),i=t.reactive({skills:[`js`]}),a=()=>(0,r.jsx)(`div`,{style:{width:280},children:(0,r.jsx)(e,{$model:i,$field:`skills`,options:[{value:`js`,label:`JavaScript`},{value:`ts`,label:`TypeScript`}],$check:{handle:(e,t)=>(t.skills?.length??0)>0?void 0:`Pick at least one skill`}})});export{a as default};

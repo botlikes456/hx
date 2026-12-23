@@ -1,1 +1,0 @@
-import{Vt as e,cr as t,t as n}from"./index-BfIl5Gmr.js";var r=n(),i=[{value:`js`,label:`JavaScript`},{value:`ts`,label:`TypeScript`},{value:`rs`,label:`Rust`}],a=t.reactive({skills:[`ts`]}),o=()=>(0,r.jsx)(e,{$model:a,$field:`skills`,options:i});export{o as default};

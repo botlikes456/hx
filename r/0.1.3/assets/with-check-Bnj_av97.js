@@ -1,0 +1,1 @@
+import{An as e,cr as t,t as n}from"./index-CXtlMkcC.js";var r=n(),i=t.reactive({option:`A`}),a=()=>(0,r.jsx)(`div`,{style:{width:280},children:(0,r.jsx)(e,{$model:i,$field:`option`,values:[`A`,void 0],allowUnchecked:!0,text:`Choose A`,$check:{handle:(e,t)=>t.option?void 0:`An option is required`}})});export{a as default};

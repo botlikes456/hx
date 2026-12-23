@@ -1,0 +1,52 @@
+import{t as e}from"./index-CXtlMkcC.js";var t=e(),n=void 0,r=`خط فاصل مرئي. يُعرض باسم \`<div>\`.
+
+\`\`\`tsx
+// Horizontal divider with vertical margin
+<HxSeparator direction="dir-x" color="waive" marginY="md" />
+
+// Vertical divider between inline elements
+<HxFlex direction="dir-x" alignItems="center">
+  <span>Left</span>
+  <HxSeparator direction="dir-y" marginX="sm" />
+  <span>Right</span>
+</HxFlex>
+\`\`\`
+
+## الخصائص
+
+| الخاصية | النوع | الافتراضي | الوصف |
+|------|------|---------|-------------|
+| \`direction\` | \`'dir-x' \\| 'dir-y'\` | \`'dir-x'\` | الاتجاه. \`'dir-x'\` = أفقي، \`'dir-y'\` = عمودي |
+| \`color\` | \`HxColor\` | — | لون الخط |
+| \`size\` | size token | — | طول الخط (أفقي) أو ارتفاعه (عمودي). السماكة ثابتة عند 1px |
+| \`marginX\` | size token | \`none\` | الهامش الأفقي |
+| \`marginY\` | size token | \`none\` | الهامش العمودي |
+| \`$model\` | \`HxObject<T>\` | — | النموذج التفاعلي |
+
+## أحداث DOM الأصلية
+
+تُمرَّر جميع أحداث \`<div>\` القياسية. وبصفته فاصلاً مرئياً، نادراً ما تكون مستمعات أحداث DOM مطلوبة عملياً.
+
+## التكوين العام
+
+\`\`\`ts
+import { configHxSeparator } from '@hxbl/components';
+configHxSeparator({ color: 'waive' });
+\`\`\`
+`;function i(e){let n={code:`code`,h2:`h2`,p:`p`,pre:`pre`,span:`span`,table:`table`,tbody:`tbody`,td:`td`,th:`th`,thead:`thead`,tr:`tr`,...e.components};return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsxs)(n.p,{children:[`خط فاصل مرئي. يُعرض باسم `,(0,t.jsx)(n.code,{children:`<div>`}),`.`]}),`
+`,(0,t.jsx)(t.Fragment,{children:(0,t.jsx)(n.pre,{className:`shiki shiki-themes github-light github-dark`,style:{"--shiki-light":`#24292e`,"--shiki-dark":`#e1e4e8`,"--shiki-light-bg":`#fff`,"--shiki-dark-bg":`#24292e`},tabIndex:`0`,children:(0,t.jsxs)(n.code,{children:[(0,t.jsx)(n.span,{className:`line`,children:(0,t.jsx)(n.span,{style:{"--shiki-light":`#6A737D`,"--shiki-dark":`#6A737D`},children:`// Horizontal divider with vertical margin`})}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`<`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#005CC5`,"--shiki-dark":`#79B8FF`},children:`HxSeparator`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:` direction`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`"dir-x"`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:` color`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`"waive"`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:` marginY`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`"md"`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:` />`})]}),`
+`,(0,t.jsx)(n.span,{className:`line`}),`
+`,(0,t.jsx)(n.span,{className:`line`,children:(0,t.jsx)(n.span,{style:{"--shiki-light":`#6A737D`,"--shiki-dark":`#6A737D`},children:`// Vertical divider between inline elements`})}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`<`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#005CC5`,"--shiki-dark":`#79B8FF`},children:`HxFlex`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:` direction`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`"dir-x"`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:` alignItems`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`"center"`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`>`})]}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`  <`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#22863A`,"--shiki-dark":`#85E89D`},children:`span`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`>Left</`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#22863A`,"--shiki-dark":`#85E89D`},children:`span`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`>`})]}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`  <`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#005CC5`,"--shiki-dark":`#79B8FF`},children:`HxSeparator`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:` direction`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`"dir-y"`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:` marginX`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`"sm"`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:` />`})]}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`  <`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#22863A`,"--shiki-dark":`#85E89D`},children:`span`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`>Right</`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#22863A`,"--shiki-dark":`#85E89D`},children:`span`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`>`})]}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`</`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#005CC5`,"--shiki-dark":`#79B8FF`},children:`HxFlex`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`>`})]})]})})}),`
+`,(0,t.jsx)(n.h2,{id:`الخصائص`,children:`الخصائص`}),`
+`,(0,t.jsxs)(n.table,{children:[(0,t.jsx)(n.thead,{children:(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.th,{children:`الخاصية`}),(0,t.jsx)(n.th,{children:`النوع`}),(0,t.jsx)(n.th,{children:`الافتراضي`}),(0,t.jsx)(n.th,{children:`الوصف`})]})}),(0,t.jsxs)(n.tbody,{children:[(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:(0,t.jsx)(n.code,{children:`direction`})}),(0,t.jsx)(n.td,{children:(0,t.jsx)(n.code,{children:`'dir-x' | 'dir-y'`})}),(0,t.jsx)(n.td,{children:(0,t.jsx)(n.code,{children:`'dir-x'`})}),(0,t.jsxs)(n.td,{children:[`الاتجاه. `,(0,t.jsx)(n.code,{children:`'dir-x'`}),` = أفقي، `,(0,t.jsx)(n.code,{children:`'dir-y'`}),` = عمودي`]})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:(0,t.jsx)(n.code,{children:`color`})}),(0,t.jsx)(n.td,{children:(0,t.jsx)(n.code,{children:`HxColor`})}),(0,t.jsx)(n.td,{children:`—`}),(0,t.jsx)(n.td,{children:`لون الخط`})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:(0,t.jsx)(n.code,{children:`size`})}),(0,t.jsx)(n.td,{children:`size token`}),(0,t.jsx)(n.td,{children:`—`}),(0,t.jsx)(n.td,{children:`طول الخط (أفقي) أو ارتفاعه (عمودي). السماكة ثابتة عند 1px`})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:(0,t.jsx)(n.code,{children:`marginX`})}),(0,t.jsx)(n.td,{children:`size token`}),(0,t.jsx)(n.td,{children:(0,t.jsx)(n.code,{children:`none`})}),(0,t.jsx)(n.td,{children:`الهامش الأفقي`})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:(0,t.jsx)(n.code,{children:`marginY`})}),(0,t.jsx)(n.td,{children:`size token`}),(0,t.jsx)(n.td,{children:(0,t.jsx)(n.code,{children:`none`})}),(0,t.jsx)(n.td,{children:`الهامش العمودي`})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:(0,t.jsx)(n.code,{children:`$model`})}),(0,t.jsx)(n.td,{children:(0,t.jsx)(n.code,{children:`HxObject<T>`})}),(0,t.jsx)(n.td,{children:`—`}),(0,t.jsx)(n.td,{children:`النموذج التفاعلي`})]})]})]}),`
+`,(0,t.jsx)(n.h2,{id:`أحداث-dom-الأصلية`,children:`أحداث DOM الأصلية`}),`
+`,(0,t.jsxs)(n.p,{children:[`تُمرَّر جميع أحداث `,(0,t.jsx)(n.code,{children:`<div>`}),` القياسية. وبصفته فاصلاً مرئياً، نادراً ما تكون مستمعات أحداث DOM مطلوبة عملياً.`]}),`
+`,(0,t.jsx)(n.h2,{id:`التكوين-العام`,children:`التكوين العام`}),`
+`,(0,t.jsx)(t.Fragment,{children:(0,t.jsx)(n.pre,{className:`shiki shiki-themes github-light github-dark`,style:{"--shiki-light":`#24292e`,"--shiki-dark":`#e1e4e8`,"--shiki-light-bg":`#fff`,"--shiki-dark-bg":`#24292e`},tabIndex:`0`,children:(0,t.jsxs)(n.code,{children:[(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`import`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:` { configHxSeparator } `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`from`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:` '@hxbl/components'`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`;`})]}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:`configHxSeparator`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`({ color: `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`'waive'`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:` });`})]})]})})})]})}function a(e={}){let{wrapper:n}=e.components||{};return n?(0,t.jsx)(n,{...e,children:(0,t.jsx)(i,{...e})}):i(e)}export{a as default,n as frontmatter,r as source};

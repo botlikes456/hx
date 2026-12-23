@@ -1,0 +1,92 @@
+import{t as e}from"./index-CXtlMkcC.js";var t=e(),n=void 0,r=`# 比較
+
+HX は制御されたコンポーネントライブラリの代替としてそのまま使えるものではありません。違いを理解するには、次の 3 つの層に分けて見るのが最も分かりやすいでしょう。一般的なコンポーネントライブラリとの比較、特に React ライブラリとの比較、そしてフレームワーク自体がリアクティビティを備えている Vue/Angular ライブラリとの比較です。
+
+## 一般的なコンポーネントライブラリとの違い
+
+ほとんどのコンポーネントライブラリはウィジェットの集合体です。各コンポーネントは props を受け取ってイベントを発行し、状態をどこに置くか、コンポーネント間でどう受け渡すかはアプリケーションが決めます。HX はこの問いに対して立場を明示しています。データレイヤーをコンポーネントと一緒に提供し、バインディングをコンポーネント API の一部にしています。
+
+| 観点 | 一般的なコンポーネントライブラリ | HX |
+|---------|-------------------------------|----|
+| 状態の所有 | アプリケーションの責務。コンポーネントはほとんどステートレス | \`@hxbl/data\` はコンポーネントと同じパッケージファミリーの一部 |
+| データバインディング | props とイベント。双方向バインディングはアプリまたはフォームライブラリに委ねられる | コンポーネント自体の \`$model\` + \`$field\` |
+| コンポーネント間の同期 | アプリがデータを下に渡すか、共有ストアを導入する | モデルがパスレベルの変更イベントを発行し、そのパスを購読しているすべてのコンポーネントが更新される |
+| スタイリング | CSS/SCSS、クラス名、CSS-in-JS とさまざま | カスケードレイヤー内の \`data-hx-*\` 属性と CSS カスタムプロパティ |
+| 追加のランタイム | スタイリングランタイムやフォームライブラリが付くことが多い | CSS-in-JS ランタイムなし、フォームライブラリなし |
+| 設計方針の強さ | 通常は状態管理の選択を開発者に委ねる | モデルとバインディングの方式を規定する |
+
+コンポーネント間の同期は、バインディングの上に重ねた別機能ではありません。モデルのイベントシステムから自然に導かれるものです。プロキシ経由の書き込みは、パス、変更前の値、変更後の値を持つ変更イベントを発行します。そのパス、または一致するワイルドカードパスを購読しているすべてのコンポーネントが、React ツリーのどこに位置していてもイベントを受け取り、自身を更新します:
+
+\`\`\`tsx
+const model = reactive({user: {name: 'Ada'}});
+
+<HxInput $model={model} $field="user.name"/>   // writes through the proxy
+<HxLabel $model={model} $field="user.name"/>   // subscribed with ERO.on
+<HxButton
+    $model={model}
+    text="Save"
+    $disabled={{on: 'user.name', handle: (_event, m) => m.user.name === '', default: m => m.user.name === ''}}
+/>
+\`\`\`
+
+共有コンテキスト、イベントバス、親の再レンダリングはいずれも関与しません。これが一般的なコンポーネントライブラリがアプリケーションに委ねている部分です。値がどこに保存されるかは定義しますが、UI の他の部分がその変更をどう知るかは定義しません。
+
+その結果、ライブラリはより狭く、より意見の強いものになります。コントロール、ラベル、テーブル、ピッカーは何もしなくても一貫しますが、アプリケーションは HX を任意の状態コンテナに差し込むのではなく、モデルシステムを採用する形になります。
+
+## React コンポーネントライブラリとの違い
+
+React のコンポーネントライブラリは通常、制御されたコンポーネントの慣習に従います。コンポーネントは \`value\` を受け取って \`onChange\` を呼び出し、アプリケーションが値を React の状態やストアに保存します。HX はその契約を、変更可能なプロキシモデルに置き換えます。
+
+| 観点 | 一般的な React コンポーネントライブラリ | HX |
+|---------|-----------------------------------|----|
+| フィールド値 | フィールドごとに \`value\` + \`onChange\` | \`$model\` + \`$field\`。コンポーネントがモデルを読み書きする |
+| 状態の所有 | React の状態に持ち上げられ、フォームライブラリやサーバーキャッシュに重複することが多い | 1 つのリアクティブオブジェクトを、バインドされたすべてのコンポーネントが共有する |
+| 更新 | 状態の書き込みが所有コンポーネントのサブツリーを再レンダリングする | パスレベルの購読。変更されたパスにバインドされたコンポーネントのみが更新される |
+| 関連するフィールド | ハンドラーが他の状態スライスを読み取り、更新する | どのコンポーネントも任意のパスをいつでも読み取れる |
+| フォーム | 通常 Formik、React Hook Form、または手書きのハンドラーが追加される | \`HxWithCheck\` とフォームコンテキスト API が組み込まれている |
+| スタイリング | CSS-in-JS や生成されたクラス名が一般的 | \`data-hx-*\` 属性と CSS カスタムプロパティ |
+| 結合 | UI パッケージは特定の状態ライブラリから独立している | コンポーネントは \`@hxbl/data\` を中心に設計されている |
+
+React のレンダリングモデルは変わりません。モデルは React の状態ではなく、React がそれを自動的に追跡することもありません。コンポーネントは使用するパスを \`ERO.on\` で購読し、それらのパスが変更されたときに自身を更新します。最も近い React のメンタルモデルはフォームライブラリの変更可能なストアですが、同じモデルがフォーム送信だけでなく、テーブル、ピッカー、パネル、単純なラベルも支えています。
+
+## Vue および Angular ライブラリとの違い
+
+Vue と Angular はフレームワークのレベルでリアクティビティをすでに提供しており、それらのコンポーネントライブラリはその上に構築されています。HX は同様の考え方を React に持ち込みますが、レンダリングシステムの暗黙の一部としてではなく、明示的なパス指定のモデルとして実現します。
+
+| 観点 | Vue / Angular コンポーネントライブラリ | HX |
+|---------|-----------------------------------|----|
+| リアクティビティの源 | Vue: \`reactive()\` / \`ref()\`、Angular: RxJS observables、フォームコントロール、シグナル | パスベースの変更イベントを持つ \`@hxbl/data\` のプロキシモデル |
+| バインディング構文 | Vue: \`v-model\`、Angular: \`[(ngModel)]\` または \`formControlName\` | 文字列パスを使う \`$model\` + \`$field\` |
+| 更新の追跡 | Vue はレンダリング中に依存関係を追跡し、Angular は変更検出、observable、シグナルを使用する | コンポーネントが \`ERO.on\` で明示的にパスを購読する。React の状態は関与しない |
+| バリデーション | フレームワークのフォームモジュールまたはサードパーティのバリデーター | \`HxWithCheck\` とフォームコンテキスト API（モデルとは分離） |
+| フレームワークとの結合 | フレームワークランタイム（テンプレートコンパイラ、DI、変更検出）に結び付く | データレイヤーはフレームワーク非依存。コンポーネントは React 専用 |
+
+Vue の開発者はプロキシベースのモデルに見覚えがあるでしょう。ただし HX はレンダリング中に依存関係を自動追跡しません。コンポーネントは表示するパスを自ら購読する必要があります。Reactive Forms から来た Angular の開発者は、明示的なパスとモデルおよびバリデーションの分離に見覚えがあるでしょうが、学習すべき \`FormGroup\` オブジェクト、observable パイプライン、依存関係注入は存在しません。
+
+共通する点は一つです。Vue と Angular はリアクティビティをフレームワークの基本要素にしていますが、HX はそれを、React コンポーネントが 1 つずつ明示的にオプトインするデータレイヤーとしてパッケージ化しています。
+`;function i(e){let n={code:`code`,h1:`h1`,h2:`h2`,p:`p`,pre:`pre`,span:`span`,table:`table`,tbody:`tbody`,td:`td`,th:`th`,thead:`thead`,tr:`tr`,...e.components};return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)(n.h1,{id:`比較`,children:`比較`}),`
+`,(0,t.jsx)(n.p,{children:`HX は制御されたコンポーネントライブラリの代替としてそのまま使えるものではありません。違いを理解するには、次の 3 つの層に分けて見るのが最も分かりやすいでしょう。一般的なコンポーネントライブラリとの比較、特に React ライブラリとの比較、そしてフレームワーク自体がリアクティビティを備えている Vue/Angular ライブラリとの比較です。`}),`
+`,(0,t.jsx)(n.h2,{id:`一般的なコンポーネントライブラリとの違い`,children:`一般的なコンポーネントライブラリとの違い`}),`
+`,(0,t.jsx)(n.p,{children:`ほとんどのコンポーネントライブラリはウィジェットの集合体です。各コンポーネントは props を受け取ってイベントを発行し、状態をどこに置くか、コンポーネント間でどう受け渡すかはアプリケーションが決めます。HX はこの問いに対して立場を明示しています。データレイヤーをコンポーネントと一緒に提供し、バインディングをコンポーネント API の一部にしています。`}),`
+`,(0,t.jsxs)(n.table,{children:[(0,t.jsx)(n.thead,{children:(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.th,{children:`観点`}),(0,t.jsx)(n.th,{children:`一般的なコンポーネントライブラリ`}),(0,t.jsx)(n.th,{children:`HX`})]})}),(0,t.jsxs)(n.tbody,{children:[(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`状態の所有`}),(0,t.jsx)(n.td,{children:`アプリケーションの責務。コンポーネントはほとんどステートレス`}),(0,t.jsxs)(n.td,{children:[(0,t.jsx)(n.code,{children:`@hxbl/data`}),` はコンポーネントと同じパッケージファミリーの一部`]})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`データバインディング`}),(0,t.jsx)(n.td,{children:`props とイベント。双方向バインディングはアプリまたはフォームライブラリに委ねられる`}),(0,t.jsxs)(n.td,{children:[`コンポーネント自体の `,(0,t.jsx)(n.code,{children:`$model`}),` + `,(0,t.jsx)(n.code,{children:`$field`})]})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`コンポーネント間の同期`}),(0,t.jsx)(n.td,{children:`アプリがデータを下に渡すか、共有ストアを導入する`}),(0,t.jsx)(n.td,{children:`モデルがパスレベルの変更イベントを発行し、そのパスを購読しているすべてのコンポーネントが更新される`})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`スタイリング`}),(0,t.jsx)(n.td,{children:`CSS/SCSS、クラス名、CSS-in-JS とさまざま`}),(0,t.jsxs)(n.td,{children:[`カスケードレイヤー内の `,(0,t.jsx)(n.code,{children:`data-hx-*`}),` 属性と CSS カスタムプロパティ`]})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`追加のランタイム`}),(0,t.jsx)(n.td,{children:`スタイリングランタイムやフォームライブラリが付くことが多い`}),(0,t.jsx)(n.td,{children:`CSS-in-JS ランタイムなし、フォームライブラリなし`})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`設計方針の強さ`}),(0,t.jsx)(n.td,{children:`通常は状態管理の選択を開発者に委ねる`}),(0,t.jsx)(n.td,{children:`モデルとバインディングの方式を規定する`})]})]})]}),`
+`,(0,t.jsx)(n.p,{children:`コンポーネント間の同期は、バインディングの上に重ねた別機能ではありません。モデルのイベントシステムから自然に導かれるものです。プロキシ経由の書き込みは、パス、変更前の値、変更後の値を持つ変更イベントを発行します。そのパス、または一致するワイルドカードパスを購読しているすべてのコンポーネントが、React ツリーのどこに位置していてもイベントを受け取り、自身を更新します:`}),`
+`,(0,t.jsx)(t.Fragment,{children:(0,t.jsx)(n.pre,{className:`shiki shiki-themes github-light github-dark`,style:{"--shiki-light":`#24292e`,"--shiki-dark":`#e1e4e8`,"--shiki-light-bg":`#fff`,"--shiki-dark-bg":`#24292e`},tabIndex:`0`,children:(0,t.jsxs)(n.code,{children:[(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`const`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#005CC5`,"--shiki-dark":`#79B8FF`},children:` model`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:` =`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:` reactive`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`({user: {name: `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`'Ada'`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`}});`})]}),`
+`,(0,t.jsx)(n.span,{className:`line`}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`<`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#005CC5`,"--shiki-dark":`#79B8FF`},children:`HxInput`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:` $model`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`{model} `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:`$field`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`"user.name"`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`/>   `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6A737D`,"--shiki-dark":`#6A737D`},children:`// writes through the proxy`})]}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`<`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#005CC5`,"--shiki-dark":`#79B8FF`},children:`HxLabel`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:` $model`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`{model} `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:`$field`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`"user.name"`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`/>   `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6A737D`,"--shiki-dark":`#6A737D`},children:`// subscribed with ERO.on`})]}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`<`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#005CC5`,"--shiki-dark":`#79B8FF`},children:`HxButton`})]}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:`    $model`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`{model}`})]}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:`    text`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`"Save"`})]}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:`    $disabled`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`{{on: `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`'user.name'`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`, `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:`handle`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`: (`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#E36209`,"--shiki-dark":`#FFAB70`},children:`_event`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`, `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#E36209`,"--shiki-dark":`#FFAB70`},children:`m`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`) `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=>`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:` m.user.name `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`===`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:` ''`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`, `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:`default`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`: `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#E36209`,"--shiki-dark":`#FFAB70`},children:`m`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:` =>`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:` m.user.name `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`===`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:` ''`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`}}`})]}),`
+`,(0,t.jsx)(n.span,{className:`line`,children:(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`/>`})})]})})}),`
+`,(0,t.jsx)(n.p,{children:`共有コンテキスト、イベントバス、親の再レンダリングはいずれも関与しません。これが一般的なコンポーネントライブラリがアプリケーションに委ねている部分です。値がどこに保存されるかは定義しますが、UI の他の部分がその変更をどう知るかは定義しません。`}),`
+`,(0,t.jsx)(n.p,{children:`その結果、ライブラリはより狭く、より意見の強いものになります。コントロール、ラベル、テーブル、ピッカーは何もしなくても一貫しますが、アプリケーションは HX を任意の状態コンテナに差し込むのではなく、モデルシステムを採用する形になります。`}),`
+`,(0,t.jsx)(n.h2,{id:`react-コンポーネントライブラリとの違い`,children:`React コンポーネントライブラリとの違い`}),`
+`,(0,t.jsxs)(n.p,{children:[`React のコンポーネントライブラリは通常、制御されたコンポーネントの慣習に従います。コンポーネントは `,(0,t.jsx)(n.code,{children:`value`}),` を受け取って `,(0,t.jsx)(n.code,{children:`onChange`}),` を呼び出し、アプリケーションが値を React の状態やストアに保存します。HX はその契約を、変更可能なプロキシモデルに置き換えます。`]}),`
+`,(0,t.jsxs)(n.table,{children:[(0,t.jsx)(n.thead,{children:(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.th,{children:`観点`}),(0,t.jsx)(n.th,{children:`一般的な React コンポーネントライブラリ`}),(0,t.jsx)(n.th,{children:`HX`})]})}),(0,t.jsxs)(n.tbody,{children:[(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`フィールド値`}),(0,t.jsxs)(n.td,{children:[`フィールドごとに `,(0,t.jsx)(n.code,{children:`value`}),` + `,(0,t.jsx)(n.code,{children:`onChange`})]}),(0,t.jsxs)(n.td,{children:[(0,t.jsx)(n.code,{children:`$model`}),` + `,(0,t.jsx)(n.code,{children:`$field`}),`。コンポーネントがモデルを読み書きする`]})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`状態の所有`}),(0,t.jsx)(n.td,{children:`React の状態に持ち上げられ、フォームライブラリやサーバーキャッシュに重複することが多い`}),(0,t.jsx)(n.td,{children:`1 つのリアクティブオブジェクトを、バインドされたすべてのコンポーネントが共有する`})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`更新`}),(0,t.jsx)(n.td,{children:`状態の書き込みが所有コンポーネントのサブツリーを再レンダリングする`}),(0,t.jsx)(n.td,{children:`パスレベルの購読。変更されたパスにバインドされたコンポーネントのみが更新される`})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`関連するフィールド`}),(0,t.jsx)(n.td,{children:`ハンドラーが他の状態スライスを読み取り、更新する`}),(0,t.jsx)(n.td,{children:`どのコンポーネントも任意のパスをいつでも読み取れる`})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`フォーム`}),(0,t.jsx)(n.td,{children:`通常 Formik、React Hook Form、または手書きのハンドラーが追加される`}),(0,t.jsxs)(n.td,{children:[(0,t.jsx)(n.code,{children:`HxWithCheck`}),` とフォームコンテキスト API が組み込まれている`]})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`スタイリング`}),(0,t.jsx)(n.td,{children:`CSS-in-JS や生成されたクラス名が一般的`}),(0,t.jsxs)(n.td,{children:[(0,t.jsx)(n.code,{children:`data-hx-*`}),` 属性と CSS カスタムプロパティ`]})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`結合`}),(0,t.jsx)(n.td,{children:`UI パッケージは特定の状態ライブラリから独立している`}),(0,t.jsxs)(n.td,{children:[`コンポーネントは `,(0,t.jsx)(n.code,{children:`@hxbl/data`}),` を中心に設計されている`]})]})]})]}),`
+`,(0,t.jsxs)(n.p,{children:[`React のレンダリングモデルは変わりません。モデルは React の状態ではなく、React がそれを自動的に追跡することもありません。コンポーネントは使用するパスを `,(0,t.jsx)(n.code,{children:`ERO.on`}),` で購読し、それらのパスが変更されたときに自身を更新します。最も近い React のメンタルモデルはフォームライブラリの変更可能なストアですが、同じモデルがフォーム送信だけでなく、テーブル、ピッカー、パネル、単純なラベルも支えています。`]}),`
+`,(0,t.jsx)(n.h2,{id:`vue-および-angular-ライブラリとの違い`,children:`Vue および Angular ライブラリとの違い`}),`
+`,(0,t.jsx)(n.p,{children:`Vue と Angular はフレームワークのレベルでリアクティビティをすでに提供しており、それらのコンポーネントライブラリはその上に構築されています。HX は同様の考え方を React に持ち込みますが、レンダリングシステムの暗黙の一部としてではなく、明示的なパス指定のモデルとして実現します。`}),`
+`,(0,t.jsxs)(n.table,{children:[(0,t.jsx)(n.thead,{children:(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.th,{children:`観点`}),(0,t.jsx)(n.th,{children:`Vue / Angular コンポーネントライブラリ`}),(0,t.jsx)(n.th,{children:`HX`})]})}),(0,t.jsxs)(n.tbody,{children:[(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`リアクティビティの源`}),(0,t.jsxs)(n.td,{children:[`Vue: `,(0,t.jsx)(n.code,{children:`reactive()`}),` / `,(0,t.jsx)(n.code,{children:`ref()`}),`、Angular: RxJS observables、フォームコントロール、シグナル`]}),(0,t.jsxs)(n.td,{children:[`パスベースの変更イベントを持つ `,(0,t.jsx)(n.code,{children:`@hxbl/data`}),` のプロキシモデル`]})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`バインディング構文`}),(0,t.jsxs)(n.td,{children:[`Vue: `,(0,t.jsx)(n.code,{children:`v-model`}),`、Angular: `,(0,t.jsx)(n.code,{children:`[(ngModel)]`}),` または `,(0,t.jsx)(n.code,{children:`formControlName`})]}),(0,t.jsxs)(n.td,{children:[`文字列パスを使う `,(0,t.jsx)(n.code,{children:`$model`}),` + `,(0,t.jsx)(n.code,{children:`$field`})]})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`更新の追跡`}),(0,t.jsx)(n.td,{children:`Vue はレンダリング中に依存関係を追跡し、Angular は変更検出、observable、シグナルを使用する`}),(0,t.jsxs)(n.td,{children:[`コンポーネントが `,(0,t.jsx)(n.code,{children:`ERO.on`}),` で明示的にパスを購読する。React の状態は関与しない`]})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`バリデーション`}),(0,t.jsx)(n.td,{children:`フレームワークのフォームモジュールまたはサードパーティのバリデーター`}),(0,t.jsxs)(n.td,{children:[(0,t.jsx)(n.code,{children:`HxWithCheck`}),` とフォームコンテキスト API（モデルとは分離）`]})]}),(0,t.jsxs)(n.tr,{children:[(0,t.jsx)(n.td,{children:`フレームワークとの結合`}),(0,t.jsx)(n.td,{children:`フレームワークランタイム（テンプレートコンパイラ、DI、変更検出）に結び付く`}),(0,t.jsx)(n.td,{children:`データレイヤーはフレームワーク非依存。コンポーネントは React 専用`})]})]})]}),`
+`,(0,t.jsxs)(n.p,{children:[`Vue の開発者はプロキシベースのモデルに見覚えがあるでしょう。ただし HX はレンダリング中に依存関係を自動追跡しません。コンポーネントは表示するパスを自ら購読する必要があります。Reactive Forms から来た Angular の開発者は、明示的なパスとモデルおよびバリデーションの分離に見覚えがあるでしょうが、学習すべき `,(0,t.jsx)(n.code,{children:`FormGroup`}),` オブジェクト、observable パイプライン、依存関係注入は存在しません。`]}),`
+`,(0,t.jsx)(n.p,{children:`共通する点は一つです。Vue と Angular はリアクティビティをフレームワークの基本要素にしていますが、HX はそれを、React コンポーネントが 1 つずつ明示的にオプトインするデータレイヤーとしてパッケージ化しています。`})]})}function a(e={}){let{wrapper:n}=e.components||{};return n?(0,t.jsx)(n,{...e,children:(0,t.jsx)(i,{...e})}):i(e)}export{a as default,n as frontmatter,r as source};
