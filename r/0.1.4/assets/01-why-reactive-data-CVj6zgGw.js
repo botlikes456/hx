@@ -1,0 +1,69 @@
+import{t as e}from"./index-s69gAYI_.js";var t=e(),n=void 0,r=`# ทำไมต้องใช้ข้อมูลรีแอกทีฟ
+
+คอมโพเนนต์ HX ไม่ได้ใช้รูปแบบคอมโพเนนต์แบบควบคุม คอนโทรลฟอร์มไม่ได้ขับเคลื่อนด้วยพร็อพ \`value\` บวก callback \`onChange\`; มันผูกโดยตรงกับโมเดลที่แก้ไขได้และใช้ proxy จาก [\`@hxbl/data\`](/data/overview) โมเดลเป็นแหล่งความจริงเดียวที่คอมโพเนนต์ทุกตัวที่ชี้ไปยังมันใช้ร่วมกัน
+
+นี่คือความต่างทางสถาปัตยกรรมหลักระหว่าง HX กับไลบรารีคอมโพเนนต์ React ส่วนใหญ่ และมันกำหนดวิธีเขียนแอปพลิเคชันที่ใช้ HX
+
+## ฐานของคอมโพเนนต์แบบควบคุม
+
+กับไลบรารีคอมโพเนนต์แบบควบคุม แอปพลิเคชันเป็นเจ้าของสถานะฟอร์มในสถานะ React ทุกฟิลด์ต้องมีค่าและตัวจัดการการเปลี่ยนแปลง และฟิลด์ที่เกี่ยวข้องต้องมีตัวจัดการที่อ่านและอัปเดตกัน:
+
+\`\`\`tsx
+const [user, setUser] = useState({name: '', email: ''});
+
+<Input
+  value={user.name}
+  onChange={event => setUser({...user, name: event.target.value})}
+/>
+<Input
+  value={user.email}
+  onChange={event => setUser({...user, email: event.target.value})}
+/>
+\`\`\`
+
+ข้อมูลเดียวกันมักต้องถูกยกไปยังพาเรนต์ ส่งลงมาอีกครั้ง คัดลอกลงไลบรารีแบบฟอร์ม และซิงก์กับแคชเซิร์ฟเวอร์ แต่ละสำเนาเป็นอีกจุดที่ค่าอาจคลาดเคลื่อน
+
+## ทางเลือกแบบรีแอกทีฟ
+
+กับ HX แอปพลิเคชันเป็นเจ้าของอ็อบเจกต์รีแอกทีฟ คอมโพเนนต์อ่านและเขียนมันตามพาธ:
+
+\`\`\`tsx
+import {reactive} from '@hxbl/data';
+
+const user = reactive({name: '', email: ''});
+
+<HxInput $model={user} $field="name"/>
+<HxInput $model={user} $field="email"/>
+<HxLabel $model={user} $field="name"/>
+\`\`\`
+
+ไม่ต้องเขียนตัวจัดการการเปลี่ยนแปลง ไม่มี object spread ทุกครั้งที่กดแป้น และไม่มีสำเนาที่สองของค่าฟิลด์ การพิมพ์ในอินพุตใดก็อัปเดตโมเดล; สิ่งอื่นที่ผูกกับพาธเดียวกันจะเห็นค่าใหม่ ตรรกะธุรกิจสามารถอ่าน \`user.name\` ได้โดยตรงทุกเมื่อโดยไม่ต้องถาม React ถึงสถานะปัจจุบัน
+
+การแลกเปลี่ยนนั้นตั้งใจ: โมเดลอยู่นอกวงจรการเรนเดอร์ของ React การแก้ไขมันไม่ได้เรนเดอร์ต้นไม้ใหม่เอง — คอมโพเนนต์สมัครรับพาธที่ตนสนใจตามที่อธิบายใน [การผูกโมเดล](/concepts/model-binding)
+`;function i(e){let n={a:`a`,code:`code`,h1:`h1`,h2:`h2`,p:`p`,pre:`pre`,span:`span`,...e.components};return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)(n.h1,{id:`ทำไมต้องใช้ข้อมูลรีแอกทีฟ`,children:`ทำไมต้องใช้ข้อมูลรีแอกทีฟ`}),`
+`,(0,t.jsxs)(n.p,{children:[`คอมโพเนนต์ HX ไม่ได้ใช้รูปแบบคอมโพเนนต์แบบควบคุม คอนโทรลฟอร์มไม่ได้ขับเคลื่อนด้วยพร็อพ `,(0,t.jsx)(n.code,{children:`value`}),` บวก callback `,(0,t.jsx)(n.code,{children:`onChange`}),`; มันผูกโดยตรงกับโมเดลที่แก้ไขได้และใช้ proxy จาก `,(0,t.jsx)(n.a,{href:`/data/overview`,children:(0,t.jsx)(n.code,{children:`@hxbl/data`})}),` โมเดลเป็นแหล่งความจริงเดียวที่คอมโพเนนต์ทุกตัวที่ชี้ไปยังมันใช้ร่วมกัน`]}),`
+`,(0,t.jsx)(n.p,{children:`นี่คือความต่างทางสถาปัตยกรรมหลักระหว่าง HX กับไลบรารีคอมโพเนนต์ React ส่วนใหญ่ และมันกำหนดวิธีเขียนแอปพลิเคชันที่ใช้ HX`}),`
+`,(0,t.jsx)(n.h2,{id:`ฐานของคอมโพเนนต์แบบควบคุม`,children:`ฐานของคอมโพเนนต์แบบควบคุม`}),`
+`,(0,t.jsx)(n.p,{children:`กับไลบรารีคอมโพเนนต์แบบควบคุม แอปพลิเคชันเป็นเจ้าของสถานะฟอร์มในสถานะ React ทุกฟิลด์ต้องมีค่าและตัวจัดการการเปลี่ยนแปลง และฟิลด์ที่เกี่ยวข้องต้องมีตัวจัดการที่อ่านและอัปเดตกัน:`}),`
+`,(0,t.jsx)(t.Fragment,{children:(0,t.jsx)(n.pre,{className:`shiki shiki-themes github-light github-dark`,style:{"--shiki-light":`#24292e`,"--shiki-dark":`#e1e4e8`,"--shiki-light-bg":`#fff`,"--shiki-dark-bg":`#24292e`},tabIndex:`0`,children:(0,t.jsxs)(n.code,{children:[(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`const`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:` [`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#005CC5`,"--shiki-dark":`#79B8FF`},children:`user`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`, `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#005CC5`,"--shiki-dark":`#79B8FF`},children:`setUser`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`] `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:` useState`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`({name: `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`''`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`, email: `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`''`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`});`})]}),`
+`,(0,t.jsx)(n.span,{className:`line`}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`<`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#005CC5`,"--shiki-dark":`#79B8FF`},children:`Input`})]}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:`  value`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`{user.name}`})]}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:`  onChange`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`{`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#E36209`,"--shiki-dark":`#FFAB70`},children:`event`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:` =>`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:` setUser`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`({`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`...`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`user, name: event.target.value})}`})]}),`
+`,(0,t.jsx)(n.span,{className:`line`,children:(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`/>`})}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`<`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#005CC5`,"--shiki-dark":`#79B8FF`},children:`Input`})]}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:`  value`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`{user.email}`})]}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:`  onChange`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`{`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#E36209`,"--shiki-dark":`#FFAB70`},children:`event`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:` =>`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:` setUser`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`({`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`...`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`user, email: event.target.value})}`})]}),`
+`,(0,t.jsx)(n.span,{className:`line`,children:(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`/>`})})]})})}),`
+`,(0,t.jsx)(n.p,{children:`ข้อมูลเดียวกันมักต้องถูกยกไปยังพาเรนต์ ส่งลงมาอีกครั้ง คัดลอกลงไลบรารีแบบฟอร์ม และซิงก์กับแคชเซิร์ฟเวอร์ แต่ละสำเนาเป็นอีกจุดที่ค่าอาจคลาดเคลื่อน`}),`
+`,(0,t.jsx)(n.h2,{id:`ทางเลือกแบบรีแอกทีฟ`,children:`ทางเลือกแบบรีแอกทีฟ`}),`
+`,(0,t.jsx)(n.p,{children:`กับ HX แอปพลิเคชันเป็นเจ้าของอ็อบเจกต์รีแอกทีฟ คอมโพเนนต์อ่านและเขียนมันตามพาธ:`}),`
+`,(0,t.jsx)(t.Fragment,{children:(0,t.jsx)(n.pre,{className:`shiki shiki-themes github-light github-dark`,style:{"--shiki-light":`#24292e`,"--shiki-dark":`#e1e4e8`,"--shiki-light-bg":`#fff`,"--shiki-dark-bg":`#24292e`},tabIndex:`0`,children:(0,t.jsxs)(n.code,{children:[(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`import`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:` {reactive} `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`from`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:` '@hxbl/data'`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`;`})]}),`
+`,(0,t.jsx)(n.span,{className:`line`}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`const`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#005CC5`,"--shiki-dark":`#79B8FF`},children:` user`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:` =`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:` reactive`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`({name: `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`''`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`, email: `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`''`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`});`})]}),`
+`,(0,t.jsx)(n.span,{className:`line`}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`<`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#005CC5`,"--shiki-dark":`#79B8FF`},children:`HxInput`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:` $model`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`{user} `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:`$field`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`"name"`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`/>`})]}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`<`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#005CC5`,"--shiki-dark":`#79B8FF`},children:`HxInput`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:` $model`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`{user} `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:`$field`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`"email"`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`/>`})]}),`
+`,(0,t.jsxs)(n.span,{className:`line`,children:[(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`<`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#005CC5`,"--shiki-dark":`#79B8FF`},children:`HxLabel`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:` $model`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`{user} `}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#6F42C1`,"--shiki-dark":`#B392F0`},children:`$field`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#D73A49`,"--shiki-dark":`#F97583`},children:`=`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#032F62`,"--shiki-dark":`#9ECBFF`},children:`"name"`}),(0,t.jsx)(n.span,{style:{"--shiki-light":`#24292E`,"--shiki-dark":`#E1E4E8`},children:`/>`})]})]})})}),`
+`,(0,t.jsxs)(n.p,{children:[`ไม่ต้องเขียนตัวจัดการการเปลี่ยนแปลง ไม่มี object spread ทุกครั้งที่กดแป้น และไม่มีสำเนาที่สองของค่าฟิลด์ การพิมพ์ในอินพุตใดก็อัปเดตโมเดล; สิ่งอื่นที่ผูกกับพาธเดียวกันจะเห็นค่าใหม่ ตรรกะธุรกิจสามารถอ่าน `,(0,t.jsx)(n.code,{children:`user.name`}),` ได้โดยตรงทุกเมื่อโดยไม่ต้องถาม React ถึงสถานะปัจจุบัน`]}),`
+`,(0,t.jsxs)(n.p,{children:[`การแลกเปลี่ยนนั้นตั้งใจ: โมเดลอยู่นอกวงจรการเรนเดอร์ของ React การแก้ไขมันไม่ได้เรนเดอร์ต้นไม้ใหม่เอง — คอมโพเนนต์สมัครรับพาธที่ตนสนใจตามที่อธิบายใน `,(0,t.jsx)(n.a,{href:`/concepts/model-binding`,children:`การผูกโมเดล`})]})]})}function a(e={}){let{wrapper:n}=e.components||{};return n?(0,t.jsx)(n,{...e,children:(0,t.jsx)(i,{...e})}):i(e)}export{a as default,n as frontmatter,r as source};

@@ -1,0 +1,1 @@
+import{cr as e,ot as t,t as n}from"./index-s69gAYI_.js";var r=n(),i=e.reactive({agreed:!0,subscribed:!1}),a=()=>(0,r.jsxs)(`div`,{style:{display:`flex`,flexDirection:`column`,gap:8},children:[(0,r.jsx)(t,{$model:i,$field:`agreed`,text:`I agree to the terms`}),(0,r.jsx)(t,{$model:i,$field:`subscribed`,text:`Subscribe to updates`})]});export{a as default};

@@ -1,0 +1,1194 @@
+# hx - React components
+
+Lightweight design-system driven React component libraries for enterprise applications.
+
+- [المدونة](/ar/blog/overview.md): مقالات وملاحظات حول HX.
+- [ماذا لو كانت البيانات هي الحالة، والصفحات لغة DSL، والمنظومة بأكملها موجهة للذكاء الاصطناعي؟](/ar/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): أفكار HX الأربع — النموذج التفاعلي، والربط التلقائي، وReact بلا حالة، ولغة DSL للصفحات — ولماذا تجعل الصفحات مقروءة لكل من البشر ووكلاء الذكاء الاصطناعي.
+- [سجل التغييرات](/ar/changelog/overview.md): ملاحظات الإصدارات الخاصة بـ @hxbl/data و@hxbl/components و@hxbl/page.
+- [Actions](/ar/components/actions.md)
+- [Alert](/ar/components/alert.md)
+- [Badge](/ar/components/badge.md)
+- [Box](/ar/components/box.md)
+- [Button](/ar/components/button.md)
+- [ButtonBar](/ar/components/button-bar.md)
+- [Callout](/ar/components/callout.md)
+- [Checkbox](/ar/components/checkbox.md)
+- [المفاهيم المشتركة](/ar/components/common.md)
+- [سمات data-hx-*](/ar/components/data-attributes.md)
+- [DateTimePicker](/ar/components/date-time-picker.md)
+- [تصميم المكوّنات](/ar/components/design.md)
+- [Flex](/ar/components/flex.md)
+- [FormatInput](/ar/components/format-input.md)
+- [Grid](/ar/components/grid.md)
+- [Hooks](/ar/components/hooks.md)
+- [التدويل (i18n)](/ar/components/i18n.md)
+- [الأيقونات](/ar/components/icons.md)
+- [Input](/ar/components/input.md)
+- [Label](/ar/components/label.md)
+- [MCheckbox](/ar/components/mcheckbox.md)
+- [MRadio](/ar/components/mradio.md)
+- [MSelect](/ar/components/mselect.md)
+- [OptionsLabel](/ar/components/options-label.md)
+- [Overlay](/ar/components/overlay.md)
+- [@hxbl/components](/ar/components/overview.md)
+- [Pagination](/ar/components/pagination.md)
+- [Panel](/ar/components/panel.md)
+- [مكونات PenetrableBasic](/ar/components/penetrable-basic.md)
+- [Popup](/ar/components/popup.md)
+- [Radio](/ar/components/radio.md)
+- [Select](/ar/components/select.md)
+- [Separator](/ar/components/separator.md)
+- [نظام التنسيق](/ar/components/styling.md)
+- [Table](/ar/components/table.md)
+- [Tabs](/ar/components/tabs.md)
+- [Textarea](/ar/components/textarea.md)
+- [السمات](/ar/components/theming.md)
+- [Toast](/ar/components/toast.md)
+- [Tooltip](/ar/components/tooltip.md)
+- [Upload](/ar/components/upload.md)
+- [الأدوات](/ar/components/utilities.md)
+- [WithCheck](/ar/components/with-check.md)
+- [WithLabel](/ar/components/with-label.md)
+- [التطبيقات الموصى بها](/ar/concepts/applications.md): أين يُثمر نهج النموذج التفاعلي وأين لا يُثمر.
+- [المقارنة](/ar/concepts/comparison.md): كيف يختلف HX عن مكتبات المكوّنات العامة، ومكتبات React، ومكتبات Vue/Angular.
+- [القيود](/ar/concepts/limitations.md): قيود النموذج التفاعلي وكيفية التصميم حولها.
+- [ربط النموذج](/ar/concepts/model-binding.md): كيف تعمل النماذج التفاعلية وكيف ترتبط مكوّنات HX بها.
+- [لماذا البيانات التفاعلية](/ar/concepts/overview.md): المشكلة التي يحلها HX بربط المكوّنات بنموذج تفاعلي مشترك.
+- [الأنماط المتقدمة](/ar/data/advanced.md)
+- [المفاهيم الأساسية](/ar/data/core-concepts.md)
+- [EventEmitter](/ar/data/event-emitter.md)
+- [@hxbl/data](/ar/data/overview.md)
+- [أدوات المسارات](/ar/data/path-utilities.md)
+- [مرجع الـ API التفاعلي](/ar/data/reactive-api.md)
+- [الإجراءات والبنية](/ar/page/actions-structure.md): الأزرار وقوائم الإجراءات وأشرطة الأزرار والتبويبات والجداول والترقيم.
+- [مفردات الذكاء الاصطناعي](/ar/page/ai-vocabulary.md): بيان vocabulary.json الثابت لتوليد أشجار الصفحات والتحقق منها باستخدام الذكاء الاصطناعي.
+- [نموذج كامل](/ar/page/complete-sample.md): مثال كامل وتفاعلي لـ @hxbl/page يجمع التخطيط والنماذج التفاعلية والتحقق والتبويبات والجداول والإجراءات والتراكبات.
+- [المفاهيم](/ar/page/concepts.md): كيف تعمل أشجار الصفحات والمُنشئات والخصائص المشتركة وربط النموذج والتحقق.
+- [العرض](/ar/page/display.md): التسميات والشارات ولافتات التنبيه وتسميات الخيارات.
+- [مخارج الطوارئ](/ar/page/escape-hatch.md): عرض مكوّنات HX ومكوّنات React العشوائية باستخدام hxc وrc.
+- [حقول النماذج](/ar/page/form-inputs.md): عناصر تحكم النماذج النصية والمنسقة ومتعددة الأسطر ومربعات الاختيار وأزرار الراديو.
+- [خيارات النماذج والمنتقيات](/ar/page/form-options.md): مجموعات الخيارات والمنتقيات ومنتقيات التاريخ والوقت والرفع.
+- [التخطيط](/ar/page/layout.md): جذور الصفحة وحاويات flex وgrid والصناديق واللوحات والفواصل والعناصر الأساسية والأيقونات.
+- [طبقات التراكب](/ar/page/overlays.md): قوالب التراكب والحوارات والأدراج والتنبيهات والإشعارات السريعة.
+- [@hxbl/page](/ar/page/overview.md): لغة DSL شجرية ومقروءة لوصف الصفحات لنظام تصميم HX.
+- [وقت التشغيل والتحقق](/ar/page/runtime.md): validatePage وrenderRoot وrenderPage ووقت تشغيل الصفحة المُصدَّر.
+- [Blog](/de/blog/overview.md): Artikel und Notizen zu HX.
+- [Was wäre, wenn Daten der State wären, Seiten eine DSL und der gesamte Stack KI-orientiert wäre?](/de/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): Die vier Ideen von HX — ein reaktives Modell, automatische Bindung, zustandsloses React und eine Seiten-DSL — und warum sie Seiten sowohl für Menschen als auch für KI-Agenten lesbar machen.
+- [Änderungsprotokoll](/de/changelog/overview.md): Versionshinweise für @hxbl/data, @hxbl/components und @hxbl/page.
+- [Actions](/de/components/actions.md)
+- [Alert](/de/components/alert.md)
+- [Badge](/de/components/badge.md)
+- [Box](/de/components/box.md)
+- [Button](/de/components/button.md)
+- [ButtonBar](/de/components/button-bar.md)
+- [Callout](/de/components/callout.md)
+- [Checkbox](/de/components/checkbox.md)
+- [Allgemeine Konzepte](/de/components/common.md)
+- [data-hx-*-Attribute](/de/components/data-attributes.md)
+- [DateTimePicker](/de/components/date-time-picker.md)
+- [Komponenten-Design](/de/components/design.md)
+- [Flex](/de/components/flex.md)
+- [FormatInput](/de/components/format-input.md)
+- [Grid](/de/components/grid.md)
+- [Hooks](/de/components/hooks.md)
+- [Internationalisierung (i18n)](/de/components/i18n.md)
+- [Icons](/de/components/icons.md)
+- [Input](/de/components/input.md)
+- [Label](/de/components/label.md)
+- [MCheckbox](/de/components/mcheckbox.md)
+- [MRadio](/de/components/mradio.md)
+- [MSelect](/de/components/mselect.md)
+- [OptionsLabel](/de/components/options-label.md)
+- [Overlay](/de/components/overlay.md)
+- [@hxbl/components](/de/components/overview.md)
+- [Pagination](/de/components/pagination.md)
+- [Panel](/de/components/panel.md)
+- [PenetrableBasic-Komponenten](/de/components/penetrable-basic.md)
+- [Popup](/de/components/popup.md)
+- [Radio](/de/components/radio.md)
+- [Select](/de/components/select.md)
+- [Separator](/de/components/separator.md)
+- [Styling-System](/de/components/styling.md)
+- [Table](/de/components/table.md)
+- [Tabs](/de/components/tabs.md)
+- [Textarea](/de/components/textarea.md)
+- [Theming](/de/components/theming.md)
+- [Toast](/de/components/toast.md)
+- [Tooltip](/de/components/tooltip.md)
+- [Upload](/de/components/upload.md)
+- [Hilfsfunktionen](/de/components/utilities.md)
+- [WithCheck](/de/components/with-check.md)
+- [WithLabel](/de/components/with-label.md)
+- [Empfohlene Anwendungen](/de/concepts/applications.md): Wo der Ansatz mit reaktivem Modell sinnvoll ist und wo nicht.
+- [Vergleich](/de/concepts/comparison.md): Wie sich HX von allgemeinen Komponentenbibliotheken, React-Bibliotheken und Vue-/Angular-Bibliotheken unterscheidet.
+- [Einschränkungen](/de/concepts/limitations.md): Grenzen des reaktiven Modells und wie man sie beim Design umgeht.
+- [Modellbindung](/de/concepts/model-binding.md): Wie reaktive Modelle funktionieren und wie HX-Komponenten daran gebunden werden.
+- [Warum reaktive Daten](/de/concepts/overview.md): Das Problem, das HX durch die Bindung von Komponenten an ein gemeinsames reaktives Modell löst.
+- [Fortgeschrittene Muster](/de/data/advanced.md)
+- [Kernkonzepte](/de/data/core-concepts.md)
+- [EventEmitter](/de/data/event-emitter.md)
+- [@hxbl/data](/de/data/overview.md)
+- [Pfad-Hilfsfunktionen](/de/data/path-utilities.md)
+- [Reaktive API-Referenz](/de/data/reactive-api.md)
+- [Aktionen und Struktur](/de/page/actions-structure.md): Buttons, Aktionsmenüs, Button-Leisten, Tabs, Tabellen und Pagination.
+- [KI-Vokabular](/de/page/ai-vocabulary.md): Das statische Manifest vocabulary.json zum Generieren und Validieren von Seitenbäumen mit KI.
+- [Vollständiges Beispiel](/de/page/complete-sample.md): Ein vollständiges, interaktives @hxbl/page-Beispiel, das Layout, reaktive Formulare, Validierung, Tabs, Tabellen, Aktionen und Overlays kombiniert.
+- [Konzepte](/de/page/concepts.md): Wie Seitenbäume, Konstruktoren, gemeinsame Props, Modellbindung und Validierung funktionieren.
+- [Anzeige](/de/page/display.md): Labels, Badges, Callouts und Options-Labels.
+- [Escape Hatches](/de/page/escape-hatch.md): HX-Komponenten und beliebige React-Komponenten mit hxc und rc rendern.
+- [Formulareingaben](/de/page/form-inputs.md): Text-, formatierte, mehrzeilige, Checkbox- und Radio-Formularsteuerelemente.
+- [Formularoptionen und Picker](/de/page/form-options.md): Optionengruppen, Selects, DateTimePicker und Upload.
+- [Layout](/de/page/layout.md): Seitenwurzeln, Flex- und Grid-Container, Boxen, Panels, Separatoren, Grundelemente und Icons.
+- [Overlays](/de/page/overlays.md): Overlay-Vorlagen, Dialoge, Drawer, Alerts und Toasts.
+- [@hxbl/page](/de/page/overview.md): Eine lesbare, baumförmige Seiten-DSL für das HX-Designsystem.
+- [Runtime und Validierung](/de/page/runtime.md): validatePage, renderRoot, renderPage und die exportierte Seiten-Runtime.
+- [Blog](/en/blog/overview.md): Articles and notes about HX.
+- [What if data were the state, pages were a DSL, and the whole stack was AI-oriented?](/en/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): HX's four ideas — a reactive model, auto binding, stateless React and a page DSL — and why they make pages readable by both humans and AI agents.
+- [Changelog](/en/changelog/overview.md): Release notes for @hxbl/data, @hxbl/components and @hxbl/page.
+- [Actions](/en/components/actions.md)
+- [Alert](/en/components/alert.md)
+- [Badge](/en/components/badge.md)
+- [Box](/en/components/box.md)
+- [Button](/en/components/button.md)
+- [ButtonBar](/en/components/button-bar.md)
+- [Callout](/en/components/callout.md)
+- [Checkbox](/en/components/checkbox.md)
+- [Common Concepts](/en/components/common.md)
+- [data-hx-* Attributes](/en/components/data-attributes.md)
+- [DateTimePicker](/en/components/date-time-picker.md)
+- [Component Design](/en/components/design.md)
+- [Flex](/en/components/flex.md)
+- [FormatInput](/en/components/format-input.md)
+- [Grid](/en/components/grid.md)
+- [Hooks](/en/components/hooks.md)
+- [Internationalization (i18n)](/en/components/i18n.md)
+- [Icons](/en/components/icons.md)
+- [Input](/en/components/input.md)
+- [Label](/en/components/label.md)
+- [MCheckbox](/en/components/mcheckbox.md)
+- [MRadio](/en/components/mradio.md)
+- [MSelect](/en/components/mselect.md)
+- [OptionsLabel](/en/components/options-label.md)
+- [Overlay](/en/components/overlay.md)
+- [@hxbl/components](/en/components/overview.md)
+- [Pagination](/en/components/pagination.md)
+- [Panel](/en/components/panel.md)
+- [PenetrableBasic Components](/en/components/penetrable-basic.md)
+- [Popup](/en/components/popup.md)
+- [Radio](/en/components/radio.md)
+- [Select](/en/components/select.md)
+- [Separator](/en/components/separator.md)
+- [Styling System](/en/components/styling.md)
+- [Table](/en/components/table.md)
+- [Tabs](/en/components/tabs.md)
+- [Textarea](/en/components/textarea.md)
+- [Theming](/en/components/theming.md)
+- [Toast](/en/components/toast.md)
+- [Tooltip](/en/components/tooltip.md)
+- [Upload](/en/components/upload.md)
+- [Utilities](/en/components/utilities.md)
+- [WithCheck](/en/components/with-check.md)
+- [WithLabel](/en/components/with-label.md)
+- [Recommended Applications](/en/concepts/applications.md): Where the reactive-model approach pays off and where it does not.
+- [Comparison](/en/concepts/comparison.md): How HX differs from general component libraries, React libraries, and Vue/Angular libraries.
+- [Limitations](/en/concepts/limitations.md): Constraints of the reactive model and how to design around them.
+- [Model Binding](/en/concepts/model-binding.md): How reactive models work and how HX components bind to them.
+- [Why Reactive Data](/en/concepts/overview.md): The problem HX solves by binding components to a shared reactive model.
+- [Advanced Patterns](/en/data/advanced.md)
+- [Core Concepts](/en/data/core-concepts.md)
+- [EventEmitter](/en/data/event-emitter.md)
+- [@hxbl/data](/en/data/overview.md)
+- [Path Utilities](/en/data/path-utilities.md)
+- [Reactive API Reference](/en/data/reactive-api.md)
+- [Actions and Structure](/en/page/actions-structure.md): Buttons, action menus, button bars, tabs, tables and pagination.
+- [AI Vocabulary](/en/page/ai-vocabulary.md): The static vocabulary.json manifest for generating and validating page trees with AI.
+- [Complete Sample](/en/page/complete-sample.md): A complete, interactive @hxbl/page example combining layout, reactive forms, validation, tabs, tables, actions and overlays.
+- [Concepts](/en/page/concepts.md): How page trees, constructors, shared props, model binding and validation work.
+- [Display](/en/page/display.md): Labels, badges, callouts and option labels.
+- [Escape Hatches](/en/page/escape-hatch.md): Render HX components and arbitrary React components with hxc and rc.
+- [Form Inputs](/en/page/form-inputs.md): Text, formatted, multiline, checkbox and radio form controls.
+- [Form Options and Pickers](/en/page/form-options.md): Option groups, selects, date-time pickers and upload.
+- [Layout](/en/page/layout.md): Page roots, flex and grid containers, boxes, panels, separators, basic elements and icons.
+- [Overlays](/en/page/overlays.md): Overlay templates, dialogs, drawers, alerts and toasts.
+- [@hxbl/page](/en/page/overview.md): A readable, tree-shaped page DSL for the HX design system.
+- [Runtime and Validation](/en/page/runtime.md): validatePage, renderRoot, renderPage and the exported page runtime.
+- [Blog](/es/blog/overview.md): Artículos y notas sobre HX.
+- [¿Y si los datos fueran el estado, las páginas un DSL y todo el stack estuviera orientado a la IA?](/es/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): Las cuatro ideas de HX —un modelo reactivo, enlace automático, React sin estado y un DSL de páginas— y por qué hacen que las páginas sean legibles tanto para humanos como para agentes de IA.
+- [Registro de cambios](/es/changelog/overview.md): Notas de versión para @hxbl/data, @hxbl/components y @hxbl/page.
+- [Actions](/es/components/actions.md)
+- [Alert](/es/components/alert.md)
+- [Badge](/es/components/badge.md)
+- [Box](/es/components/box.md)
+- [Button](/es/components/button.md)
+- [ButtonBar](/es/components/button-bar.md)
+- [Callout](/es/components/callout.md)
+- [Checkbox](/es/components/checkbox.md)
+- [Conceptos comunes](/es/components/common.md)
+- [Atributos data-hx-*](/es/components/data-attributes.md)
+- [DateTimePicker](/es/components/date-time-picker.md)
+- [Diseño de componentes](/es/components/design.md)
+- [Flex](/es/components/flex.md)
+- [FormatInput](/es/components/format-input.md)
+- [Grid](/es/components/grid.md)
+- [Hooks](/es/components/hooks.md)
+- [Internacionalización (i18n)](/es/components/i18n.md)
+- [Iconos](/es/components/icons.md)
+- [Input](/es/components/input.md)
+- [Label](/es/components/label.md)
+- [MCheckbox](/es/components/mcheckbox.md)
+- [MRadio](/es/components/mradio.md)
+- [MSelect](/es/components/mselect.md)
+- [OptionsLabel](/es/components/options-label.md)
+- [Overlay](/es/components/overlay.md)
+- [@hxbl/components](/es/components/overview.md)
+- [Pagination](/es/components/pagination.md)
+- [Panel](/es/components/panel.md)
+- [Componentes PenetrableBasic](/es/components/penetrable-basic.md)
+- [Popup](/es/components/popup.md)
+- [Radio](/es/components/radio.md)
+- [Select](/es/components/select.md)
+- [Separator](/es/components/separator.md)
+- [Sistema de estilos](/es/components/styling.md)
+- [Table](/es/components/table.md)
+- [Tabs](/es/components/tabs.md)
+- [Textarea](/es/components/textarea.md)
+- [Tematización](/es/components/theming.md)
+- [Toast](/es/components/toast.md)
+- [Tooltip](/es/components/tooltip.md)
+- [Upload](/es/components/upload.md)
+- [Utilidades](/es/components/utilities.md)
+- [WithCheck](/es/components/with-check.md)
+- [WithLabel](/es/components/with-label.md)
+- [Aplicaciones recomendadas](/es/concepts/applications.md): Dónde compensa el enfoque de modelo reactivo y dónde no.
+- [Comparación](/es/concepts/comparison.md): En qué se diferencia HX de las bibliotecas de componentes generales, las bibliotecas de React y las bibliotecas de Vue/Angular.
+- [Limitaciones](/es/concepts/limitations.md): Restricciones del modelo reactivo y cómo diseñar en torno a ellas.
+- [Enlace de modelo](/es/concepts/model-binding.md): Cómo funcionan los modelos reactivos y cómo se enlazan a ellos los componentes de HX.
+- [Por qué datos reactivos](/es/concepts/overview.md): El problema que HX resuelve enlazando componentes a un modelo reactivo compartido.
+- [Patrones avanzados](/es/data/advanced.md)
+- [Conceptos fundamentales](/es/data/core-concepts.md)
+- [EventEmitter](/es/data/event-emitter.md)
+- [@hxbl/data](/es/data/overview.md)
+- [Utilidades de rutas](/es/data/path-utilities.md)
+- [Referencia de la API reactiva](/es/data/reactive-api.md)
+- [Acciones y estructura](/es/page/actions-structure.md): Botones, menús de acciones, barras de botones, pestañas, tablas y paginación.
+- [Vocabulario de IA](/es/page/ai-vocabulary.md): El manifiesto estático vocabulary.json para generar y validar árboles de página con IA.
+- [Ejemplo completo](/es/page/complete-sample.md): Un ejemplo interactivo completo de @hxbl/page que combina maquetación, formularios reactivos, validación, pestañas, tablas, acciones y superposiciones.
+- [Conceptos](/es/page/concepts.md): Cómo funcionan los árboles de página, los constructores, las props compartidas, el enlace de modelo y la validación.
+- [Visualización](/es/page/display.md): Etiquetas, insignias, callouts y etiquetas de opciones.
+- [Vías de escape](/es/page/escape-hatch.md): Renderizar componentes HX y componentes React arbitrarios con hxc y rc.
+- [Entradas de formulario](/es/page/form-inputs.md): Controles de formulario de texto, formateados, multilínea, casilla de verificación y botón de opción.
+- [Opciones y selectores](/es/page/form-options.md): Grupos de opciones, selects, selectores de fecha y hora y upload.
+- [Maquetación](/es/page/layout.md): Raíces de página, contenedores flex y grid, cajas, paneles, separadores, elementos básicos e iconos.
+- [Superposiciones](/es/page/overlays.md): Plantillas de superposición, diálogos, drawers, alertas y toasts.
+- [@hxbl/page](/es/page/overview.md): Un DSL de páginas legible y en forma de árbol para el sistema de diseño HX.
+- [Ejecución y validación](/es/page/runtime.md): validatePage, renderRoot, renderPage y el runtime de páginas exportado.
+- [Blog](/fr/blog/overview.md): Articles et notes sur HX.
+- [Et si les données étaient l'état, les pages un DSL, et toute la stack pensée pour l'IA ?](/fr/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): Les quatre idées de HX — modèle réactif, liaison automatique, React sans état et DSL de page — et pourquoi elles rendent les pages lisibles à la fois par les humains et par les agents IA.
+- [Journal des modifications](/fr/changelog/overview.md): Notes de version pour @hxbl/data, @hxbl/components et @hxbl/page.
+- [Actions](/fr/components/actions.md)
+- [Alert](/fr/components/alert.md)
+- [Badge](/fr/components/badge.md)
+- [Box](/fr/components/box.md)
+- [Button](/fr/components/button.md)
+- [ButtonBar](/fr/components/button-bar.md)
+- [Callout](/fr/components/callout.md)
+- [Checkbox](/fr/components/checkbox.md)
+- [Concepts communs](/fr/components/common.md)
+- [Attributs data-hx-*](/fr/components/data-attributes.md)
+- [DateTimePicker](/fr/components/date-time-picker.md)
+- [Conception des composants](/fr/components/design.md)
+- [Flex](/fr/components/flex.md)
+- [FormatInput](/fr/components/format-input.md)
+- [Grid](/fr/components/grid.md)
+- [Hooks](/fr/components/hooks.md)
+- [Internationalisation (i18n)](/fr/components/i18n.md)
+- [Icônes](/fr/components/icons.md)
+- [Input](/fr/components/input.md)
+- [Label](/fr/components/label.md)
+- [MCheckbox](/fr/components/mcheckbox.md)
+- [MRadio](/fr/components/mradio.md)
+- [MSelect](/fr/components/mselect.md)
+- [OptionsLabel](/fr/components/options-label.md)
+- [Overlay](/fr/components/overlay.md)
+- [@hxbl/components](/fr/components/overview.md)
+- [Pagination](/fr/components/pagination.md)
+- [Panel](/fr/components/panel.md)
+- [Composants PenetrableBasic](/fr/components/penetrable-basic.md)
+- [Popup](/fr/components/popup.md)
+- [Radio](/fr/components/radio.md)
+- [Select](/fr/components/select.md)
+- [Separator](/fr/components/separator.md)
+- [Système de styles](/fr/components/styling.md)
+- [Table](/fr/components/table.md)
+- [Tabs](/fr/components/tabs.md)
+- [Textarea](/fr/components/textarea.md)
+- [Thématisation](/fr/components/theming.md)
+- [Toast](/fr/components/toast.md)
+- [Tooltip](/fr/components/tooltip.md)
+- [Upload](/fr/components/upload.md)
+- [Utilitaires](/fr/components/utilities.md)
+- [WithCheck](/fr/components/with-check.md)
+- [WithLabel](/fr/components/with-label.md)
+- [Applications recommandées](/fr/concepts/applications.md): Où l'approche par modèle réactif est pertinente et où elle ne l'est pas.
+- [Comparaison](/fr/concepts/comparison.md): En quoi HX diffère des bibliothèques de composants générales, des bibliothèques React et des bibliothèques Vue/Angular.
+- [Limites](/fr/concepts/limitations.md): Contraintes du modèle réactif et comment concevoir autour d'elles.
+- [Liaison de modèle](/fr/concepts/model-binding.md): Fonctionnement des modèles réactifs et manière dont les composants HX s'y lient.
+- [Pourquoi les données réactives](/fr/concepts/overview.md): Le problème que HX résout en liant les composants à un modèle réactif partagé.
+- [Schémas avancés](/fr/data/advanced.md)
+- [Concepts fondamentaux](/fr/data/core-concepts.md)
+- [EventEmitter](/fr/data/event-emitter.md)
+- [@hxbl/data](/fr/data/overview.md)
+- [Utilitaires de chemin](/fr/data/path-utilities.md)
+- [Référence de l'API réactive](/fr/data/reactive-api.md)
+- [Actions et structure](/fr/page/actions-structure.md): Boutons, menus d'actions, barres de boutons, onglets, tableaux et pagination.
+- [Vocabulaire IA](/fr/page/ai-vocabulary.md): Le manifeste statique vocabulary.json pour générer et valider des arbres de page avec une IA.
+- [Exemple complet](/fr/page/complete-sample.md): Un exemple @hxbl/page complet et interactif combinant mise en page, formulaires réactifs, validation, onglets, tableau, actions et superpositions.
+- [Concepts](/fr/page/concepts.md): Fonctionnement des arbres de page, des constructeurs, des props partagées, de la liaison au modèle et de la validation.
+- [Affichage](/fr/page/display.md): Libellés, badges, encadrés et libellés d'options.
+- [Échappatoires](/fr/page/escape-hatch.md): Rendre des composants HX et des composants React arbitraires avec hxc et rc.
+- [Entrées de formulaire](/fr/page/form-inputs.md): Contrôles de formulaire texte, formatés, multilignes, case à cocher et bouton radio.
+- [Options et sélecteurs](/fr/page/form-options.md): Groupes d'options, listes déroulantes, sélecteurs de date-heure et téléversement.
+- [Mise en page](/fr/page/layout.md): Racines de page, conteneurs flex et grille, boîtes, panneaux, séparateurs, éléments de base et icônes.
+- [Superpositions](/fr/page/overlays.md): Modèles de superposition, dialogues, tiroirs, alertes et toasts.
+- [@hxbl/page](/fr/page/overview.md): Un DSL de page lisible et en forme d'arbre pour le système de design HX.
+- [Exécution et validation](/fr/page/runtime.md): validatePage, renderRoot, renderPage et le runtime de page exporté.
+- [Blog](/id/blog/overview.md): Artikel dan catatan tentang HX.
+- [Bagaimana jika data adalah state, halaman adalah DSL, dan seluruh stack berorientasi AI?](/id/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): Empat gagasan HX — model reaktif, pengikatan otomatis, React tanpa state, dan DSL halaman — serta mengapa gagasan-gagasan itu membuat halaman dapat dibaca oleh manusia maupun agen AI.
+- [Log Perubahan](/id/changelog/overview.md): Catatan rilis untuk @hxbl/data, @hxbl/components, dan @hxbl/page.
+- [Actions](/id/components/actions.md)
+- [Alert](/id/components/alert.md)
+- [Badge](/id/components/badge.md)
+- [Box](/id/components/box.md)
+- [Button](/id/components/button.md)
+- [ButtonBar](/id/components/button-bar.md)
+- [Callout](/id/components/callout.md)
+- [Checkbox](/id/components/checkbox.md)
+- [Konsep Umum](/id/components/common.md)
+- [Atribut data-hx-*](/id/components/data-attributes.md)
+- [DateTimePicker](/id/components/date-time-picker.md)
+- [Desain Komponen](/id/components/design.md)
+- [Flex](/id/components/flex.md)
+- [FormatInput](/id/components/format-input.md)
+- [Grid](/id/components/grid.md)
+- [Hooks](/id/components/hooks.md)
+- [Internasionalisasi (i18n)](/id/components/i18n.md)
+- [Ikon](/id/components/icons.md)
+- [Input](/id/components/input.md)
+- [Label](/id/components/label.md)
+- [MCheckbox](/id/components/mcheckbox.md)
+- [MRadio](/id/components/mradio.md)
+- [MSelect](/id/components/mselect.md)
+- [OptionsLabel](/id/components/options-label.md)
+- [Overlay](/id/components/overlay.md)
+- [@hxbl/components](/id/components/overview.md)
+- [Pagination](/id/components/pagination.md)
+- [Panel](/id/components/panel.md)
+- [Komponen PenetrableBasic](/id/components/penetrable-basic.md)
+- [Popup](/id/components/popup.md)
+- [Radio](/id/components/radio.md)
+- [Select](/id/components/select.md)
+- [Separator](/id/components/separator.md)
+- [Sistem Styling](/id/components/styling.md)
+- [Table](/id/components/table.md)
+- [Tabs](/id/components/tabs.md)
+- [Textarea](/id/components/textarea.md)
+- [Tema](/id/components/theming.md)
+- [Toast](/id/components/toast.md)
+- [Tooltip](/id/components/tooltip.md)
+- [Upload](/id/components/upload.md)
+- [Utilitas](/id/components/utilities.md)
+- [WithCheck](/id/components/with-check.md)
+- [WithLabel](/id/components/with-label.md)
+- [Aplikasi yang Direkomendasikan](/id/concepts/applications.md): Tempat pendekatan model reaktif memberikan manfaat dan tempat pendekatan ini tidak cocok.
+- [Perbandingan](/id/concepts/comparison.md): Perbedaan HX dari pustaka komponen umum, pustaka React, dan pustaka Vue/Angular.
+- [Keterbatasan](/id/concepts/limitations.md): Batasan model reaktif dan cara merancang solusi di sekitarnya.
+- [Pengikatan Model](/id/concepts/model-binding.md): Cara kerja model reaktif dan cara komponen HX mengikat padanya.
+- [Mengapa Data Reaktif](/id/concepts/overview.md): Masalah yang diselesaikan HX dengan mengikat komponen ke model reaktif bersama.
+- [Pola Lanjutan](/id/data/advanced.md)
+- [Konsep Inti](/id/data/core-concepts.md)
+- [EventEmitter](/id/data/event-emitter.md)
+- [@hxbl/data](/id/data/overview.md)
+- [Utilitas Path](/id/data/path-utilities.md)
+- [Referensi API Reaktif](/id/data/reactive-api.md)
+- [Aksi dan Struktur](/id/page/actions-structure.md): Tombol, menu aksi, button bar, tab, tabel, dan paginasi.
+- [Kosakata AI](/id/page/ai-vocabulary.md): Manifest vocabulary.json statis untuk membuat dan memvalidasi pohon halaman dengan AI.
+- [Contoh Lengkap](/id/page/complete-sample.md): Contoh @hxbl/page lengkap dan interaktif yang menggabungkan tata letak, formulir reaktif, validasi, tab, tabel, aksi, dan overlay.
+- [Konsep](/id/page/concepts.md): Cara kerja pohon halaman, konstruktor, prop bersama, pengikatan model, dan validasi.
+- [Tampilan](/id/page/display.md): Label, badge, callout, dan options label.
+- [Escape Hatch](/id/page/escape-hatch.md): Render komponen HX dan komponen React arbitrer dengan hxc dan rc.
+- [Input Formulir](/id/page/form-inputs.md): Kontrol formulir teks, terformat, multibaris, checkbox, dan radio.
+- [Opsi Formulir dan Pemilih](/id/page/form-options.md): Grup opsi, select, pemilih tanggal-waktu, dan upload.
+- [Tata Letak](/id/page/layout.md): Root halaman, kontainer flex dan grid, kotak, panel, separator, elemen dasar, dan ikon.
+- [Overlay](/id/page/overlays.md): Templat overlay, dialog, laci, alert, dan toast.
+- [@hxbl/page](/id/page/overview.md): DSL halaman berbentuk pohon yang mudah dibaca untuk sistem desain HX.
+- [Runtime dan Validasi](/id/page/runtime.md): validatePage, renderRoot, renderPage, dan runtime halaman yang diekspor.
+- [Blog](/it/blog/overview.md): Articoli e note su HX.
+- [E se i dati fossero lo stato, le pagine un DSL e l'intero stack fosse orientato all'AI?](/it/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): Le quattro idee di HX — un modello reattivo, il binding automatico, React senza stato e un DSL per le pagine — e perché rendono le pagine leggibili sia dagli umani sia dagli agenti AI.
+- [Cronologia delle modifiche](/it/changelog/overview.md): Note di rilascio per @hxbl/data, @hxbl/components e @hxbl/page.
+- [Actions](/it/components/actions.md)
+- [Alert](/it/components/alert.md)
+- [Badge](/it/components/badge.md)
+- [Box](/it/components/box.md)
+- [Button](/it/components/button.md)
+- [ButtonBar](/it/components/button-bar.md)
+- [Callout](/it/components/callout.md)
+- [Checkbox](/it/components/checkbox.md)
+- [Concetti comuni](/it/components/common.md)
+- [Attributi data-hx-*](/it/components/data-attributes.md)
+- [DateTimePicker](/it/components/date-time-picker.md)
+- [Progettazione dei componenti](/it/components/design.md)
+- [Flex](/it/components/flex.md)
+- [FormatInput](/it/components/format-input.md)
+- [Grid](/it/components/grid.md)
+- [Hooks](/it/components/hooks.md)
+- [Internazionalizzazione (i18n)](/it/components/i18n.md)
+- [Icone](/it/components/icons.md)
+- [Input](/it/components/input.md)
+- [Label](/it/components/label.md)
+- [MCheckbox](/it/components/mcheckbox.md)
+- [MRadio](/it/components/mradio.md)
+- [MSelect](/it/components/mselect.md)
+- [OptionsLabel](/it/components/options-label.md)
+- [Overlay](/it/components/overlay.md)
+- [@hxbl/components](/it/components/overview.md)
+- [Pagination](/it/components/pagination.md)
+- [Panel](/it/components/panel.md)
+- [Componenti PenetrableBasic](/it/components/penetrable-basic.md)
+- [Popup](/it/components/popup.md)
+- [Radio](/it/components/radio.md)
+- [Select](/it/components/select.md)
+- [Separator](/it/components/separator.md)
+- [Sistema di stile](/it/components/styling.md)
+- [Table](/it/components/table.md)
+- [Tabs](/it/components/tabs.md)
+- [Textarea](/it/components/textarea.md)
+- [Tematizzazione](/it/components/theming.md)
+- [Toast](/it/components/toast.md)
+- [Tooltip](/it/components/tooltip.md)
+- [Upload](/it/components/upload.md)
+- [Utilità](/it/components/utilities.md)
+- [WithCheck](/it/components/with-check.md)
+- [WithLabel](/it/components/with-label.md)
+- [Applicazioni consigliate](/it/concepts/applications.md): Dove l'approccio basato sul modello reattivo dà i suoi frutti e dove no.
+- [Confronto](/it/concepts/comparison.md): In cosa HX differisce dalle librerie di componenti generiche, dalle librerie React e dalle librerie Vue/Angular.
+- [Limitazioni](/it/concepts/limitations.md): I vincoli del modello reattivo e come progettare attorno a essi.
+- [Binding del modello](/it/concepts/model-binding.md): Come funzionano i modelli reattivi e come i componenti HX vi si collegano.
+- [Perché dati reattivi](/it/concepts/overview.md): Il problema che HX risolve collegando i componenti a un modello reattivo condiviso.
+- [Pattern avanzati](/it/data/advanced.md)
+- [Concetti fondamentali](/it/data/core-concepts.md)
+- [EventEmitter](/it/data/event-emitter.md)
+- [@hxbl/data](/it/data/overview.md)
+- [Utilità di percorso](/it/data/path-utilities.md)
+- [Riferimento API reattiva](/it/data/reactive-api.md)
+- [Azioni e struttura](/it/page/actions-structure.md): Bottoni, menu di azioni, barre di bottoni, schede, tabelle e paginazione.
+- [Vocabolario AI](/it/page/ai-vocabulary.md): Il manifest statico vocabulary.json per generare e validare alberi di pagina con l'AI.
+- [Esempio completo](/it/page/complete-sample.md): Un esempio completo e interattivo di @hxbl/page che combina layout, form reattivi, validazione, schede, tabelle, azioni e overlay.
+- [Concetti](/it/page/concepts.md): Come funzionano gli alberi di pagina, i costruttori, le prop condivise, il binding del modello e la validazione.
+- [Visualizzazione](/it/page/display.md): Etichette, badge, callout ed etichette di opzioni.
+- [Vie di fuga](/it/page/escape-hatch.md): Renderizza componenti HX e componenti React arbitrari con hxc e rc.
+- [Input di form](/it/page/form-inputs.md): Controlli di form di testo, formattati, multilinea, checkbox e radio.
+- [Opzioni e selettori di form](/it/page/form-options.md): Gruppi di opzioni, select, selettori data-ora e upload.
+- [Layout](/it/page/layout.md): Radici di pagina, contenitori flex e grid, box, pannelli, separatori, elementi base e icone.
+- [Overlay](/it/page/overlays.md): Modelli di overlay, dialoghi, drawer, avvisi e toast.
+- [@hxbl/page](/it/page/overview.md): Un DSL di pagina leggibile e ad albero per il design system HX.
+- [Runtime e validazione](/it/page/runtime.md): validatePage, renderRoot, renderPage e il runtime di pagina esportato.
+- [ブログ](/ja/blog/overview.md): HX についての記事とメモ。
+- [もしデータが状態で、ページが DSL で、スタック全体が AI 志向だったら？](/ja/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): HX の 4 つのアイデア — リアクティブモデル、自動バインド、ステートレス React、ページ DSL — と、それらが人間と AI エージェントの両方にページを読みやすくする理由。
+- [変更履歴](/ja/changelog/overview.md): @hxbl/data、@hxbl/components、@hxbl/page のリリースノート。
+- [Actions](/ja/components/actions.md)
+- [Alert](/ja/components/alert.md)
+- [Badge](/ja/components/badge.md)
+- [Box](/ja/components/box.md)
+- [Button](/ja/components/button.md)
+- [ButtonBar](/ja/components/button-bar.md)
+- [Callout](/ja/components/callout.md)
+- [Checkbox](/ja/components/checkbox.md)
+- [共通概念](/ja/components/common.md)
+- [data-hx-* 属性](/ja/components/data-attributes.md)
+- [DateTimePicker](/ja/components/date-time-picker.md)
+- [コンポーネント設計](/ja/components/design.md)
+- [Flex](/ja/components/flex.md)
+- [FormatInput](/ja/components/format-input.md)
+- [Grid](/ja/components/grid.md)
+- [Hooks](/ja/components/hooks.md)
+- [国際化（i18n）](/ja/components/i18n.md)
+- [アイコン](/ja/components/icons.md)
+- [Input](/ja/components/input.md)
+- [Label](/ja/components/label.md)
+- [MCheckbox](/ja/components/mcheckbox.md)
+- [MRadio](/ja/components/mradio.md)
+- [MSelect](/ja/components/mselect.md)
+- [OptionsLabel](/ja/components/options-label.md)
+- [Overlay](/ja/components/overlay.md)
+- [@hxbl/components](/ja/components/overview.md)
+- [Pagination](/ja/components/pagination.md)
+- [Panel](/ja/components/panel.md)
+- [PenetrableBasic コンポーネント](/ja/components/penetrable-basic.md)
+- [Popup](/ja/components/popup.md)
+- [Radio](/ja/components/radio.md)
+- [Select](/ja/components/select.md)
+- [Separator](/ja/components/separator.md)
+- [スタイリングシステム](/ja/components/styling.md)
+- [Table](/ja/components/table.md)
+- [Tabs](/ja/components/tabs.md)
+- [Textarea](/ja/components/textarea.md)
+- [テーマ設定](/ja/components/theming.md)
+- [Toast](/ja/components/toast.md)
+- [Tooltip](/ja/components/tooltip.md)
+- [Upload](/ja/components/upload.md)
+- [ユーティリティ](/ja/components/utilities.md)
+- [WithCheck](/ja/components/with-check.md)
+- [WithLabel](/ja/components/with-label.md)
+- [推奨される用途](/ja/concepts/applications.md): リアクティブモデルのアプローチが効果を発揮する場面と、そうでない場面。
+- [比較](/ja/concepts/comparison.md): HX が一般的なコンポーネントライブラリ、React ライブラリ、Vue/Angular ライブラリとどう異なるか。
+- [制限事項](/ja/concepts/limitations.md): リアクティブモデルの制約と、それを回避する設計方法。
+- [モデルバインディング](/ja/concepts/model-binding.md): リアクティブモデルの仕組みと、HX コンポーネントがそれにバインドする方法。
+- [なぜリアクティブデータなのか](/ja/concepts/overview.md): コンポーネントを共有のリアクティブモデルにバインドすることで HX が解決する問題。
+- [応用パターン](/ja/data/advanced.md)
+- [コア概念](/ja/data/core-concepts.md)
+- [EventEmitter](/ja/data/event-emitter.md)
+- [@hxbl/data](/ja/data/overview.md)
+- [パスユーティリティ](/ja/data/path-utilities.md)
+- [リアクティブ API リファレンス](/ja/data/reactive-api.md)
+- [アクションと構造](/ja/page/actions-structure.md): ボタン、アクションメニュー、ボタンバー、タブ、テーブル、ページネーション。
+- [AI ボキャブラリ](/ja/page/ai-vocabulary.md): AI でページツリーを生成・検証するための静的な vocabulary.json マニフェスト。
+- [完全なサンプル](/ja/page/complete-sample.md): レイアウト、リアクティブフォーム、バリデーション、タブ、テーブル、アクション、オーバーレイを組み合わせた、完全でインタラクティブな @hxbl/page の例。
+- [概念](/ja/page/concepts.md): ページツリー、コンストラクター、共有 props、モデルバインディング、バリデーションの仕組み。
+- [表示](/ja/page/display.md): ラベル、バッジ、コールアウト、オプションラベル。
+- [エスケープハッチ](/ja/page/escape-hatch.md): hxc と rc で HX コンポーネントや任意の React コンポーネントをレンダリングする。
+- [フォーム入力](/ja/page/form-inputs.md): テキスト、書式入力、複数行入力、チェックボックス、ラジオボタンのフォームコントロール。
+- [フォームオプションとピッカー](/ja/page/form-options.md): オプショングループ、セレクト、日時ピッカー、アップロード。
+- [レイアウト](/ja/page/layout.md): ページルート、flex と grid のコンテナ、box、panel、separator、basic 要素、アイコン。
+- [オーバーレイ](/ja/page/overlays.md): オーバーレイテンプレート、ダイアログ、ドロワー、アラート、トースト。
+- [@hxbl/page](/ja/page/overview.md): HX デザインシステムのための読みやすくツリー形状のページ DSL。
+- [ランタイムとバリデーション](/ja/page/runtime.md): validatePage、renderRoot、renderPage、およびエクスポートされるページランタイム。
+- [블로그](/ko/blog/overview.md): HX에 관한 아티클과 노트.
+- [데이터가 상태이고, 페이지가 DSL이며, 전체 스택이 AI 지향이라면?](/ko/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): HX의 네 가지 아이디어 — 반응형 모델, 자동 바인딩, 상태 없는 React, 페이지 DSL — 와 이것이 페이지를 사람과 AI 에이전트 모두가 읽을 수 있게 만드는 이유.
+- [변경 로그](/ko/changelog/overview.md): @hxbl/data, @hxbl/components, @hxbl/page의 릴리스 노트.
+- [Actions](/ko/components/actions.md)
+- [Alert](/ko/components/alert.md)
+- [Badge](/ko/components/badge.md)
+- [Box](/ko/components/box.md)
+- [Button](/ko/components/button.md)
+- [ButtonBar](/ko/components/button-bar.md)
+- [Callout](/ko/components/callout.md)
+- [Checkbox](/ko/components/checkbox.md)
+- [공통 개념](/ko/components/common.md)
+- [data-hx-* 속성](/ko/components/data-attributes.md)
+- [DateTimePicker](/ko/components/date-time-picker.md)
+- [컴포넌트 설계](/ko/components/design.md)
+- [Flex](/ko/components/flex.md)
+- [FormatInput](/ko/components/format-input.md)
+- [Grid](/ko/components/grid.md)
+- [Hooks](/ko/components/hooks.md)
+- [국제화 (i18n)](/ko/components/i18n.md)
+- [아이콘](/ko/components/icons.md)
+- [Input](/ko/components/input.md)
+- [Label](/ko/components/label.md)
+- [MCheckbox](/ko/components/mcheckbox.md)
+- [MRadio](/ko/components/mradio.md)
+- [MSelect](/ko/components/mselect.md)
+- [OptionsLabel](/ko/components/options-label.md)
+- [Overlay](/ko/components/overlay.md)
+- [@hxbl/components](/ko/components/overview.md)
+- [Pagination](/ko/components/pagination.md)
+- [Panel](/ko/components/panel.md)
+- [PenetrableBasic 컴포넌트](/ko/components/penetrable-basic.md)
+- [Popup](/ko/components/popup.md)
+- [Radio](/ko/components/radio.md)
+- [Select](/ko/components/select.md)
+- [Separator](/ko/components/separator.md)
+- [스타일링 시스템](/ko/components/styling.md)
+- [Table](/ko/components/table.md)
+- [Tabs](/ko/components/tabs.md)
+- [Textarea](/ko/components/textarea.md)
+- [테마](/ko/components/theming.md)
+- [Toast](/ko/components/toast.md)
+- [Tooltip](/ko/components/tooltip.md)
+- [Upload](/ko/components/upload.md)
+- [유틸리티](/ko/components/utilities.md)
+- [WithCheck](/ko/components/with-check.md)
+- [WithLabel](/ko/components/with-label.md)
+- [권장 적용 사례](/ko/concepts/applications.md): 반응형 모델 접근 방식이 효과를 발휘하는 곳과 그렇지 않은 곳.
+- [비교](/ko/concepts/comparison.md): HX가 일반 컴포넌트 라이브러리, React 라이브러리, Vue/Angular 라이브러리와 다른 점.
+- [한계](/ko/concepts/limitations.md): 반응형 모델의 제약 사항과 이를 피해 설계하는 방법.
+- [모델 바인딩](/ko/concepts/model-binding.md): 반응형 모델이 동작하는 방식과 HX 컴포넌트가 모델에 바인딩되는 방식.
+- [왜 반응형 데이터인가](/ko/concepts/overview.md): HX가 컴포넌트를 공유 반응형 모델에 바인딩하여 해결하는 문제.
+- [고급 패턴](/ko/data/advanced.md)
+- [핵심 개념](/ko/data/core-concepts.md)
+- [EventEmitter](/ko/data/event-emitter.md)
+- [@hxbl/data](/ko/data/overview.md)
+- [경로 유틸리티](/ko/data/path-utilities.md)
+- [Reactive API 레퍼런스](/ko/data/reactive-api.md)
+- [액션과 구조](/ko/page/actions-structure.md): 버튼, 액션 메뉴, 버튼 바, 탭, 테이블, 페이지네이션.
+- [AI 어휘](/ko/page/ai-vocabulary.md): @hxbl/page/ai/vocabulary.json, 스키마, 가이드, 패턴.
+- [완성 예제](/ko/page/complete-sample.md): 레이아웃, 반응형 폼, 검증, 탭, 테이블, 액션, 오버레이를 결합한 완전한 대화형 @hxbl/page 예제.
+- [개념](/ko/page/concepts.md): 페이지 트리, 생성자, 공유 prop, 모델 바인딩, 검증이 동작하는 방식.
+- [표시](/ko/page/display.md): 레이블, 배지, 콜아웃, 옵션 레이블.
+- [탈출구](/ko/page/escape-hatch.md): hxc와 rc로 HX 컴포넌트와 임의의 React 컴포넌트를 렌더링합니다.
+- [폼 입력](/ko/page/form-inputs.md): 텍스트, 형식, 여러 줄, 체크박스, 라디오 폼 컨트롤.
+- [폼 옵션과 피커](/ko/page/form-options.md): 옵션 그룹, 셀렉트, 날짜시간 피커, 업로드.
+- [레이아웃](/ko/page/layout.md): 페이지 루트, flex와 grid 컨테이너, 박스, 패널, 구분선, 기본 요소, 아이콘.
+- [오버레이](/ko/page/overlays.md): 오버레이 템플릿, 대화상자, 드로어, 경고, 토스트.
+- [@hxbl/page](/ko/page/overview.md): HX 디자인 시스템을 위한 읽기 쉬운 트리 모양 페이지 DSL.
+- [런타임과 검증](/ko/page/runtime.md): validatePage, renderRoot, renderPage 및 export된 페이지 런타임.
+- [文集](/lzh/blog/overview.md): 论 HX 之文与札记。
+- [若数据为态，页面为式，全栈皆向 AI 而构，则何如？](/lzh/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): HX 之四义——响应式模型、自动绑定、无态 React 与页面 DSL——及其何以令页面既为人所读，亦为 AI agent 所读。
+- [更定录](/lzh/changelog/overview.md): 为 @hxbl/data、@hxbl/components 与 @hxbl/page 之发布记。
+- [操作菜单](/lzh/components/actions.md)
+- [警示](/lzh/components/alert.md)
+- [徽记](/lzh/components/badge.md)
+- [匣](/lzh/components/box.md)
+- [按钮](/lzh/components/button.md)
+- [按钮栏](/lzh/components/button-bar.md)
+- [提示](/lzh/components/callout.md)
+- [复选框](/lzh/components/checkbox.md)
+- [通义](/lzh/components/common.md)
+- [data-hx-* 属性](/lzh/components/data-attributes.md)
+- [日期时择器](/lzh/components/date-time-picker.md)
+- [组件之制](/lzh/components/design.md)
+- [弹性布陈](/lzh/components/flex.md)
+- [格式化输入](/lzh/components/format-input.md)
+- [网格布陈](/lzh/components/grid.md)
+- [钩子](/lzh/components/hooks.md)
+- [国际化（i18n）](/lzh/components/i18n.md)
+- [图标](/lzh/components/icons.md)
+- [输入](/lzh/components/input.md)
+- [标签](/lzh/components/label.md)
+- [多选复选框](/lzh/components/mcheckbox.md)
+- [单选组](/lzh/components/mradio.md)
+- [多选器](/lzh/components/mselect.md)
+- [选项标签](/lzh/components/options-label.md)
+- [浮幕](/lzh/components/overlay.md)
+- [@hxbl/components](/lzh/components/overview.md)
+- [分页](/lzh/components/pagination.md)
+- [面板](/lzh/components/panel.md)
+- [语义组件](/lzh/components/penetrable-basic.md)
+- [弹出](/lzh/components/popup.md)
+- [单选框](/lzh/components/radio.md)
+- [择器](/lzh/components/select.md)
+- [分隔](/lzh/components/separator.md)
+- [文饰](/lzh/components/styling.md)
+- [表](/lzh/components/table.md)
+- [标签页](/lzh/components/tabs.md)
+- [多行文](/lzh/components/textarea.md)
+- [主题](/lzh/components/theming.md)
+- [轻示](/lzh/components/toast.md)
+- [提示](/lzh/components/tooltip.md)
+- [上传](/lzh/components/upload.md)
+- [器用](/lzh/components/utilities.md)
+- [校验](/lzh/components/with-check.md)
+- [附标签](/lzh/components/with-label.md)
+- [所宜](/lzh/concepts/applications.md): 响应式模型之法，宜于何处，不宜于何处。
+- [较论](/lzh/concepts/comparison.md): HX 与通组件库、React 库及 Vue/Angular 库之别。
+- [所限](/lzh/concepts/limitations.md): 响应式模型之约束，及何以设计以避之。
+- [模型系属](/lzh/concepts/model-binding.md): 响应式模型如何运作，及 HX 组件何以系之。
+- [响应式数据之由](/lzh/concepts/overview.md): HX 系组件于共用响应式模型，所解之难也。
+- [进阶之法](/lzh/data/advanced.md)
+- [要义](/lzh/data/core-concepts.md)
+- [EventEmitter](/lzh/data/event-emitter.md)
+- [@hxbl/data](/lzh/data/overview.md)
+- [路径之器](/lzh/data/path-utilities.md)
+- [响应式 API 考](/lzh/data/reactive-api.md)
+- [动作与结构](/lzh/page/actions-structure.md): 按钮、操作菜单、按钮栏、标签页、表与分页。
+- [AI 词表](/lzh/page/ai-vocabulary.md): 供 AI 生成与校验页面树之静态 vocabulary.json 清单。
+- [全例](/lzh/page/complete-sample.md): 一完整可交互之 @hxbl/page 示例，合布陈、响应式表单、校验、标签页、表、动作及浮层于一页。
+- [义理](/lzh/page/concepts.md): 页面树、构造子、共享属性、模型系属与校验之运作。
+- [陈列](/lzh/page/display.md): 标签、徽记、提示与选项标签。
+- [旁门](/lzh/page/escape-hatch.md): 以 hxc 与 rc 渲染 HX 组件及任意的 React 组件。
+- [文牍](/lzh/page/form-inputs.md): 文本、格式化、多行文、复选框与单选框之表单控件。
+- [选器](/lzh/page/form-options.md): 选项组、择器、日期时择器与上传。
+- [布陈](/lzh/page/layout.md): 页根、弹性与网格容器、匣、面板、分隔、基本元素与图标。
+- [浮幕](/lzh/page/overlays.md): 浮幕模板、对话框、抽屉、警示与轻示。
+- [@hxbl/page](/lzh/page/overview.md): 为 HX 设计系统而设、可读而树形之页面 DSL。
+- [行时与校验](/lzh/page/runtime.md): validatePage、renderRoot、renderPage 及所出之页面运行时。
+- [Blog](/ms/blog/overview.md): Artikel dan nota tentang HX.
+- [Bagaimana jika data ialah keadaan, halaman ialah DSL, dan keseluruhan tindanan berorientasikan AI?](/ms/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): Empat idea HX — model reaktif, pengikatan automatik, React tanpa keadaan dan DSL halaman — dan mengapa ia menjadikan halaman boleh dibaca oleh kedua-dua manusia dan ejen AI.
+- [Log Perubahan](/ms/changelog/overview.md): Nota keluaran untuk @hxbl/data, @hxbl/components dan @hxbl/page.
+- [Actions](/ms/components/actions.md)
+- [Alert](/ms/components/alert.md)
+- [Badge](/ms/components/badge.md)
+- [Box](/ms/components/box.md)
+- [Button](/ms/components/button.md)
+- [ButtonBar](/ms/components/button-bar.md)
+- [Callout](/ms/components/callout.md)
+- [Checkbox](/ms/components/checkbox.md)
+- [Konsep Umum](/ms/components/common.md)
+- [Atribut data-hx-*](/ms/components/data-attributes.md)
+- [DateTimePicker](/ms/components/date-time-picker.md)
+- [Reka Bentuk Komponen](/ms/components/design.md)
+- [Flex](/ms/components/flex.md)
+- [FormatInput](/ms/components/format-input.md)
+- [Grid](/ms/components/grid.md)
+- [Hooks](/ms/components/hooks.md)
+- [Pengantarabangsaan (i18n)](/ms/components/i18n.md)
+- [Ikon](/ms/components/icons.md)
+- [Input](/ms/components/input.md)
+- [Label](/ms/components/label.md)
+- [MCheckbox](/ms/components/mcheckbox.md)
+- [MRadio](/ms/components/mradio.md)
+- [MSelect](/ms/components/mselect.md)
+- [OptionsLabel](/ms/components/options-label.md)
+- [Overlay](/ms/components/overlay.md)
+- [@hxbl/components](/ms/components/overview.md)
+- [Pagination](/ms/components/pagination.md)
+- [Panel](/ms/components/panel.md)
+- [Komponen PenetrableBasic](/ms/components/penetrable-basic.md)
+- [Popup](/ms/components/popup.md)
+- [Radio](/ms/components/radio.md)
+- [Select](/ms/components/select.md)
+- [Separator](/ms/components/separator.md)
+- [Sistem Penggayaan](/ms/components/styling.md)
+- [Table](/ms/components/table.md)
+- [Tabs](/ms/components/tabs.md)
+- [Textarea](/ms/components/textarea.md)
+- [Tema](/ms/components/theming.md)
+- [Toast](/ms/components/toast.md)
+- [Tooltip](/ms/components/tooltip.md)
+- [Upload](/ms/components/upload.md)
+- [Utiliti](/ms/components/utilities.md)
+- [WithCheck](/ms/components/with-check.md)
+- [WithLabel](/ms/components/with-label.md)
+- [Aplikasi Disyorkan](/ms/concepts/applications.md): Di mana pendekatan model reaktif memberi manfaat dan di mana ia tidak.
+- [Perbandingan](/ms/concepts/comparison.md): Bagaimana HX berbeza daripada pustaka komponen umum, pustaka React, dan pustaka Vue/Angular.
+- [Had](/ms/concepts/limitations.md): Kekangan model reaktif dan cara mereka bentuk di sekelilingnya.
+- [Pengikatan Model](/ms/concepts/model-binding.md): Cara model reaktif berfungsi dan cara komponen HX mengikat padanya.
+- [Mengapa Data Reaktif](/ms/concepts/overview.md): Masalah yang diselesaikan HX dengan mengikat komponen kepada model reaktif bersama.
+- [Corak Lanjutan](/ms/data/advanced.md)
+- [Konsep Teras](/ms/data/core-concepts.md)
+- [EventEmitter](/ms/data/event-emitter.md)
+- [@hxbl/data](/ms/data/overview.md)
+- [Utiliti Laluan](/ms/data/path-utilities.md)
+- [Rujukan API Reaktif](/ms/data/reactive-api.md)
+- [Tindakan dan Struktur](/ms/page/actions-structure.md): Butang, menu tindakan, bar butang, tab, jadual dan penomboran.
+- [Perbendaharaan Kata AI](/ms/page/ai-vocabulary.md): Manifest vocabulary.json statik untuk menjana dan mengesahkan pokok halaman dengan AI.
+- [Contoh Lengkap](/ms/page/complete-sample.md): Contoh @hxbl/page lengkap dan interaktif yang menggabungkan susun atur, borang reaktif, pengesahan, tab, jadual, tindakan dan tindanan.
+- [Konsep](/ms/page/concepts.md): Cara pokok halaman, pembina, prop berkongsi, pengikatan model dan pengesahan berfungsi.
+- [Paparan](/ms/page/display.md): Label, lencana, seruan dan label pilihan.
+- [Pintu Keluar](/ms/page/escape-hatch.md): Render komponen HX dan komponen React sewenang-wenangnya dengan hxc dan rc.
+- [Input Borang](/ms/page/form-inputs.md): Kawalan borang teks, berformat, berbilang baris, kotak semak dan radio.
+- [Pilihan Borang dan Pemilih](/ms/page/form-options.md): Kumpulan pilihan, pilih, pemilih tarikh masa dan muat naik.
+- [Susun Atur](/ms/page/layout.md): Akar halaman, bekas flex dan grid, kotak, panel, pemisah, elemen asas dan ikon.
+- [Tindanan](/ms/page/overlays.md): Templat tindanan, dialog, drawer, makluman dan toast.
+- [@hxbl/page](/ms/page/overview.md): DSL halaman berbentuk pokok yang mudah dibaca untuk sistem reka bentuk HX.
+- [Masa Jalan dan Pengesahan](/ms/page/runtime.md): validatePage, renderRoot, renderPage dan masa jalan halaman yang dieksport.
+- [Blog](/nl/blog/overview.md): Artikelen en notities over HX.
+- [Wat als data de state waren, pagina's een DSL en de hele stack AI-georiënteerd was?](/nl/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): De vier ideeën van HX — een reactief model, automatische binding, stateless React en een pagina-DSL — en waarom ze pagina's leesbaar maken voor zowel mensen als AI-agenten.
+- [Wijzigingslog](/nl/changelog/overview.md): Release-opmerkingen voor @hxbl/data, @hxbl/components en @hxbl/page.
+- [Actions](/nl/components/actions.md)
+- [Alert](/nl/components/alert.md)
+- [Badge](/nl/components/badge.md)
+- [Box](/nl/components/box.md)
+- [Button](/nl/components/button.md)
+- [ButtonBar](/nl/components/button-bar.md)
+- [Callout](/nl/components/callout.md)
+- [Checkbox](/nl/components/checkbox.md)
+- [Algemene concepten](/nl/components/common.md)
+- [data-hx-*-attributen](/nl/components/data-attributes.md)
+- [DateTimePicker](/nl/components/date-time-picker.md)
+- [Componentontwerp](/nl/components/design.md)
+- [Flex](/nl/components/flex.md)
+- [FormatInput](/nl/components/format-input.md)
+- [Grid](/nl/components/grid.md)
+- [Hooks](/nl/components/hooks.md)
+- [Internationalisatie (i18n)](/nl/components/i18n.md)
+- [Iconen](/nl/components/icons.md)
+- [Input](/nl/components/input.md)
+- [Label](/nl/components/label.md)
+- [MCheckbox](/nl/components/mcheckbox.md)
+- [MRadio](/nl/components/mradio.md)
+- [MSelect](/nl/components/mselect.md)
+- [OptionsLabel](/nl/components/options-label.md)
+- [Overlay](/nl/components/overlay.md)
+- [@hxbl/components](/nl/components/overview.md)
+- [Pagination](/nl/components/pagination.md)
+- [Panel](/nl/components/panel.md)
+- [PenetrableBasic-componenten](/nl/components/penetrable-basic.md)
+- [Popup](/nl/components/popup.md)
+- [Radio](/nl/components/radio.md)
+- [Select](/nl/components/select.md)
+- [Separator](/nl/components/separator.md)
+- [Stijlsysteem](/nl/components/styling.md)
+- [Table](/nl/components/table.md)
+- [Tabs](/nl/components/tabs.md)
+- [Textarea](/nl/components/textarea.md)
+- [Thema's](/nl/components/theming.md)
+- [Toast](/nl/components/toast.md)
+- [Tooltip](/nl/components/tooltip.md)
+- [Upload](/nl/components/upload.md)
+- [Hulpmiddelen](/nl/components/utilities.md)
+- [WithCheck](/nl/components/with-check.md)
+- [WithLabel](/nl/components/with-label.md)
+- [Aanbevolen toepassingen](/nl/concepts/applications.md): Waar de reactieve-modelaanpak loont en waar niet.
+- [Vergelijking](/nl/concepts/comparison.md): Hoe HX verschilt van algemene componentbibliotheken, React-bibliotheken en Vue-/Angular-bibliotheken.
+- [Beperkingen](/nl/concepts/limitations.md): Beperkingen van het reactieve model en hoe je eromheen ontwerpt.
+- [Modelbinding](/nl/concepts/model-binding.md): Hoe reactieve modellen werken en hoe HX-componenten zich eraan binden.
+- [Waarom reactieve data](/nl/concepts/overview.md): Het probleem dat HX oplost door componenten aan een gedeeld reactief model te binden.
+- [Geavanceerde patronen](/nl/data/advanced.md)
+- [Kernconcepten](/nl/data/core-concepts.md)
+- [EventEmitter](/nl/data/event-emitter.md)
+- [@hxbl/data](/nl/data/overview.md)
+- [Padhulpmiddelen](/nl/data/path-utilities.md)
+- [Reactieve API-referentie](/nl/data/reactive-api.md)
+- [Acties en structuur](/nl/page/actions-structure.md): Knoppen, actiemenu's, knopbalken, tabbladen, tabellen en paginering.
+- [AI-vocabulaire](/nl/page/ai-vocabulary.md): Het statische vocabulary.json-manifest voor het genereren en valideren van paginabomen met AI.
+- [Volledig voorbeeld](/nl/page/complete-sample.md): Een compleet, interactief @hxbl/page-voorbeeld dat layout, reactieve formulieren, validatie, tabbladen, tabellen, acties en overlays combineert.
+- [Concepten](/nl/page/concepts.md): Hoe paginabomen, constructors, gedeelde props, modelbinding en validatie werken.
+- [Weergave](/nl/page/display.md): Labels, badges, callouts en optielabels.
+- [Ontsnappingsmogelijkheden](/nl/page/escape-hatch.md): Render HX-componenten en willekeurige React-componenten met hxc en rc.
+- [Formulierinvoer](/nl/page/form-inputs.md): Tekst-, opgemaakte, meerregelige, checkbox- en radioformulierbesturingselementen.
+- [Formulieropties en keuzevelden](/nl/page/form-options.md): Optiegroepen, selects, datum-tijdkiezers en upload.
+- [Indeling](/nl/page/layout.md): Paginawortels, flex- en gridcontainers, boxes, panelen, scheidingslijnen, basiselementen en pictogrammen.
+- [Overlays](/nl/page/overlays.md): Overlaysjablonen, dialogen, drawers, alerts en toasts.
+- [@hxbl/page](/nl/page/overview.md): Een leesbare, boomvormige pagina-DSL voor het HX-designsysteem.
+- [Runtime en validatie](/nl/page/runtime.md): validatePage, renderRoot, renderPage en de geëxporteerde paginaruntime.
+- [Blog](/pt/blog/overview.md): Artigos e notas sobre o HX.
+- [E se os dados fossem o estado, as páginas fossem uma DSL e toda a pilha fosse orientada a IA?](/pt/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): As quatro ideias do HX — um modelo reativo, vinculação automática, React sem estado e uma DSL de páginas — e por que elas tornam as páginas legíveis tanto por humanos quanto por agentes de IA.
+- [Registro de alterações](/pt/changelog/overview.md): Notas de lançamento de @hxbl/data, @hxbl/components e @hxbl/page.
+- [Actions](/pt/components/actions.md)
+- [Alert](/pt/components/alert.md)
+- [Badge](/pt/components/badge.md)
+- [Box](/pt/components/box.md)
+- [Button](/pt/components/button.md)
+- [ButtonBar](/pt/components/button-bar.md)
+- [Callout](/pt/components/callout.md)
+- [Checkbox](/pt/components/checkbox.md)
+- [Conceitos comuns](/pt/components/common.md)
+- [Atributos data-hx-*](/pt/components/data-attributes.md)
+- [DateTimePicker](/pt/components/date-time-picker.md)
+- [Design de componentes](/pt/components/design.md)
+- [Flex](/pt/components/flex.md)
+- [FormatInput](/pt/components/format-input.md)
+- [Grid](/pt/components/grid.md)
+- [Hooks](/pt/components/hooks.md)
+- [Internacionalização (i18n)](/pt/components/i18n.md)
+- [Ícones](/pt/components/icons.md)
+- [Input](/pt/components/input.md)
+- [Label](/pt/components/label.md)
+- [MCheckbox](/pt/components/mcheckbox.md)
+- [MRadio](/pt/components/mradio.md)
+- [MSelect](/pt/components/mselect.md)
+- [OptionsLabel](/pt/components/options-label.md)
+- [Overlay](/pt/components/overlay.md)
+- [@hxbl/components](/pt/components/overview.md)
+- [Pagination](/pt/components/pagination.md)
+- [Panel](/pt/components/panel.md)
+- [Componentes PenetrableBasic](/pt/components/penetrable-basic.md)
+- [Popup](/pt/components/popup.md)
+- [Radio](/pt/components/radio.md)
+- [Select](/pt/components/select.md)
+- [Separator](/pt/components/separator.md)
+- [Sistema de estilização](/pt/components/styling.md)
+- [Table](/pt/components/table.md)
+- [Tabs](/pt/components/tabs.md)
+- [Textarea](/pt/components/textarea.md)
+- [Tematização](/pt/components/theming.md)
+- [Toast](/pt/components/toast.md)
+- [Tooltip](/pt/components/tooltip.md)
+- [Upload](/pt/components/upload.md)
+- [Utilitários](/pt/components/utilities.md)
+- [WithCheck](/pt/components/with-check.md)
+- [WithLabel](/pt/components/with-label.md)
+- [Aplicações recomendadas](/pt/concepts/applications.md): Onde a abordagem de modelo reativo compensa e onde não compensa.
+- [Comparação](/pt/concepts/comparison.md): Como o HX se diferencia de bibliotecas de componentes gerais, bibliotecas React e bibliotecas Vue/Angular.
+- [Limitações](/pt/concepts/limitations.md): Restrições do modelo reativo e como projetar contornando-as.
+- [Vinculação de modelo](/pt/concepts/model-binding.md): Como os modelos reativos funcionam e como os componentes HX se vinculam a eles.
+- [Por que dados reativos](/pt/concepts/overview.md): O problema que o HX resolve ao vincular componentes a um modelo reativo compartilhado.
+- [Padrões avançados](/pt/data/advanced.md)
+- [Conceitos centrais](/pt/data/core-concepts.md)
+- [EventEmitter](/pt/data/event-emitter.md)
+- [@hxbl/data](/pt/data/overview.md)
+- [Utilitários de caminho](/pt/data/path-utilities.md)
+- [Referência da API reativa](/pt/data/reactive-api.md)
+- [Ações e estrutura](/pt/page/actions-structure.md): Botões, menus de ação, barras de botões, abas, tabelas e paginação.
+- [Vocabulário de IA](/pt/page/ai-vocabulary.md): O manifesto estático vocabulary.json para gerar e validar árvores de página com IA.
+- [Exemplo completo](/pt/page/complete-sample.md): Um exemplo completo e interativo de @hxbl/page combinando layout, formulários reativos, validação, abas, tabelas, ações e overlays.
+- [Conceitos](/pt/page/concepts.md): Como árvores de página, construtores, props compartilhadas, vinculação de modelo e validação funcionam.
+- [Exibição](/pt/page/display.md): Rótulos, badges, callouts e rótulos de opções.
+- [Mecanismos de escape](/pt/page/escape-hatch.md): Renderize componentes HX e componentes React arbitrários com hxc e rc.
+- [Entradas de formulário](/pt/page/form-inputs.md): Controles de formulário de texto, formatado, multilinha, checkbox e radio.
+- [Opções de formulário e seletores](/pt/page/form-options.md): Grupos de opções, selects, seletores de data e hora e upload.
+- [Layout](/pt/page/layout.md): Raízes de página, contêineres flex e grid, caixas, painéis, separadores, elementos básicos e ícones.
+- [Overlays](/pt/page/overlays.md): Modelos de overlay, diálogos, gavetas, alertas e toasts.
+- [@hxbl/page](/pt/page/overview.md): Uma DSL de páginas legível e em formato de árvore para o sistema de design HX.
+- [Runtime e validação](/pt/page/runtime.md): validatePage, renderRoot, renderPage e o runtime de páginas exportado.
+- [Блог](/ru/blog/overview.md): Статьи и заметки о HX.
+- [Что, если данные — это состояние, страницы — DSL, а весь стек ориентирован на ИИ?](/ru/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): Четыре идеи HX — реактивная модель, автоматическая привязка, stateless React и DSL страниц — и почему благодаря им страницы понимают и люди, и ИИ-агенты.
+- [Журнал изменений](/ru/changelog/overview.md): Примечания к выпускам @hxbl/data, @hxbl/components и @hxbl/page.
+- [Actions](/ru/components/actions.md)
+- [Alert](/ru/components/alert.md)
+- [Badge](/ru/components/badge.md)
+- [Box](/ru/components/box.md)
+- [Button](/ru/components/button.md)
+- [ButtonBar](/ru/components/button-bar.md)
+- [Callout](/ru/components/callout.md)
+- [Checkbox](/ru/components/checkbox.md)
+- [Общие концепции](/ru/components/common.md)
+- [Атрибуты data-hx-*](/ru/components/data-attributes.md)
+- [DateTimePicker](/ru/components/date-time-picker.md)
+- [Дизайн компонентов](/ru/components/design.md)
+- [Flex](/ru/components/flex.md)
+- [FormatInput](/ru/components/format-input.md)
+- [Grid](/ru/components/grid.md)
+- [Hooks](/ru/components/hooks.md)
+- [Интернационализация (i18n)](/ru/components/i18n.md)
+- [Иконки](/ru/components/icons.md)
+- [Input](/ru/components/input.md)
+- [Label](/ru/components/label.md)
+- [MCheckbox](/ru/components/mcheckbox.md)
+- [MRadio](/ru/components/mradio.md)
+- [MSelect](/ru/components/mselect.md)
+- [OptionsLabel](/ru/components/options-label.md)
+- [Overlay](/ru/components/overlay.md)
+- [@hxbl/components](/ru/components/overview.md)
+- [Pagination](/ru/components/pagination.md)
+- [Panel](/ru/components/panel.md)
+- [Компоненты PenetrableBasic](/ru/components/penetrable-basic.md)
+- [Popup](/ru/components/popup.md)
+- [Radio](/ru/components/radio.md)
+- [Select](/ru/components/select.md)
+- [Separator](/ru/components/separator.md)
+- [Система стилей](/ru/components/styling.md)
+- [Table](/ru/components/table.md)
+- [Tabs](/ru/components/tabs.md)
+- [Textarea](/ru/components/textarea.md)
+- [Темизация](/ru/components/theming.md)
+- [Toast](/ru/components/toast.md)
+- [Tooltip](/ru/components/tooltip.md)
+- [Upload](/ru/components/upload.md)
+- [Утилиты](/ru/components/utilities.md)
+- [WithCheck](/ru/components/with-check.md)
+- [WithLabel](/ru/components/with-label.md)
+- [Рекомендуемые приложения](/ru/concepts/applications.md): Где подход с реактивной моделью окупается, а где нет.
+- [Сравнение](/ru/concepts/comparison.md): Чем HX отличается от обычных библиотек компонентов, React-библиотек и библиотек для Vue/Angular.
+- [Ограничения](/ru/concepts/limitations.md): Ограничения реактивной модели и как проектировать с их учётом.
+- [Привязка модели](/ru/concepts/model-binding.md): Как работают реактивные модели и как компоненты HX привязываются к ним.
+- [Почему реактивные данные](/ru/concepts/overview.md): Проблема, которую HX решает привязкой компонентов к общей реактивной модели.
+- [Расширенные приёмы](/ru/data/advanced.md)
+- [Основные концепции](/ru/data/core-concepts.md)
+- [EventEmitter](/ru/data/event-emitter.md)
+- [@hxbl/data](/ru/data/overview.md)
+- [Утилиты путей](/ru/data/path-utilities.md)
+- [Справочник реактивного API](/ru/data/reactive-api.md)
+- [Действия и структура](/ru/page/actions-structure.md): Кнопки, меню действий, панели кнопок, вкладки, таблицы и пагинация.
+- [AI-словарь](/ru/page/ai-vocabulary.md): Статический манифест vocabulary.json для генерации и валидации деревьев страниц с помощью AI.
+- [Полный пример](/ru/page/complete-sample.md): Полный интерактивный пример @hxbl/page, объединяющий разметку, реактивные формы, валидацию, вкладки, таблицы, действия и overlay.
+- [Концепции](/ru/page/concepts.md): Как устроены деревья страниц, конструкторы, общие пропсы, привязка модели и валидация.
+- [Отображение](/ru/page/display.md): Подписи, бейджи, баннеры-призывы и подписи опций.
+- [Обходные механизмы](/ru/page/escape-hatch.md): Отрисовка компонентов HX и произвольных React-компонентов с помощью hxc и rc.
+- [Поля форм](/ru/page/form-inputs.md): Текстовые, форматированные, многострочные поля, флажки и радиокнопки.
+- [Опции форм и выбор](/ru/page/form-options.md): Группы опций, списки выбора, выбор даты и времени и загрузка файлов.
+- [Разметка](/ru/page/layout.md): Корни страниц, контейнеры flex и grid, боксы, панели, разделители, базовые элементы и иконки.
+- [Оверлеи](/ru/page/overlays.md): Шаблоны оверлеев, диалоги, выдвижные панели, предупреждения и уведомления.
+- [@hxbl/page](/ru/page/overview.md): Читаемый древовидный DSL страниц для дизайн-системы HX.
+- [Среда выполнения и валидация](/ru/page/runtime.md): validatePage, renderRoot, renderPage и экспортируемая среда выполнения страниц.
+- [บล็อก](/th/blog/overview.md): บทความและบันทึกเกี่ยวกับ HX
+- [ถ้าข้อมูลคือสถานะ หน้าคือ DSL และทั้งสแตกมุ่งเน้น AI ล่ะ?](/th/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): แนวคิดสี่ข้อของ HX — โมเดลรีแอกทีฟ การผูกอัตโนมัติ React แบบไม่มีสถานะ และ DSL ของหน้า — และเหตุใดจึงทำให้หน้าเว็บอ่านได้ทั้งโดยมนุษย์และ AI agent
+- [บันทึกการเปลี่ยนแปลง](/th/changelog/overview.md): บันทึกการเปิดตัวสำหรับ @hxbl/data, @hxbl/components และ @hxbl/page
+- [Actions](/th/components/actions.md)
+- [Alert](/th/components/alert.md)
+- [Badge](/th/components/badge.md)
+- [Box](/th/components/box.md)
+- [Button](/th/components/button.md)
+- [ButtonBar](/th/components/button-bar.md)
+- [Callout](/th/components/callout.md)
+- [Checkbox](/th/components/checkbox.md)
+- [แนวคิดร่วม](/th/components/common.md)
+- [แอตทริบิวต์ data-hx-*](/th/components/data-attributes.md)
+- [DateTimePicker](/th/components/date-time-picker.md)
+- [การออกแบบคอมโพเนนต์](/th/components/design.md)
+- [Flex](/th/components/flex.md)
+- [FormatInput](/th/components/format-input.md)
+- [Grid](/th/components/grid.md)
+- [Hooks](/th/components/hooks.md)
+- [การรองรับหลายภาษา (i18n)](/th/components/i18n.md)
+- [ไอคอน](/th/components/icons.md)
+- [Input](/th/components/input.md)
+- [Label](/th/components/label.md)
+- [MCheckbox](/th/components/mcheckbox.md)
+- [MRadio](/th/components/mradio.md)
+- [MSelect](/th/components/mselect.md)
+- [OptionsLabel](/th/components/options-label.md)
+- [Overlay](/th/components/overlay.md)
+- [@hxbl/components](/th/components/overview.md)
+- [Pagination](/th/components/pagination.md)
+- [Panel](/th/components/panel.md)
+- [คอมโพเนนต์ PenetrableBasic](/th/components/penetrable-basic.md)
+- [Popup](/th/components/popup.md)
+- [Radio](/th/components/radio.md)
+- [Select](/th/components/select.md)
+- [Separator](/th/components/separator.md)
+- [ระบบสไตล์](/th/components/styling.md)
+- [Table](/th/components/table.md)
+- [Tabs](/th/components/tabs.md)
+- [Textarea](/th/components/textarea.md)
+- [ธีม](/th/components/theming.md)
+- [Toast](/th/components/toast.md)
+- [Tooltip](/th/components/tooltip.md)
+- [Upload](/th/components/upload.md)
+- [ยูทิลิตี้](/th/components/utilities.md)
+- [WithCheck](/th/components/with-check.md)
+- [WithLabel](/th/components/with-label.md)
+- [แอปพลิเคชันที่แนะนำ](/th/concepts/applications.md): ที่ที่แนวทางโมเดลรีแอกทีฟคุ้มค่า และที่ที่ไม่ได้ผล
+- [การเปรียบเทียบ](/th/concepts/comparison.md): HX ต่างจากไลบรารีคอมโพเนนต์ทั่วไป ไลบรารี React และไลบรารี Vue/Angular อย่างไร
+- [ข้อจำกัด](/th/concepts/limitations.md): ข้อจำกัดของโมเดลรีแอกทีฟและวิธีออกแบบให้รับมือ
+- [การผูกโมเดล](/th/concepts/model-binding.md): โมเดลรีแอกทีฟทำงานอย่างไร และคอมโพเนนต์ HX ผูกกับมันอย่างไร
+- [ทำไมต้องใช้ข้อมูลรีแอกทีฟ](/th/concepts/overview.md): ปัญหาที่ HX แก้ด้วยการผูกคอมโพเนนต์เข้ากับโมเดลรีแอกทีฟร่วม
+- [รูปแบบขั้นสูง](/th/data/advanced.md)
+- [แนวคิดหลัก](/th/data/core-concepts.md)
+- [EventEmitter](/th/data/event-emitter.md)
+- [@hxbl/data](/th/data/overview.md)
+- [ยูทิลิตี้พาธ](/th/data/path-utilities.md)
+- [เอกสารอ้างอิง Reactive API](/th/data/reactive-api.md)
+- [การดำเนินการและโครงสร้าง](/th/page/actions-structure.md): ปุ่ม เมนูการดำเนินการ แถบปุ่ม แท็บ ตาราง และการแบ่งหน้า
+- [คำศัพท์สำหรับ AI](/th/page/ai-vocabulary.md): ไฟล์ manifest แบบคงที่ vocabulary.json สำหรับสร้างและตรวจสอบต้นไม้หน้าด้วย AI
+- [ตัวอย่างที่สมบูรณ์](/th/page/complete-sample.md): ตัวอย่าง @hxbl/page แบบสมบูรณ์และโต้ตอบได้ ที่รวมเลย์เอาต์ แบบฟอร์มรีแอกทีฟ การตรวจสอบความถูกต้อง แท็บ ตาราง การดำเนินการ และโอเวอร์เลย์
+- [แนวคิด](/th/page/concepts.md): วิธีที่ต้นไม้หน้า constructor พร็อพที่ใช้ร่วมกัน การผูกโมเดล และการตรวจสอบความถูกต้องทำงาน
+- [การแสดงผล](/th/page/display.md): เลเบิล แบดจ์ คอลเอาต์ และเลเบิลตัวเลือก
+- [ช่องทางหลบหนี](/th/page/escape-hatch.md): เรนเดอร์คอมโพเนนต์ HX และคอมโพเนนต์ React ใดก็ได้ด้วย hxc และ rc
+- [อินพุตแบบฟอร์ม](/th/page/form-inputs.md): ตัวควบคุมแบบฟอร์มข้อความ แบบมีรูปแบบ หลายบรรทัด ช่องทำเครื่องหมาย และปุ่มตัวเลือก
+- [ตัวเลือกแบบฟอร์มและตัวเลือกวันที่](/th/page/form-options.md): กลุ่มตัวเลือก ตัวเลือกแบบดร็อปดาวน์ ตัวเลือกวันที่เวลา และการอัปโหลด
+- [เลย์เอาต์](/th/page/layout.md): รูทของหน้า คอนเทนเนอร์ flex และ grid กล่อง แผง ตัวคั่น อิลิเมนต์พื้นฐาน และไอคอน
+- [โอเวอร์เลย์](/th/page/overlays.md): เทมเพลตโอเวอร์เลย์ ไดอะล็อก ดรอว์เวอร์ การแจ้งเตือน และทอสต์
+- [@hxbl/page](/th/page/overview.md): DSL หน้าตาแบบต้นไม้ที่อ่านง่ายสำหรับระบบดีไซน์ HX
+- [รันไทม์และการตรวจสอบความถูกต้อง](/th/page/runtime.md): validatePage, renderRoot, renderPage และรันไทม์หน้าของแพ็กเกจที่ส่งออก
+- [Blog](/vi/blog/overview.md): Các bài viết và ghi chú về HX.
+- [Nếu dữ liệu là state, trang là DSL và toàn bộ stack hướng tới AI thì sao?](/vi/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): Bốn ý tưởng của HX — mô hình reactive, tự động liên kết, React không trạng thái và DSL trang — và vì sao chúng giúp trang dễ đọc với cả con người lẫn AI agent.
+- [Nhật ký thay đổi](/vi/changelog/overview.md): Ghi chú phát hành cho @hxbl/data, @hxbl/components và @hxbl/page.
+- [Actions](/vi/components/actions.md)
+- [Alert](/vi/components/alert.md)
+- [Badge](/vi/components/badge.md)
+- [Box](/vi/components/box.md)
+- [Button](/vi/components/button.md)
+- [ButtonBar](/vi/components/button-bar.md)
+- [Callout](/vi/components/callout.md)
+- [Checkbox](/vi/components/checkbox.md)
+- [Khái niệm chung](/vi/components/common.md)
+- [Thuộc tính data-hx-*](/vi/components/data-attributes.md)
+- [DateTimePicker](/vi/components/date-time-picker.md)
+- [Thiết kế thành phần](/vi/components/design.md)
+- [Flex](/vi/components/flex.md)
+- [FormatInput](/vi/components/format-input.md)
+- [Grid](/vi/components/grid.md)
+- [Hooks](/vi/components/hooks.md)
+- [Quốc tế hóa (i18n)](/vi/components/i18n.md)
+- [Biểu tượng](/vi/components/icons.md)
+- [Input](/vi/components/input.md)
+- [Label](/vi/components/label.md)
+- [MCheckbox](/vi/components/mcheckbox.md)
+- [MRadio](/vi/components/mradio.md)
+- [MSelect](/vi/components/mselect.md)
+- [OptionsLabel](/vi/components/options-label.md)
+- [Overlay](/vi/components/overlay.md)
+- [@hxbl/components](/vi/components/overview.md)
+- [Pagination](/vi/components/pagination.md)
+- [Panel](/vi/components/panel.md)
+- [Thành phần PenetrableBasic](/vi/components/penetrable-basic.md)
+- [Popup](/vi/components/popup.md)
+- [Radio](/vi/components/radio.md)
+- [Select](/vi/components/select.md)
+- [Separator](/vi/components/separator.md)
+- [Hệ thống styling](/vi/components/styling.md)
+- [Table](/vi/components/table.md)
+- [Tabs](/vi/components/tabs.md)
+- [Textarea](/vi/components/textarea.md)
+- [Tùy biến giao diện (Theming)](/vi/components/theming.md)
+- [Toast](/vi/components/toast.md)
+- [Tooltip](/vi/components/tooltip.md)
+- [Upload](/vi/components/upload.md)
+- [Tiện ích](/vi/components/utilities.md)
+- [WithCheck](/vi/components/with-check.md)
+- [WithLabel](/vi/components/with-label.md)
+- [Ứng dụng khuyến nghị](/vi/concepts/applications.md): Nơi cách tiếp cận mô hình reactive phát huy tác dụng và nơi nó không phù hợp.
+- [So sánh](/vi/concepts/comparison.md): Cách HX khác với các thư viện thành phần thông thường, thư viện React và thư viện Vue/Angular.
+- [Giới hạn](/vi/concepts/limitations.md): Các ràng buộc của mô hình reactive và cách thiết kế xoay quanh chúng.
+- [Liên kết model](/vi/concepts/model-binding.md): Cách mô hình reactive hoạt động và cách các thành phần HX liên kết với chúng.
+- [Tại sao dùng dữ liệu reactive](/vi/concepts/overview.md): Vấn đề mà HX giải quyết bằng cách liên kết các thành phần với một mô hình reactive dùng chung.
+- [Mẫu nâng cao](/vi/data/advanced.md)
+- [Khái niệm cốt lõi](/vi/data/core-concepts.md)
+- [EventEmitter](/vi/data/event-emitter.md)
+- [@hxbl/data](/vi/data/overview.md)
+- [Tiện ích đường dẫn](/vi/data/path-utilities.md)
+- [Tham chiếu API reactive](/vi/data/reactive-api.md)
+- [Hành động và cấu trúc](/vi/page/actions-structure.md): Nút, menu hành động, thanh nút, tab, bảng và phân trang.
+- [Từ vựng AI](/vi/page/ai-vocabulary.md): Tệp manifest tĩnh vocabulary.json để sinh và kiểm tra cây trang bằng AI.
+- [Ví dụ hoàn chỉnh](/vi/page/complete-sample.md): Một ví dụ @hxbl/page hoàn chỉnh, tương tác được, kết hợp bố cục, biểu mẫu reactive, kiểm tra hợp lệ, tab, bảng, hành động và overlay.
+- [Khái niệm](/vi/page/concepts.md): Cách cây trang, constructor, props dùng chung, liên kết model và kiểm tra hợp lệ hoạt động.
+- [Hiển thị](/vi/page/display.md): Label, badge, callout và options label.
+- [Lối thoát](/vi/page/escape-hatch.md): Render thành phần HX và thành phần React tùy ý với hxc và rc.
+- [Đầu vào biểu mẫu](/vi/page/form-inputs.md): Điều khiển biểu mẫu văn bản, định dạng, nhiều dòng, checkbox và radio.
+- [Tùy chọn biểu mẫu và bộ chọn](/vi/page/form-options.md): Nhóm tùy chọn, select, bộ chọn ngày giờ và upload.
+- [Bố cục](/vi/page/layout.md): Gốc trang, container flex và grid, box, panel, separator, phần tử cơ bản và biểu tượng.
+- [Lớp phủ](/vi/page/overlays.md): Mẫu overlay, hộp thoại, ngăn kéo, alert và toast.
+- [@hxbl/page](/vi/page/overview.md): DSL trang dạng cây, dễ đọc cho hệ thống thiết kế HX.
+- [Runtime và kiểm tra hợp lệ](/vi/page/runtime.md): validatePage, renderRoot, renderPage và runtime trang được xuất khẩu.
+- [博客](/zh-CN/blog/overview.md): 关于 HX 的文章与笔记。
+- [如果数据就是状态，页面就是 DSL，整个技术栈都为 AI 而设计会怎样？](/zh-CN/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): HX 的四个核心理念——响应式模型、自动绑定、无状态 React 与页面 DSL——以及它们为何能让页面同时被人和 AI agent 读懂。
+- [更新日志](/zh-CN/changelog/overview.md): @hxbl/data、@hxbl/components 和 @hxbl/page 的发布说明。
+- [操作菜单](/zh-CN/components/actions.md)
+- [警告弹窗](/zh-CN/components/alert.md)
+- [徽标](/zh-CN/components/badge.md)
+- [容器](/zh-CN/components/box.md)
+- [按钮](/zh-CN/components/button.md)
+- [按钮栏](/zh-CN/components/button-bar.md)
+- [提示框](/zh-CN/components/callout.md)
+- [复选框](/zh-CN/components/checkbox.md)
+- [通用概念](/zh-CN/components/common.md)
+- [data-hx-* 属性](/zh-CN/components/data-attributes.md)
+- [日期时间选择器](/zh-CN/components/date-time-picker.md)
+- [组件设计](/zh-CN/components/design.md)
+- [弹性布局](/zh-CN/components/flex.md)
+- [格式化输入](/zh-CN/components/format-input.md)
+- [网格布局](/zh-CN/components/grid.md)
+- [Hooks（钩子）](/zh-CN/components/hooks.md)
+- [国际化（i18n）](/zh-CN/components/i18n.md)
+- [图标](/zh-CN/components/icons.md)
+- [输入框](/zh-CN/components/input.md)
+- [标签](/zh-CN/components/label.md)
+- [多选复选框](/zh-CN/components/mcheckbox.md)
+- [单选组](/zh-CN/components/mradio.md)
+- [多选选择器](/zh-CN/components/mselect.md)
+- [选项标签](/zh-CN/components/options-label.md)
+- [浮层系统](/zh-CN/components/overlay.md)
+- [@hxbl/components](/zh-CN/components/overview.md)
+- [分页](/zh-CN/components/pagination.md)
+- [面板](/zh-CN/components/panel.md)
+- [语义化组件](/zh-CN/components/penetrable-basic.md)
+- [弹出层](/zh-CN/components/popup.md)
+- [单选框](/zh-CN/components/radio.md)
+- [选择器](/zh-CN/components/select.md)
+- [分隔线](/zh-CN/components/separator.md)
+- [样式系统](/zh-CN/components/styling.md)
+- [表格](/zh-CN/components/table.md)
+- [标签页](/zh-CN/components/tabs.md)
+- [多行文本](/zh-CN/components/textarea.md)
+- [主题](/zh-CN/components/theming.md)
+- [轻提示](/zh-CN/components/toast.md)
+- [提示气泡](/zh-CN/components/tooltip.md)
+- [上传](/zh-CN/components/upload.md)
+- [工具](/zh-CN/components/utilities.md)
+- [校验组件](/zh-CN/components/with-check.md)
+- [带标签组件](/zh-CN/components/with-label.md)
+- [推荐场景](/zh-CN/concepts/applications.md): 响应式模型方案在哪些场景收益明显，哪些场景不适合。
+- [对比](/zh-CN/concepts/comparison.md): HX 与通用组件库、React 库以及 Vue/Angular 库有何不同。
+- [限制](/zh-CN/concepts/limitations.md): 响应式模型的约束，以及如何围绕这些约束进行设计。
+- [模型绑定](/zh-CN/concepts/model-binding.md): 响应式模型如何工作，以及 HX 组件如何绑定到它们。
+- [为什么使用响应式数据](/zh-CN/concepts/overview.md): HX 通过将组件绑定到共享响应式模型所解决的问题。
+- [高级模式](/zh-CN/data/advanced.md)
+- [核心概念](/zh-CN/data/core-concepts.md)
+- [EventEmitter](/zh-CN/data/event-emitter.md)
+- [@hxbl/data](/zh-CN/data/overview.md)
+- [路径工具](/zh-CN/data/path-utilities.md)
+- [响应式 API 参考](/zh-CN/data/reactive-api.md)
+- [操作与结构](/zh-CN/page/actions-structure.md): 按钮、操作菜单、按钮栏、标签页、表格与分页。
+- [AI 词汇表](/zh-CN/page/ai-vocabulary.md): 用于通过 AI 生成与校验页面树的静态 vocabulary.json 清单。
+- [完整示例](/zh-CN/page/complete-sample.md): 一个完整的交互式 @hxbl/page 示例，综合展示布局、响应式表单、校验、标签页、表格、操作和浮层。
+- [概念](/zh-CN/page/concepts.md): 页面树、构造函数、共享属性、模型绑定与校验的工作方式。
+- [展示](/zh-CN/page/display.md): 标签、徽章、提示横幅与选项标签。
+- [扩展入口](/zh-CN/page/escape-hatch.md): 使用 hxc 和 rc 渲染 HX 组件与任意 React 组件。
+- [表单输入](/zh-CN/page/form-inputs.md): 文本、格式化、多行、复选框与单选表单控件。
+- [选项与选择器](/zh-CN/page/form-options.md): 选项组、下拉选择、日期时间选择器与上传。
+- [布局](/zh-CN/page/layout.md): 页面根节点、flex 与 grid 容器、box、panel、分隔线、基础元素与图标。
+- [浮层](/zh-CN/page/overlays.md): 浮层模板、对话框、抽屉、警告与轻提示。
+- [@hxbl/page](/zh-CN/page/overview.md): 面向 HX 设计系统的可读、树形页面 DSL。
+- [运行时与校验](/zh-CN/page/runtime.md): validatePage、renderRoot、renderPage 与导出的页面运行时。

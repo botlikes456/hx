@@ -78,3 +78,40 @@
 ### Chores
 
 - **deps:** upgrade vite-plus to 1.5.1 and storybook to 11 ([0f8da3c](https://github.com/botlikes456/hx/commit/0f8da3c17455e1bbf95ea78b8e17fa44d491ce75))
+
+## 0.1.4 — 2026-12-23
+
+### Features
+
+- **site:** add multilingual landing page ([76e811ad](https://github.com/botlikes456/hx/commit/76e811ade19def2cbe093f4da8d46d88a583139f))
+- **docs:** translate documentation into 13 languages ([9ac22647](https://github.com/botlikes456/hx/commit/9ac22647eef928032f2b19ff3780a1fdd307826b))
+- **site:** add Apple-style bilingual landing page and Latest build labels ([b0b20405](https://github.com/botlikes456/hx/commit/b0b20405c3d9b1977274d18ba256b133cf153b1d))
+
+### Fixes
+
+- **site:** sync shared model demos with $change monitors ([f5eef51a](https://github.com/botlikes456/hx/commit/f5eef51a2538ecf4315d995411752124d4daf690))
+- **release:** use OIDC-only release and split token bootstrap workflow ([40b00d7c](https://github.com/botlikes456/hx/commit/40b00d7c64f865d9a257250c04b5d3276a27b559))
+- **release:** add manual placeholder publish workflow ([194dde05](https://github.com/botlikes456/hx/commit/194dde05987108cef3596c19cee5c5a46c5a1c69))
+
+### Documentation
+
+- **page:** split AI JSON assets and complete three-package API coverage ([a2445bd9](https://github.com/botlikes456/hx/commit/a2445bd951a24c933d815da8e4ab3aade52b6aa5))
+- **page:** enrich AI vocabulary patterns with metadata and sync checks ([f227e237](https://github.com/botlikes456/hx/commit/f227e2372cccadc41e98fb751d77b040f5f0e0ad))
+- **page:** add static page files and separated functions pattern ([a1ed991f](https://github.com/botlikes456/hx/commit/a1ed991f0c6563907be0c581cae7af39cb4f7cd3))
+- **docs:** add Blog section with the HX design article ([471c81e2](https://github.com/botlikes456/hx/commit/471c81e268147bfa18bb901c5ea0139a8865731a))
+- **site:** highlight designer and BA handoff in the DSL slice ([b68d0e28](https://github.com/botlikes456/hx/commit/b68d0e282e26ca3f29e8f819d0e150059a1a613b))
+- link the landing site from READMEs, badges and package metadata ([4e6fe82a](https://github.com/botlikes456/hx/commit/4e6fe82ab265d59b4da169fb3eeffd263a976ad0))
+- add npm, docs, Storybook and license badges to root README ([149ecdbc](https://github.com/botlikes456/hx/commit/149ecdbc82fe38e89721fce85a2d81ed62b4bdfe))
+- add docs and Storybook links to package metadata and READMEs ([da083df7](https://github.com/botlikes456/hx/commit/da083df7913e6203056eba1e5b759eb0e0ce9de9))
+
+### Refactoring
+
+- **docs:** rename source files to kebab-case ([a2a7ce1c](https://github.com/botlikes456/hx/commit/a2a7ce1ccc4f2b351c3015dc1733792d105d45a7))
+
+### Build
+
+- **storybook:** add combined static site build for Vercel ([1b52ed2d](https://github.com/botlikes456/hx/commit/1b52ed2db4039ca0caf84ad975b57fa87532ce0f))
+
+### Chores
+
+- **deps:** bump glob ([53953b9b](https://github.com/botlikes456/hx/commit/53953b9b2a8644675ba680fc382938d65f692679))

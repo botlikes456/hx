@@ -1,0 +1,1 @@
+import{Mn as e,cr as t,t as n}from"./index-s69gAYI_.js";var r=n(),i=t.reactive({bio:`Hello there`}),a=()=>(0,r.jsx)(`div`,{style:{width:280},children:(0,r.jsx)(e,{$model:i,$field:`bio`,rows:3,placeholder:`Tell us about yourself`,$check:{handle:(e,t)=>(t.bio?.length??0)>=10?void 0:`Write at least 10 characters`}})});export{a as default};
