@@ -44,7 +44,7 @@ const BASE_AREAS: NavArea[] = [
 			{label: 'Layout', slugs: ['layout']},
 			{label: 'Display', slugs: ['display']},
 			{label: 'Form', slugs: ['form-inputs', 'form-options']},
-			{label: 'Structure', slugs: ['actions-structure']},
+			{label: 'Structure', slugs: ['actions-structure', 'customized']},
 			{label: 'Overlay', slugs: ['overlays']},
 			{label: 'Development', slugs: ['escape-hatch', 'runtime', 'ai-vocabulary']}
 		]

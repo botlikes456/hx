@@ -1,6 +1,7 @@
 import {createHashRouter, redirect} from 'react-router';
 import {App} from './app';
 import {PageView} from './components/page-view';
+import {DemoFrame} from './components/demo';
 import {resolvePage} from './lib/content';
 import {detectLanguage, isDocsLanguage} from './lib/languages';
 
@@ -25,6 +26,10 @@ const legacyGuideTargets: Record<string, string> = {
 };
 
 export const router = createHashRouter([
+	{
+		path: ':lang/frame/:area/:page/:demoId',
+		element: <DemoFrame/>
+	},
 	{
 		path: '/',
 		element: <App/>,

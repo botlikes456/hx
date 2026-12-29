@@ -1,0 +1,108 @@
+# Componentes personalizados
+
+O DSL de página fornece nós de layout, texto e botão. Um componente de página personalizado é simplesmente uma função que retorna um `FlexNode` construído com esses nós, podendo ser reutilizado ou colocado em qualquer lugar que aceite um nó de página. Os exemplos abaixo mostram alguns componentes personalizados comuns.
+
+<Demo id="shell" frame/>
+
+## Cabeçalho da aplicação
+
+Um cabeçalho de aplicação é um flex vertical com uma linha horizontal e um separador inferior. A linha contém o grupo da marca, um rótulo Home clicável (`paddingX: 'lg'` para que a área de hover tenha o mesmo preenchimento horizontal de um botão), uma área de conteúdo `flexGrow: 1` com botões de navegação ghost e o botão Sign out. Use `$style` ou uma classe CSS para posicionamento sticky.
+
+```ts
+const appHeader = () =>
+	flex.vertical({
+		wrap: false,
+		$style: {position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100}
+	}, [
+		flex.horizontal({alignItems: 'center', gapX: 'md', paddingX: 'xl', paddingT: 'sm', paddingB: 'sm'}, [
+			flex.horizontal({alignItems: 'center', gapX: 'sm'}, [
+				icon('house'),
+				label('HX Admin')
+			]),
+			label('Home', {clickable: true, hoverable: true, paddingX: 'lg', $events: {onClick: () => (void 0)}}),
+			flex.horizontal({alignItems: 'center', gapX: 'sm', flexGrow: 1}, [
+				button('Orders', {variant: 'ghost', $events: {onClick: () => (void 0)}}),
+				button('Customers', {variant: 'ghost', $events: {onClick: () => (void 0)}})
+			]),
+			button('Sign out', {variant: 'ghost', $events: {onClick: () => (void 0)}})
+		]),
+		separator()
+	]);
+```
+
+## Cabeçalho da página
+
+Um cabeçalho de página é um flex vertical com uma linha de breadcrumb, uma linha de título e uma descrição opcional. Separe os itens do breadcrumb com rótulos `/`; o último item é a página atual, então use `color: 'primary'` e sem manipulador de clique. A linha de título usa `justifyContent: 'space-between'` e `wrap: true` para que os botões de ação quebrem abaixo do título em telas estreitas.
+
+```ts
+const pageHeader = () =>
+	flex.vertical({
+		wrap: false,
+		paddingX: 'xl', paddingT: 'lg', paddingB: 'md', gapY: 'sm',
+		$style: {position: 'sticky', top: '49px', zIndex: 99}
+	}, [
+		flex.horizontal({alignItems: 'center', gapX: 'sm'}, [
+			label('Orders', {clickable: true, hoverable: true, $events: {onClick: () => (void 0)}}),
+			label('/'),
+			label('SO-1001', {color: 'primary'})
+		]),
+		flex.horizontal({
+			justifyContent: 'space-between', alignItems: 'center', wrap: true, gapX: 'md', gapY: 'sm'
+		}, [
+			label('Order SO-1001', {$style: {fontSize: 'calc(var(--hx-font-size-sm) * 1.25)', fontWeight: 'var(--hx-font-weight-bold)'}}),
+			flex.horizontal({alignItems: 'center', gapX: 'sm', wrap: true}, [
+				button('Export', {variant: 'outline', $events: {onClick: () => (void 0)}}),
+				button('Approve', {$events: {onClick: () => (void 0)}})
+			])
+		]),
+		label('Created 2026-12-20 · 12 items · Pending approval', {color: 'waive'})
+	]);
+```
+
+## Rodapé fixo
+
+Um rodapé fixo é uma barra de ações horizontal ancorada na parte inferior da página ou de uma área rolável. Coloque um separador acima da linha, mantenha a ação principal por último e use `position: 'sticky'` com `bottom: 0` (ou `position: 'fixed'` com margens de viewport) para continuar visível durante a rolagem. O fundo do flex é opaco, então o conteúdo rolado não aparece por trás.
+
+```ts
+const pageFooter = () =>
+	flex.vertical({
+		wrap: false,
+		$style: {position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 100}
+	}, [
+		separator(),
+		flex.horizontal({
+			alignItems: 'center', justifyContent: 'space-between', gapX: 'md',
+			paddingX: 'xl', paddingT: 'sm', paddingB: 'sm'
+		}, [
+			label('Last saved 10:24', {color: 'waive'}),
+			flex.horizontal({alignItems: 'center', gapX: 'sm'}, [
+				button('Cancel', {variant: 'ghost', $events: {onClick: () => (void 0)}}),
+				button('Save draft', {variant: 'outline', $events: {onClick: () => (void 0)}}),
+				button('Submit', {$events: {onClick: () => (void 0)}})
+			])
+		])
+	]);
+```
+
+## Contêiner de página
+
+Para uma página de aplicação em altura total, torne a raiz um flex vertical com altura de viewport: cabeçalho primeiro, área central que cresce e rola, e rodapé no final. O contêiner central com `flexGrow: 1` carrega a barra de rolagem, enquanto cabeçalho e rodapé permanecem visíveis.
+
+```ts
+page.flex.vertical({
+	wrap: false,
+	$style: {minHeight: '100vh', paddingTop: '49px', paddingBottom: '49px', boxSizing: 'border-box', overflow: 'visible'}
+}, [
+	appHeader(),
+	flex.vertical({
+		wrap: false,
+		$style: {width: '100%', maxWidth: '960px', margin: '0 auto', overflow: 'visible'}
+	}, [
+		pageHeader(),
+		flex.vertical({wrap: false, paddingX: 'xl', paddingB: 'xl', gapY: 'md'}, [
+			label('Page content')
+		])
+	]),
+	pageFooter()
+]);
+```

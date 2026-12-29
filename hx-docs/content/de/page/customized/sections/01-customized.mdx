@@ -1,0 +1,108 @@
+# Benutzerdefinierte Komponenten
+
+Das Seiten-DSL bietet Layout-, Text- und Button-Knoten. Eine benutzerdefinierte Seitenkomponente ist einfach eine Funktion, die einen aus diesen Knoten aufgebauten `FlexNode` zurückgibt und daher überall wiederverwendet oder platziert werden kann, wo ein Seitenknoten akzeptiert wird. Die folgenden Beispiele zeigen einige gängige benutzerdefinierte Komponenten.
+
+<Demo id="shell" frame/>
+
+## App-Kopfzeile
+
+Eine App-Kopfzeile ist ein vertikaler Flex mit einer horizontalen Zeile und einer unteren Trennlinie. Die Zeile enthält die Markengruppe, ein klickbares Home-Label (`paddingX: 'lg'`, damit der Hover-Bereich dieselbe horizontale Polsterung wie ein Button hat), einen Inhaltsbereich mit `flexGrow: 1` für Ghost-Navigationsbuttons und den Sign-out-Button. Für Sticky-Positionierung `$style` oder eine CSS-Klasse verwenden.
+
+```ts
+const appHeader = () =>
+	flex.vertical({
+		wrap: false,
+		$style: {position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100}
+	}, [
+		flex.horizontal({alignItems: 'center', gapX: 'md', paddingX: 'xl', paddingT: 'sm', paddingB: 'sm'}, [
+			flex.horizontal({alignItems: 'center', gapX: 'sm'}, [
+				icon('house'),
+				label('HX Admin')
+			]),
+			label('Home', {clickable: true, hoverable: true, paddingX: 'lg', $events: {onClick: () => (void 0)}}),
+			flex.horizontal({alignItems: 'center', gapX: 'sm', flexGrow: 1}, [
+				button('Orders', {variant: 'ghost', $events: {onClick: () => (void 0)}}),
+				button('Customers', {variant: 'ghost', $events: {onClick: () => (void 0)}})
+			]),
+			button('Sign out', {variant: 'ghost', $events: {onClick: () => (void 0)}})
+		]),
+		separator()
+	]);
+```
+
+## Seitenkopfzeile
+
+Eine Seitenkopfzeile ist ein vertikaler Flex mit Breadcrumb-Zeile, Titelzeile und optionaler Beschreibung. Trenne Breadcrumb-Einträge mit `/`-Labels; der letzte Eintrag ist die aktuelle Seite und erhält `color: 'primary'` ohne Klick-Handler. Die Titelzeile nutzt `justifyContent: 'space-between'` und `wrap: true`, damit Aktionsbuttons auf schmalen Bildschirmen unter den Titel umbrechen.
+
+```ts
+const pageHeader = () =>
+	flex.vertical({
+		wrap: false,
+		paddingX: 'xl', paddingT: 'lg', paddingB: 'md', gapY: 'sm',
+		$style: {position: 'sticky', top: '49px', zIndex: 99}
+	}, [
+		flex.horizontal({alignItems: 'center', gapX: 'sm'}, [
+			label('Orders', {clickable: true, hoverable: true, $events: {onClick: () => (void 0)}}),
+			label('/'),
+			label('SO-1001', {color: 'primary'})
+		]),
+		flex.horizontal({
+			justifyContent: 'space-between', alignItems: 'center', wrap: true, gapX: 'md', gapY: 'sm'
+		}, [
+			label('Order SO-1001', {$style: {fontSize: 'calc(var(--hx-font-size-sm) * 1.25)', fontWeight: 'var(--hx-font-weight-bold)'}}),
+			flex.horizontal({alignItems: 'center', gapX: 'sm', wrap: true}, [
+				button('Export', {variant: 'outline', $events: {onClick: () => (void 0)}}),
+				button('Approve', {$events: {onClick: () => (void 0)}})
+			])
+		]),
+		label('Created 2026-12-20 · 12 items · Pending approval', {color: 'waive'})
+	]);
+```
+
+## Fixierter Footer
+
+Ein fixierter Footer ist eine horizontale Aktionsleiste am unteren Rand der Seite oder eines Scrollbereichs. Setze eine Trennlinie über die Zeile, lege die Hauptaktion ans Ende und verwende `position: 'sticky'` mit `bottom: 0` (oder `position: 'fixed'` mit Viewport-Abständen), damit er beim Scrollen sichtbar bleibt. Der Flex-Hintergrund ist deckend, sodass gescrollter Inhalt nicht durchscheint.
+
+```ts
+const pageFooter = () =>
+	flex.vertical({
+		wrap: false,
+		$style: {position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 100}
+	}, [
+		separator(),
+		flex.horizontal({
+			alignItems: 'center', justifyContent: 'space-between', gapX: 'md',
+			paddingX: 'xl', paddingT: 'sm', paddingB: 'sm'
+		}, [
+			label('Last saved 10:24', {color: 'waive'}),
+			flex.horizontal({alignItems: 'center', gapX: 'sm'}, [
+				button('Cancel', {variant: 'ghost', $events: {onClick: () => (void 0)}}),
+				button('Save draft', {variant: 'outline', $events: {onClick: () => (void 0)}}),
+				button('Submit', {$events: {onClick: () => (void 0)}})
+			])
+		])
+	]);
+```
+
+## Seiten-Shell
+
+Für eine bildschirmhohe Anwendungsseite wird die Wurzel zu einem vertikalen Flex mit Viewport-Höhe: Kopfzeile zuerst, mittlerer Bereich wächst und scrollt, Footer zuletzt. Der mittlere `flexGrow: 1`-Container trägt die Scrollleiste, während Kopf- und Fußzeile sichtbar bleiben.
+
+```ts
+page.flex.vertical({
+	wrap: false,
+	$style: {minHeight: '100vh', paddingTop: '49px', paddingBottom: '49px', boxSizing: 'border-box', overflow: 'visible'}
+}, [
+	appHeader(),
+	flex.vertical({
+		wrap: false,
+		$style: {width: '100%', maxWidth: '960px', margin: '0 auto', overflow: 'visible'}
+	}, [
+		pageHeader(),
+		flex.vertical({wrap: false, paddingX: 'xl', paddingB: 'xl', gapY: 'md'}, [
+			label('Page content')
+		])
+	]),
+	pageFooter()
+]);
+```

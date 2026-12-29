@@ -101,7 +101,7 @@ export const PageView = () => {
 				<table {...props}/>
 			</div>
 		),
-		Demo: (props: {id: string}) => <Demo pageId={entry.id} id={props.id}/>
+		Demo: (props: {id: string; frame?: boolean}) => <Demo pageId={entry.id} id={props.id} frame={props.frame}/>
 	};
 
 	return (

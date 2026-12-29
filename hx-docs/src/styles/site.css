@@ -729,6 +729,21 @@ body {
 		repeating-conic-gradient(var(--docs-surface-soft) 0% 25%, var(--docs-surface) 0% 50%) 50% / 16px 16px;
 }
 
+.demo-frame {
+	display: block;
+	width: 100%;
+	max-width: 960px;
+	height: 520px;
+	border: 1px solid var(--docs-border);
+	border-radius: 6px;
+	background: var(--hx-bg-color);
+}
+
+.demo-frame-body {
+	height: 100vh;
+	overflow: auto;
+}
+
 .demo-loading,
 .demo-missing {
 	color: var(--docs-faint);

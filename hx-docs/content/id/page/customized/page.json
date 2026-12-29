@@ -1,0 +1,4 @@
+{
+  "title": "Komponen Khusus",
+  "description": "Menyusun komponen halaman khusus: header aplikasi, header halaman, footer tetap di bawah, dan shell halaman dengan node @hxbl/page."
+}

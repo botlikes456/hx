@@ -1,0 +1,4 @@
+{
+  "title": "Benutzerdefinierte Komponenten",
+  "description": "Benutzerdefinierte Seitenkomponenten mit @hxbl/page-Knoten zusammensetzen: App-Kopfzeile, Seitenkopfzeile, fixierter Footer und Seiten-Shell."
+}

@@ -1,5 +1,0 @@
-div[data-hx-root] div[data-hx-app-header][data-hx-app-header-sticky],
-div[data-hx-portal-root] div[data-hx-app-header][data-hx-app-header-sticky] {
-    position: sticky;
-    top: 0;
-}

@@ -1,5 +1,0 @@
-div[data-hx-root] div[data-hx-page-header] span[data-hx-label][data-hx-page-header-title],
-div[data-hx-portal-root] div[data-hx-page-header] span[data-hx-label][data-hx-page-header-title] {
-    --hx-font-size-this-default: calc(var(--hx-font-size-sm) * 1.25);
-    --hx-font-weight-this-default: var(--hx-font-weight-bold);
-}
