@@ -1,0 +1,28 @@
+# HX - React components, reactive data and page DSL
+
+Lightweight design-system driven React component libraries for enterprise applications.
+
+## Packages
+
+- @hxbl/data: proxy-based reactive data model with path-addressed change events
+- @hxbl/components: React component library (forms, layout, overlays, table, tabs, date-time picker)
+- @hxbl/page: readable tree-shaped page DSL for building HX pages from plain data
+
+## AI assets (ship with @hxbl/page)
+
+- `@hxbl/page/AGENTS.md`
+- `@hxbl/page/ai/bootstrap.md` - compact MUST/SHOULD rules, output modes and workflow
+- `@hxbl/page/ai/nodes/index.json` -> `nodes/<name>.json` - resolved node fields
+- `@hxbl/page/ai/patterns/index.json` -> `patterns/<name>.json` - recipes and workflows
+- `@hxbl/page/ai/reference.json` - exact metrics and behavior rules
+- `@hxbl/page/ai/page-examples.json` - complete design JSON -> DSL examples
+- `@hxbl/page/ai/api/index.json` -> `api/<package>.json` - runtime export catalog
+- `@hxbl/page/ai/schema.json` - JSON Schema for JSON page trees
+- `npx hx-page-ai validate page.json` - strict validation CLI
+
+## Documentation
+
+- Documentation: https://botlikes456.github.io/hx/
+- English AI docs index: https://botlikes456.github.io/hx/llms.txt
+- Storybook: https://hxbl-storybook.vercel.app/
+- Site: https://hxbl.vercel.app/

@@ -13,6 +13,15 @@ Lightweight, proxy-based reactive data management library for TypeScript applica
 - **Type-safe paths**: `get()` / `set()` infer the value type from the model type; the `ERO` facade stays loosely typed so dynamic path strings keep working
 - **Hierarchical Navigation**: Traverse reactive object hierarchies with `rootOf()` and `pathOf()` utilities
 
+## For AI agents
+
+Read [`AGENTS.md`](./AGENTS.md) before writing or reviewing code that uses this
+package. It summarizes the core API rules and common pitfalls. For the complete
+runtime export catalog and page DSL vocabulary (when `@hxbl/page` is installed)
+read `node_modules/@hxbl/page/dist/ai/bootstrap.md` and
+`node_modules/@hxbl/page/dist/ai/api/index.json` -> `api/<package>.json`; in the
+hx monorepo they live under `hx-page/dist/ai/`.
+
 ## Installation
 
 ```bash

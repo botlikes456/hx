@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import utc from 'dayjs/plugin/utc';
+import utc from 'dayjs/plugin/utc.js';
 import type {RefObject} from 'react';
 import type {HxDateTimeRelatedFormat, HxParsedDateTimeFormat} from '../../types';
 import {DateParseUtils, type HxParsedDataTime} from '../../utils';

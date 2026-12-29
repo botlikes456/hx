@@ -4,6 +4,15 @@ A lightweight, design-system driven React component library for enterprise appli
 
 HuangXie, 黄歇, 春申, 上海.
 
+## For AI agents
+
+Read [`AGENTS.md`](./AGENTS.md) before writing or reviewing code that uses this
+package. It summarizes the core API rules and common pitfalls. For the complete
+runtime export catalog and page DSL vocabulary (when `@hxbl/page` is installed)
+read `node_modules/@hxbl/page/dist/ai/bootstrap.md` and
+`node_modules/@hxbl/page/dist/ai/api/index.json` -> `api/<package>.json`; in the
+hx monorepo they live under `hx-page/dist/ai/`.
+
 ## Requirements
 
 - React 18.3 or 19 (peer dependency)

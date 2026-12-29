@@ -30,11 +30,13 @@
 		"./*": {
 			"types": "./dist/esm/*.d.ts",
 			"import": "./dist/esm/*.js"
-		}
+		},
+		"./AGENTS.md": "./AGENTS.md"
 	},
 	"files": [
 		"dist",
-		"src"
+		"src",
+		"AGENTS.md"
 	],
 	"sideEffects": false,
 	"scripts": {

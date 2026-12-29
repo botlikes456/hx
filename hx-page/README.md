@@ -8,19 +8,38 @@ so the code on screen has the same shape as the page on screen.
 ## For AI agents
 
 **Before writing, reviewing or fixing any page code, read
-`@hxbl/page/ai/vocabulary.json`** (installed as
-`node_modules/@hxbl/page/dist/ai/vocabulary.json`; in this monorepo build/read
-`hx-page/dist/ai/vocabulary.json`) and the split files it points to:
-`patterns.json`, `reference.json`, `page-examples.json` and `api.json`. Together
-they are the single source of truth for nodes, fields, defaults, layout metrics,
-i18n/theming rules, complete page examples, the required page-design workflow
-and every public runtime export of `@hxbl/data`, `@hxbl/components` and
-`@hxbl/page`. Also read [`AGENTS.md`](./AGENTS.md) for the short workflow
-checklist.
+`@hxbl/page/ai/bootstrap.md` first** (installed at
+`node_modules/@hxbl/page/dist/ai/bootstrap.md`; in this monorepo
+`hx-page/dist/ai/bootstrap.md`). It contains the compact MUST/SHOULD rules with
+stable ids, both output modes, workflow and CLI. Then load only what the task
+needs:
 
-Do not guess node names or props from memory and do not rely only on runtime
-exports. When AI guidance is enabled the runtime logs a guidance message pointing
-back to the vocabulary.
+- `@hxbl/page/ai/nodes/index.json` → `nodes/<name>.json` — resolved node fields,
+  types, defaults, bases and authoring (no `shared_fields` join needed).
+- `@hxbl/page/ai/patterns/index.json` → `patterns/<name>.json` — scenario,
+  runtime and workflow recipes.
+- `@hxbl/page/ai/reference.json` — exact metrics and behavior rules.
+- `@hxbl/page/ai/page-examples.json` — four complete design JSON → DSL pages.
+- `@hxbl/page/ai/api/index.json` → `api/<package>.json` — every public runtime
+  export of `@hxbl/data`, `@hxbl/components` and `@hxbl/page`.
+- `@hxbl/page/ai/schema.json` — JSON Schema for plain JSON page trees.
+- `@hxbl/page/ai/vocabulary.json` — combined grammar with `rules`, `guide`,
+  `nodes`, `shared_fields`, `field_types`, `types`, `bases` and `files`.
+
+Together they are the single source of truth for nodes, fields, defaults,
+layout metrics, i18n/theming rules, complete page examples, the required
+page-design workflow and every public runtime export. Also read
+[`AGENTS.md`](./AGENTS.md) for the workflow checklist. The package ships the
+`hx-page-ai` CLI (`npx hx-page-ai node $hx-table`, `pattern`, `api`, `rules`,
+`schema`, `validate page.json`, `init`, `skills`).
+
+Strict unknown-field validation is enabled outside production: `validatePage`
+reports `Property[<field>] is not a valid field of <nodeType>` with valid fields
+and a `Did you mean` suggestion. Disable with
+`configHxPageValidation({strict: false})`. Do not guess node names, fields or
+props from memory and do not rely only on runtime exports. When AI guidance is
+enabled the runtime logs a guidance message pointing back to the bootstrap and
+vocabulary.
 
 ## Install
 
@@ -215,21 +234,27 @@ JSON assets under `ai/`, written by the build to `dist/ai/`.
 
 ## For AI
 
-The AI assets are shipped as plain JSON files, available without running the
-library:
+The AI assets are shipped as plain JSON, Markdown and schema files, available
+without running the library:
 
 ```
-@hxbl/page/ai/vocabulary.json
-@hxbl/page/ai/patterns.json
-@hxbl/page/ai/reference.json
-@hxbl/page/ai/page-examples.json
-@hxbl/page/ai/api.json
+@hxbl/page/ai/bootstrap.md           # compact MUST/SHOULD rules, output modes, workflow, CLI
+@hxbl/page/ai/vocabulary.json        # combined grammar + rules + files pointers
+@hxbl/page/ai/nodes/index.json       # compact index → nodes/<name>.json (resolved fields)
+@hxbl/page/ai/patterns.json          # all patterns (also patterns/index.json → patterns/<name>.json)
+@hxbl/page/ai/reference.json         # structured reference topics
+@hxbl/page/ai/page-examples.json     # four design JSON → DSL examples
+@hxbl/page/ai/api.json               # all exports (also api/index.json → api/<package>.json)
+@hxbl/page/ai/schema.json            # JSON Schema for plain JSON page trees
 ```
 
-Each file has its own `version`, `description` and `how_to_use`, and content is
-never duplicated between files. `vocabulary.json` contains:
+Each file has its own `version`, `description` and `how_to_use`. Per-node,
+per-pattern and per-package files are generated from the same source, so an AI
+can load only the relevant slice instead of the full 700 KB asset set.
+`vocabulary.json` contains:
 
 - `how_to_use` — file map and reading order.
+- `rules` — stable-id MUST/SHOULD rules (same list rendered in `bootstrap.md`).
 - `guide` — how to read the file: tree rules, DOM groups, `$model` propagation,
   default omission, overlay templates, shared field resolution and type aliases.
 - `nodes` / `shared_fields` / `field_types` / `wrap_nodes` / `types` / `bases` —
@@ -238,10 +263,9 @@ never duplicated between files. `vocabulary.json` contains:
   authoring factories, shared types and per-element attrs/events.
 - `catalog` / `composition` — node/component inventory and composition-only
   exports.
-- `files` — pointers, counts and usage notes for `patterns.json`,
-  `reference.json`, `page-examples.json` and `api.json`.
+- `files` — pointers (including compact `index` files), counts and usage notes.
 - `skill_materialization` — guidance for materializing patterns/reference into
-  host-project skills.
+  host-project skills (or run `hx-page-ai skills`).
 
 The split files contain:
 
@@ -259,19 +283,22 @@ The split files contain:
 
 When validation fails, `renderPage` / `renderRoot` return a `<pre>` element
 listing every problem (`Path=...`, `Message=...`) instead of throwing. Page
-validation is enabled by default outside production and skipped in production
+validation, **strict unknown-field checking** and AI guidance are enabled by
+default outside production and disabled/skipped in production
 (`NODE_ENV=production` or `import.meta.env.PROD`/`MODE=production`); override
-with `configHxPageValidation({enabled: true | false})` (`enabled: undefined`
-restores the default). Each validation or render also logs a `[hx-page]` AI
-guidance message pointing to the vocabulary and `AGENTS.md`, regardless of
-whether validation succeeds. AI guidance (console message) follows the same
-dev-on/prod-off default and `configHxPageAiGuidance({enabled: true | false})`.
-Start with `vocabulary.json` (`how_to_use`, `guide`, `nodes`), then load the
-split file matching the task: `patterns.json`, `reference.json`,
-`page-examples.json` and `api.json`. The assets must stay self-contained and
-duplicate-free against the acceptance standard in `ai/README.md`;
-`test/ai-spec.test.ts` and `test/ai-api.test.ts` guard the machine-checkable
-parts, including full runtime-export coverage for all three packages.
+with `configHxPageValidation({enabled, strict})` (`undefined` restores the
+default). Strict mode reports unknown fields with the valid field list and a
+suggestion (`Did you mean "..."?`). Each validation or render logs a `[hx-page]`
+AI guidance message pointing to the bootstrap and vocabulary, regardless of
+whether validation succeeds; toggle it with
+`configHxPageAiGuidance({enabled: true | false})`. Start with `bootstrap.md`,
+then load the index/file matching the task (`nodes/index.json`,
+`patterns/index.json`, `reference.json`, `page-examples.json`,
+`api/index.json` or `schema.json`) or the combined `vocabulary.json`. The assets
+must stay self-contained and duplicate-free against the acceptance standard in
+`ai/README.md`; `test/ai-spec.test.ts`, `test/ai-api.test.ts`,
+`test/ai-assets.test.ts`, `test/ai-strict-validation.test.ts` and
+`test/ai-pattern-examples.test.ts` guard the machine-checkable parts.
 
 ### Where the vocabulary comes from
 
@@ -281,13 +308,16 @@ and defaults; `builder.ts` documents the node (description, factories, call
 syntax, examples) and registers its `NodeSpec`. Shared prop descriptions live in
 `ai/spec/common.ts`, shared type values and element bases in `ai/spec/`, and
 `ai/builder/std.ts` composes the final field list. Structured reference data,
-page examples, the three-package API catalog and skill materialization live in
-`ai/reference.ts`, `ai/page-examples.ts`, `ai/api.ts` and `ai/vocabulary.ts`;
-the build writes the split JSON assets to `dist/ai/`.
+page examples, the three-package API catalog, rules, bootstrap, schema and
+skill materialization live in `ai/reference.ts`, `ai/page-examples.ts`,
+`ai/api.ts`, `ai/rules.ts`, `ai/bootstrap.ts` and `ai/vocabulary.ts`; the build
+writes the split assets (including `nodes/`, `patterns/`, `api/`, `bootstrap.md`
+and `schema.json`) to `dist/ai/`. `ai/cli.mjs` is the `hx-page-ai` CLI.
 
 `test/ai-spec.test.ts` asserts every node's field list covers its field table
 and shared entries exactly, that pattern examples parse, and that every page
-example DSL validates and renders.
+example DSL validates and renders. `test/ai-pattern-examples.test.ts` evaluates
+and validates every page-dsl pattern example against the runtime validator.
 
 ## Project Layout
 
@@ -311,9 +341,13 @@ src/
   runtime/
     types.ts        # runtime node, validation and shared DOM-group types
     rt.ts           # HxPageRuntime, validatePage, renderPage, renderRoot
+    node-fields.ts  # allowed top-level field names for strict unknown-field validation
     index.ts
   index.ts
-ai/               # AI vocabulary: split JSON assets -> dist/ai/*.json
+ai/               # AI vocabulary: split assets -> dist/ai/ (JSON, bootstrap.md, schema.json, nodes/, patterns/, api/)
+  rules.ts        # stable-id MUST/SHOULD rules -> bootstrap.md + vocabulary.rules
+  bootstrap.ts    # compact bootstrap.md instructions
+  cli.mjs         # hx-page-ai CLI (node/pattern/api/rules/schema/validate/init/skills)
   components/     # one directory per node: fields.ts, builder.ts, index.ts
   spec/           # shared field descriptions, element bases, shared types
   builder/        # composeFields helper
@@ -321,8 +355,8 @@ ai/               # AI vocabulary: split JSON assets -> dist/ai/*.json
   page-examples.ts # complete design JSON -> DSL examples
   types.ts        # the contract of the ai tree
   api.ts          # complete public runtime export catalog for the three packages
-  vocabulary.ts   # assembles NODES, guide, patterns, reference, examples and API assets
-  write.ts        # writes dist/ai/{vocabulary,patterns,reference,page-examples,api}.json
+  vocabulary.ts   # assembles NODES, guide, rules, patterns, reference, examples, split assets and schema
+  write.ts        # writes the combined JSON assets plus bootstrap.md, schema.json, nodes/, patterns/, api/
   tsconfig.json   # type-checks the ai tree (it lives outside src)
   README.md
 ```

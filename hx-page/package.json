@@ -30,12 +30,24 @@
 			"types": "./dist/esm/index.d.ts",
 			"import": "./dist/hx-page.esm.js"
 		},
+		"./AGENTS.md": "./AGENTS.md",
 		"./ai/vocabulary.json": "./dist/ai/vocabulary.json",
 		"./ai/patterns.json": "./dist/ai/patterns.json",
 		"./ai/reference.json": "./dist/ai/reference.json",
 		"./ai/page-examples.json": "./dist/ai/page-examples.json",
 		"./ai/api.json": "./dist/ai/api.json",
+		"./ai/bootstrap.md": "./dist/ai/bootstrap.md",
+		"./ai/schema.json": "./dist/ai/schema.json",
+		"./ai/nodes/index.json": "./dist/ai/nodes/index.json",
+		"./ai/nodes/*.json": "./dist/ai/nodes/*.json",
+		"./ai/patterns/index.json": "./dist/ai/patterns/index.json",
+		"./ai/patterns/*.json": "./dist/ai/patterns/*.json",
+		"./ai/api/index.json": "./dist/ai/api/index.json",
+		"./ai/api/*.json": "./dist/ai/api/*.json",
 		"./package.json": "./package.json"
+	},
+	"bin": {
+		"hx-page-ai": "./ai/cli.mjs"
 	},
 	"sideEffects": [
 		"**/*.css",

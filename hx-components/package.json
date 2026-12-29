@@ -32,14 +32,16 @@
 			"import": "./dist/hx-components.esm.js"
 		},
 		"./hx-components.css": "./dist/hx-components.css",
-		"./package.json": "./package.json"
+		"./package.json": "./package.json",
+		"./AGENTS.md": "./AGENTS.md"
 	},
 	"sideEffects": [
 		"**/*.css"
 	],
 	"files": [
 		"dist",
-		"src"
+		"src",
+		"AGENTS.md"
 	],
 	"scripts": {
 		"dts": "tsgo -p tsconfig.json --declaration --emitDeclarationOnly --noEmit false --rootDir src --outDir dist/esm",

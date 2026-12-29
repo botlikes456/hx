@@ -1,0 +1,46 @@
+## Bootstrap, Split Assets and CLI
+
+**AI agents: read `bootstrap.md` first, then load only the slice you need.**
+The package ships a compact `bootstrap.md` with stable-id MUST/SHOULD rules,
+both output modes (TypeScript factory DSL and plain JSON node trees), the page
+workflow and CLI examples.
+
+```
+@hxbl/page/ai/bootstrap.md
+@hxbl/page/ai/schema.json
+@hxbl/page/ai/nodes/index.json        # -> nodes/<name>.json (resolved fields)
+@hxbl/page/ai/patterns/index.json     # -> patterns/<name>.json
+@hxbl/page/ai/api/index.json          # -> api/<package>.json
+@hxbl/page/ai/vocabulary.json         # combined form, includes rules[]
+```
+
+`nodes/<name>.json` files are fully resolved: every field already carries
+`type`, `description`, `required`/`optional`, `values`, `default`, `defaultConfig`
+and authoring `factories`/`call`/`examples`, plus the element `bases` and used
+`types`, so no `shared_fields` join is required. Use `patterns/index.json` to
+pick a recipe by tags/when and read only its pattern file. Use `api/index.json`
+to confirm an export before calling it. `schema.json` is a JSON Schema for plain
+JSON page trees.
+
+Strict validation is enabled outside production: `validatePage(tree).result()`
+reports unknown top-level fields as
+`Property[<field>] is not a valid field of <nodeType>` with the valid field list
+and a `Did you mean "..."?` suggestion. Override with
+`configHxPageValidation({enabled, strict})`.
+
+The `hx-page-ai` CLI reads the same assets on demand:
+
+```bash
+hx-page-ai node $hx-table
+hx-page-ai pattern --tag table
+hx-page-ai api HxSettings
+hx-page-ai rules
+hx-page-ai schema
+hx-page-ai validate page.json
+hx-page-ai init
+hx-page-ai skills
+```
+
+`init` writes `HX_PAGE_AI.md`, `hx-page-ai.schema.json` and an `AGENTS.md`
+section into the current project; `skills` materializes per-pattern skill files
+under `.hx-page-ai/skills/`.

@@ -9,6 +9,7 @@ import {
 	useEffect,
 	useState
 } from 'react';
+import {NODE_FIELD_NAMES} from './node-fields';
 import {
 	type PageAuthorization,
 	type PageContainerNode,
@@ -39,6 +40,8 @@ export interface HxPageAiGuidanceSettings {
 export interface HxPageValidationSettings {
 	/** `true` enables page validation, `false` skips validation in validatePage/renderPage/renderRoot; omit/undefined restores the environment default. */
 	readonly enabled?: boolean;
+	/** `true` reports unknown fields as validation errors, `false` ignores them; omit/undefined restores the environment default (enabled outside production). */
+	readonly strict?: boolean;
 }
 
 export class PageContentNodeValidationErrorsImpl implements PageContentNodeValidationErrors {
@@ -164,9 +167,10 @@ const PageWithoutHxRoot: FC<PageProps> = (props: PageProps) => {
 };
 
 export class HxPageRuntime {
-	private static readonly AI_VOCABULARY_HINT = 'AI guidance: @hxbl/page is in use — read @hxbl/page/ai/vocabulary.json (or node_modules/@hxbl/page/dist/ai/vocabulary.json) before writing, reviewing or fixing pages. Start with its "how_to_use", "guide" and "nodes", then load the split files listed in "files": patterns.json (task-shaped recipes and workflows, including audience-and-background-calibration, design-discovery-qa, spec-to-design-json-first and visual-verification-loop), reference.json (exact metrics, runtime, i18n/theming and component rules), page-examples.json (complete design-JSON-to-DSL examples) and api.json (public runtime exports of @hxbl/data, @hxbl/components and @hxbl/page). See also @hxbl/page/AGENTS.md.';
+	private static readonly AI_VOCABULARY_HINT = 'AI guidance: @hxbl/page is in use — read @hxbl/page/ai/bootstrap.md first (compact hard rules and workflow), then @hxbl/page/ai/vocabulary.json or the per-node files under @hxbl/page/ai/nodes/ before writing, reviewing or fixing pages. Also read @hxbl/page/AGENTS.md. Other files: patterns.json (with patterns/index.json), reference.json, page-examples.json, api.json (with api/index.json), schema.json (JSON Schema for page trees). Run validatePage(tree).result() (strict unknown-field validation is on in development) or the CLI (hx-page-ai validate <file.json>) before delivering a page.';
 	private static aiGuidanceOverride: boolean | undefined = (void 0);
 	private static validationOverride: boolean | undefined = (void 0);
+	private static strictValidationOverride: boolean | undefined = (void 0);
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	private static readonly REGISTRY = new Map<PageContentNodeType, PageContentNodeRuntime<any>>();
 
@@ -187,9 +191,14 @@ export class HxPageRuntime {
 		HxPageRuntime.aiGuidanceOverride = settings.enabled;
 	};
 
-	/** Override page validation. By-default validation is enabled outside production and skipped when NODE_ENV is production. */
+	/** Override page validation and strict unknown-field checking. Both are enabled outside production and skipped/relaxed in production by default. */
 	static configHxPageValidation(settings: HxPageValidationSettings): void {
-		HxPageRuntime.validationOverride = settings.enabled;
+		if ('enabled' in settings) {
+			HxPageRuntime.validationOverride = settings.enabled;
+		}
+		if ('strict' in settings) {
+			HxPageRuntime.strictValidationOverride = settings.strict;
+		}
 	};
 
 	static isAiGuidanceEnabled(): boolean {
@@ -198,6 +207,10 @@ export class HxPageRuntime {
 
 	static isValidationEnabled(): boolean {
 		return HxPageRuntime.validationOverride ?? !HxPageRuntime.isProductionEnvironment();
+	};
+
+	static isStrictValidationEnabled(): boolean {
+		return HxPageRuntime.strictValidationOverride ?? !HxPageRuntime.isProductionEnvironment();
 	};
 
 	/** Emit the AI vocabulary guidance on each validation/render, regardless of validation outcome, unless disabled. */
@@ -616,6 +629,53 @@ export class HxPageRuntime {
 		}
 	}
 
+	private static describeUnknownField(field: string, nodeType: string, allowed: readonly string[]): string {
+		const lower = field.toLowerCase();
+		let best: string | undefined = (void 0);
+		let bestDistance = Number.POSITIVE_INFINITY;
+		for (const name of allowed) {
+			const candidate = name.toLowerCase();
+			const rows = Array.from({length: lower.length + 1}, (_, index) => [index]);
+			for (let j = 1; j <= candidate.length; j += 1) {
+				rows[0][j] = j;
+			}
+			for (let i = 1; i <= lower.length; i += 1) {
+				for (let j = 1; j <= candidate.length; j += 1) {
+					const cost = lower[i - 1] === candidate[j - 1] ? 0 : 1;
+					rows[i][j] = Math.min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + cost);
+				}
+			}
+			const distance = rows[lower.length][candidate.length];
+			if (distance < bestDistance) {
+				bestDistance = distance;
+				best = name;
+			}
+		}
+		const suggestion = best != null && bestDistance <= Math.max(2, Math.floor(field.length / 2))
+			? ` Did you mean "${best}"?`
+			: '';
+		return `Property[${field}] is not a valid field of ${nodeType}. Valid fields: ${allowed.join(', ')}.${suggestion}`;
+	}
+
+	private static validateKnownFields(
+		node: Record<string, unknown>,
+		nodeType: string,
+		path: string,
+		errors: PageContentNodeValidationErrors
+	): void {
+		const allowed = NODE_FIELD_NAMES[nodeType];
+		if (allowed == null) {
+			return;
+		}
+		const allowedSet = new Set(allowed);
+		for (const field of Object.keys(node)) {
+			if (field === '$nodeType' || allowedSet.has(field)) {
+				continue;
+			}
+			errors.error(path, HxPageRuntime.describeUnknownField(field, nodeType, allowed));
+		}
+	}
+
 	static validateNode(node: unknown, path: string, errors: PageContentNodeValidationErrors, context?: PageContentNodeValidationContext): void {
 		if (!HxPageRuntime.isObject(node)) {
 			errors.error(path || 'root', 'Node must be an object.');
@@ -634,6 +694,9 @@ export class HxPageRuntime {
 		if (registration == null) {
 			errors.error(nodePath, `Unknown node type "${nodeType}".`);
 			return;
+		}
+		if (HxPageRuntime.isStrictValidationEnabled()) {
+			HxPageRuntime.validateKnownFields(node, nodeType, nodePath, errors);
 		}
 		// validate node
 		registration.validate(node as unknown as PageContentNode, nodePath, errors, context);

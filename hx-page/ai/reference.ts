@@ -1571,6 +1571,6 @@ export const SKILL_MATERIALIZATION: SkillMaterializationGuide = {
 		"Use pattern names (and reference topic/entry names) as skill names or anchors; keep when/how/example and key rules concise.",
 		"Add project-specific conventions not in this manifest: data-* naming, theme tokens, host configHx*/HxSettings overrides, local page components, API conventions.",
 		"Split or group by task when a single skill is too broad: layout/grid, text and content slots, forms/validation and submit dispatch, tables, overlays/popups, reactive model/data, page initialization/loading/error states, format-input/datetime patterns, escape hatches/custom nodes, testing and debugging.",
-		"Keep materialized skills aligned with @hxbl/page/ai/vocabulary.json when dependencies upgrade; do not rely only on a cached copy."
+		"Keep materialized skills aligned with @hxbl/page/ai/vocabulary.json and bootstrap.md when dependencies upgrade; do not rely only on a cached copy. Materialize automatically with the bundled CLI: hx-page-ai init (writes HX_PAGE_AI.md, hx-page-ai.schema.json and an AGENTS.md section) and hx-page-ai skills (writes .hx-page-ai/skills/<pattern>.md)."
 	]
 };

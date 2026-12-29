@@ -1,13 +1,18 @@
 # AI Vocabulary
 
-**AI agents: read `@hxbl/page/ai/vocabulary.json` (installed at
-`node_modules/@hxbl/page/dist/ai/vocabulary.json`) first, then load the split
-files it points to (`patterns.json`, `reference.json`, `page-examples.json`,
-`api.json`) for the task at hand, and follow the package `AGENTS.md` workflow
-checklist.** When AI guidance is enabled the runtime logs a guidance message
-pointing back to the vocabulary on each validation or render.
+**AI agents: read `@hxbl/page/ai/bootstrap.md` (installed at
+`node_modules/@hxbl/page/dist/ai/bootstrap.md`) first for the compact MUST/SHOULD
+rules, output modes and workflow, then load only the asset slice you need:
+`nodes/index.json` -> `nodes/<name>.json` (resolved fields),
+`patterns/index.json` -> `patterns/<name>.json`, `api/index.json` ->
+`api/<package>.json`, `reference.json`, `page-examples.json` or `schema.json`.
+The combined grammar lives in `vocabulary.json` (including `rules[]`). See the
+next section for the split assets and the `hx-page-ai` CLI.** When AI guidance
+is enabled the runtime logs a guidance message pointing back to the assets on
+each validation or render.
 
-The page vocabulary ships as five plain JSON assets:
+The page vocabulary ships as five plain JSON assets (plus the bootstrap, schema
+and split per-node/per-pattern/per-package files described below):
 
 ```
 @hxbl/page/ai/vocabulary.json
@@ -31,6 +36,7 @@ content lives in exactly one file and is never duplicated across assets.
 | `description` | One-paragraph summary of the vocabulary. |
 | `how_to_use` | Reading order and the file map for the companion assets. |
 | `guide` | How to read the file: tree rules, node spelling, DOM groups and tooltip, element handling, types/field_types lookup, shared-field resolution, default omission and overlay templates. |
+| `rules` | Stable-id MUST/SHOULD rules (same list rendered in `bootstrap.md`) with optional wrong/right examples. |
 | `example` | A complete, valid page expression. |
 | `nodes` | Node entries merged over `shared_fields[ref ?? name]`; field entries with their own `type` and `description` are standalone and `ref` (not a node field) selects a secondary shared catalog key. |
 | `shared_fields` | Shared field definitions stored once and referenced by field name. |
@@ -40,13 +46,18 @@ content lives in exactly one file and is never duplicated across assets.
 | `bases` | Per rendered element type: pass-through `attrs` names and `events` handler names. |
 | `catalog` | Node catalog rows (`area`, `node`, `role`). |
 | `composition` | Composition-only exports and their roles. |
-| `files` | Pointers, entry counts and usage instructions for `patterns.json`, `reference.json`, `page-examples.json` and `api.json`. |
+| `files` | Pointers (including compact `index` files), entry counts and usage instructions for `patterns.json`, `reference.json`, `page-examples.json` and `api.json`. |
 | `skill_materialization` | Guidance for materializing patterns/reference into host-project skills. |
 
 Companion split assets (each with its own `description` and `how_to_use`):
 
 | File | Contents |
 | --- | --- |
+| `bootstrap.md` | Compact MUST/SHOULD rules, output modes, workflow and CLI examples (read first). |
+| `schema.json` | JSON Schema for plain JSON page trees generated from the resolved node vocabulary. |
+| `nodes/index.json` + `nodes/<name>.json` | Compact node index and fully resolved per-node field/authoring files. |
+| `patterns/index.json` + `patterns/<name>.json` | Compact pattern index and one file per pattern. |
+| `api/index.json` + `api/<package>.json` | Export-name lookup index and one API package file (`data`, `components`, `page`). |
 | `patterns.json` | Scenario and workflow patterns with `name`, `tags`, `related`, `kind` (`page-dsl`/`runtime`/`workflow`), `exampleFormat` (`dsl`/`typescript`/`questions`), `when`, `how`, `nodes` and `example`. |
 | `reference.json` | Structured reference topics (tokens, containers, components, data-model, styling, i18n, styling-hooks, field-semantics, native-capabilities, type-shapes). |
 | `page-examples.json` | Four complete `design` JSON -> `dsl` page examples (list, detail/edit, create form, dashboard). |
@@ -161,7 +172,7 @@ The `example` of each pattern is a compact code string showing the recommended c
 
 ## Where the Vocabulary Comes From
 
-The `ai/` directory is the AI-facing layer of `@hxbl/page`. It lives outside `src` because it is not package runtime; the build writes five JSON assets to `dist/ai/` (`vocabulary.json`, `patterns.json`, `reference.json`, `page-examples.json`, `api.json`), all published under `@hxbl/page/ai/`. The package root also ships `AGENTS.md` and a README `For AI agents` section pointing to the assets.
+The `ai/` directory is the AI-facing layer of `@hxbl/page`. It lives outside `src` because it is not package runtime; the build writes the five combined JSON assets (`vocabulary.json`, `patterns.json`, `reference.json`, `page-examples.json`, `api.json`) plus `bootstrap.md`, `schema.json`, per-node files (`nodes/index.json` + `nodes/<name>.json`), per-pattern files (`patterns/index.json` + `patterns/<name>.json`) and per-package API files (`api/index.json` + `api/<package>.json`) to `dist/ai/`, all published under `@hxbl/page/ai/`. The package root also ships `AGENTS.md`, the `hx-page-ai` CLI (`ai/cli.mjs`) and a README `For AI agents` section pointing to the assets.
 
 | Path | Purpose |
 | --- | --- |

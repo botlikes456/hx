@@ -1,3 +1,80 @@
+/** One hard or recommended rule of the AI vocabulary. */
+export interface AiRule {
+	readonly id: string;
+	readonly category: string;
+	readonly severity: 'must' | 'should';
+	readonly rule: string;
+	readonly wrong?: string;
+	readonly right?: string;
+}
+
+/** Resolved node asset for AI consumers: every field already merged with shared_fields. */
+export interface ResolvedNodeAsset {
+	readonly version: string;
+	readonly type: string;
+	readonly description: string;
+	readonly element?: string;
+	readonly bases?: Readonly<Record<string, ElementBase>>;
+	readonly fields: readonly NodeFieldSpec[];
+	readonly authoring?: NodeAuthoring;
+	readonly types: TypeValues;
+	readonly field_types: Readonly<Record<string, string>>;
+}
+
+/** Compact node index entry pointing to the per-node resolved asset. */
+export interface NodeIndexEntry {
+	readonly type: string;
+	readonly file: string;
+	readonly description: string;
+	readonly element?: string;
+	readonly factories: readonly string[];
+	readonly required_fields: readonly string[];
+	readonly field_count: number;
+}
+
+export interface NodeIndexAsset {
+	readonly version: string;
+	readonly description: string;
+	readonly how_to_use: string;
+	readonly nodes: readonly NodeIndexEntry[];
+}
+
+/** Compact pattern index entry pointing to a full per-pattern asset. */
+export interface PatternIndexEntry {
+	readonly name: string;
+	readonly file: string;
+	readonly kind: UsagePatternKind;
+	readonly exampleFormat: UsagePatternExampleFormat;
+	readonly tags: readonly string[];
+	readonly related: readonly string[];
+	readonly when: string;
+}
+
+/** Compact patterns index asset (patterns/index.json). */
+export interface PatternIndexAsset {
+	readonly version: string;
+	readonly description: string;
+	readonly how_to_use: string;
+	readonly patterns: readonly PatternIndexEntry[];
+}
+
+/** One export lookup entry in api/index.json. */
+export interface ApiIndexEntry {
+	readonly name: string;
+	readonly package: string;
+	readonly group: string;
+	readonly kind: ApiExportKind;
+	readonly file: string;
+}
+
+/** Compact API export-name index asset (api/index.json). */
+export interface ApiIndexAsset {
+	readonly version: string;
+	readonly description: string;
+	readonly how_to_use: string;
+	readonly exports: readonly ApiIndexEntry[];
+}
+
 /** One field of a node as the AI vocabulary describes it. */
 export interface NodeFieldSpec {
 	readonly name: string;
@@ -280,6 +357,8 @@ export interface VocabularyFileRef {
 	readonly description: string;
 	readonly how_to_use: string;
 	readonly count: number;
+	/** Optional compact index file (e.g. patterns/index.json) to load before the full file. */
+	readonly index?: string;
 }
 
 /** Patterns asset: scenario cookbook loaded independently or through vocabulary.json's files map. */

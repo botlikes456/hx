@@ -3,7 +3,7 @@
 // in the same order.
 //
 // Run: node scripts/check-ai-patterns.mjs
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -11,17 +11,23 @@ const docsRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = resolve(docsRoot, '..');
 const contentDir = join(docsRoot, 'content');
 const vocabularySource = join(repoRoot, 'hx-page', 'ai', 'vocabulary.ts');
+const patternsJson = join(repoRoot, 'hx-page', 'dist', 'ai', 'patterns.json');
 const languages = JSON.parse(readFileSync(join(docsRoot, 'languages.json'), 'utf8')).map(language => language.code);
 const anchor = '| `reactive-model-and-inherited-binding` |';
 
-const vocabulary = readFileSync(vocabularySource, 'utf8');
-const patternsMatch = vocabulary.match(/const PATTERNS: readonly UsagePattern\[\] = \[([\s\S]*?)\n\];/);
-if (patternsMatch == null) {
-	throw new Error(`Could not locate PATTERNS in ${vocabularySource}`);
+let patternNames;
+if (existsSync(patternsJson)) {
+	patternNames = JSON.parse(readFileSync(patternsJson, 'utf8')).patterns.map(pattern => pattern.name);
+} else {
+	const vocabulary = readFileSync(vocabularySource, 'utf8');
+	const patternsMatch = vocabulary.match(/const PATTERNS: readonly UsagePattern\[\] = \[([\s\S]*?)\n\];/);
+	if (patternsMatch == null) {
+		throw new Error(`Could not locate PATTERNS in ${vocabularySource}`);
+	}
+	patternNames = [...patternsMatch[1].matchAll(/^\t\tname: '([^']+)',$/gm)].map(match => match[1]);
 }
-const patternNames = [...patternsMatch[1].matchAll(/^\t\tname: '([^']+)',$/gm)].map(match => match[1]);
 if (patternNames.length === 0) {
-	throw new Error(`No pattern names found in ${vocabularySource}`);
+	throw new Error(`No pattern names found in ${patternsJson} or ${vocabularySource}`);
 }
 
 const tableNames = (text) => {
@@ -52,6 +58,17 @@ const problems = [];
 for (const language of languages) {
 	const file = join(contentDir, language, 'page', 'ai-vocabulary', 'sections', '01-ai-vocabulary.mdx');
 	const names = tableNames(readFileSync(file, 'utf8'));
+	const extraSection = join(contentDir, language, 'page', 'ai-vocabulary', 'sections', '02-ai-assets-cli.mdx');
+	if (!existsSync(extraSection)) {
+		problems.push(`[${language}] missing sections/02-ai-assets-cli.mdx`);
+	} else {
+		const extra = readFileSync(extraSection, 'utf8');
+		for (const required of ['bootstrap.md', 'schema.json', 'nodes/index.json', 'patterns/index.json', 'api/index.json', 'hx-page-ai validate']) {
+			if (!extra.includes(required)) {
+				problems.push(`[${language}] 02-ai-assets-cli.mdx missing "${required}"`);
+			}
+		}
+	}
 	if (names.length === 0) {
 		problems.push(`[${language}] Recommended Patterns table not found`);
 		continue;

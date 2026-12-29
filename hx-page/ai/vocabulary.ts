@@ -3,15 +3,23 @@ import {nodeSpecs} from './registry';
 import './components';
 import {BASES, TYPE_VALUES} from './spec';
 import type {
+	AiRule,
 	ApiAsset,
+	ApiIndexAsset,
+	ApiIndexEntry,
 	CompositionEntry,
 	ElementBase,
 	NodeCatalogEntry,
 	NodeFieldSpec,
+	NodeIndexAsset,
+	NodeIndexEntry,
 	NodeSpec,
 	PageExamplesAsset,
+	PatternIndexAsset,
+	PatternIndexEntry,
 	PatternsAsset,
 	ReferenceAsset,
+	ResolvedNodeAsset,
 	SharedFieldSpec,
 	SkillMaterializationGuide,
 	TypeValues,
@@ -24,17 +32,24 @@ import type {
 import {COMPOSITION, NODE_CATALOG, REFERENCE, SKILL_MATERIALIZATION} from './reference';
 import {PAGE_EXAMPLES} from './page-examples';
 import {API_DESCRIPTION, API_HOW_TO_USE, API_PACKAGES} from './api';
+import {AI_RULES} from './rules';
+import {buildBootstrap} from './bootstrap';
 
 export type {
+	AiRule,
 	ApiAsset,
 	ApiExportEntry,
 	ApiExportKind,
 	ApiGroup,
+	ApiIndexAsset,
+	ApiIndexEntry,
 	ApiPackage,
 	CompositionEntry,
 	NodeAuthoring,
 	NodeCatalogEntry,
 	NodeFieldSpec,
+	NodeIndexAsset,
+	NodeIndexEntry,
 	NodeSpec,
 	PageDesignAction,
 	PageDesignField,
@@ -42,10 +57,13 @@ export type {
 	PageDesignTable,
 	PageExample,
 	PageExamplesAsset,
+	PatternIndexAsset,
+	PatternIndexEntry,
 	PatternsAsset,
 	ReferenceAsset,
 	ReferenceEntry,
 	ReferenceTopic,
+	ResolvedNodeAsset,
 	SharedFieldSpec,
 	SkillMaterializationGuide,
 	UsagePattern,
@@ -89,6 +107,8 @@ export interface PageVocabulary {
 	};
 	/** How AI assistants should materialize patterns/reference into host-project skills. */
 	readonly skill_materialization: SkillMaterializationGuide;
+	/** Hard and recommended rules for AI agents; single source also rendered into bootstrap.md. */
+	readonly rules: readonly AiRule[];
 }
 
 /** Node specs, in registration order. Each spec references its element base. */
@@ -196,7 +216,7 @@ const PATTERNS: readonly UsagePattern[] = [
 		exampleFormat: 'dsl',		when: 'Rendering lists with sorting, filtering, fuzzy search, pagination or footer actions.',
 		how: 'Bind $field to the row array; page nodes in column content receive each row as their $model. Client-side tables need a pagination model with pageNumber, pageSize, totalPages and totalItems before rendering; provide renderPrepare($model, data, context) to return the full filtered/sorted row list (do not slice it yourself — the table slices the returned rows by pagination), mutating data.pagination (totalItems, totalPages, pageNumber, pageSize) in place so the footer syncs. The first argument is the table\'s bound model object — the parent object that contains the $field row array (read rows via $model.<field>, e.g. $field "orders" -> $model.orders), NOT the row array itself. Omit onCriteriaChanged for pure client-side tables; for server-side data use it to fetch rows and write them plus pagination back to the model (reject to roll back). Do not attach ERO.on listeners to pagination data fields (the component writes intermediate values); use pagination callbacks instead. Headers, sort/filter texts, fuzzy/filter placeholders, noData/popup/button keys and pagination *Key props are plain strings or ~i18n keys (rendered through HxLabel); columns[].content and buttons.custom are direct content slots — use label(...) or page nodes there (raw string buttons.custom is not vertically aligned with footer buttons). Table cell merging uses col/row/cols/rows on header/column entries, not gridColumnSpan; put gridColumnSpan on the table node when the table is a grid child. Use actions/button nodes in cells/footers for row operations.',
 		nodes: ['$hx-table', '$hx-actions', '$hx-button', '$hx-pagination', '$hx-label', '$hx-badge'],
-		example: 'table({$model: pageModel, $field: \'rows\', rowIndex: true, pagination: {$field: \'paging\', allowedPageSizes: [10, 20], totalItemsKey1: \'Total\', totalItemsKey2: \'rows\'}, headers: [{title: \'Name\'}, {title: \'Status\'}, {title: \'\'}], columns: [{content: label({$field: \'name\'})}, {content: badge({$field: \'status\'})}, {content: actions({leading: \'Manage\', paddingT: \'xs\', paddingB: \'xs\', tailing: [button(\'Edit\')]})}], renderPrepare: prepareRows, buttons: {addInlineRow: () => ({}), custom: label(\'Paged locally\')}})'
+		example: 'table({$model: pageModel, $field: \'rows\', rowIndex: true, pagination: {$field: \'paging\', allowedPageSizes: [10, 20], totalItemsKey1: \'Total\', totalItemsKey2: \'rows\'}, headers: [{title: \'Name\'}, {title: \'Status\'}, {title: \'Actions\'}], columns: [{content: label({$field: \'name\'})}, {content: badge({$field: \'status\'})}, {content: actions({leading: \'Manage\', paddingT: \'xs\', paddingB: \'xs\', tailing: [button(\'Edit\')]})}], renderPrepare: prepareRows, buttons: {addInlineRow: () => ({}), custom: label(\'Paged locally\')}})'
 	},
 	{
 		name: 'table-nested-and-group-rows',
@@ -447,7 +467,7 @@ const PATTERNS: readonly UsagePattern[] = [
 
 		kind: 'runtime',
 		exampleFormat: 'typescript',		when: 'Validating a generated tree, mounting a page in an app, or toggling page validation and AI guidance in development or production.',
-		how: 'Import the HX stylesheet once in the app entry (@hxbl/components/hx-components.css). Call validatePage(tree).result() to collect every problem (valid and errors[] with path/message) instead of throwing — the collector itself is not {valid, errors}. renderRoot(node, initializer?) validates and wraps the page in HxRoot; renderPage(node, initializer?) validates and renders without HxRoot for apps that already mount it. Invalid trees render a <pre> element listing numbered Path=..., Message=... lines. Validation and the [hx-page] AI guidance console message are enabled by default outside production and disabled when NODE_ENV=production or import.meta.env.PROD/MODE=production; override with configHxPageValidation({enabled}) and configHxPageAiGuidance({enabled}), where enabled: undefined restores the environment default. The same switches and render/validate helpers live on the exported HxPageRuntime class, which also exposes register/renderNode/renderContent for custom nodes.',
+		how: 'Import the HX stylesheet once in the app entry (@hxbl/components/hx-components.css). Call validatePage(tree).result() to collect every problem (valid and errors[] with path/message) instead of throwing — the collector itself is not {valid, errors}. renderRoot(node, initializer?) validates and wraps the page in HxRoot; renderPage(node, initializer?) validates and renders without HxRoot for apps that already mount it. Invalid trees render a <pre> element listing numbered Path=..., Message=... lines. Validation and the [hx-page] AI guidance console message are enabled by default outside production and disabled when NODE_ENV=production or import.meta.env.PROD/MODE=production; override with configHxPageValidation({enabled, strict}) and configHxPageAiGuidance({enabled}), where undefined restores the environment default; strict unknown-field validation is enabled outside production and reports valid fields with a Did you mean suggestion. The same switches and render/validate helpers live on the exported HxPageRuntime class, which also exposes register/renderNode/renderContent for custom nodes.',
 		nodes: ['page.flex', 'page.grid', '$hx-button'],
 		example: 'import \'@hxbl/components/hx-components.css\';\nimport {ERO} from \'@hxbl/data\';\nimport {button, configHxPageAiGuidance, configHxPageValidation, page, renderRoot, validatePage} from \'@hxbl/page\';\nconst form = ERO.reactive({});\nconst tree = page.flex.vertical({gapY: \'md\', $model: form}, [button(\'Save\')]);\nconst {valid, errors} = validatePage(tree).result();\nif (!valid) { console.error(errors); }\nconfigHxPageValidation({enabled: true});\nconfigHxPageAiGuidance({enabled: false});\nconst element = renderRoot(tree);\nvoid element;'
 	},
@@ -691,7 +711,7 @@ const PATTERNS: readonly UsagePattern[] = [
 		exampleFormat: 'dsl',		when: 'Building an enterprise list/table page with filters, sorting, search, pagination, row actions and safe bulk removal.',
 		how: 'Keep list pages consistent: header with breadcrumbs/title and primary Create action (opens dialog or navigates); optional status/view tabs; filter controls in a dedicated panel above the table (3-4 columns; select/date/input spans) with Clear/Search; the table full-width below. Use table sortColumns, filterColumns, fuzzyFilter and placeholders instead of building custom filter bars; choose fuzzyFilter mode by UX (change is immediate, enter+blur commits on Enter/blur) and keep filter labels plain strings. Pagination belongs in the table footer; set allowedPageSizes/showPageSize when users care about page size and make renderPrepare handle client-side filtering/sorting/pagination without slicing rows. Row actions belong in an actions menu at the row end (paddingT/paddingB xs); keep the primary row action visible if frequent. Built-in bulk row removal uses table buttons.removeSelectedRows; fill the remove queue with rc(HxTableRowSelectToRemoveQueue) in a selection column and optionally rc(HxTableHeaderSelectToRemoveQueue) in the header (they are React context components, so use rc, not hxc), plus optional removeRenderedRows/removeAllRows and acrossPagesRemoveQueue; confirm bulk deletion in an alert with the affected count. For custom bulk operations, keep selection explicit in the model/row field (e.g. a checkbox column bound to a row flag) and confirm the workflow rather than relying on hidden state. Empty/loading/error states follow loading-empty-error-no-permission-states. Use an appropriate scrollHeight for long tables so the header stays visible; do not mix inline add-row and dialog create unless both are truly required.',
 		nodes: ['$hx-flex', '$hx-box', '$hx-grid', '$hx-panel', '$hx-table', '$hx-select', '$hx-input', '$hx-datetime', '$hx-button', '$hx-button-bar', '$hx-actions', '$hx-alert', '$hx-tabs'],
-		example: 'panel({title: \'Orders\', bodyColumns: 12, bodyGapX: \'md\', bodyGapY: \'md\', bodyPaddingT: \'md\', bodyPaddingB: \'md\'}, [table({$field: \'orders\', gridColumnSpan: 12, rowIndex: true, rowGridLines: true, scrollHeight: 400, headers: [{title: \'Order\', width: 120}, {title: \'Customer\', width: 220}, {title: \'Status\', width: 120}, {title: \'Actions\', width: 130}], columns: [{content: label({$field: \'id\'})}, {content: label({$field: \'customer\'})}, {content: badge({$field: \'status\', color: \'info\', variant: \'outline\'})}, {content: actions({leading: \'Manage\', paddingT: \'xs\', paddingB: \'xs\'})}], sortColumns: [{key: \'customer\', text: \'Customer\'}], filterColumns: [{key: \'status\', text: \'Status\', type: \'select\', options: statusOptions}], fuzzyFilter: \'enter+blur\', pagination: {$field: \'paging\', allowedPageSizes: [10, 20], showPageSize: true}, buttons: {removeSelectedRows: true, removeRenderedRows: false, removeAllRows: false}, acrossPagesRemoveQueue: true, renderPrepare: (model, criteria) => model.orders})])'
+		example: 'panel({$model: pageModel, title: \'Orders\', bodyColumns: 12, bodyGapX: \'md\', bodyGapY: \'md\', bodyPaddingT: \'md\', bodyPaddingB: \'md\'}, [table({$field: \'orders\', gridColumnSpan: 12, rowIndex: true, rowGridLines: true, scrollHeight: 400, headers: [{title: \'Order\', width: 120}, {title: \'Customer\', width: 220}, {title: \'Status\', width: 120}, {title: \'Actions\', width: 130}], columns: [{content: label({$field: \'id\'})}, {content: label({$field: \'customer\'})}, {content: badge({$field: \'status\', color: \'info\', variant: \'outline\'})}, {content: actions({leading: \'Manage\', paddingT: \'xs\', paddingB: \'xs\', tailing: [button(\'Edit\')]})}], sortColumns: [{key: \'customer\', text: \'Customer\'}], filterColumns: [{key: \'status\', text: \'Status\', type: \'select\', options: statusOptions}], fuzzyFilter: \'enter+blur\', pagination: {$field: \'paging\', allowedPageSizes: [10, 20], showPageSize: true}, buttons: {removeSelectedRows: true, removeRenderedRows: false, removeAllRows: false}, acrossPagesRemoveQueue: true, renderPrepare: (model, criteria) => model.orders})])'
 	},
 	{
 		name: 'visual-verification-loop',
@@ -777,7 +797,7 @@ const PATTERNS: readonly UsagePattern[] = [
 		kind: 'workflow',
 		exampleFormat: 'typescript',
 		when: 'Writing unit, integration or story smoke tests for pages built with @hxbl/page.',
-		how: 'Because a page is plain data, assert the tree first with validatePage(tree).result() returning {valid: true, errors: []}; it catches invalid fields, missing $model/$field bindings and duplicate overlay ids without rendering. Render trees in tests with renderPage (when a HxRoot/HxLanguageProvider wrapper is provided by the test) or renderRoot (which wraps HxRoot), then assert DOM markers and model writes via the reactive model or ERO.revoke(model). Validation is skipped in production by default (NODE_ENV=production or import.meta.env.PROD/MODE=production returns valid without walking): run tests with NODE_ENV=development or call configHxPageValidation({enabled: true}) before validating, and silence the [hx-page] console guidance with configHxPageAiGuidance({enabled: false}) (restore with enabled: undefined). Install language packs before rendering, and reset HxLanguageContext/HxThemeContext state between tests. For PageInitOptions, test ReadyPage, ErrorPage and reload by making authorize/params/model resolve or reject. Storybook story modules can be smoke-tested by rendering each story via renderPage inside HxRoot.',
+		how: 'Because a page is plain data, assert the tree first with validatePage(tree).result() returning {valid: true, errors: []}; it catches invalid fields, unknown/misspelled top-level fields in strict mode, missing $model/$field bindings and duplicate overlay ids without rendering. Render trees in tests with renderPage (when a HxRoot/HxLanguageProvider wrapper is provided by the test) or renderRoot (which wraps HxRoot), then assert DOM markers and model writes via the reactive model or ERO.revoke(model). Validation is skipped in production by default (NODE_ENV=production or import.meta.env.PROD/MODE=production returns valid without walking): run tests with NODE_ENV=development or call configHxPageValidation({enabled: true}) before validating, and silence the [hx-page] console guidance with configHxPageAiGuidance({enabled: false}) (restore with enabled: undefined). Install language packs before rendering, and reset HxLanguageContext/HxThemeContext state between tests. For PageInitOptions, test ReadyPage, ErrorPage and reload by making authorize/params/model resolve or reject. Storybook story modules can be smoke-tested by rendering each story via renderPage inside HxRoot.',
 		nodes: ['page.flex', 'page.grid', '$hx-button', '$hx-input'],
 		example: 'import {expect, it} from \'vitest\';\nimport {configHxPageAiGuidance, configHxPageValidation, page, button, validatePage} from \'@hxbl/page\';\nconfigHxPageValidation({enabled: true});\nconfigHxPageAiGuidance({enabled: false});\nit(\'validates a page tree\', () => {\n\tconst tree = page.flex.vertical([button(\'Save\')]);\n\texpect(validatePage(tree).result()).toEqual({valid: true, errors: []});\n});'
 	},
@@ -788,7 +808,7 @@ const PATTERNS: readonly UsagePattern[] = [
 		kind: 'workflow',
 		exampleFormat: 'typescript',
 		when: 'validatePage reports invalid nodes or renderPage/renderRoot returns the <pre> error element instead of the page.',
-		how: 'Read the problems from validatePage(tree).result().errors or the numbered Path=..., Message=... lines in the <pre> error element, and fix from the root down: the path identifies the failing node (root $nodeType, parent[index] > $hx-child, parent.field, or parent > $tooltip > $hx-child). Common causes: hand-written nodes use type instead of $nodeType; missing required constructor content (button/label text rules, hxc/rc component); $field without an inherited or explicit $model (model propagation passes only through flex/grid/box/panel/tabs/basic and does not cross hxc/rc); duplicate overlay template ids across the tree; values outside a field enum/union; non-data-* entries in $attrs on icon/basic or library-owned data-hx-* attributes; unknown $nodeType. Validation does not reject unknown top-level fields, so check every field name against nodes[].fields — unlisted props are forwarded or ignored silently instead of reported. Validation is disabled in production by default and returns valid without walking, so call configHxPageValidation({enabled: true}) when debugging a production-like environment. renderPage/renderRoot validate before PageInitOptions run, so pages whose descendants bind $field need a placeholder root $model (for example ERO.reactive({})) or disabled validation.',
+		how: 'Read the problems from validatePage(tree).result().errors or the numbered Path=..., Message=... lines in the <pre> error element, and fix from the root down: the path identifies the failing node (root $nodeType, parent[index] > $hx-child, parent.field, or parent > $tooltip > $hx-child). Common causes: hand-written nodes use type/children instead of $nodeType/$children; missing required constructor content (button/label text rules, hxc/rc component); $field without an inherited or explicit $model (model propagation passes only through flex/grid/box/panel/tabs/basic and does not cross hxc/rc); duplicate overlay template ids across the tree; values outside a field enum/union; non-data-* entries in $attrs on icon/basic or library-owned data-hx-* attributes; unknown $nodeType; unknown or misspelled top-level fields (strict validation reports Property[...] is not a valid field of <type> with valid fields and a Did you mean suggestion; enabled outside production by default, override with configHxPageValidation({strict})). Validation is disabled in production by default and returns valid without walking, so call configHxPageValidation({enabled: true}) when debugging a production-like environment. renderPage/renderRoot validate before PageInitOptions run, so pages whose descendants bind $field need a placeholder root $model (for example ERO.reactive({})) or disabled validation.',
 		nodes: ['page.flex', '$hx-flex', '$hx-button'],
 		example: 'import {validatePage} from \'@hxbl/page\';\nconst {valid, errors} = validatePage({\n\t$nodeType: \'$hx-flex\',\n\tdirection: \'dir-y\',\n\t$children: [{$nodeType: \'$hx-button\'}]\n}).result();\n// valid === false\n// errors[0].path === \'$hx-flex[0] > $hx-button\'\n// add the missing text: \'Save\' to $hx-button'
 	},
@@ -808,6 +828,7 @@ const PATTERNS: readonly UsagePattern[] = [
 /** Reading instructions for the vocabulary, written for AI consumers. */
 const GUIDE = [
 	'This file describes how to build an HX page as a tree of nodes.',
+	'- Quick start: read "bootstrap.md" first for the compact numbered MUST/SHOULD rules (also mirrored in this file under "rules" with ids, wrong/right examples). For a single node prefer the resolved self-contained file "nodes/<name>.json" (see "nodes/index.json"; for example nodes/hx-table.json) instead of joining shared_fields manually. Choose ONE output mode: TypeScript factory DSL (page.flex.vertical([...]), input({...})) or plain JSON node objects ("$nodeType"/"$children"). Functions, events, monitors and React elements cannot be represented in JSON: omit them from JSON output and use the TS DSL when handlers are required.',
 	'- The DSL is the declarative form of the HX React components: every node renders exactly one Hx component, so a page tree is logically identical to writing the same components in React/JSX. The AI JSON assets are self-contained: this file defines node fields, defaults and shared types; patterns.json, reference.json, page-examples.json and api.json carry metrics, styling/layout rules, host APIs, workflows and complete examples; do not rely on external documentation or source code.',
 	'- A page is one root node: "$hx-flex" or "$hx-grid". Every node is an object with a "$nodeType" and the fields listed for that type under "nodes". Nodes nest through the "$children" field, which is always written last. Container nodes are flex, grid, box, panel, basic, overlay, dialog and drawer; tabs and table carry nested page content in their fields instead.',
 	'- "wrap_nodes" lists the optional page-level wrappers ("page.*"): a wrapper call builds the same node as the plain factory and marks it as the page root. A node\'s "authoring.wraps" names the wrapper entry that applies to it.',
@@ -819,7 +840,7 @@ const GUIDE = [
 	'- Components also generate their own data-hx-* attributes automatically; these are managed internally and should not be passed through $attrs. Key generated attributes: data-hx-page on page roots; component type markers such as data-hx-flex, data-hx-grid, data-hx-label, data-hx-input, data-hx-select and data-hx-button; data-hx-model-path for the resolved reactive model path from $model/$field (e.g. data-hx-model-path="order.customer.name", omitted when unbound); data-hx-visible ("" when visible, "no" when hidden); data-hx-disabled and data-hx-readonly ("" when active, omitted otherwise); data-hx-tooltip-podium on elements with $tooltip; wrapper markers data-hx-with-label-box/row/text/icon and data-hx-with-check/data-hx-with-check-box; check state data-hx-checked ("warn" or "error") and data-hx-label-check-msg; and reflected state or props such as data-hx-checkbox-checked, data-hx-radio-checked, data-hx-label-text, data-hx-color, data-hx-border, data-hx-border-radius and data-hx-padding-x. App roots and portals add data-hx-root and data-hx-portal-root. Use these attributes for selectors and assertions; for custom styling or targeting add your own data-* attributes through $attrs. All user-settable styling/layout hooks are listed in the reference styling-hooks and styling topics; never write managed data-hx-* attributes through $attrs.',
 	'- When a field\'s "type" is a name listed under "types", that entry holds the field\'s allowed values. When a field\'s "type" is a name listed under "field_types", that entry holds the full type expression. Fields without a listed type or alias take the values their "type" string describes.',
 	'- A field may carry a "default": the value used when the field is omitted. Its "defaultConfig" names the configHx* function and settings key that can override that default; scan the host app for calls to that function to know whether the default has been changed. The same defaults can also be set through HxSettings: the fluent HxSettings.<component>({...}) calls or one HxSettings.setup({<component>: {...}}) call — both dispatch to the same configHx* functions, so scanning for either covers both. If the value you would write for a field equals its effective default (the documented default, or the host-configured override), omit the field; only write fields whose value differs from the default. Note: component configHx* defaults are read at render time, but configHxRoot() settings (languageCode, themeCode, value formats, reset flags) are captured when HxRoot initializes, so they must be configured before the root mounts.',
-	'- Node field lists are deduplicated: top-level "shared_fields" maps a shared field name to its shared type/description/defaults, and every node "fields" entry has a name plus any overrides merged over shared_fields[name] (for example {"name": "$model", "optional": true} resolves to shared_fields.$model plus optional true). An entry that carries both type and description is standalone; an entry without type/description is partial and resolves as {...shared_fields[ref ?? name], ...entry without ref} (ref selects a secondary shared catalog key when one field name has multiple shared descriptions; ref itself is not a node field). The listed order is the node authoring order.',
+	'- Node field lists are deduplicated in this file to keep it small: top-level "shared_fields" maps a shared field name to its shared type/description/defaults, and every node "fields" entry has a name plus any overrides merged over shared_fields[name] (for example {"name": "$model", "optional": true} resolves to shared_fields.$model plus optional true). An entry that carries both type and description is standalone; an entry without type/description is partial and resolves as {...shared_fields[ref ?? name], ...entry without ref} (ref selects a secondary shared catalog key when one field name has multiple shared descriptions; ref itself is not a node field). The listed order is the node authoring order. To avoid this join entirely, read the resolved per-node files listed in "nodes/index.json" (nodes/<name>.json); every field there already carries type, values, description, authoring and used types.',
 	'- "$"-prefixed fields bind the node to the reactive model: $model is the object, $field the path inside it. $visible, $disabled and $readonly (form fields) accept a boolean, a (model) => boolean function, or a monitor; $change accepts {on, handle} or an array of rules; $check (form fields that expose validation) is a validation rule; $label, $labelTooltip and $labelBox render the component through the HxWithLabel wrapper, adding a label row and an optional tooltip icon above it. Read each field\'s description for its forms, defaults and handler return values. Event handlers and the $-prop functions are code, not JSON.',
 	'- $model propagates down the tree: flex, grid, box, panel, tabs and basic containers pass their model (or the sub-model resolved from their own $field) to their direct child components, and nested containers keep propagating it, so descendant nodes can omit $model and use $field relative to the inherited model. An explicit child $model overrides the inherited one. The component escape-hatch node does not propagate the model to its children. Overlay templates receive the model passed to context.overlay.show(id, model); page nodes in their content can omit $model.',
 	'- Shared props are applied selectively per node: "common" lists only the shared Hx prop blocks the component accepts (for example $disabled is absent on flex/grid/panel/tabs/table/pagination, and overlay nodes have no HxCommonProps size/spacing tokens). Never assume a common prop exists on every node; check the node\'s fields.',
@@ -829,7 +850,7 @@ const GUIDE = [
 	'- Practical page-building pitfalls are documented as patterns: grid-layout-containers and grid-column-span-defaults (only direct children of an HxGrid are grid cells: grid itself, panel body HxGrid and each tab body HxGrid when contentContainerType is grid; box/flex/table/basic/overlays do not use gridColumnSpan for their children; table cells use col/row/cols/rows; other internal CSS grids are component-managed; HxGrid children default to span 3, so set gridColumnSpan: 12 on full-width blocks, tab body roots and nested grids; basic() needs a box wrapper); plain-text-props-not-label-nodes (most text props render through a component-owned HxLabel that supplies i18n and adapted CSS; pass plain strings or ~i18n keys, not label(...) nodes; label(...) is for direct layout children, dynamic $field bindings, label options/$attrs and direct content slots such as table columns content and buttons.custom); data-table-with-criteria and table-row-actions-and-row-height (client-side tables need pageNumber/pageSize/totalPages/totalItems and renderPrepare mutating data.pagination; table cells are 32px with no vertical padding, so add paddingT/paddingB xs to full-size cell actions/buttons; buttons.custom is direct content requiring label(...) or page nodes); tabs-header-plain-text; reactive-visibility-disabled-readonly and reactive-model-reads-and-repaint (use monitor objects {on, handle, default} for model-driven $visible/$disabled/$readonly; plain functions are not subscribed; add ancestor $change repaint for components reading the model without subscription); explicit-vertical-padding (use paddingT/paddingB; paddingY is shadowed on flex/grid/box/panel); actions-popup-width (constrain standalone actions in block containers or its popup matches the container width); layout-tokens-and-component-metrics (exact height/width/gap/padding/radius/font tokens, flex wrap true and default gaps, panel/tabs/table/form/overlay metrics); ero-model-path-and-array-gotchas (array root wrapping, bracket array paths, wildcard semantics, null deletes on setValue, array mutation event paths, revoke and subscription boundaries); i18n-setup-and-language-switching (install language packs, ~ keys, valueUseI18N for model values, HxLanguageContext.switchTo); theme-switching-and-built-in-skins (light/dark/fresh/system via HxThemeContext, HX-THEME persistence, portals updated); custom-skin-token-overrides (custom data-hx-theme CSS selectors, root+portal, leaf tokens, subtree $style tokens, --hx-*-this slots); date-time-formats-and-calendars (model values must match valueFormat; date/time-only nodes need explicit valueFormat because the picker defaults to datetimeValueFormat rather than dateValueFormat/timeValueFormat; @d:hns degrades to HxFormatInput and drops picker rest props such as $attrs/$visible); page-visual-composition.',
 	'- Some visual styles are scenario-specific, opt-in data-hx-* hooks rather than props; components do not add them automatically. Pass them through $attrs on the target node (wrap prefix/suffix text in label(...) so it can carry attributes). For input embedded labels use data-hx-label-input-embed on every HxLabel, data-hx-label-input-prefix or data-hx-label-input-suffix only on text HxLabels of that side (not on icon labels), and data-hx-label-svg-icon on icon HxLabels; see the "scenario-specific-style-hooks" pattern for the full list and examples.',
 	'- Page-level initialization: renderPage(node, options) and renderRoot(node, options) accept PageInitOptions (authorize, params, model, ReadyPage, ErrorPage with reload, and a custom Page wrapper). authorize, params and model run in order and model is attached as the root $model before rendering; changing the page prop re-initializes. Invalid page trees return a <pre> error element listing numbered Path=..., Message=... lines instead of throwing; validation runs before initialization, so pages whose descendants bind $field need a placeholder root $model or disabled validation.',
-	'- Runtime and validation: import the HX stylesheet once in the app entry (@hxbl/components/hx-components.css). validatePage(tree) returns a collector; call .result() to get {valid, errors: [{path, message}]} (it never throws for invalid trees). renderRoot validates and wraps in HxRoot; renderPage validates and renders without HxRoot for apps that already mount it. Validation and the [hx-page] AI guidance console message are enabled by default outside production and disabled when NODE_ENV=production or import.meta.env.PROD/MODE=production; override with configHxPageValidation({enabled}) and configHxPageAiGuidance({enabled}) where enabled: undefined restores the environment default. The exported HxPageRuntime class exposes the same methods plus register/renderNode/renderContent and shared helpers for custom nodes; see the page-runtime-and-validation group in api.json.\n- Extension and troubleshooting: when no semantic constructor exists, escape-hatch-hxc-and-rc explains when to use hxc (HX components, lifts shared props) versus rc (standard React/native tags, raw props); custom-page-node-registration documents HxPageRuntime.register(type, render, validate) for new node types; page-testing-and-verification covers validatePage assertions, render tests, the dev-on/prod-off validation switch and initializer/story tests; debugging-invalid-page-trees maps Path/Message errors to common tree mistakes.',
+	'- Runtime and validation: import the HX stylesheet once in the app entry (@hxbl/components/hx-components.css). validatePage(tree) returns a collector; call .result() to get {valid, errors: [{path, message}]} (it never throws for invalid trees). renderRoot validates and wraps in HxRoot; renderPage validates and renders without HxRoot for apps that already mount it. Validation, strict unknown-field checking and the [hx-page] AI guidance console message are enabled by default outside production and disabled when NODE_ENV=production or import.meta.env.PROD/MODE=production; override with configHxPageValidation({enabled, strict}) and configHxPageAiGuidance({enabled}) where undefined restores the environment default. Strict mode reports Property[<field>] is not a valid field of <nodeType> with the valid field list and a Did you mean suggestion; disable it with configHxPageValidation({strict: false}) when forwarding custom props. A JSON Schema for JSON page trees ships as schema.json; validate JSON files with the CLI hx-page-ai validate <file.json> (or validatePage in code). The exported HxPageRuntime class exposes the same methods plus register/renderNode/renderContent and shared helpers for custom nodes; see the page-runtime-and-validation group in api.json.\n- Extension and troubleshooting: when no semantic constructor exists, escape-hatch-hxc-and-rc explains when to use hxc (HX components, lifts shared props) versus rc (standard React/native tags, raw props); custom-page-node-registration documents HxPageRuntime.register(type, render, validate) for new node types; page-testing-and-verification covers validatePage assertions, render tests, the dev-on/prod-off validation switch and initializer/story tests; debugging-invalid-page-trees maps Path/Message errors to common tree mistakes.',
 	'- Host integration and native capabilities: api.json documents every public runtime export of @hxbl/data, @hxbl/components and @hxbl/page by usage scenario, including HxRoot props and the provider stack, HxSettings/configHx* groups and init timing, exported React hooks, utility APIs (DOMUtils guard, HxDataUtils, pagination/upload/format/date utilities), calendar provider plugin APIs and table selection contexts/components; the host-settings-and-extension-apis, custom-skin-token-overrides, date-time-calendars-and-providers, escape-hatch-hxc-and-rc and custom-page-node-registration patterns show usage. Prefer these native capabilities instead of reimplementing them; hooks run only in React content, never in page handler code.',
 	'- Event handlers receive (event, model, context) where context is HxContext. Use context instead of importing React hooks inside page handlers: context.overlay.show/hide and onShow/offShow/onHide/offHide; context.checks.check(callback, options?) for manual form validation (see form-submit-and-check-dispatch); context.forceUpdate() re-renders only the caller subtree; context.language.switchTo/current/get/on/off/initialize; context.theme.switchTo/light/dark/system/clear/current/currentForDOM/initialize; context.tooltip.show({targetEl, props}, callback)/hide(handle) for custom DOM targets (prefer $tooltip on nodes); context.hierarchy plus findClosestHxOverlayInstance(context) only inside overlay content. Handler model is resolved per node (inherited container model, table row, or overlay.show model); model writes do not repaint all components.',
 	'- Format-input patterns: input.number uses @n[u][g][dN][fN[x]][e] (fixed order; u unsigned, g grouping, dN max integer digits, fN max fraction digits, x pad display fraction, e force en; bare @n valid); input.integer uses @i[l{low}][u{upper}][z] (at least one bound required or @i downgrades; z zero-pads to upper digit width; bounds compare as strings); input.datetime uses @d date/time order with y/m/d and h/n/s plus separators (date and time groups contiguous, h<n<s, s requires n, minute/second without hour forbids date parts, space requires both groups; invalid pattern logs error and downgrades to HxInput). No range validation; number formatting truncates; see format-input-pattern-kits.',
@@ -955,8 +976,9 @@ export const buildVocabulary = (version: string): PageVocabulary => {
 		description:
 			'Self-contained page DSL vocabulary for HX: node grammar, fields, defaults, shared types and companion file pointers. Build a tree with page.flex.vertical, page.flex.horizontal, page.grid, flex.horizontal, flex.vertical, grid, box, panel, tabs, table, form controls, overlays and the remaining constructors, then pass it to renderPage.',
 		how_to_use:
-			'Start here: read guide and nodes to build and validate a page tree, then load the companion file that matches the task from files: patterns.json for scenario recipes and workflows, reference.json for exact metrics and behavior rules, page-examples.json for complete design JSON to DSL examples, and api.json for every public runtime export of @hxbl/data, @hxbl/components and @hxbl/page. Every file has its own how_to_use instructions; do not duplicate content between them and do not invent fields or exports that are not listed.',
+			'Start here: read bootstrap.md for the compact hard rules, then read guide and the relevant node files from nodes/index.json (resolved fields, no shared_fields join needed) or nodes in this file. Load the companion file that matches the task from files: patterns/index.json then patterns/<name>.json (or patterns.json), reference.json for exact metrics and behavior rules, page-examples.json for complete design JSON to DSL examples, and api/index.json then api/<package>.json (or api.json) for every public runtime export of @hxbl/data, @hxbl/components and @hxbl/page. Validate output with validatePage(tree).result() or hx-page-ai validate <file.json>; strict unknown-field validation is on outside production. Every file has its own how_to_use instructions; do not duplicate content between them and do not invent fields or exports that are not listed.',
 		guide: GUIDE,
+		rules: AI_RULES,
 		example: 'page.flex.vertical({gapY: \'md\'}, [label(\'Order\'), input({$field: \'order.no\'}), flex.horizontal([button(\'New order\'), button(\'Export\')])])',
 		nodes: NODE_FIELD_LISTS.nodes,
 		wrap_nodes: WRAP_NODES,
@@ -970,7 +992,8 @@ export const buildVocabulary = (version: string): PageVocabulary => {
 			patterns: {
 				file: 'patterns.json',
 				description: 'Scenario and workflow recipes combining page nodes with native HX capabilities.',
-				how_to_use: 'Read the relevant pattern by name, tag, related pattern or when before designing or editing a page; kind and exampleFormat tell you how to consume its example.',
+				how_to_use: 'Read the relevant pattern by name, tag, related pattern or when before designing or editing a page; kind and exampleFormat tell you how to consume its example. Use patterns/index.json for a compact name/when/tags index and patterns/<name>.json for one full entry.',
+				index: 'patterns/index.json',
 				count: PATTERNS.length
 			},
 			reference: {
@@ -988,7 +1011,8 @@ export const buildVocabulary = (version: string): PageVocabulary => {
 			api: {
 				file: 'api.json',
 				description: 'Every public runtime export of @hxbl/data, @hxbl/components and @hxbl/page grouped by usage scenario.',
-				how_to_use: 'Read the package and group whose when matches your task; use exports names to confirm availability before calling them.',
+				how_to_use: 'Read the package and group whose when matches your task; use exports names to confirm availability before calling them. Use api/index.json for export-name lookup and api/<package>.json (data, components, page) to load one package at a time.',
+				index: 'api/index.json',
 				count: API_EXPORT_COUNT
 			}
 		},
@@ -1046,12 +1070,247 @@ export const buildAiAssets = (version: string): {
 	readonly reference: ReferenceAsset;
 	readonly page_examples: PageExamplesAsset;
 	readonly api: ApiAsset;
+	readonly bootstrap: string;
+	readonly schema: Record<string, unknown>;
+	readonly nodes: ReturnType<typeof buildNodeAssets>;
+	readonly patterns_split: ReturnType<typeof buildPatternAssets>;
+	readonly api_split: ReturnType<typeof buildApiIndexAssets>;
 } => {
 	return {
 		vocabulary: buildVocabulary(version),
 		patterns: buildPatterns(version),
 		reference: buildReference(version),
 		page_examples: buildPageExamples(version),
-		api: buildApi(version)
+		api: buildApi(version),
+		bootstrap: buildBootstrap(version),
+		schema: buildJsonSchema(version),
+		nodes: buildNodeAssets(version),
+		patterns_split: buildPatternAssets(version),
+		api_split: buildApiIndexAssets(version)
+	};
+};
+
+/** Resolve a node's fields by merging each entry over its shared_fields entry. */
+export const resolveNodeFields = (
+	node: VocabularyNode,
+	sharedFields: Readonly<Record<string, SharedFieldSpec>> = NODE_FIELD_LISTS.shared_fields
+): NodeFieldSpec[] => {
+	return node.fields.map((entry) => {
+		const {ref, ...overrides} = entry as VocabularyNodeField & {readonly ref?: string};
+		const base = sharedFields[ref ?? entry.name] ?? {};
+		return {...base, ...overrides, name: entry.name} as NodeFieldSpec;
+	});
+};
+
+/** Resolved per-node files plus the compact node index. */
+export const buildNodeAssets = (version: string): {
+	readonly index: NodeIndexAsset;
+	readonly files: Readonly<Record<string, ResolvedNodeAsset>>;
+} => {
+	const files: Record<string, ResolvedNodeAsset> = {};
+	const entries: NodeIndexEntry[] = [];
+	for (const node of NODE_FIELD_LISTS.nodes) {
+		const fields = resolveNodeFields(node);
+		const fileName = `${node.type.replace(/^\$/, '')}.json`;
+		const usedTypes: Record<string, ReadonlyArray<string | number>> = {};
+		const usedFieldTypes: Record<string, string> = {};
+		for (const field of fields) {
+			if (TYPE_VALUES[field.type] != null) {
+				usedTypes[field.type] = TYPE_VALUES[field.type];
+			}
+			if (FIELD_TYPE_ALIASES[field.type] != null) {
+				usedFieldTypes[field.type] = FIELD_TYPE_ALIASES[field.type];
+			}
+		}
+		const base = node.element == null || BASES[node.element] == null
+			? {}
+			: {bases: {[node.element]: BASES[node.element]}};
+		files[fileName] = {
+			version,
+			type: node.type,
+			description: node.description,
+			...(node.element == null ? {} : {element: node.element}),
+			...base,
+			fields,
+			...(node.authoring == null ? {} : {authoring: node.authoring}),
+			types: usedTypes,
+			field_types: usedFieldTypes
+		};
+		entries.push({
+			type: node.type,
+			file: `nodes/${fileName}`,
+			description: node.description,
+			...(node.element == null ? {} : {element: node.element}),
+			factories: node.authoring?.factories ?? [],
+			required_fields: fields.filter((field) => field.required === true).map((field) => field.name),
+			field_count: fields.length
+		});
+	}
+	return {
+		index: {
+			version,
+			description: 'Compact index of page node types pointing to resolved per-node JSON files.',
+			how_to_use: 'Find the node by type/factories/description, then load the file named in "file" (path relative to dist/ai or the @hxbl/page/ai/ subpath). Each node file contains fully resolved fields, types, bases and authoring.',
+			nodes: entries
+		},
+		files
+	};
+};
+
+/** Compact patterns index and per-pattern files. */
+export const buildPatternAssets = (version: string): {
+	readonly index: PatternIndexAsset;
+	readonly files: Readonly<Record<string, UsagePattern>>;
+} => {
+	const files: Record<string, UsagePattern> = {};
+	const entries: PatternIndexEntry[] = PATTERNS.map((pattern) => {
+		const fileName = `${pattern.name}.json`;
+		files[fileName] = pattern;
+		return {
+			name: pattern.name,
+			file: `patterns/${fileName}`,
+			kind: pattern.kind,
+			exampleFormat: pattern.exampleFormat,
+			tags: pattern.tags,
+			related: pattern.related,
+			when: pattern.when
+		};
+	});
+	return {
+		index: {
+			version,
+			description: 'Compact index of scenario, runtime and workflow patterns with name, tags, kind, when and a pointer to the full per-pattern file.',
+			how_to_use: 'Filter this index by tags, name, related or when, then read the matching patterns/<name>.json file (or the patterns array in patterns.json).',
+			patterns: entries
+		},
+		files
+	};
+};
+
+/** Compact export-name index and per-package API files. */
+export const buildApiIndexAssets = (version: string): {
+	readonly index: ApiIndexAsset;
+	readonly packages: Readonly<Record<string, {readonly version: string; readonly description: string; readonly how_to_use: string; readonly name: string; readonly summary: string; readonly groups: ApiAsset['packages'][number]['groups']}>>;
+} => {
+	const packageEntries: Record<string, {version: string; description: string; how_to_use: string; name: string; summary: string; groups: ApiAsset['packages'][number]['groups']}> = {};
+	const entries: ApiIndexEntry[] = [];
+	for (const pkg of API_PACKAGES) {
+		const shortName = pkg.name.replace(/^@hxbl\//, '');
+		const file = `api/${shortName}.json`;
+		packageEntries[shortName] = {
+			version,
+			description: `Public runtime exports of ${pkg.name} grouped by usage scenario.`,
+			how_to_use: API_HOW_TO_USE,
+			name: pkg.name,
+			summary: pkg.summary,
+			groups: pkg.groups
+		};
+		for (const group of pkg.groups) {
+			for (const entry of group.exports) {
+				entries.push({
+					name: entry.name,
+					package: pkg.name,
+					group: group.name,
+					kind: entry.kind,
+					file
+				});
+			}
+		}
+	}
+	return {
+		index: {
+			version,
+			description: 'Compact export-name lookup index for @hxbl/data, @hxbl/components and @hxbl/page.',
+			how_to_use: 'Find the export by name to get its package, group and package file; then read that group\'s when/rules/examples in the package file (or in api.json).',
+			exports: entries
+		},
+		packages: packageEntries
+	};
+};
+
+/** JSON Schema for plain JSON page trees, generated from the resolved node vocabulary. */
+export const buildJsonSchema = (version: string): Record<string, unknown> => {
+	const shared = NODE_FIELD_LISTS.shared_fields;
+	const fieldSchema = (field: NodeFieldSpec): Record<string, unknown> => {
+		let schema: Record<string, unknown>;
+		if (field.values != null) {
+			schema = {enum: field.values};
+		} else if (TYPE_VALUES[field.type] != null) {
+			schema = {enum: TYPE_VALUES[field.type]};
+		} else if (field.type === 'boolean') {
+			schema = {type: 'boolean'};
+		} else if (field.type === 'number') {
+			schema = {type: 'number'};
+		} else if (field.type === 'string') {
+			schema = {type: 'string'};
+		} else if (field.type.includes('PageContentOrReactNode') || field.type === 'ReactNode') {
+			schema = {$ref: '#/$defs/content'};
+		} else if (field.type.includes('=>') || field.type.includes('Func') || field.type.includes('Preparer') || field.type.includes('OnCriteriaChanged') || field.type.includes('OnPage')) {
+			schema = {'x-hx-code-only': true};
+		} else if (field.type.endsWith('[]') || field.type.startsWith('[')) {
+			schema = {type: 'array'};
+		} else if (field.type === 'ElementType') {
+			schema = {type: 'string', description: 'Component type (string tag names are JSON-serializable; React components are code-only).'};
+		} else if (field.type.startsWith('{') || field.type === 'object' || field.type === 'HxObject') {
+			schema = {type: 'object'};
+		} else {
+			schema = {};
+		}
+		if (field.description != null) {
+			schema.description = field.description;
+		}
+		if (field.required === true) {
+			schema['x-hx-required'] = true;
+		}
+		if (field.optional === true) {
+			schema['x-hx-optional'] = true;
+		}
+		return schema;
+	};
+	const defs: Record<string, unknown> = {
+		content: {
+			oneOf: [
+				{type: 'string', minLength: 1},
+				{type: 'number'},
+				{$ref: '#/$defs/node'},
+				{type: 'array', items: {$ref: '#/$defs/content'}}
+			]
+		},
+		node: {oneOf: [] as Array<Record<string, unknown>>}
+	};
+	const nodeRefs = (defs.node as {oneOf: Array<Record<string, unknown>>}).oneOf;
+	for (const node of NODE_FIELD_LISTS.nodes) {
+		const defName = `node_${node.type.replace(/[^a-zA-Z0-9]/g, '_')}`;
+		const fields = resolveNodeFields(node, shared);
+		const properties: Record<string, unknown> = {
+			$nodeType: {const: node.type}
+		};
+		const required: string[] = [];
+		for (const field of fields) {
+			if (field.name === '$children') {
+				properties.$children = {type: 'array', items: {$ref: '#/$defs/content'}, description: field.description};
+			} else {
+				properties[field.name] = fieldSchema(field);
+			}
+			if (field.required === true) {
+				required.push(field.name);
+			}
+		}
+		defs[defName] = {
+			type: 'object',
+			description: node.description,
+			properties,
+			...(required.length === 0 ? {} : {required}),
+			additionalProperties: false
+		};
+		nodeRefs.push({$ref: `#/$defs/${defName}`});
+	}
+	return {
+		$schema: 'https://json-schema.org/draft/2020-12/schema',
+		$id: `https://hxbl.dev/schemas/hx-page-${version}.json`,
+		title: 'HX page node tree',
+		description: 'JSON Schema for plain JSON @hxbl/page node trees. Fields tagged x-hx-code-only need the TypeScript factory DSL and cannot be represented in JSON; validation also rejects unknown fields.',
+		$ref: '#/$defs/node',
+		$defs: defs
 	};
 };

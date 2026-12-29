@@ -18,6 +18,21 @@ Lightweight, design-system driven React component library for enterprise applica
 | [@hxbl/components](./hx-components) | React component library: form controls, layout, overlays, table, tabs, upload, and a multi-calendar date-time picker |
 | [@hxbl/page](./hx-page) | Readable, tree-shaped page DSL for building HX pages from plain data |
 
+## For AI agents
+
+Each package ships an `AGENTS.md` with package-specific rules:
+
+- `hx-page/AGENTS.md` and the machine-readable AI assets under
+  `hx-page/dist/ai/` (`bootstrap.md`, `nodes/index.json`, `patterns/index.json`,
+  `api/index.json`, `reference.json`, `page-examples.json`, `schema.json`).
+  Read `bootstrap.md` first; run `npx hx-page-ai --help` for the CLI.
+- `hx-data/AGENTS.md` for the reactive model and path API.
+- `hx-components/AGENTS.md` for the React component library.
+
+Build the AI assets in this monorepo with `vp run build:page`; strict
+unknown-field validation is enabled outside production and the `[hx-page]`
+guidance log points agents back to the assets.
+
 ## Requirements
 
 - Node 22.18 or later, pnpm 11.5

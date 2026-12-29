@@ -4,18 +4,18 @@ import type {ApiPackage} from './types';
 export const API_PACKAGES: readonly ApiPackage[] = [
 	{
 		"name": "@hxbl/data",
-		"summary": "Reactive proxy model, path utilities and the ERO facade.",
+		"summary": "Reactive proxy model, path utilities, the ERO facade and the generic EventEmitter.",
 		"groups": [
 			{
-				"name": "reactive-data-api",
-				"summary": "Reactive proxy models, path utilities and the ERO utility facade exported by @hxbl/data.",
+				"name": "reactive-model-and-paths",
+				"summary": "Create reactive models, subscribe to path changes and read or write nested paths.",
 				"when": "Creating or mutating page/host models, reading or writing nested paths, subscribing to model changes, or navigating a reactive object hierarchy.",
 				"rules": [
 					"reactive(target, options?) wraps a plain object root in a reactive proxy and returns ReactiveRoot & T; nested objects and arrays become reactive on access; wrap array roots as {items: [...]}. ERO.reactive is the same function exposed through the ERO facade.",
 					"ERO (alias ExposedReactiveObject) is the static facade: reactive/fake create roots; on/off subscribe with pathToRoot and handle(event); changeEventOf/emit build and dispatch events; rootOf/parentOf/pathToRoot/pathToParent/pathOf/loosePathOf navigate; revoke returns the plain underlying object; getValue/setValue/setValueSilent read and write paths.",
 					"Path utilities are typed standalone helpers: parsePath(path) splits on dots; get(obj, path) returns PathValue<T,P> | undefined; set(obj, path, value) mutates and returns obj, creating intermediate objects/arrays and deleting properties for null values; array indices use [0] segments.",
-					"EventEmitter (on/off/once/emit/offAll) is a generic event-name emitter. Prefer ERO.on/off for model paths; path syntax, wildcard matching, array mutations and subscription boundaries are documented in reference.json data-model.",
-					"In page code use ERO.reactive for root models and ERO.revoke(model) when sending plain payloads; page event handlers receive the model directly. Do not mirror reactive models into React state."
+					"In page code use ERO.reactive for root models and ERO.revoke(model) when sending plain payloads; page event handlers receive the model directly. Do not mirror reactive models into React state.",
+					"Path syntax, wildcard matching, array mutations and subscription boundaries are documented in reference.json data-model."
 				],
 				"examples": [
 					"const model = reactive({filter: {keyword: ''}, rows: []});\nERO.on(model, 'filter.keyword', (event) => console.log(event.newValue));\nset(model, 'filter.keyword', 'ada');",
@@ -25,12 +25,7 @@ export const API_PACKAGES: readonly ApiPackage[] = [
 					{
 						"name": "ERO",
 						"kind": "constant",
-						"summary": "Convenience alias for . Use ERO for shorter, idiomatic access to reactive object utilities."
-					},
-					{
-						"name": "EventEmitter",
-						"kind": "class",
-						"summary": "A simple event emitter that allows subscribing to and emitting events"
+						"summary": "Convenience alias for ExposedReactiveObject. Use ERO for shorter, idiomatic access to reactive object utilities."
 					},
 					{
 						"name": "ExposedReactiveObject",
@@ -56,6 +51,24 @@ export const API_PACKAGES: readonly ApiPackage[] = [
 						"name": "set",
 						"kind": "function",
 						"summary": "Set a deeply nested value in an object using a path string Automatically creates intermediate objects/arrays if they don't exist"
+					}
+				]
+			},
+			{
+				"name": "event-emitter",
+				"summary": "Generic event-name emitter for non-model event channels.",
+				"when": "Building a host integration that needs a simple named event bus rather than path-based model subscriptions.",
+				"rules": [
+					"EventEmitter (on/off/once/emit/offAll) is a generic event-name emitter. Prefer ERO.on/off for model paths; use EventEmitter only for non-model event channels."
+				],
+				"examples": [
+					"const emitter = new EventEmitter();\nemitter.on('saved', (payload) => console.log(payload));\nemitter.emit('saved', {id: 1});"
+				],
+				"exports": [
+					{
+						"name": "EventEmitter",
+						"kind": "class",
+						"summary": "A simple event emitter that allows subscribing to and emitting events"
 					}
 				]
 			}

@@ -1,44 +1,61 @@
 # @hxbl/page AI Agent Guide
 
-Before writing, reviewing or fixing code that uses `@hxbl/page`, read the page
-vocabulary shipped with this package:
+Before writing, reviewing or fixing code that uses `@hxbl/page`, read the
+compact bootstrap shipped with this package:
 
-- AI assets (package subpaths):
-  - `@hxbl/page/ai/vocabulary.json` — node grammar, guide, field catalog and file pointers
-  - `@hxbl/page/ai/patterns.json` — scenario and workflow recipes
-  - `@hxbl/page/ai/reference.json` — structured reference topics
-  - `@hxbl/page/ai/page-examples.json` — complete design JSON -> DSL examples
-  - `@hxbl/page/ai/api.json` — every public runtime export of `@hxbl/data`, `@hxbl/components` and `@hxbl/page`
-- Installed files: `node_modules/@hxbl/page/dist/ai/<file>`
-- In the hx monorepo: `hx-page/dist/ai/<file>` (run `vp run build:page` if missing)
+- **Always read `@hxbl/page/ai/bootstrap.md`** — the MUST/SHOULD rules (with
+  stable ids, wrong/right examples), both output modes, workflow and CLI.
+  Installed at `node_modules/@hxbl/page/dist/ai/bootstrap.md`; in the hx
+  monorepo at `hx-page/dist/ai/bootstrap.md` (run `vp run build:page` if missing).
+- Then load only what the task needs:
+  - `@hxbl/page/ai/nodes/index.json` → `nodes/<name>.json` — resolved node
+    fields, types, defaults, bases and authoring. No `shared_fields` join needed.
+  - `@hxbl/page/ai/patterns/index.json` → `patterns/<name>.json` — scenario,
+    runtime and workflow recipes (`kind`, `exampleFormat`, `when`, `how`,
+    `nodes`, `example`, `related`).
+  - `@hxbl/page/ai/reference.json` — exact metrics, data-model, styling, i18n,
+    field-semantics, native-capabilities and type-shape rules.
+  - `@hxbl/page/ai/page-examples.json` — four complete design JSON → DSL pages.
+  - `@hxbl/page/ai/api/index.json` → `api/<package>.json` — every public runtime
+    export of `@hxbl/data`, `@hxbl/components` and `@hxbl/page` (`api.json` is
+    the combined form).
+  - `@hxbl/page/ai/schema.json` — JSON Schema for plain JSON page trees.
+  - `@hxbl/page/ai/vocabulary.json` — combined grammar (`guide`, `rules`,
+    `nodes`, `shared_fields`, `field_types`, `types`, `bases`, `files`).
 
-The AI JSON assets are the single source of truth for the page DSL and the
-public runtime APIs. Do not guess node names, props or exports from this short
-guide or from memory.
+Do not guess node names, fields, enum values or exports. The AI assets are the
+single source of truth; the package README is only a quick reference.
 
-## How to use the vocabulary
+## CLI
 
-1. Read `vocabulary.json` first: `how_to_use`, `guide`, `files`, `shared_fields`,
-   `field_types` and `nodes`. Each node field entry merges over
-   `shared_fields[entry.ref ?? entry.name]` unless it carries its own `type`
-   and `description`; a `type` name listed in `field_types` resolves to that
-   full type expression.
-2. Read the relevant `patterns.json` entries before designing a page. Each
-   pattern has `tags`, `related`, `kind`, `exampleFormat`, `when`, `how`,
-   `nodes` and `example`.
-3. Consult `reference.json` for exact metrics, tokens, component behavior,
-   data-model rules, i18n and theming details instead of guessing.
-4. Consult `api.json` before calling any package export: its package groups list
-   every public runtime export of `@hxbl/data`, `@hxbl/components` and
-   `@hxbl/page` with a scenario (`when`), rules and examples.
-5. Use `page-examples.json` for four complete `design` JSON -> `dsl` pairs
-   (list, detail/edit, create form, dashboard).
+The package ships `hx-page-ai` (also runnable as `npx hx-page-ai`):
+
+```bash
+hx-page-ai node $hx-table          # resolved node asset
+hx-page-ai pattern --tag table     # search patterns/index.json
+hx-page-ai pattern data-table-with-criteria
+hx-page-ai api HxSettings          # export lookup + group
+hx-page-ai rules                   # rule ids, MUST/SHOULD
+hx-page-ai schema                  # JSON Schema
+hx-page-ai validate page.json      # strict validation of a JSON page tree
+hx-page-ai init                    # install HX_PAGE_AI.md + schema + AGENTS.md block
+hx-page-ai skills                  # materialize per-pattern skills
+```
+
+## Output modes
+
+- **TypeScript factory DSL** — default whenever events, validation, monitors,
+  options loaders or React content are needed. Use `authoring.factories` and
+  `authoring.call` from the node asset.
+- **Plain JSON node tree** — only for data-only trees: `$nodeType` and
+  `$children`, never `type`/`children`. Functions/events/monitors/React
+  elements cannot be represented; validate with `hx-page-ai validate <file>`
+  or `schema.json`.
 
 ## Workflow for real pages
 
 1. `audience-and-background-calibration` — confirm the user's role and technical
-   background before asking questions; use plain language, concrete examples
-   and no jargon for non-technical users.
+   background; use plain language and examples for non-technical users.
 2. `design-discovery-qa` — ask 3-5 questions at a time with concrete defaults.
 3. `spec-to-design-json-first` — write the structured design object first, then
    derive the ERO model and page tree from it.
@@ -47,27 +64,101 @@ guide or from memory.
    relevant component patterns.
 5. Cover loading/empty/error/no-permission states, narrow hosts, accessibility,
    destructive confirmations, i18n/language switching and theme/custom skins.
-6. Run `visual-verification-loop`: render in Storybook or a browser, inspect the
+6. Validate with `validatePage(tree).result()` or `hx-page-ai validate`; fix
+   every `Path=..., Message=...` error from the root down.
+7. Run `visual-verification-loop`: render in Storybook or a browser, inspect the
    real UI and exercise interactions before declaring the page finished.
+
+## Validation and strict mode
+
+`validatePage(tree)` returns a collector; call `.result()` for
+`{valid, errors: [{path, message}]}`. `renderPage`/`renderRoot` validate first
+and return a `<pre>` element listing every problem when invalid.
+
+- Validation, **strict unknown-field checking** and the `[hx-page]` AI guidance
+  message are enabled outside production and disabled/skipped in production
+  (`NODE_ENV=production`, `import.meta.env.PROD`, `MODE=production`).
+- Override with `configHxPageValidation({enabled, strict})` and
+  `configHxPageAiGuidance({enabled})`; `undefined` restores the default.
+- Strict mode reports `Property[<field>] is not a valid field of <nodeType>` with
+  the valid field list and a `Did you mean "..."?` suggestion. Disable it with
+  `configHxPageValidation({strict: false})` when forwarding custom props.
+- Validation runs before `PageInitOptions`, so pages whose descendants bind
+  `$field` need a placeholder root `$model` (for example `ERO.reactive({})`) or
+  disabled validation.
+
+## Must-know pitfalls (full text and examples in bootstrap/rules)
+
+- A page root is `$hx-flex` or `$hx-grid` (`page.flex.*` / `page.grid.*`); plain
+  JSON uses `$nodeType`/`$children` (never `type`/`children`).
+- Constructors take options first and children last; content-first factories
+  (`button`, `label`, `badge`, `checkbox`, `radio`, `basic`, `icon`,
+  `input.number`, `hxc`, `rc`) follow field order.
+- Most text props render through a component-owned `HxLabel`: pass plain strings
+  or `~i18n` keys, not `label(...)`. Use `label(...)` for direct layout children,
+  `$field` bindings and direct content slots (`table.columns[].content`,
+  `buttons.custom`, etc.).
+- `gridColumnSpan` and grid placement apply only to direct `HxGrid` children
+  (grid, panel body grid, tab body grid), 1-based 1..16; set explicit spans
+  (usually 12 full-width). `basic()` needs a `box` wrapper inside a grid.
+- `paddingY` is shadowed on flex/grid/box/actions: use `paddingT` + `paddingB`.
+  Spacing props accept tokens only; exact values use `$style` slots
+  (`--hx-padding-*-this`, `--hx-cell-gap-*-this`, `--hx-margin-*-this`); numeric
+  margins -10..10px use `$attrs` `data-hx-margin-t/r/b/l`.
+- `$model` propagates through flex/grid/box/panel/tabs/basic; `hxc` and `rc` do
+  not propagate. `$field` is required on form controls.
+- For model-driven `$visible`/`$disabled`/`$readonly` use monitor objects
+  `{on, handle, default}` or `$change` returning `'repaint'`; plain functions
+  are not subscribed.
+- `renderPrepare(model, data, context)` receives the bound model object (parent
+  containing the row array), not the rows array; return all filtered/sorted rows
+  and mutate `data.pagination` totals. Table cells receive the row as `$model`;
+  table header/sort/filter title nodes do not inherit the table model.
+- Overlay templates register by unique `id` (named handles fix the id to the
+  method name); show with `context.overlay.show(id, model)`, hide with
+  `context.overlay.hide(instanceHandle)` or `findClosestHxOverlayInstance`
+  inside overlay content. Use `alert.question` for confirmations.
+- Trigger form validation with `context.checks.check(callback, {scopes})`; set
+  `alwaysKeepMessageDOM: true`. Date/time model values must match `valueFormat`
+  (picker defaults to `datetimeValueFormat`, so pass explicit formats for date
+  or time fields; `@d:hns` degrades to `HxFormatInput`).
+- `optionsDependsOn` reloads dynamic options; `onOptionsChange` defaults to
+  `'clear'` and clears the bound value on a dependent reload.
+- Never pass library-managed `data-hx-*` attributes through `$attrs`; use custom
+  `data-*` attributes for selectors/styling hooks and refer to `bases[element]`
+  for available attrs/events.
+- Install HX language packs before rendering; `~` strings are translation keys
+  and model-bound translated values need `valueUseI18N: true`.
+- Theme switching uses `HxThemeContext`; custom themes are CSS token blocks on
+  `div[data-hx-root][data-hx-theme="code"]` and
+  `div[data-hx-portal-root][data-hx-theme="code"]`.
+- Prefer semantic constructors; use `hxc` for HX components without one and
+  `rc` only for standard React components or native tags.
+- Register custom nodes with `HxPageRuntime.register(type, render, validate)`.
+- Keep page files static: layout DSL and helpers at module scope, arrow
+  functions, split non-trivial pages into `layout.ts`, `functions.ts`,
+  `remote.ts`; aggregate function collections as classes with static arrow
+  members. Also import `@hxbl/components/hx-components.css` once in the app entry.
 
 ## Vocabulary acceptance standard
 
 The shipped AI assets are accepted only when all of the following hold without
 consulting hx-docs or package source:
-1. An AI can perceive and read any of `vocabulary.json`, `patterns.json`,
-   `reference.json`, `page-examples.json` or `api.json` on its own, understand
-   its shape from `description` and `how_to_use`, and act on its instructions.
-2. Every public runtime export (function, class, hook, component, constructor
-   and constant) of `@hxbl/data`, `@hxbl/components` and `@hxbl/page` is
-   documented in `api.json` under the package and usage-scenario group whose
-   `when`/`rules`/`examples` explain when and how to use it.
-3. No JSON asset contains duplicated content: shared field definitions are
-   stored once in `shared_fields`, type expressions in `field_types`, and
-   split assets never repeat sections that live in another asset.
+1. An AI can perceive and read any asset on its own, understand its shape from
+   `description` and `how_to_use`, and act on its instructions; per-node files
+   are fully resolved and `bootstrap.md` carries the compact rule checklist.
+2. Every public runtime export of `@hxbl/data`, `@hxbl/components` and
+   `@hxbl/page` is documented in `api.json` (and `api/index.json` +
+   `api/<package>.json`) under a usage-scenario group with `when`/`rules`/`examples`.
+3. No JSON asset contains duplicated content: shared field definitions live once
+   in `shared_fields`, type expressions in `field_types`, and split assets never
+   repeat sections that live in another asset. (Per-node files resolve those
+   definitions for direct consumption.)
 
 Treat this standard as the review checklist for vocabulary and component
-changes; `test/ai-spec.test.ts` enforces the machine-checkable subset. See
-`ai/README.md` for the full criteria.
+changes. `test/ai-spec.test.ts`, `test/ai-api.test.ts`, `test/ai-assets.test.ts`,
+`test/ai-strict-validation.test.ts` and `test/ai-pattern-examples.test.ts`
+enforce the machine-checkable subset. See `ai/README.md` for the full criteria.
 
 ## Page source organization conventions
 
@@ -81,111 +172,3 @@ changes; `test/ai-spec.test.ts` enforces the machine-checkable subset. See
 - Aggregate function collections as a `class` with `static` arrow-function
   members (for example `OrderFunctions.search`, `OrderRemote.fetchOrders`).
   See `static-page-files-and-separated-functions`.
-
-## Must-know pitfalls
-
-- Most text props render through a component-owned `HxLabel`; pass plain strings
-  or `~i18n` keys there, not `label(...)` nodes. Use `label(...)` for direct
-  layout children, model bindings (`label({$field, format})`) and direct content
-  slots such as table `columns[].content` and `buttons.custom`.
-- Constructors take parent options first and children last; either part may be
-  omitted (`flex.vertical([...])`, `flex.vertical({gapY: 'md'})`). Plain JSON
-  nodes use `$nodeType` and `$children`, never `type`/`children`. Content values
-  in `$children` and content slots accept non-empty strings, numbers, React
-  elements, page nodes or arrays; empty strings, `null` and booleans fail
-  validation. See `content-slots-and-react-nodes`.
-- `gridColumnSpan` works only on direct children of an `HxGrid` (grid, panel
-  body, default tab body). Every such child needs a span; full-width blocks and
-  nested grids usually need `gridColumnSpan: 12`. `basic()` has no grid props and
-  needs a `box` wrapper.
-- `renderPrepare(model, criteria, context)` receives the table's bound model
-  object (containing the `$field` row array), not the rows array; return the full
-  filtered/sorted list and mutate `criteria.pagination` totals when needed. The
-  table slices rows by pagination itself.
-- Use monitor objects `{on, handle, default}` for model-driven
-  `$visible`/`$disabled`/`$readonly`; plain functions are render-time only.
-- `optionsDependsOn` reloads dynamic options; `onOptionsChange: 'clear'` (the
-  default for select/mSelect/mCheckbox/mRadio) clears the bound value on every
-  dependent reload even when it still exists in the new options.
-- For table nested/group rows use a `columns` function and append `{nested:
-  true, content}` cells or a group-row array; see `table-nested-and-group-rows`.
-  Use `data-hx-temporary-paralysis` through `$attrs` to temporarily lock a
-  select without a disabled appearance.
-- Table header/sort/filter title page nodes do not inherit the table model;
-  use plain text/React content or an explicit `$model`. Built-in row selection
-  for `buttons.removeSelectedRows` uses `rc(HxTableRowSelectToRemoveQueue)` in a
-  column cell and `rc(HxTableHeaderSelectToRemoveQueue)` in the header; see
-  `table-inline-add-and-bulk-removal`.
-- Use `paddingT`/`paddingB` instead of `paddingY` where components define
-  per-side padding defaults.
-- Spacing/layout extension: token props only (raw px not accepted); `paddingY`
-  is shadowed on flex/grid/box (use `paddingT`+`paddingB`); exact values go
-  through `$style` slots (`--hx-padding-*-this`, `--hx-cell-gap-x-this`,
-  `--hx-margin-*-this`); numeric margins -10..10px via `$attrs`
-  `data-hx-margin-t/r/b/l`. Grid cell props are 1-based, 1..16, direct HxGrid
-  children only; default span 3/4, set `gridColumnSpan` explicitly. See
-  `layout-spacing-and-extension` and `grid-rows-columns-and-cell-placement`.
-- Date/time model values must match `valueFormat` (the picker defaults to
-  `datetimeValueFormat` `y/m/dTh:n:s`, not kind-specific root formats). Pass
-  explicit `valueFormat` for date-only/time-only fields; `@d:hns` time-only
-  nodes degrade to `HxFormatInput` and do not receive picker rest props
-  (`$attrs`/`$visible`/layout). See the `date-time-formats-and-calendars`
-  pattern and `reference.json`.
-- Never pass library-managed `data-hx-*` attributes through `$attrs`.
-- Trigger form validation on Save/Submit through `context.checks.check(({hasError, errors}) => ..., {scopes})` instead of duplicating field checks in click handlers; use `$check.scopes` for scoped submit rules and `alwaysKeepMessageDOM: true` on form fields.
-- Use the third event-handler argument `context` (`overlay`, `checks`, `language`, `theme`, `tooltip`, `forceUpdate`, `hierarchy`) instead of React hooks inside page handlers; format-input patterns (`@n`/`@i`/`@d`) and date-time `calendarLocale` provider rules are documented in `reference.json`.
-- Install HX language packs before rendering; `~` strings are translation keys
-  and model-bound label/button/badge values need `valueUseI18N: true`.
-- Theme switching uses `HxThemeContext`; custom themes are CSS token blocks on
-  `div[data-hx-root][data-hx-theme="code"]` and
-  `div[data-hx-portal-root][data-hx-theme="code"]`.
-- When no semantic constructor exists, use `hxc` for HX components (it lifts
-  shared props and does not propagate `$model` to children) and `rc` only for
-  standard React components or native tags; see `escape-hatch-hxc-and-rc`.
-- Register custom node types with `HxPageRuntime.register(type, render, validate)`;
-  see `custom-page-node-registration`.
-- Host/component native APIs (HxRoot, HxSettings/configHx*, hooks, utilities,
-  calendar provider plugins, table selection contexts) are documented in
-  `api.json` (`root-providers-and-contexts`, `settings-and-config`,
-  `hooks-and-context-consumers`, `utilities-and-formatting`,
-  `calendar-and-date-utilities`) and the `host-settings-and-extension-apis`
-  pattern; follow `spec-or-chat-to-page-delivery-workflow` end to end.
-- Test pages with `validatePage(tree).result()` and `renderPage`/`renderRoot`;
-  validation is off in production by default, so enable it explicitly in
-  tests/debugging; see `page-testing-and-verification` and
-  `debugging-invalid-page-trees`.
-
-## Validation and rendering
-
-`validatePage(tree)` returns a collector; call `.result()` to get
-`{valid, errors}`. `renderPage` / `renderRoot`
-validate first and, when the tree is invalid, return a `<pre>` element listing
-every problem as numbered `Path=..., Message=...` lines instead of throwing.
-Validation is enabled by default outside production and skipped in production
-(`NODE_ENV=production` or `import.meta.env.PROD`/`MODE=production`): in
-production `validatePage(tree).result()` returns `{valid: true, errors: []}`
-without walking the tree, and `renderPage` / `renderRoot` render directly.
-Override with
-`configHxPageValidation({enabled: true | false})` (`enabled: undefined` restores
-the environment default). Each validation or render also logs a `[hx-page]` AI
-guidance message pointing to the vocabulary and this file, whether validation
-succeeds or fails. AI guidance (console message) follows the same
-dev-on/prod-off default and `configHxPageAiGuidance({enabled: true | false})`.
-
-### Page initialization
-
-`renderRoot(node, initializer?)` and `renderPage(node, initializer?)` accept a
-`PageInitOptions` object for page-level async setup:
-
-- `authorize?: () => Promise<PageAuthorization>` — resolve current authorization.
-- `params?: () => PageParameters` — synchronously read page parameters.
-- `model?: (params?, auth?) => Promise<model>` — fetch the page model and attach it as the root `$model`.
-- `ReadyPage?: FC<ReadyPageProps>` — renders `{page}` while initialization is pending.
-- `ErrorPage?: FC<ErrorPageProps>` — renders `{page, error, reload}` when `authorize`, `params` or `model` fails; call `reload()` to retry.
-- `Page?: FC<PageProps>` — advanced custom wrapper replacing the default `PageWithHxRoot` / `PageWithoutHxRoot` wrapper.
-
-Initialization re-runs when the `page` prop changes. Validation runs before
-initialization, so a page whose descendants bind `$field` should carry a
-placeholder root `$model` (for example `ERO.reactive({})`) or disable validation.
-Import the HX stylesheet once in the app entry
-(`@hxbl/components/hx-components.css`).
