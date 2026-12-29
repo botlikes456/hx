@@ -1,5 +1,7 @@
 div[data-hx-root] div[data-hx-flex][data-hx-callout],
 div[data-hx-portal-root] div[data-hx-flex][data-hx-callout] {
+    overflow: hidden;
+
     > div[data-hx-callout-background] {
         --hx-display-this-default: block;
         --hx-width-this-default: 100%;

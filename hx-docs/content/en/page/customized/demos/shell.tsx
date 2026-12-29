@@ -72,14 +72,13 @@ export default () => renderPage(page.flex.vertical({
 		paddingTop: '49px',
 		paddingBottom: '49px',
 		boxSizing: 'border-box',
-		background: 'var(--hx-bg-color-hover)',
-		overflow: 'unset'
+		background: 'var(--hx-bg-color-hover)'
 	}
 }, [
 	appHeader(),
 	flex.vertical({
 		wrap: false,
-		$style: {width: '100%', maxWidth: '960px', margin: '0 auto', overflow: 'unset'}
+		$style: {width: '100%', maxWidth: '960px', margin: '0 auto'}
 	}, [
 		pageHeader(),
 		flex.vertical({wrap: false, paddingX: 'xl', paddingB: 'xl', gapY: 'sm'}, [

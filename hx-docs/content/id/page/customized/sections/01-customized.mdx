@@ -91,12 +91,12 @@ Untuk halaman aplikasi setinggi viewport, jadikan root flex vertikal dengan ting
 ```ts
 page.flex.vertical({
 	wrap: false,
-	$style: {minHeight: '100vh', paddingTop: '49px', paddingBottom: '49px', boxSizing: 'border-box', overflow: 'visible'}
+	$style: {minHeight: '100vh', paddingTop: '49px', paddingBottom: '49px', boxSizing: 'border-box'}
 }, [
 	appHeader(),
 	flex.vertical({
 		wrap: false,
-		$style: {width: '100%', maxWidth: '960px', margin: '0 auto', overflow: 'visible'}
+		$style: {width: '100%', maxWidth: '960px', margin: '0 auto'}
 	}, [
 		pageHeader(),
 		flex.vertical({wrap: false, paddingX: 'xl', paddingB: 'xl', gapY: 'md'}, [

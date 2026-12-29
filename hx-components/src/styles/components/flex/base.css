@@ -25,6 +25,4 @@ div[data-hx-portal-root] div[data-hx-flex] {
     flex-wrap: nowrap;
     column-gap: var(--hx-cell-gap-x-this, var(--hx-cell-gap-x-this-default));
     row-gap: var(--hx-cell-gap-y-this, var(--hx-cell-gap-y-this-default));
-
-    overflow: hidden;
 }

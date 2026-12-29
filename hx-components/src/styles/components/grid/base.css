@@ -55,8 +55,6 @@ div[data-hx-portal-root] div[data-hx-grid] {
     column-gap: var(--hx-cell-gap-x-this, var(--hx-cell-gap-x-this-default));
     row-gap: var(--hx-cell-gap-y-this, var(--hx-cell-gap-y-this-default));
 
-    overflow: hidden;
-
     > * {
         grid-column-start: var(--hx-grid-cell-column-start-this, unset);
         grid-column-end: var(--hx-grid-cell-column-end-this, unset);
