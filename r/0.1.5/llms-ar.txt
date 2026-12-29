@@ -1,0 +1,88 @@
+# hx - React components
+
+Lightweight design-system driven React component libraries for enterprise applications. Language: ar.
+
+- [المدونة](/ar/blog/overview.md): مقالات وملاحظات حول HX.
+- [ماذا لو كانت البيانات هي الحالة، والصفحات لغة DSL، والمنظومة بأكملها موجهة للذكاء الاصطناعي؟](/ar/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): أفكار HX الأربع — النموذج التفاعلي، والربط التلقائي، وReact بلا حالة، ولغة DSL للصفحات — ولماذا تجعل الصفحات مقروءة لكل من البشر ووكلاء الذكاء الاصطناعي.
+- [سجل التغييرات](/ar/changelog/overview.md): ملاحظات الإصدارات الخاصة بـ @hxbl/data و@hxbl/components و@hxbl/page.
+- [Actions](/ar/components/actions.md)
+- [Alert](/ar/components/alert.md)
+- [Badge](/ar/components/badge.md)
+- [Box](/ar/components/box.md)
+- [Button](/ar/components/button.md)
+- [ButtonBar](/ar/components/button-bar.md)
+- [Callout](/ar/components/callout.md)
+- [Checkbox](/ar/components/checkbox.md)
+- [المفاهيم المشتركة](/ar/components/common.md)
+- [سمات data-hx-*](/ar/components/data-attributes.md)
+- [DateTimePicker](/ar/components/date-time-picker.md)
+- [تصميم المكوّنات](/ar/components/design.md)
+- [Flex](/ar/components/flex.md)
+- [FormatInput](/ar/components/format-input.md)
+- [Grid](/ar/components/grid.md)
+- [Hooks](/ar/components/hooks.md)
+- [التدويل (i18n)](/ar/components/i18n.md)
+- [الأيقونات](/ar/components/icons.md)
+- [Input](/ar/components/input.md)
+- [Label](/ar/components/label.md)
+- [MCheckbox](/ar/components/mcheckbox.md)
+- [MRadio](/ar/components/mradio.md)
+- [MSelect](/ar/components/mselect.md)
+- [OptionsLabel](/ar/components/options-label.md)
+- [Overlay](/ar/components/overlay.md)
+- [@hxbl/components](/ar/components/overview.md)
+- [Pagination](/ar/components/pagination.md)
+- [Panel](/ar/components/panel.md)
+- [مكونات PenetrableBasic](/ar/components/penetrable-basic.md)
+- [Popup](/ar/components/popup.md)
+- [Radio](/ar/components/radio.md)
+- [Select](/ar/components/select.md)
+- [Separator](/ar/components/separator.md)
+- [نظام التنسيق](/ar/components/styling.md)
+- [Table](/ar/components/table.md)
+- [Tabs](/ar/components/tabs.md)
+- [Textarea](/ar/components/textarea.md)
+- [السمات](/ar/components/theming.md)
+- [Toast](/ar/components/toast.md)
+- [Tooltip](/ar/components/tooltip.md)
+- [Upload](/ar/components/upload.md)
+- [الأدوات](/ar/components/utilities.md)
+- [WithCheck](/ar/components/with-check.md)
+- [WithLabel](/ar/components/with-label.md)
+- [التطبيقات الموصى بها](/ar/concepts/applications.md): أين يُثمر نهج النموذج التفاعلي وأين لا يُثمر.
+- [المقارنة](/ar/concepts/comparison.md): كيف يختلف HX عن مكتبات المكوّنات العامة، ومكتبات React، ومكتبات Vue/Angular.
+- [القيود](/ar/concepts/limitations.md): قيود النموذج التفاعلي وكيفية التصميم حولها.
+- [ربط النموذج](/ar/concepts/model-binding.md): كيف تعمل النماذج التفاعلية وكيف ترتبط مكوّنات HX بها.
+- [لماذا البيانات التفاعلية](/ar/concepts/overview.md): المشكلة التي يحلها HX بربط المكوّنات بنموذج تفاعلي مشترك.
+- [الأنماط المتقدمة](/ar/data/advanced.md)
+- [المفاهيم الأساسية](/ar/data/core-concepts.md)
+- [EventEmitter](/ar/data/event-emitter.md)
+- [@hxbl/data](/ar/data/overview.md)
+- [أدوات المسارات](/ar/data/path-utilities.md)
+- [مرجع الـ API التفاعلي](/ar/data/reactive-api.md)
+- [الإجراءات والبنية](/ar/page/actions-structure.md): الأزرار وقوائم الإجراءات وأشرطة الأزرار والتبويبات والجداول والترقيم.
+- [مفردات الذكاء الاصطناعي](/ar/page/ai-vocabulary.md): بيان vocabulary.json الثابت لتوليد أشجار الصفحات والتحقق منها باستخدام الذكاء الاصطناعي.
+- [نموذج كامل](/ar/page/complete-sample.md): مثال كامل وتفاعلي لـ @hxbl/page يجمع التخطيط والنماذج التفاعلية والتحقق والتبويبات والجداول والإجراءات والتراكبات.
+- [المفاهيم](/ar/page/concepts.md): كيف تعمل أشجار الصفحات والمُنشئات والخصائص المشتركة وربط النموذج والتحقق.
+- [المكونات المخصصة](/ar/page/customized.md): تأليف مكونات صفحة مخصصة: رأس التطبيق، رأس الصفحة، تذييل ثابت أسفل، وغلاف الصفحة باستخدام عقد @hxbl/page.
+- [العرض](/ar/page/display.md): التسميات والشارات ولافتات التنبيه وتسميات الخيارات.
+- [مخارج الطوارئ](/ar/page/escape-hatch.md): عرض مكوّنات HX ومكوّنات React العشوائية باستخدام hxc وrc.
+- [حقول النماذج](/ar/page/form-inputs.md): عناصر تحكم النماذج النصية والمنسقة ومتعددة الأسطر ومربعات الاختيار وأزرار الراديو.
+- [خيارات النماذج والمنتقيات](/ar/page/form-options.md): مجموعات الخيارات والمنتقيات ومنتقيات التاريخ والوقت والرفع.
+- [التخطيط](/ar/page/layout.md): جذور الصفحة وحاويات flex وgrid والصناديق واللوحات والفواصل والعناصر الأساسية والأيقونات.
+- [طبقات التراكب](/ar/page/overlays.md): قوالب التراكب والحوارات والأدراج والتنبيهات والإشعارات السريعة.
+- [@hxbl/page](/ar/page/overview.md): لغة DSL شجرية ومقروءة لوصف الصفحات لنظام تصميم HX.
+- [وقت التشغيل والتحقق](/ar/page/runtime.md): validatePage وrenderRoot وrenderPage ووقت تشغيل الصفحة المُصدَّر.
+
+## AI assets (ship with @hxbl/page)
+
+- `node_modules/@hxbl/page/AGENTS.md` — agent checklist
+- `node_modules/@hxbl/page/dist/ai/bootstrap.md` — compact MUST/SHOULD rules, output modes and workflow
+- `node_modules/@hxbl/page/dist/ai/nodes/index.json` then `nodes/<name>.json` — resolved per-node fields
+- `node_modules/@hxbl/page/dist/ai/patterns/index.json` then `patterns/<name>.json` — recipes and workflows
+- `node_modules/@hxbl/page/dist/ai/reference.json` — exact metrics and behavior rules
+- `node_modules/@hxbl/page/dist/ai/page-examples.json` — complete design JSON -> DSL examples
+- `node_modules/@hxbl/page/dist/ai/api/index.json` then `api/<package>.json` — runtime export catalog
+- `node_modules/@hxbl/page/dist/ai/schema.json` — JSON Schema for JSON page trees
+- `npx hx-page-ai validate page.json` — strict validation CLI
+

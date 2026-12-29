@@ -1,0 +1,88 @@
+# hx - React components
+
+Lightweight design-system driven React component libraries for enterprise applications. Language: ms.
+
+- [Blog](/ms/blog/overview.md): Artikel dan nota tentang HX.
+- [Bagaimana jika data ialah keadaan, halaman ialah DSL, dan keseluruhan tindanan berorientasikan AI?](/ms/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): Empat idea HX — model reaktif, pengikatan automatik, React tanpa keadaan dan DSL halaman — dan mengapa ia menjadikan halaman boleh dibaca oleh kedua-dua manusia dan ejen AI.
+- [Log Perubahan](/ms/changelog/overview.md): Nota keluaran untuk @hxbl/data, @hxbl/components dan @hxbl/page.
+- [Actions](/ms/components/actions.md)
+- [Alert](/ms/components/alert.md)
+- [Badge](/ms/components/badge.md)
+- [Box](/ms/components/box.md)
+- [Button](/ms/components/button.md)
+- [ButtonBar](/ms/components/button-bar.md)
+- [Callout](/ms/components/callout.md)
+- [Checkbox](/ms/components/checkbox.md)
+- [Konsep Umum](/ms/components/common.md)
+- [Atribut data-hx-*](/ms/components/data-attributes.md)
+- [DateTimePicker](/ms/components/date-time-picker.md)
+- [Reka Bentuk Komponen](/ms/components/design.md)
+- [Flex](/ms/components/flex.md)
+- [FormatInput](/ms/components/format-input.md)
+- [Grid](/ms/components/grid.md)
+- [Hooks](/ms/components/hooks.md)
+- [Pengantarabangsaan (i18n)](/ms/components/i18n.md)
+- [Ikon](/ms/components/icons.md)
+- [Input](/ms/components/input.md)
+- [Label](/ms/components/label.md)
+- [MCheckbox](/ms/components/mcheckbox.md)
+- [MRadio](/ms/components/mradio.md)
+- [MSelect](/ms/components/mselect.md)
+- [OptionsLabel](/ms/components/options-label.md)
+- [Overlay](/ms/components/overlay.md)
+- [@hxbl/components](/ms/components/overview.md)
+- [Pagination](/ms/components/pagination.md)
+- [Panel](/ms/components/panel.md)
+- [Komponen PenetrableBasic](/ms/components/penetrable-basic.md)
+- [Popup](/ms/components/popup.md)
+- [Radio](/ms/components/radio.md)
+- [Select](/ms/components/select.md)
+- [Separator](/ms/components/separator.md)
+- [Sistem Penggayaan](/ms/components/styling.md)
+- [Table](/ms/components/table.md)
+- [Tabs](/ms/components/tabs.md)
+- [Textarea](/ms/components/textarea.md)
+- [Tema](/ms/components/theming.md)
+- [Toast](/ms/components/toast.md)
+- [Tooltip](/ms/components/tooltip.md)
+- [Upload](/ms/components/upload.md)
+- [Utiliti](/ms/components/utilities.md)
+- [WithCheck](/ms/components/with-check.md)
+- [WithLabel](/ms/components/with-label.md)
+- [Aplikasi Disyorkan](/ms/concepts/applications.md): Di mana pendekatan model reaktif memberi manfaat dan di mana ia tidak.
+- [Perbandingan](/ms/concepts/comparison.md): Bagaimana HX berbeza daripada pustaka komponen umum, pustaka React, dan pustaka Vue/Angular.
+- [Had](/ms/concepts/limitations.md): Kekangan model reaktif dan cara mereka bentuk di sekelilingnya.
+- [Pengikatan Model](/ms/concepts/model-binding.md): Cara model reaktif berfungsi dan cara komponen HX mengikat padanya.
+- [Mengapa Data Reaktif](/ms/concepts/overview.md): Masalah yang diselesaikan HX dengan mengikat komponen kepada model reaktif bersama.
+- [Corak Lanjutan](/ms/data/advanced.md)
+- [Konsep Teras](/ms/data/core-concepts.md)
+- [EventEmitter](/ms/data/event-emitter.md)
+- [@hxbl/data](/ms/data/overview.md)
+- [Utiliti Laluan](/ms/data/path-utilities.md)
+- [Rujukan API Reaktif](/ms/data/reactive-api.md)
+- [Tindakan dan Struktur](/ms/page/actions-structure.md): Butang, menu tindakan, bar butang, tab, jadual dan penomboran.
+- [Perbendaharaan Kata AI](/ms/page/ai-vocabulary.md): Manifest vocabulary.json statik untuk menjana dan mengesahkan pokok halaman dengan AI.
+- [Contoh Lengkap](/ms/page/complete-sample.md): Contoh @hxbl/page lengkap dan interaktif yang menggabungkan susun atur, borang reaktif, pengesahan, tab, jadual, tindakan dan tindanan.
+- [Konsep](/ms/page/concepts.md): Cara pokok halaman, pembina, prop berkongsi, pengikatan model dan pengesahan berfungsi.
+- [Komponen Tersuai](/ms/page/customized.md): Menyusun komponen halaman tersuai: pengepala aplikasi, pengepala halaman, pengaki tetap di bawah, dan cangkerang halaman dengan nod @hxbl/page.
+- [Paparan](/ms/page/display.md): Label, lencana, seruan dan label pilihan.
+- [Pintu Keluar](/ms/page/escape-hatch.md): Render komponen HX dan komponen React sewenang-wenangnya dengan hxc dan rc.
+- [Input Borang](/ms/page/form-inputs.md): Kawalan borang teks, berformat, berbilang baris, kotak semak dan radio.
+- [Pilihan Borang dan Pemilih](/ms/page/form-options.md): Kumpulan pilihan, pilih, pemilih tarikh masa dan muat naik.
+- [Susun Atur](/ms/page/layout.md): Akar halaman, bekas flex dan grid, kotak, panel, pemisah, elemen asas dan ikon.
+- [Tindanan](/ms/page/overlays.md): Templat tindanan, dialog, drawer, makluman dan toast.
+- [@hxbl/page](/ms/page/overview.md): DSL halaman berbentuk pokok yang mudah dibaca untuk sistem reka bentuk HX.
+- [Masa Jalan dan Pengesahan](/ms/page/runtime.md): validatePage, renderRoot, renderPage dan masa jalan halaman yang dieksport.
+
+## AI assets (ship with @hxbl/page)
+
+- `node_modules/@hxbl/page/AGENTS.md` — agent checklist
+- `node_modules/@hxbl/page/dist/ai/bootstrap.md` — compact MUST/SHOULD rules, output modes and workflow
+- `node_modules/@hxbl/page/dist/ai/nodes/index.json` then `nodes/<name>.json` — resolved per-node fields
+- `node_modules/@hxbl/page/dist/ai/patterns/index.json` then `patterns/<name>.json` — recipes and workflows
+- `node_modules/@hxbl/page/dist/ai/reference.json` — exact metrics and behavior rules
+- `node_modules/@hxbl/page/dist/ai/page-examples.json` — complete design JSON -> DSL examples
+- `node_modules/@hxbl/page/dist/ai/api/index.json` then `api/<package>.json` — runtime export catalog
+- `node_modules/@hxbl/page/dist/ai/schema.json` — JSON Schema for JSON page trees
+- `npx hx-page-ai validate page.json` — strict validation CLI
+

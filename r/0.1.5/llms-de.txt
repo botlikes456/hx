@@ -1,0 +1,88 @@
+# hx - React components
+
+Lightweight design-system driven React component libraries for enterprise applications. Language: de.
+
+- [Blog](/de/blog/overview.md): Artikel und Notizen zu HX.
+- [Was wäre, wenn Daten der State wären, Seiten eine DSL und der gesamte Stack KI-orientiert wäre?](/de/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): Die vier Ideen von HX — ein reaktives Modell, automatische Bindung, zustandsloses React und eine Seiten-DSL — und warum sie Seiten sowohl für Menschen als auch für KI-Agenten lesbar machen.
+- [Änderungsprotokoll](/de/changelog/overview.md): Versionshinweise für @hxbl/data, @hxbl/components und @hxbl/page.
+- [Actions](/de/components/actions.md)
+- [Alert](/de/components/alert.md)
+- [Badge](/de/components/badge.md)
+- [Box](/de/components/box.md)
+- [Button](/de/components/button.md)
+- [ButtonBar](/de/components/button-bar.md)
+- [Callout](/de/components/callout.md)
+- [Checkbox](/de/components/checkbox.md)
+- [Allgemeine Konzepte](/de/components/common.md)
+- [data-hx-*-Attribute](/de/components/data-attributes.md)
+- [DateTimePicker](/de/components/date-time-picker.md)
+- [Komponenten-Design](/de/components/design.md)
+- [Flex](/de/components/flex.md)
+- [FormatInput](/de/components/format-input.md)
+- [Grid](/de/components/grid.md)
+- [Hooks](/de/components/hooks.md)
+- [Internationalisierung (i18n)](/de/components/i18n.md)
+- [Icons](/de/components/icons.md)
+- [Input](/de/components/input.md)
+- [Label](/de/components/label.md)
+- [MCheckbox](/de/components/mcheckbox.md)
+- [MRadio](/de/components/mradio.md)
+- [MSelect](/de/components/mselect.md)
+- [OptionsLabel](/de/components/options-label.md)
+- [Overlay](/de/components/overlay.md)
+- [@hxbl/components](/de/components/overview.md)
+- [Pagination](/de/components/pagination.md)
+- [Panel](/de/components/panel.md)
+- [PenetrableBasic-Komponenten](/de/components/penetrable-basic.md)
+- [Popup](/de/components/popup.md)
+- [Radio](/de/components/radio.md)
+- [Select](/de/components/select.md)
+- [Separator](/de/components/separator.md)
+- [Styling-System](/de/components/styling.md)
+- [Table](/de/components/table.md)
+- [Tabs](/de/components/tabs.md)
+- [Textarea](/de/components/textarea.md)
+- [Theming](/de/components/theming.md)
+- [Toast](/de/components/toast.md)
+- [Tooltip](/de/components/tooltip.md)
+- [Upload](/de/components/upload.md)
+- [Hilfsfunktionen](/de/components/utilities.md)
+- [WithCheck](/de/components/with-check.md)
+- [WithLabel](/de/components/with-label.md)
+- [Empfohlene Anwendungen](/de/concepts/applications.md): Wo der Ansatz mit reaktivem Modell sinnvoll ist und wo nicht.
+- [Vergleich](/de/concepts/comparison.md): Wie sich HX von allgemeinen Komponentenbibliotheken, React-Bibliotheken und Vue-/Angular-Bibliotheken unterscheidet.
+- [Einschränkungen](/de/concepts/limitations.md): Grenzen des reaktiven Modells und wie man sie beim Design umgeht.
+- [Modellbindung](/de/concepts/model-binding.md): Wie reaktive Modelle funktionieren und wie HX-Komponenten daran gebunden werden.
+- [Warum reaktive Daten](/de/concepts/overview.md): Das Problem, das HX durch die Bindung von Komponenten an ein gemeinsames reaktives Modell löst.
+- [Fortgeschrittene Muster](/de/data/advanced.md)
+- [Kernkonzepte](/de/data/core-concepts.md)
+- [EventEmitter](/de/data/event-emitter.md)
+- [@hxbl/data](/de/data/overview.md)
+- [Pfad-Hilfsfunktionen](/de/data/path-utilities.md)
+- [Reaktive API-Referenz](/de/data/reactive-api.md)
+- [Aktionen und Struktur](/de/page/actions-structure.md): Buttons, Aktionsmenüs, Button-Leisten, Tabs, Tabellen und Pagination.
+- [KI-Vokabular](/de/page/ai-vocabulary.md): Das statische Manifest vocabulary.json zum Generieren und Validieren von Seitenbäumen mit KI.
+- [Vollständiges Beispiel](/de/page/complete-sample.md): Ein vollständiges, interaktives @hxbl/page-Beispiel, das Layout, reaktive Formulare, Validierung, Tabs, Tabellen, Aktionen und Overlays kombiniert.
+- [Konzepte](/de/page/concepts.md): Wie Seitenbäume, Konstruktoren, gemeinsame Props, Modellbindung und Validierung funktionieren.
+- [Benutzerdefinierte Komponenten](/de/page/customized.md): Benutzerdefinierte Seitenkomponenten mit @hxbl/page-Knoten zusammensetzen: App-Kopfzeile, Seitenkopfzeile, fixierter Footer und Seiten-Shell.
+- [Anzeige](/de/page/display.md): Labels, Badges, Callouts und Options-Labels.
+- [Escape Hatches](/de/page/escape-hatch.md): HX-Komponenten und beliebige React-Komponenten mit hxc und rc rendern.
+- [Formulareingaben](/de/page/form-inputs.md): Text-, formatierte, mehrzeilige, Checkbox- und Radio-Formularsteuerelemente.
+- [Formularoptionen und Picker](/de/page/form-options.md): Optionengruppen, Selects, DateTimePicker und Upload.
+- [Layout](/de/page/layout.md): Seitenwurzeln, Flex- und Grid-Container, Boxen, Panels, Separatoren, Grundelemente und Icons.
+- [Overlays](/de/page/overlays.md): Overlay-Vorlagen, Dialoge, Drawer, Alerts und Toasts.
+- [@hxbl/page](/de/page/overview.md): Eine lesbare, baumförmige Seiten-DSL für das HX-Designsystem.
+- [Runtime und Validierung](/de/page/runtime.md): validatePage, renderRoot, renderPage und die exportierte Seiten-Runtime.
+
+## AI assets (ship with @hxbl/page)
+
+- `node_modules/@hxbl/page/AGENTS.md` — agent checklist
+- `node_modules/@hxbl/page/dist/ai/bootstrap.md` — compact MUST/SHOULD rules, output modes and workflow
+- `node_modules/@hxbl/page/dist/ai/nodes/index.json` then `nodes/<name>.json` — resolved per-node fields
+- `node_modules/@hxbl/page/dist/ai/patterns/index.json` then `patterns/<name>.json` — recipes and workflows
+- `node_modules/@hxbl/page/dist/ai/reference.json` — exact metrics and behavior rules
+- `node_modules/@hxbl/page/dist/ai/page-examples.json` — complete design JSON -> DSL examples
+- `node_modules/@hxbl/page/dist/ai/api/index.json` then `api/<package>.json` — runtime export catalog
+- `node_modules/@hxbl/page/dist/ai/schema.json` — JSON Schema for JSON page trees
+- `npx hx-page-ai validate page.json` — strict validation CLI
+

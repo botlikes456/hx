@@ -115,3 +115,19 @@
 ### Chores
 
 - **deps:** bump glob ([53953b9b](https://github.com/botlikes456/hx/commit/53953b9b2a8644675ba680fc382938d65f692679))
+
+## 0.1.5 — 2026-12-29
+
+### Features
+
+- **blocks:** add @hxbl/blocks package with app header and page header ([d63eb20c](https://github.com/botlikes456/hx/commit/d63eb20cda9d2b0d1d77b452bcd7ecd63ed77ba8))
+- **page:** add strict AI validation, compact vocabulary assets and CLI ([c21493ab](https://github.com/botlikes456/hx/commit/c21493aba8f42d80aa5ce3ddf44789e9473a70bd))
+
+### Fixes
+
+- **components:** remove default overflow hidden from layout containers ([37ca5fa0](https://github.com/botlikes456/hx/commit/37ca5fa0038b412b2bde831524b60785fd28aa35))
+- **components:** forward all DOM attributes in icon components ([92cb8456](https://github.com/botlikes456/hx/commit/92cb8456de1db32f47215384d32df8faeae75b20))
+
+### Refactoring
+
+- **docs:** replace @hxbl/blocks with customized components guide ([a9151b24](https://github.com/botlikes456/hx/commit/a9151b2456eac4991c2dc5406feb98c67b678972))

@@ -1,0 +1,88 @@
+# hx - React components
+
+Lightweight design-system driven React component libraries for enterprise applications. Language: th.
+
+- [บล็อก](/th/blog/overview.md): บทความและบันทึกเกี่ยวกับ HX
+- [ถ้าข้อมูลคือสถานะ หน้าคือ DSL และทั้งสแตกมุ่งเน้น AI ล่ะ?](/th/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): แนวคิดสี่ข้อของ HX — โมเดลรีแอกทีฟ การผูกอัตโนมัติ React แบบไม่มีสถานะ และ DSL ของหน้า — และเหตุใดจึงทำให้หน้าเว็บอ่านได้ทั้งโดยมนุษย์และ AI agent
+- [บันทึกการเปลี่ยนแปลง](/th/changelog/overview.md): บันทึกการเปิดตัวสำหรับ @hxbl/data, @hxbl/components และ @hxbl/page
+- [Actions](/th/components/actions.md)
+- [Alert](/th/components/alert.md)
+- [Badge](/th/components/badge.md)
+- [Box](/th/components/box.md)
+- [Button](/th/components/button.md)
+- [ButtonBar](/th/components/button-bar.md)
+- [Callout](/th/components/callout.md)
+- [Checkbox](/th/components/checkbox.md)
+- [แนวคิดร่วม](/th/components/common.md)
+- [แอตทริบิวต์ data-hx-*](/th/components/data-attributes.md)
+- [DateTimePicker](/th/components/date-time-picker.md)
+- [การออกแบบคอมโพเนนต์](/th/components/design.md)
+- [Flex](/th/components/flex.md)
+- [FormatInput](/th/components/format-input.md)
+- [Grid](/th/components/grid.md)
+- [Hooks](/th/components/hooks.md)
+- [การรองรับหลายภาษา (i18n)](/th/components/i18n.md)
+- [ไอคอน](/th/components/icons.md)
+- [Input](/th/components/input.md)
+- [Label](/th/components/label.md)
+- [MCheckbox](/th/components/mcheckbox.md)
+- [MRadio](/th/components/mradio.md)
+- [MSelect](/th/components/mselect.md)
+- [OptionsLabel](/th/components/options-label.md)
+- [Overlay](/th/components/overlay.md)
+- [@hxbl/components](/th/components/overview.md)
+- [Pagination](/th/components/pagination.md)
+- [Panel](/th/components/panel.md)
+- [คอมโพเนนต์ PenetrableBasic](/th/components/penetrable-basic.md)
+- [Popup](/th/components/popup.md)
+- [Radio](/th/components/radio.md)
+- [Select](/th/components/select.md)
+- [Separator](/th/components/separator.md)
+- [ระบบสไตล์](/th/components/styling.md)
+- [Table](/th/components/table.md)
+- [Tabs](/th/components/tabs.md)
+- [Textarea](/th/components/textarea.md)
+- [ธีม](/th/components/theming.md)
+- [Toast](/th/components/toast.md)
+- [Tooltip](/th/components/tooltip.md)
+- [Upload](/th/components/upload.md)
+- [ยูทิลิตี้](/th/components/utilities.md)
+- [WithCheck](/th/components/with-check.md)
+- [WithLabel](/th/components/with-label.md)
+- [แอปพลิเคชันที่แนะนำ](/th/concepts/applications.md): ที่ที่แนวทางโมเดลรีแอกทีฟคุ้มค่า และที่ที่ไม่ได้ผล
+- [การเปรียบเทียบ](/th/concepts/comparison.md): HX ต่างจากไลบรารีคอมโพเนนต์ทั่วไป ไลบรารี React และไลบรารี Vue/Angular อย่างไร
+- [ข้อจำกัด](/th/concepts/limitations.md): ข้อจำกัดของโมเดลรีแอกทีฟและวิธีออกแบบให้รับมือ
+- [การผูกโมเดล](/th/concepts/model-binding.md): โมเดลรีแอกทีฟทำงานอย่างไร และคอมโพเนนต์ HX ผูกกับมันอย่างไร
+- [ทำไมต้องใช้ข้อมูลรีแอกทีฟ](/th/concepts/overview.md): ปัญหาที่ HX แก้ด้วยการผูกคอมโพเนนต์เข้ากับโมเดลรีแอกทีฟร่วม
+- [รูปแบบขั้นสูง](/th/data/advanced.md)
+- [แนวคิดหลัก](/th/data/core-concepts.md)
+- [EventEmitter](/th/data/event-emitter.md)
+- [@hxbl/data](/th/data/overview.md)
+- [ยูทิลิตี้พาธ](/th/data/path-utilities.md)
+- [เอกสารอ้างอิง Reactive API](/th/data/reactive-api.md)
+- [การดำเนินการและโครงสร้าง](/th/page/actions-structure.md): ปุ่ม เมนูการดำเนินการ แถบปุ่ม แท็บ ตาราง และการแบ่งหน้า
+- [คำศัพท์สำหรับ AI](/th/page/ai-vocabulary.md): ไฟล์ manifest แบบคงที่ vocabulary.json สำหรับสร้างและตรวจสอบต้นไม้หน้าด้วย AI
+- [ตัวอย่างที่สมบูรณ์](/th/page/complete-sample.md): ตัวอย่าง @hxbl/page แบบสมบูรณ์และโต้ตอบได้ ที่รวมเลย์เอาต์ แบบฟอร์มรีแอกทีฟ การตรวจสอบความถูกต้อง แท็บ ตาราง การดำเนินการ และโอเวอร์เลย์
+- [แนวคิด](/th/page/concepts.md): วิธีที่ต้นไม้หน้า constructor พร็อพที่ใช้ร่วมกัน การผูกโมเดล และการตรวจสอบความถูกต้องทำงาน
+- [คอมโพเนนต์กำหนดเอง](/th/page/customized.md): ประกอบคอมโพเนนต์หน้าเพจแบบกำหนดเองด้วยโหนด @hxbl/page: ส่วนหัวแอป ส่วนหัวหน้า ฟุตเตอร์ติดล่าง และเปลือกหน้า
+- [การแสดงผล](/th/page/display.md): เลเบิล แบดจ์ คอลเอาต์ และเลเบิลตัวเลือก
+- [ช่องทางหลบหนี](/th/page/escape-hatch.md): เรนเดอร์คอมโพเนนต์ HX และคอมโพเนนต์ React ใดก็ได้ด้วย hxc และ rc
+- [อินพุตแบบฟอร์ม](/th/page/form-inputs.md): ตัวควบคุมแบบฟอร์มข้อความ แบบมีรูปแบบ หลายบรรทัด ช่องทำเครื่องหมาย และปุ่มตัวเลือก
+- [ตัวเลือกแบบฟอร์มและตัวเลือกวันที่](/th/page/form-options.md): กลุ่มตัวเลือก ตัวเลือกแบบดร็อปดาวน์ ตัวเลือกวันที่เวลา และการอัปโหลด
+- [เลย์เอาต์](/th/page/layout.md): รูทของหน้า คอนเทนเนอร์ flex และ grid กล่อง แผง ตัวคั่น อิลิเมนต์พื้นฐาน และไอคอน
+- [โอเวอร์เลย์](/th/page/overlays.md): เทมเพลตโอเวอร์เลย์ ไดอะล็อก ดรอว์เวอร์ การแจ้งเตือน และทอสต์
+- [@hxbl/page](/th/page/overview.md): DSL หน้าตาแบบต้นไม้ที่อ่านง่ายสำหรับระบบดีไซน์ HX
+- [รันไทม์และการตรวจสอบความถูกต้อง](/th/page/runtime.md): validatePage, renderRoot, renderPage และรันไทม์หน้าของแพ็กเกจที่ส่งออก
+
+## AI assets (ship with @hxbl/page)
+
+- `node_modules/@hxbl/page/AGENTS.md` — agent checklist
+- `node_modules/@hxbl/page/dist/ai/bootstrap.md` — compact MUST/SHOULD rules, output modes and workflow
+- `node_modules/@hxbl/page/dist/ai/nodes/index.json` then `nodes/<name>.json` — resolved per-node fields
+- `node_modules/@hxbl/page/dist/ai/patterns/index.json` then `patterns/<name>.json` — recipes and workflows
+- `node_modules/@hxbl/page/dist/ai/reference.json` — exact metrics and behavior rules
+- `node_modules/@hxbl/page/dist/ai/page-examples.json` — complete design JSON -> DSL examples
+- `node_modules/@hxbl/page/dist/ai/api/index.json` then `api/<package>.json` — runtime export catalog
+- `node_modules/@hxbl/page/dist/ai/schema.json` — JSON Schema for JSON page trees
+- `npx hx-page-ai validate page.json` — strict validation CLI
+

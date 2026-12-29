@@ -1,0 +1,88 @@
+# hx - React components
+
+Lightweight design-system driven React component libraries for enterprise applications. Language: ko.
+
+- [블로그](/ko/blog/overview.md): HX에 관한 아티클과 노트.
+- [데이터가 상태이고, 페이지가 DSL이며, 전체 스택이 AI 지향이라면?](/ko/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): HX의 네 가지 아이디어 — 반응형 모델, 자동 바인딩, 상태 없는 React, 페이지 DSL — 와 이것이 페이지를 사람과 AI 에이전트 모두가 읽을 수 있게 만드는 이유.
+- [변경 로그](/ko/changelog/overview.md): @hxbl/data, @hxbl/components, @hxbl/page의 릴리스 노트.
+- [Actions](/ko/components/actions.md)
+- [Alert](/ko/components/alert.md)
+- [Badge](/ko/components/badge.md)
+- [Box](/ko/components/box.md)
+- [Button](/ko/components/button.md)
+- [ButtonBar](/ko/components/button-bar.md)
+- [Callout](/ko/components/callout.md)
+- [Checkbox](/ko/components/checkbox.md)
+- [공통 개념](/ko/components/common.md)
+- [data-hx-* 속성](/ko/components/data-attributes.md)
+- [DateTimePicker](/ko/components/date-time-picker.md)
+- [컴포넌트 설계](/ko/components/design.md)
+- [Flex](/ko/components/flex.md)
+- [FormatInput](/ko/components/format-input.md)
+- [Grid](/ko/components/grid.md)
+- [Hooks](/ko/components/hooks.md)
+- [국제화 (i18n)](/ko/components/i18n.md)
+- [아이콘](/ko/components/icons.md)
+- [Input](/ko/components/input.md)
+- [Label](/ko/components/label.md)
+- [MCheckbox](/ko/components/mcheckbox.md)
+- [MRadio](/ko/components/mradio.md)
+- [MSelect](/ko/components/mselect.md)
+- [OptionsLabel](/ko/components/options-label.md)
+- [Overlay](/ko/components/overlay.md)
+- [@hxbl/components](/ko/components/overview.md)
+- [Pagination](/ko/components/pagination.md)
+- [Panel](/ko/components/panel.md)
+- [PenetrableBasic 컴포넌트](/ko/components/penetrable-basic.md)
+- [Popup](/ko/components/popup.md)
+- [Radio](/ko/components/radio.md)
+- [Select](/ko/components/select.md)
+- [Separator](/ko/components/separator.md)
+- [스타일링 시스템](/ko/components/styling.md)
+- [Table](/ko/components/table.md)
+- [Tabs](/ko/components/tabs.md)
+- [Textarea](/ko/components/textarea.md)
+- [테마](/ko/components/theming.md)
+- [Toast](/ko/components/toast.md)
+- [Tooltip](/ko/components/tooltip.md)
+- [Upload](/ko/components/upload.md)
+- [유틸리티](/ko/components/utilities.md)
+- [WithCheck](/ko/components/with-check.md)
+- [WithLabel](/ko/components/with-label.md)
+- [권장 적용 사례](/ko/concepts/applications.md): 반응형 모델 접근 방식이 효과를 발휘하는 곳과 그렇지 않은 곳.
+- [비교](/ko/concepts/comparison.md): HX가 일반 컴포넌트 라이브러리, React 라이브러리, Vue/Angular 라이브러리와 다른 점.
+- [한계](/ko/concepts/limitations.md): 반응형 모델의 제약 사항과 이를 피해 설계하는 방법.
+- [모델 바인딩](/ko/concepts/model-binding.md): 반응형 모델이 동작하는 방식과 HX 컴포넌트가 모델에 바인딩되는 방식.
+- [왜 반응형 데이터인가](/ko/concepts/overview.md): HX가 컴포넌트를 공유 반응형 모델에 바인딩하여 해결하는 문제.
+- [고급 패턴](/ko/data/advanced.md)
+- [핵심 개념](/ko/data/core-concepts.md)
+- [EventEmitter](/ko/data/event-emitter.md)
+- [@hxbl/data](/ko/data/overview.md)
+- [경로 유틸리티](/ko/data/path-utilities.md)
+- [Reactive API 레퍼런스](/ko/data/reactive-api.md)
+- [액션과 구조](/ko/page/actions-structure.md): 버튼, 액션 메뉴, 버튼 바, 탭, 테이블, 페이지네이션.
+- [AI 어휘](/ko/page/ai-vocabulary.md): @hxbl/page/ai/vocabulary.json, 스키마, 가이드, 패턴.
+- [완성 예제](/ko/page/complete-sample.md): 레이아웃, 반응형 폼, 검증, 탭, 테이블, 액션, 오버레이를 결합한 완전한 대화형 @hxbl/page 예제.
+- [개념](/ko/page/concepts.md): 페이지 트리, 생성자, 공유 prop, 모델 바인딩, 검증이 동작하는 방식.
+- [사용자 정의 컴포넌트](/ko/page/customized.md): @hxbl/page 노드로 앱 헤더, 페이지 헤더, 하단 고정 푸터, 페이지 셸 같은 사용자 정의 컴포넌트를 조립합니다.
+- [표시](/ko/page/display.md): 레이블, 배지, 콜아웃, 옵션 레이블.
+- [탈출구](/ko/page/escape-hatch.md): hxc와 rc로 HX 컴포넌트와 임의의 React 컴포넌트를 렌더링합니다.
+- [폼 입력](/ko/page/form-inputs.md): 텍스트, 형식, 여러 줄, 체크박스, 라디오 폼 컨트롤.
+- [폼 옵션과 피커](/ko/page/form-options.md): 옵션 그룹, 셀렉트, 날짜시간 피커, 업로드.
+- [레이아웃](/ko/page/layout.md): 페이지 루트, flex와 grid 컨테이너, 박스, 패널, 구분선, 기본 요소, 아이콘.
+- [오버레이](/ko/page/overlays.md): 오버레이 템플릿, 대화상자, 드로어, 경고, 토스트.
+- [@hxbl/page](/ko/page/overview.md): HX 디자인 시스템을 위한 읽기 쉬운 트리 모양 페이지 DSL.
+- [런타임과 검증](/ko/page/runtime.md): validatePage, renderRoot, renderPage 및 export된 페이지 런타임.
+
+## AI assets (ship with @hxbl/page)
+
+- `node_modules/@hxbl/page/AGENTS.md` — agent checklist
+- `node_modules/@hxbl/page/dist/ai/bootstrap.md` — compact MUST/SHOULD rules, output modes and workflow
+- `node_modules/@hxbl/page/dist/ai/nodes/index.json` then `nodes/<name>.json` — resolved per-node fields
+- `node_modules/@hxbl/page/dist/ai/patterns/index.json` then `patterns/<name>.json` — recipes and workflows
+- `node_modules/@hxbl/page/dist/ai/reference.json` — exact metrics and behavior rules
+- `node_modules/@hxbl/page/dist/ai/page-examples.json` — complete design JSON -> DSL examples
+- `node_modules/@hxbl/page/dist/ai/api/index.json` then `api/<package>.json` — runtime export catalog
+- `node_modules/@hxbl/page/dist/ai/schema.json` — JSON Schema for JSON page trees
+- `npx hx-page-ai validate page.json` — strict validation CLI
+

@@ -1,0 +1,88 @@
+# hx - React components
+
+Lightweight design-system driven React component libraries for enterprise applications. Language: vi.
+
+- [Blog](/vi/blog/overview.md): Các bài viết và ghi chú về HX.
+- [Nếu dữ liệu là state, trang là DSL và toàn bộ stack hướng tới AI thì sao?](/vi/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): Bốn ý tưởng của HX — mô hình reactive, tự động liên kết, React không trạng thái và DSL trang — và vì sao chúng giúp trang dễ đọc với cả con người lẫn AI agent.
+- [Nhật ký thay đổi](/vi/changelog/overview.md): Ghi chú phát hành cho @hxbl/data, @hxbl/components và @hxbl/page.
+- [Actions](/vi/components/actions.md)
+- [Alert](/vi/components/alert.md)
+- [Badge](/vi/components/badge.md)
+- [Box](/vi/components/box.md)
+- [Button](/vi/components/button.md)
+- [ButtonBar](/vi/components/button-bar.md)
+- [Callout](/vi/components/callout.md)
+- [Checkbox](/vi/components/checkbox.md)
+- [Khái niệm chung](/vi/components/common.md)
+- [Thuộc tính data-hx-*](/vi/components/data-attributes.md)
+- [DateTimePicker](/vi/components/date-time-picker.md)
+- [Thiết kế thành phần](/vi/components/design.md)
+- [Flex](/vi/components/flex.md)
+- [FormatInput](/vi/components/format-input.md)
+- [Grid](/vi/components/grid.md)
+- [Hooks](/vi/components/hooks.md)
+- [Quốc tế hóa (i18n)](/vi/components/i18n.md)
+- [Biểu tượng](/vi/components/icons.md)
+- [Input](/vi/components/input.md)
+- [Label](/vi/components/label.md)
+- [MCheckbox](/vi/components/mcheckbox.md)
+- [MRadio](/vi/components/mradio.md)
+- [MSelect](/vi/components/mselect.md)
+- [OptionsLabel](/vi/components/options-label.md)
+- [Overlay](/vi/components/overlay.md)
+- [@hxbl/components](/vi/components/overview.md)
+- [Pagination](/vi/components/pagination.md)
+- [Panel](/vi/components/panel.md)
+- [Thành phần PenetrableBasic](/vi/components/penetrable-basic.md)
+- [Popup](/vi/components/popup.md)
+- [Radio](/vi/components/radio.md)
+- [Select](/vi/components/select.md)
+- [Separator](/vi/components/separator.md)
+- [Hệ thống styling](/vi/components/styling.md)
+- [Table](/vi/components/table.md)
+- [Tabs](/vi/components/tabs.md)
+- [Textarea](/vi/components/textarea.md)
+- [Tùy biến giao diện (Theming)](/vi/components/theming.md)
+- [Toast](/vi/components/toast.md)
+- [Tooltip](/vi/components/tooltip.md)
+- [Upload](/vi/components/upload.md)
+- [Tiện ích](/vi/components/utilities.md)
+- [WithCheck](/vi/components/with-check.md)
+- [WithLabel](/vi/components/with-label.md)
+- [Ứng dụng khuyến nghị](/vi/concepts/applications.md): Nơi cách tiếp cận mô hình reactive phát huy tác dụng và nơi nó không phù hợp.
+- [So sánh](/vi/concepts/comparison.md): Cách HX khác với các thư viện thành phần thông thường, thư viện React và thư viện Vue/Angular.
+- [Giới hạn](/vi/concepts/limitations.md): Các ràng buộc của mô hình reactive và cách thiết kế xoay quanh chúng.
+- [Liên kết model](/vi/concepts/model-binding.md): Cách mô hình reactive hoạt động và cách các thành phần HX liên kết với chúng.
+- [Tại sao dùng dữ liệu reactive](/vi/concepts/overview.md): Vấn đề mà HX giải quyết bằng cách liên kết các thành phần với một mô hình reactive dùng chung.
+- [Mẫu nâng cao](/vi/data/advanced.md)
+- [Khái niệm cốt lõi](/vi/data/core-concepts.md)
+- [EventEmitter](/vi/data/event-emitter.md)
+- [@hxbl/data](/vi/data/overview.md)
+- [Tiện ích đường dẫn](/vi/data/path-utilities.md)
+- [Tham chiếu API reactive](/vi/data/reactive-api.md)
+- [Hành động và cấu trúc](/vi/page/actions-structure.md): Nút, menu hành động, thanh nút, tab, bảng và phân trang.
+- [Từ vựng AI](/vi/page/ai-vocabulary.md): Tệp manifest tĩnh vocabulary.json để sinh và kiểm tra cây trang bằng AI.
+- [Ví dụ hoàn chỉnh](/vi/page/complete-sample.md): Một ví dụ @hxbl/page hoàn chỉnh, tương tác được, kết hợp bố cục, biểu mẫu reactive, kiểm tra hợp lệ, tab, bảng, hành động và overlay.
+- [Khái niệm](/vi/page/concepts.md): Cách cây trang, constructor, props dùng chung, liên kết model và kiểm tra hợp lệ hoạt động.
+- [Thành phần tùy chỉnh](/vi/page/customized.md): Kết hợp các thành phần trang tùy chỉnh: đầu trang ứng dụng, đầu trang trang, chân trang cố định và khung trang bằng các node @hxbl/page.
+- [Hiển thị](/vi/page/display.md): Label, badge, callout và options label.
+- [Lối thoát](/vi/page/escape-hatch.md): Render thành phần HX và thành phần React tùy ý với hxc và rc.
+- [Đầu vào biểu mẫu](/vi/page/form-inputs.md): Điều khiển biểu mẫu văn bản, định dạng, nhiều dòng, checkbox và radio.
+- [Tùy chọn biểu mẫu và bộ chọn](/vi/page/form-options.md): Nhóm tùy chọn, select, bộ chọn ngày giờ và upload.
+- [Bố cục](/vi/page/layout.md): Gốc trang, container flex và grid, box, panel, separator, phần tử cơ bản và biểu tượng.
+- [Lớp phủ](/vi/page/overlays.md): Mẫu overlay, hộp thoại, ngăn kéo, alert và toast.
+- [@hxbl/page](/vi/page/overview.md): DSL trang dạng cây, dễ đọc cho hệ thống thiết kế HX.
+- [Runtime và kiểm tra hợp lệ](/vi/page/runtime.md): validatePage, renderRoot, renderPage và runtime trang được xuất khẩu.
+
+## AI assets (ship with @hxbl/page)
+
+- `node_modules/@hxbl/page/AGENTS.md` — agent checklist
+- `node_modules/@hxbl/page/dist/ai/bootstrap.md` — compact MUST/SHOULD rules, output modes and workflow
+- `node_modules/@hxbl/page/dist/ai/nodes/index.json` then `nodes/<name>.json` — resolved per-node fields
+- `node_modules/@hxbl/page/dist/ai/patterns/index.json` then `patterns/<name>.json` — recipes and workflows
+- `node_modules/@hxbl/page/dist/ai/reference.json` — exact metrics and behavior rules
+- `node_modules/@hxbl/page/dist/ai/page-examples.json` — complete design JSON -> DSL examples
+- `node_modules/@hxbl/page/dist/ai/api/index.json` then `api/<package>.json` — runtime export catalog
+- `node_modules/@hxbl/page/dist/ai/schema.json` — JSON Schema for JSON page trees
+- `npx hx-page-ai validate page.json` — strict validation CLI
+

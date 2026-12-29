@@ -1,0 +1,88 @@
+# hx - React components
+
+Lightweight design-system driven React component libraries for enterprise applications. Language: nl.
+
+- [Blog](/nl/blog/overview.md): Artikelen en notities over HX.
+- [Wat als data de state waren, pagina's een DSL en de hele stack AI-georiënteerd was?](/nl/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): De vier ideeën van HX — een reactief model, automatische binding, stateless React en een pagina-DSL — en waarom ze pagina's leesbaar maken voor zowel mensen als AI-agenten.
+- [Wijzigingslog](/nl/changelog/overview.md): Release-opmerkingen voor @hxbl/data, @hxbl/components en @hxbl/page.
+- [Actions](/nl/components/actions.md)
+- [Alert](/nl/components/alert.md)
+- [Badge](/nl/components/badge.md)
+- [Box](/nl/components/box.md)
+- [Button](/nl/components/button.md)
+- [ButtonBar](/nl/components/button-bar.md)
+- [Callout](/nl/components/callout.md)
+- [Checkbox](/nl/components/checkbox.md)
+- [Algemene concepten](/nl/components/common.md)
+- [data-hx-*-attributen](/nl/components/data-attributes.md)
+- [DateTimePicker](/nl/components/date-time-picker.md)
+- [Componentontwerp](/nl/components/design.md)
+- [Flex](/nl/components/flex.md)
+- [FormatInput](/nl/components/format-input.md)
+- [Grid](/nl/components/grid.md)
+- [Hooks](/nl/components/hooks.md)
+- [Internationalisatie (i18n)](/nl/components/i18n.md)
+- [Iconen](/nl/components/icons.md)
+- [Input](/nl/components/input.md)
+- [Label](/nl/components/label.md)
+- [MCheckbox](/nl/components/mcheckbox.md)
+- [MRadio](/nl/components/mradio.md)
+- [MSelect](/nl/components/mselect.md)
+- [OptionsLabel](/nl/components/options-label.md)
+- [Overlay](/nl/components/overlay.md)
+- [@hxbl/components](/nl/components/overview.md)
+- [Pagination](/nl/components/pagination.md)
+- [Panel](/nl/components/panel.md)
+- [PenetrableBasic-componenten](/nl/components/penetrable-basic.md)
+- [Popup](/nl/components/popup.md)
+- [Radio](/nl/components/radio.md)
+- [Select](/nl/components/select.md)
+- [Separator](/nl/components/separator.md)
+- [Stijlsysteem](/nl/components/styling.md)
+- [Table](/nl/components/table.md)
+- [Tabs](/nl/components/tabs.md)
+- [Textarea](/nl/components/textarea.md)
+- [Thema's](/nl/components/theming.md)
+- [Toast](/nl/components/toast.md)
+- [Tooltip](/nl/components/tooltip.md)
+- [Upload](/nl/components/upload.md)
+- [Hulpmiddelen](/nl/components/utilities.md)
+- [WithCheck](/nl/components/with-check.md)
+- [WithLabel](/nl/components/with-label.md)
+- [Aanbevolen toepassingen](/nl/concepts/applications.md): Waar de reactieve-modelaanpak loont en waar niet.
+- [Vergelijking](/nl/concepts/comparison.md): Hoe HX verschilt van algemene componentbibliotheken, React-bibliotheken en Vue-/Angular-bibliotheken.
+- [Beperkingen](/nl/concepts/limitations.md): Beperkingen van het reactieve model en hoe je eromheen ontwerpt.
+- [Modelbinding](/nl/concepts/model-binding.md): Hoe reactieve modellen werken en hoe HX-componenten zich eraan binden.
+- [Waarom reactieve data](/nl/concepts/overview.md): Het probleem dat HX oplost door componenten aan een gedeeld reactief model te binden.
+- [Geavanceerde patronen](/nl/data/advanced.md)
+- [Kernconcepten](/nl/data/core-concepts.md)
+- [EventEmitter](/nl/data/event-emitter.md)
+- [@hxbl/data](/nl/data/overview.md)
+- [Padhulpmiddelen](/nl/data/path-utilities.md)
+- [Reactieve API-referentie](/nl/data/reactive-api.md)
+- [Acties en structuur](/nl/page/actions-structure.md): Knoppen, actiemenu's, knopbalken, tabbladen, tabellen en paginering.
+- [AI-vocabulaire](/nl/page/ai-vocabulary.md): Het statische vocabulary.json-manifest voor het genereren en valideren van paginabomen met AI.
+- [Volledig voorbeeld](/nl/page/complete-sample.md): Een compleet, interactief @hxbl/page-voorbeeld dat layout, reactieve formulieren, validatie, tabbladen, tabellen, acties en overlays combineert.
+- [Concepten](/nl/page/concepts.md): Hoe paginabomen, constructors, gedeelde props, modelbinding en validatie werken.
+- [Aangepaste componenten](/nl/page/customized.md): Aangepaste paginacomponenten samenstellen met @hxbl/page-nodes: applicatiekoptekst, paginakoptekst, vaste voettekst en pagina-shell.
+- [Weergave](/nl/page/display.md): Labels, badges, callouts en optielabels.
+- [Ontsnappingsmogelijkheden](/nl/page/escape-hatch.md): Render HX-componenten en willekeurige React-componenten met hxc en rc.
+- [Formulierinvoer](/nl/page/form-inputs.md): Tekst-, opgemaakte, meerregelige, checkbox- en radioformulierbesturingselementen.
+- [Formulieropties en keuzevelden](/nl/page/form-options.md): Optiegroepen, selects, datum-tijdkiezers en upload.
+- [Indeling](/nl/page/layout.md): Paginawortels, flex- en gridcontainers, boxes, panelen, scheidingslijnen, basiselementen en pictogrammen.
+- [Overlays](/nl/page/overlays.md): Overlaysjablonen, dialogen, drawers, alerts en toasts.
+- [@hxbl/page](/nl/page/overview.md): Een leesbare, boomvormige pagina-DSL voor het HX-designsysteem.
+- [Runtime en validatie](/nl/page/runtime.md): validatePage, renderRoot, renderPage en de geëxporteerde paginaruntime.
+
+## AI assets (ship with @hxbl/page)
+
+- `node_modules/@hxbl/page/AGENTS.md` — agent checklist
+- `node_modules/@hxbl/page/dist/ai/bootstrap.md` — compact MUST/SHOULD rules, output modes and workflow
+- `node_modules/@hxbl/page/dist/ai/nodes/index.json` then `nodes/<name>.json` — resolved per-node fields
+- `node_modules/@hxbl/page/dist/ai/patterns/index.json` then `patterns/<name>.json` — recipes and workflows
+- `node_modules/@hxbl/page/dist/ai/reference.json` — exact metrics and behavior rules
+- `node_modules/@hxbl/page/dist/ai/page-examples.json` — complete design JSON -> DSL examples
+- `node_modules/@hxbl/page/dist/ai/api/index.json` then `api/<package>.json` — runtime export catalog
+- `node_modules/@hxbl/page/dist/ai/schema.json` — JSON Schema for JSON page trees
+- `npx hx-page-ai validate page.json` — strict validation CLI
+

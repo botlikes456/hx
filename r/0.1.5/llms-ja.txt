@@ -1,0 +1,88 @@
+# hx - React components
+
+Lightweight design-system driven React component libraries for enterprise applications. Language: ja.
+
+- [ブログ](/ja/blog/overview.md): HX についての記事とメモ。
+- [もしデータが状態で、ページが DSL で、スタック全体が AI 志向だったら？](/ja/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): HX の 4 つのアイデア — リアクティブモデル、自動バインド、ステートレス React、ページ DSL — と、それらが人間と AI エージェントの両方にページを読みやすくする理由。
+- [変更履歴](/ja/changelog/overview.md): @hxbl/data、@hxbl/components、@hxbl/page のリリースノート。
+- [Actions](/ja/components/actions.md)
+- [Alert](/ja/components/alert.md)
+- [Badge](/ja/components/badge.md)
+- [Box](/ja/components/box.md)
+- [Button](/ja/components/button.md)
+- [ButtonBar](/ja/components/button-bar.md)
+- [Callout](/ja/components/callout.md)
+- [Checkbox](/ja/components/checkbox.md)
+- [共通概念](/ja/components/common.md)
+- [data-hx-* 属性](/ja/components/data-attributes.md)
+- [DateTimePicker](/ja/components/date-time-picker.md)
+- [コンポーネント設計](/ja/components/design.md)
+- [Flex](/ja/components/flex.md)
+- [FormatInput](/ja/components/format-input.md)
+- [Grid](/ja/components/grid.md)
+- [Hooks](/ja/components/hooks.md)
+- [国際化（i18n）](/ja/components/i18n.md)
+- [アイコン](/ja/components/icons.md)
+- [Input](/ja/components/input.md)
+- [Label](/ja/components/label.md)
+- [MCheckbox](/ja/components/mcheckbox.md)
+- [MRadio](/ja/components/mradio.md)
+- [MSelect](/ja/components/mselect.md)
+- [OptionsLabel](/ja/components/options-label.md)
+- [Overlay](/ja/components/overlay.md)
+- [@hxbl/components](/ja/components/overview.md)
+- [Pagination](/ja/components/pagination.md)
+- [Panel](/ja/components/panel.md)
+- [PenetrableBasic コンポーネント](/ja/components/penetrable-basic.md)
+- [Popup](/ja/components/popup.md)
+- [Radio](/ja/components/radio.md)
+- [Select](/ja/components/select.md)
+- [Separator](/ja/components/separator.md)
+- [スタイリングシステム](/ja/components/styling.md)
+- [Table](/ja/components/table.md)
+- [Tabs](/ja/components/tabs.md)
+- [Textarea](/ja/components/textarea.md)
+- [テーマ設定](/ja/components/theming.md)
+- [Toast](/ja/components/toast.md)
+- [Tooltip](/ja/components/tooltip.md)
+- [Upload](/ja/components/upload.md)
+- [ユーティリティ](/ja/components/utilities.md)
+- [WithCheck](/ja/components/with-check.md)
+- [WithLabel](/ja/components/with-label.md)
+- [推奨される用途](/ja/concepts/applications.md): リアクティブモデルのアプローチが効果を発揮する場面と、そうでない場面。
+- [比較](/ja/concepts/comparison.md): HX が一般的なコンポーネントライブラリ、React ライブラリ、Vue/Angular ライブラリとどう異なるか。
+- [制限事項](/ja/concepts/limitations.md): リアクティブモデルの制約と、それを回避する設計方法。
+- [モデルバインディング](/ja/concepts/model-binding.md): リアクティブモデルの仕組みと、HX コンポーネントがそれにバインドする方法。
+- [なぜリアクティブデータなのか](/ja/concepts/overview.md): コンポーネントを共有のリアクティブモデルにバインドすることで HX が解決する問題。
+- [応用パターン](/ja/data/advanced.md)
+- [コア概念](/ja/data/core-concepts.md)
+- [EventEmitter](/ja/data/event-emitter.md)
+- [@hxbl/data](/ja/data/overview.md)
+- [パスユーティリティ](/ja/data/path-utilities.md)
+- [リアクティブ API リファレンス](/ja/data/reactive-api.md)
+- [アクションと構造](/ja/page/actions-structure.md): ボタン、アクションメニュー、ボタンバー、タブ、テーブル、ページネーション。
+- [AI ボキャブラリ](/ja/page/ai-vocabulary.md): AI でページツリーを生成・検証するための静的な vocabulary.json マニフェスト。
+- [完全なサンプル](/ja/page/complete-sample.md): レイアウト、リアクティブフォーム、バリデーション、タブ、テーブル、アクション、オーバーレイを組み合わせた、完全でインタラクティブな @hxbl/page の例。
+- [概念](/ja/page/concepts.md): ページツリー、コンストラクター、共有 props、モデルバインディング、バリデーションの仕組み。
+- [カスタムコンポーネント](/ja/page/customized.md): @hxbl/page のノードでアプリヘッダー、ページヘッダー、固定フッター、ページシェルなどのカスタムコンポーネントを組み立てます。
+- [表示](/ja/page/display.md): ラベル、バッジ、コールアウト、オプションラベル。
+- [エスケープハッチ](/ja/page/escape-hatch.md): hxc と rc で HX コンポーネントや任意の React コンポーネントをレンダリングする。
+- [フォーム入力](/ja/page/form-inputs.md): テキスト、書式入力、複数行入力、チェックボックス、ラジオボタンのフォームコントロール。
+- [フォームオプションとピッカー](/ja/page/form-options.md): オプショングループ、セレクト、日時ピッカー、アップロード。
+- [レイアウト](/ja/page/layout.md): ページルート、flex と grid のコンテナ、box、panel、separator、basic 要素、アイコン。
+- [オーバーレイ](/ja/page/overlays.md): オーバーレイテンプレート、ダイアログ、ドロワー、アラート、トースト。
+- [@hxbl/page](/ja/page/overview.md): HX デザインシステムのための読みやすくツリー形状のページ DSL。
+- [ランタイムとバリデーション](/ja/page/runtime.md): validatePage、renderRoot、renderPage、およびエクスポートされるページランタイム。
+
+## AI assets (ship with @hxbl/page)
+
+- `node_modules/@hxbl/page/AGENTS.md` — agent checklist
+- `node_modules/@hxbl/page/dist/ai/bootstrap.md` — compact MUST/SHOULD rules, output modes and workflow
+- `node_modules/@hxbl/page/dist/ai/nodes/index.json` then `nodes/<name>.json` — resolved per-node fields
+- `node_modules/@hxbl/page/dist/ai/patterns/index.json` then `patterns/<name>.json` — recipes and workflows
+- `node_modules/@hxbl/page/dist/ai/reference.json` — exact metrics and behavior rules
+- `node_modules/@hxbl/page/dist/ai/page-examples.json` — complete design JSON -> DSL examples
+- `node_modules/@hxbl/page/dist/ai/api/index.json` then `api/<package>.json` — runtime export catalog
+- `node_modules/@hxbl/page/dist/ai/schema.json` — JSON Schema for JSON page trees
+- `npx hx-page-ai validate page.json` — strict validation CLI
+

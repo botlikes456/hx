@@ -1,0 +1,88 @@
+# hx - React components
+
+Lightweight design-system driven React component libraries for enterprise applications. Language: ru.
+
+- [Блог](/ru/blog/overview.md): Статьи и заметки о HX.
+- [Что, если данные — это состояние, страницы — DSL, а весь стек ориентирован на ИИ?](/ru/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): Четыре идеи HX — реактивная модель, автоматическая привязка, stateless React и DSL страниц — и почему благодаря им страницы понимают и люди, и ИИ-агенты.
+- [Журнал изменений](/ru/changelog/overview.md): Примечания к выпускам @hxbl/data, @hxbl/components и @hxbl/page.
+- [Actions](/ru/components/actions.md)
+- [Alert](/ru/components/alert.md)
+- [Badge](/ru/components/badge.md)
+- [Box](/ru/components/box.md)
+- [Button](/ru/components/button.md)
+- [ButtonBar](/ru/components/button-bar.md)
+- [Callout](/ru/components/callout.md)
+- [Checkbox](/ru/components/checkbox.md)
+- [Общие концепции](/ru/components/common.md)
+- [Атрибуты data-hx-*](/ru/components/data-attributes.md)
+- [DateTimePicker](/ru/components/date-time-picker.md)
+- [Дизайн компонентов](/ru/components/design.md)
+- [Flex](/ru/components/flex.md)
+- [FormatInput](/ru/components/format-input.md)
+- [Grid](/ru/components/grid.md)
+- [Hooks](/ru/components/hooks.md)
+- [Интернационализация (i18n)](/ru/components/i18n.md)
+- [Иконки](/ru/components/icons.md)
+- [Input](/ru/components/input.md)
+- [Label](/ru/components/label.md)
+- [MCheckbox](/ru/components/mcheckbox.md)
+- [MRadio](/ru/components/mradio.md)
+- [MSelect](/ru/components/mselect.md)
+- [OptionsLabel](/ru/components/options-label.md)
+- [Overlay](/ru/components/overlay.md)
+- [@hxbl/components](/ru/components/overview.md)
+- [Pagination](/ru/components/pagination.md)
+- [Panel](/ru/components/panel.md)
+- [Компоненты PenetrableBasic](/ru/components/penetrable-basic.md)
+- [Popup](/ru/components/popup.md)
+- [Radio](/ru/components/radio.md)
+- [Select](/ru/components/select.md)
+- [Separator](/ru/components/separator.md)
+- [Система стилей](/ru/components/styling.md)
+- [Table](/ru/components/table.md)
+- [Tabs](/ru/components/tabs.md)
+- [Textarea](/ru/components/textarea.md)
+- [Темизация](/ru/components/theming.md)
+- [Toast](/ru/components/toast.md)
+- [Tooltip](/ru/components/tooltip.md)
+- [Upload](/ru/components/upload.md)
+- [Утилиты](/ru/components/utilities.md)
+- [WithCheck](/ru/components/with-check.md)
+- [WithLabel](/ru/components/with-label.md)
+- [Рекомендуемые приложения](/ru/concepts/applications.md): Где подход с реактивной моделью окупается, а где нет.
+- [Сравнение](/ru/concepts/comparison.md): Чем HX отличается от обычных библиотек компонентов, React-библиотек и библиотек для Vue/Angular.
+- [Ограничения](/ru/concepts/limitations.md): Ограничения реактивной модели и как проектировать с их учётом.
+- [Привязка модели](/ru/concepts/model-binding.md): Как работают реактивные модели и как компоненты HX привязываются к ним.
+- [Почему реактивные данные](/ru/concepts/overview.md): Проблема, которую HX решает привязкой компонентов к общей реактивной модели.
+- [Расширенные приёмы](/ru/data/advanced.md)
+- [Основные концепции](/ru/data/core-concepts.md)
+- [EventEmitter](/ru/data/event-emitter.md)
+- [@hxbl/data](/ru/data/overview.md)
+- [Утилиты путей](/ru/data/path-utilities.md)
+- [Справочник реактивного API](/ru/data/reactive-api.md)
+- [Действия и структура](/ru/page/actions-structure.md): Кнопки, меню действий, панели кнопок, вкладки, таблицы и пагинация.
+- [AI-словарь](/ru/page/ai-vocabulary.md): Статический манифест vocabulary.json для генерации и валидации деревьев страниц с помощью AI.
+- [Полный пример](/ru/page/complete-sample.md): Полный интерактивный пример @hxbl/page, объединяющий разметку, реактивные формы, валидацию, вкладки, таблицы, действия и overlay.
+- [Концепции](/ru/page/concepts.md): Как устроены деревья страниц, конструкторы, общие пропсы, привязка модели и валидация.
+- [Пользовательские компоненты](/ru/page/customized.md): Сборка пользовательских компонентов страницы из узлов @hxbl/page: заголовок приложения, заголовок страницы, фиксированный подвал и оболочка страницы.
+- [Отображение](/ru/page/display.md): Подписи, бейджи, баннеры-призывы и подписи опций.
+- [Обходные механизмы](/ru/page/escape-hatch.md): Отрисовка компонентов HX и произвольных React-компонентов с помощью hxc и rc.
+- [Поля форм](/ru/page/form-inputs.md): Текстовые, форматированные, многострочные поля, флажки и радиокнопки.
+- [Опции форм и выбор](/ru/page/form-options.md): Группы опций, списки выбора, выбор даты и времени и загрузка файлов.
+- [Разметка](/ru/page/layout.md): Корни страниц, контейнеры flex и grid, боксы, панели, разделители, базовые элементы и иконки.
+- [Оверлеи](/ru/page/overlays.md): Шаблоны оверлеев, диалоги, выдвижные панели, предупреждения и уведомления.
+- [@hxbl/page](/ru/page/overview.md): Читаемый древовидный DSL страниц для дизайн-системы HX.
+- [Среда выполнения и валидация](/ru/page/runtime.md): validatePage, renderRoot, renderPage и экспортируемая среда выполнения страниц.
+
+## AI assets (ship with @hxbl/page)
+
+- `node_modules/@hxbl/page/AGENTS.md` — agent checklist
+- `node_modules/@hxbl/page/dist/ai/bootstrap.md` — compact MUST/SHOULD rules, output modes and workflow
+- `node_modules/@hxbl/page/dist/ai/nodes/index.json` then `nodes/<name>.json` — resolved per-node fields
+- `node_modules/@hxbl/page/dist/ai/patterns/index.json` then `patterns/<name>.json` — recipes and workflows
+- `node_modules/@hxbl/page/dist/ai/reference.json` — exact metrics and behavior rules
+- `node_modules/@hxbl/page/dist/ai/page-examples.json` — complete design JSON -> DSL examples
+- `node_modules/@hxbl/page/dist/ai/api/index.json` then `api/<package>.json` — runtime export catalog
+- `node_modules/@hxbl/page/dist/ai/schema.json` — JSON Schema for JSON page trees
+- `npx hx-page-ai validate page.json` — strict validation CLI
+

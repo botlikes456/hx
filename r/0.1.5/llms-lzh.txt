@@ -1,0 +1,88 @@
+# hx - React components
+
+Lightweight design-system driven React component libraries for enterprise applications. Language: lzh.
+
+- [文集](/lzh/blog/overview.md): 论 HX 之文与札记。
+- [若数据为态，页面为式，全栈皆向 AI 而构，则何如？](/lzh/blog/what-if-data-were-the-state-pages-were-a-dsl-ai-oriented.md): HX 之四义——响应式模型、自动绑定、无态 React 与页面 DSL——及其何以令页面既为人所读，亦为 AI agent 所读。
+- [更定录](/lzh/changelog/overview.md): 为 @hxbl/data、@hxbl/components 与 @hxbl/page 之发布记。
+- [操作菜单](/lzh/components/actions.md)
+- [警示](/lzh/components/alert.md)
+- [徽记](/lzh/components/badge.md)
+- [匣](/lzh/components/box.md)
+- [按钮](/lzh/components/button.md)
+- [按钮栏](/lzh/components/button-bar.md)
+- [提示](/lzh/components/callout.md)
+- [复选框](/lzh/components/checkbox.md)
+- [通义](/lzh/components/common.md)
+- [data-hx-* 属性](/lzh/components/data-attributes.md)
+- [日期时择器](/lzh/components/date-time-picker.md)
+- [组件之制](/lzh/components/design.md)
+- [弹性布陈](/lzh/components/flex.md)
+- [格式化输入](/lzh/components/format-input.md)
+- [网格布陈](/lzh/components/grid.md)
+- [钩子](/lzh/components/hooks.md)
+- [国际化（i18n）](/lzh/components/i18n.md)
+- [图标](/lzh/components/icons.md)
+- [输入](/lzh/components/input.md)
+- [标签](/lzh/components/label.md)
+- [多选复选框](/lzh/components/mcheckbox.md)
+- [单选组](/lzh/components/mradio.md)
+- [多选器](/lzh/components/mselect.md)
+- [选项标签](/lzh/components/options-label.md)
+- [浮幕](/lzh/components/overlay.md)
+- [@hxbl/components](/lzh/components/overview.md)
+- [分页](/lzh/components/pagination.md)
+- [面板](/lzh/components/panel.md)
+- [语义组件](/lzh/components/penetrable-basic.md)
+- [弹出](/lzh/components/popup.md)
+- [单选框](/lzh/components/radio.md)
+- [择器](/lzh/components/select.md)
+- [分隔](/lzh/components/separator.md)
+- [文饰](/lzh/components/styling.md)
+- [表](/lzh/components/table.md)
+- [标签页](/lzh/components/tabs.md)
+- [多行文](/lzh/components/textarea.md)
+- [主题](/lzh/components/theming.md)
+- [轻示](/lzh/components/toast.md)
+- [提示](/lzh/components/tooltip.md)
+- [上传](/lzh/components/upload.md)
+- [器用](/lzh/components/utilities.md)
+- [校验](/lzh/components/with-check.md)
+- [附标签](/lzh/components/with-label.md)
+- [所宜](/lzh/concepts/applications.md): 响应式模型之法，宜于何处，不宜于何处。
+- [较论](/lzh/concepts/comparison.md): HX 与通组件库、React 库及 Vue/Angular 库之别。
+- [所限](/lzh/concepts/limitations.md): 响应式模型之约束，及何以设计以避之。
+- [模型系属](/lzh/concepts/model-binding.md): 响应式模型如何运作，及 HX 组件何以系之。
+- [响应式数据之由](/lzh/concepts/overview.md): HX 系组件于共用响应式模型，所解之难也。
+- [进阶之法](/lzh/data/advanced.md)
+- [要义](/lzh/data/core-concepts.md)
+- [EventEmitter](/lzh/data/event-emitter.md)
+- [@hxbl/data](/lzh/data/overview.md)
+- [路径之器](/lzh/data/path-utilities.md)
+- [响应式 API 考](/lzh/data/reactive-api.md)
+- [动作与结构](/lzh/page/actions-structure.md): 按钮、操作菜单、按钮栏、标签页、表与分页。
+- [AI 词表](/lzh/page/ai-vocabulary.md): 供 AI 生成与校验页面树之静态 vocabulary.json 清单。
+- [全例](/lzh/page/complete-sample.md): 一完整可交互之 @hxbl/page 示例，合布陈、响应式表单、校验、标签页、表、动作及浮层于一页。
+- [义理](/lzh/page/concepts.md): 页面树、构造子、共享属性、模型系属与校验之运作。
+- [自定之器](/lzh/page/customized.md): 以 @hxbl/page 之节点组合自定页面之器：应用题首、页面题首、底栏常驻之举，及页面之壳。
+- [陈列](/lzh/page/display.md): 标签、徽记、提示与选项标签。
+- [旁门](/lzh/page/escape-hatch.md): 以 hxc 与 rc 渲染 HX 组件及任意的 React 组件。
+- [文牍](/lzh/page/form-inputs.md): 文本、格式化、多行文、复选框与单选框之表单控件。
+- [选器](/lzh/page/form-options.md): 选项组、择器、日期时择器与上传。
+- [布陈](/lzh/page/layout.md): 页根、弹性与网格容器、匣、面板、分隔、基本元素与图标。
+- [浮幕](/lzh/page/overlays.md): 浮幕模板、对话框、抽屉、警示与轻示。
+- [@hxbl/page](/lzh/page/overview.md): 为 HX 设计系统而设、可读而树形之页面 DSL。
+- [行时与校验](/lzh/page/runtime.md): validatePage、renderRoot、renderPage 及所出之页面运行时。
+
+## AI assets (ship with @hxbl/page)
+
+- `node_modules/@hxbl/page/AGENTS.md` — agent checklist
+- `node_modules/@hxbl/page/dist/ai/bootstrap.md` — compact MUST/SHOULD rules, output modes and workflow
+- `node_modules/@hxbl/page/dist/ai/nodes/index.json` then `nodes/<name>.json` — resolved per-node fields
+- `node_modules/@hxbl/page/dist/ai/patterns/index.json` then `patterns/<name>.json` — recipes and workflows
+- `node_modules/@hxbl/page/dist/ai/reference.json` — exact metrics and behavior rules
+- `node_modules/@hxbl/page/dist/ai/page-examples.json` — complete design JSON -> DSL examples
+- `node_modules/@hxbl/page/dist/ai/api/index.json` then `api/<package>.json` — runtime export catalog
+- `node_modules/@hxbl/page/dist/ai/schema.json` — JSON Schema for JSON page trees
+- `npx hx-page-ai validate page.json` — strict validation CLI
+
