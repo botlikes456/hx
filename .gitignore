@@ -9,6 +9,9 @@
 # Claude
 .claude
 
+# Local design docs and notes
+/docs/
+
 # Logs
 logs
 *.log
@@ -117,6 +120,7 @@ dist-ssr
 
 # Vite dependency cache (Vite 8 writes it to the project root)
 .vite/
+.vitest/
 
 # vitepress build output
 **/.vitepress/dist
