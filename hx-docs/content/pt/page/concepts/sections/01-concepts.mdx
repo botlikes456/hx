@@ -126,7 +126,7 @@ Notas de aplicabilidade:
 - Componentes `HxStdProps` adicionam `$visible` + `$change`; `HxEditProps` adiciona `$disabled`; campos somente leitura adicionam `$readonly`; componentes de formulário de campo único adicionam `$model`/`$field` com `$field` obrigatório.
 - `HxCommonProps` adiciona as props de tamanho, espaçamento, borda e posicionamento de célula; os nós também podem aceitar os grupos DOM e `$tooltip` conforme listado em seu conjunto de campos.
 - `$disabled` está ausente em `flex`, `grid`, `panel`, `tabs`, `table` e `pagination`. Nós de overlay não aceitam tokens de tamanho/espaçamento; eles expõem campos específicos de overlay em vez disso.
-- Elementos `basic` aceitam apenas `$model` e os grupos DOM; `icon` aceita apenas margens, `$style` e `data-hx-*` `$attrs`.
+- Elementos `basic` aceitam apenas `$model` e os grupos DOM; `icon` aceita apenas margens, `$style` e `data-*` `$attrs`.
 - A propagação de `$model` passa por `flex`, `grid`, `box`, `panel`, `tabs` e `basic`. Um `$model` explícito do filho substitui o herdado. Modelos de overlay recebem o modelo passado a `context.overlay.show(id, model)`.
 
 ### Formas de estado reativo

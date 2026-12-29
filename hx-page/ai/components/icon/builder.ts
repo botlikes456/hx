@@ -11,7 +11,7 @@ export const iconSpec: NodeSpec = {
 	authoring: {
 		factories: ['icon'],
 		call: 'icon(name, options?) — name is one of the HxIconName presets.',
-		notes: 'Icons accept margins, $style and data-* $attrs only; they do not support HxCommonProps, $visible, tools or event handlers. Use icons as content inside buttons, labels or callouts.',
+		notes: 'Icons accept margins, $style and $attrs (DOM attributes including data-*); they do not support HxCommonProps, $visible, tools or event handlers. Use icons as content inside buttons, labels or callouts.',
 		examples: [
 			'icon(\'info\')',
 			'icon(\'caret-down\', {marginL: 4})',

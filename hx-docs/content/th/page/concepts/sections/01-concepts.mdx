@@ -126,7 +126,7 @@ $tooltip: {content: label('Rich tooltip content'), position: 'top-left', showDel
 - คอมโพเนนต์ `HxStdProps` เพิ่ม `$visible` + `$change`; `HxEditProps` เพิ่ม `$disabled`; ฟิลด์อ่านอย่างเดียวเพิ่ม `$readonly`; คอมโพเนนต์ฟอร์มฟิลด์เดียวเพิ่ม `$model`/`$field` โดย `$field` จำเป็น
 - `HxCommonProps` เพิ่มพร็อพขนาด ระยะห่าง เส้นขอบ และการวางเซลล์; โหนดอาจรับ DOM groups และ `$tooltip` ตามที่ระบุในชุดฟิลด์
 - `$disabled` ไม่มีบน `flex`, `grid`, `panel`, `tabs`, `table` และ `pagination` โหนดโอเวอร์เลย์ไม่รับโทเคนขนาด/ระยะห่าง; พวกมันเปิดเผยฟิลด์เฉพาะโอเวอร์เลย์แทน
-- อิลิเมนต์ `basic` รับเฉพาะ `$model` และ DOM groups; `icon` รับเฉพาะ margin, `$style` และ `data-hx-*` `$attrs` เท่านั้น
+- อิลิเมนต์ `basic` รับเฉพาะ `$model` และ DOM groups; `icon` รับเฉพาะ margin, `$style` และ `data-*` `$attrs` เท่านั้น
 - การส่งต่อ `$model` ผ่าน `flex`, `grid`, `box`, `panel`, `tabs` และ `basic` `$model` ของลูกราชัดเจนจะแทนที่ค่าที่สืบทอด เทมเพลตโอเวอร์เลย์ได้รับโมเดลที่ส่งไปยัง `context.overlay.show(id, model)`
 
 ### รูปแบบสถานะรีแอกทีฟ

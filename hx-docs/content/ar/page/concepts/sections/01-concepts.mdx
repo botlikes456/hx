@@ -126,7 +126,7 @@ $tooltip: {content: label('Rich tooltip content'), position: 'top-left', showDel
 - تضيف مكوّنات `HxStdProps` الخاصيتين `$visible` + `$change`؛ وتضيف `HxEditProps` الخاصية `$disabled`؛ وتضيف حقول القراءة فقط `$readonly`؛ وتضيف مكوّنات النماذج أحادية الحقل `$model`/`$field` مع كون `$field` مطلوبًا.
 - تضيف `HxCommonProps` خصائص الحجم والمسافة والحدود وموضع الخلية؛ وقد تقبل العقد أيضًا مجموعات DOM و`$tooltip` كما هو مدرج في مجموعة حقولها.
 - `$disabled` غائبة في `flex` و`grid` و`panel` و`tabs` و`table` و`pagination`. لا تأخذ عقد التراكب رموز الحجم/المسافة؛ بل تعرض حقولًا خاصة بالتراكب بدلًا من ذلك.
-- تقبل عناصر `basic` فقط `$model` ومجموعات DOM؛ وتقبل `icon` الهوامش و`$style` وسمات `data-hx-*` في `$attrs` فقط.
+- تقبل عناصر `basic` فقط `$model` ومجموعات DOM؛ وتقبل `icon` الهوامش و`$style` وسمات `data-*` في `$attrs` فقط.
 - يمر انتشار `$model` عبر `flex` و`grid` و`box` و`panel` و`tabs` و`basic`. تتجاوز `$model` الصريحة للابن الموروثة. تتلقى قوالب التراكب النموذج الممرر إلى `context.overlay.show(id, model)`.
 
 ### أشكال الحالة التفاعلية

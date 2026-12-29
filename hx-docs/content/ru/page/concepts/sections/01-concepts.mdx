@@ -126,7 +126,7 @@ $tooltip: {content: label('Rich tooltip content'), position: 'top-left', showDel
 - Компоненты `HxStdProps` добавляют `$visible` + `$change`; `HxEditProps` добавляет `$disabled`; поля только для чтения добавляют `$readonly`; односоставные формы-компоненты добавляют `$model`/`$field`, причём `$field` обязателен.
 - `HxCommonProps` добавляет пропсы размера, отступов, рамки и размещения ячейки; узлы также могут принимать DOM-группы и `$tooltip` согласно перечисленному для них набору полей.
 - `$disabled` отсутствует у `flex`, `grid`, `panel`, `tabs`, `table` и `pagination`. Узлы overlay не принимают токены размера и отступов; вместо этого они предоставляют поля, специфичные для overlay.
-- Элементы `basic` принимают только `$model` и DOM-группы; `icon` принимает только отступы, `$style` и `$attrs` вида `data-hx-*`.
+- Элементы `basic` принимают только `$model` и DOM-группы; `icon` принимает только отступы, `$style` и `$attrs` вида `data-*`.
 - `$model` передаётся сквозь `flex`, `grid`, `box`, `panel`, `tabs` и `basic`. Явный `$model` дочернего элемента переопределяет унаследованный. Шаблоны overlay получают модель, переданную в `context.overlay.show(id, model)`.
 
 ### Реактивные формы состояния

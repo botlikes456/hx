@@ -126,7 +126,7 @@ $tooltip: {content: label('Rich tooltip content'), position: 'top-left', showDel
 - `HxStdProps` コンポーネントは `$visible` + `$change` を追加します。`HxEditProps` は `$disabled` を追加します。読み取り専用フィールドは `$readonly` を追加します。単一フィールドのフォームコンポーネントは `$model`/`$field` を追加し、`$field` が必須です。
 - `HxCommonProps` はサイズ、間隔、ボーダー、セル配置の props を追加します。ノードはそのフィールドセットに列挙されている DOM グループと `$tooltip` も受け付ける場合があります。
 - `$disabled` は `flex`、`grid`、`panel`、`tabs`、`table`、`pagination` にはありません。オーバーレイノードはサイズ/間隔トークンを取らず、代わりにオーバーレイ固有のフィールドを公開します。
-- `basic` 要素は `$model` と DOM グループのみを受け付けます。`icon` はマージン、`$style`、`data-hx-*` の `$attrs` のみを受け付けます。
+- `basic` 要素は `$model` と DOM グループのみを受け付けます。`icon` はマージン、`$style`、`data-*` の `$attrs` のみを受け付けます。
 - `$model` の伝播は `flex`、`grid`、`box`、`panel`、`tabs`、`basic` を通ります。子の明示的な `$model` は継承されたものを上書きします。オーバーレイテンプレートは `context.overlay.show(id, model)` に渡されたモデルを受け取ります。
 
 ### リアクティブ状態の形式

@@ -126,7 +126,7 @@ Ghi chú áp dụng:
 - Các thành phần `HxStdProps` thêm `$visible` + `$change`; `HxEditProps` thêm `$disabled`; các trường chỉ đọc thêm `$readonly`; các thành phần biểu mẫu một trường thêm `$model`/`$field` với `$field` bắt buộc.
 - `HxCommonProps` thêm các prop kích thước, khoảng cách, border và vị trí ô; các node cũng có thể chấp nhận các nhóm DOM và `$tooltip` như liệt kê trong tập trường của chúng.
 - `$disabled` vắng mặt trên `flex`, `grid`, `panel`, `tabs`, `table` và `pagination`. Các node overlay không nhận token kích thước/khoảng cách; chúng phơi bày các trường đặc thù overlay thay thế.
-- Phần tử `basic` chỉ chấp nhận `$model` và các nhóm DOM; `icon` chỉ chấp nhận margin, `$style` và `$attrs` `data-hx-*`.
+- Phần tử `basic` chỉ chấp nhận `$model` và các nhóm DOM; `icon` chỉ chấp nhận margin, `$style` và `$attrs` `data-*`.
 - Cơ chế truyền `$model` đi qua `flex`, `grid`, `box`, `panel`, `tabs` và `basic`. `$model` tường minh của con ghi đè cái được kế thừa. Mẫu overlay nhận model được truyền cho `context.overlay.show(id, model)`.
 
 ### Dạng trạng thái reactive

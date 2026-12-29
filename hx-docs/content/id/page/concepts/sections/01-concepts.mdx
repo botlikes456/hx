@@ -126,7 +126,7 @@ Catatan penerapan:
 - Komponen `HxStdProps` menambahkan `$visible` + `$change`; `HxEditProps` menambahkan `$disabled`; field read-only menambahkan `$readonly`; komponen formulir satu-field menambahkan `$model`/`$field` dengan `$field` wajib.
 - `HxCommonProps` menambahkan prop ukuran, spasi, border, dan penempatan sel; node juga dapat menerima grup DOM dan `$tooltip` seperti yang dicantumkan pada kumpulan field-nya.
 - `$disabled` tidak ada pada `flex`, `grid`, `panel`, `tabs`, `table`, dan `pagination`. Node overlay tidak menerima token ukuran/spasi; node tersebut mengekspos field khusus overlay.
-- Elemen `basic` hanya menerima `$model` dan grup DOM; `icon` hanya menerima margin, `$style`, dan `data-hx-*` di `$attrs`.
+- Elemen `basic` hanya menerima `$model` dan grup DOM; `icon` hanya menerima margin, `$style`, dan `data-*` di `$attrs`.
 - Propagasi `$model` melewati `flex`, `grid`, `box`, `panel`, `tabs`, dan `basic`. `$model` anak eksplisit menimpa yang diwariskan. Templat overlay menerima model yang diteruskan ke `context.overlay.show(id, model)`.
 
 ### Bentuk state reaktif

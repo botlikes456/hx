@@ -126,7 +126,7 @@ Anwendungshinweise:
 - `HxStdProps`-Komponenten ergänzen `$visible` + `$change`; `HxEditProps` ergänzt `$disabled`; schreibgeschützte Felder ergänzen `$readonly`; Einzelfeld-Formularkomponenten ergänzen `$model`/`$field`, wobei `$field` erforderlich ist.
 - `HxCommonProps` ergänzt die Größen-, Abstands-, Rahmen- und Zellplatzierungs-Props; Knoten können außerdem die DOM-Gruppen und `$tooltip` akzeptieren, wie in ihrer Feldmenge aufgeführt.
 - `$disabled` fehlt bei `flex`, `grid`, `panel`, `tabs`, `table` und `pagination`. Overlay-Knoten nehmen keine Größen-/Abstands-Tokens an; sie stellen stattdessen overlay-spezifische Felder bereit.
-- `basic`-Elemente akzeptieren nur `$model` und die DOM-Gruppen; `icon` akzeptiert nur Margins, `$style` und `data-hx-*`-`$attrs`.
+- `basic`-Elemente akzeptieren nur `$model` und die DOM-Gruppen; `icon` akzeptiert nur Margins, `$style` und `data-*`-`$attrs`.
 - Die `$model`-Weitergabe läuft durch `flex`, `grid`, `box`, `panel`, `tabs` und `basic`. Ein ausdrückliches `$model` am Kind überschreibt das geerbte. Overlay-Vorlagen erhalten das Modell, das an `context.overlay.show(id, model)` übergeben wurde.
 
 ### Formen des reaktiven Zustands

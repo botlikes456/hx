@@ -1,5 +1,5 @@
-import type {CSSProperties} from 'react';
-import type {PageContentNode} from '../../../runtime';
+import type {CSSProperties, HTMLAttributes} from 'react';
+import type {PageContentNode, PageContentNodeAttrs} from '../../../runtime';
 
 export const ICON_NAMES = [
 	'archive', 'magnifying-glass', 'sort', 'sort-asc', 'sort-desc', 'filter', 'house', 'calendar', 'clock',
@@ -15,7 +15,7 @@ export const ICON_NAMES = [
 
 export type IconName = typeof ICON_NAMES[number];
 
-/** Options accepted by an icon node; icons only consume margins, style and data-* attributes. */
+/** Options accepted by an icon node; icons consume margins, style and attributes. */
 export interface IconOptions {
 	readonly marginT?: number;
 	readonly marginR?: number;
@@ -23,11 +23,8 @@ export interface IconOptions {
 	readonly marginL?: number;
 	/** Inline CSS of the svg element. */
 	readonly $style?: CSSProperties;
-	/** Pass-through data-hx-* attributes of the svg element; `emptyValued` lists data-hx-* names written as empty strings. */
-	readonly $attrs?:
-		| (Readonly<Record<`data-hx-${string}`, string | number | boolean | bigint>>
-		& { readonly emptyValued?: ReadonlyArray<`data-hx-${string}`> })
-		| ReadonlyArray<`data-hx-${string}`>;
+	/** Pass-through DOM attributes of the svg element, including `data-*`; `emptyValued` lists attributes written as empty strings. */
+	readonly $attrs?: PageContentNodeAttrs<HTMLElement, HTMLAttributes<HTMLElement>, object>;
 }
 
 /** Icon element. */

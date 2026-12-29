@@ -126,7 +126,7 @@ $tooltip: {content: label('Rich tooltip content'), position: 'top-left', showDel
 - `HxStdProps` 컴포넌트는 `$visible` + `$change`를 추가하고, `HxEditProps`는 `$disabled`를 추가하며, 읽기 전용 필드는 `$readonly`를 추가하고, 단일 필드 폼 컴포넌트는 `$field`가 필수인 `$model`/`$field`를 추가합니다.
 - `HxCommonProps`는 크기, 간격, 테두리, 셀 배치 prop을 추가합니다. 노드는 필드 집합에 나열된 대로 DOM 그룹과 `$tooltip`도 받을 수 있습니다.
 - `$disabled`는 `flex`, `grid`, `panel`, `tabs`, `table`, `pagination`에 없습니다. 오버레이 노드는 크기/간격 토큰을 받지 않으며 대신 오버레이 전용 필드를 노출합니다.
-- `basic` 요소는 `$model`과 DOM 그룹만 받고, `icon`은 마진, `$style`, `data-hx-*` `$attrs`만 받습니다.
+- `basic` 요소는 `$model`과 DOM 그룹만 받고, `icon`은 마진, `$style`, `data-*` `$attrs`만 받습니다.
 - `$model` 전파는 `flex`, `grid`, `box`, `panel`, `tabs`, `basic`을 통과합니다. 명시적 자식 `$model`은 상속된 것을 재정의합니다. 오버레이 템플릿은 `context.overlay.show(id, model)`에 전달된 모델을 받습니다.
 
 ### 반응형 상태 형식

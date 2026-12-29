@@ -126,7 +126,7 @@ Remarques d'applicabilité :
 - Les composants `HxStdProps` ajoutent `$visible` + `$change` ; `HxEditProps` ajoute `$disabled` ; les champs en lecture seule ajoutent `$readonly` ; les composants de formulaire à champ unique ajoutent `$model`/`$field` avec `$field` requis.
 - `HxCommonProps` ajoute les props de taille, d'espacement, de bordure et de placement de cellule ; les nœuds peuvent aussi accepter les groupes DOM et `$tooltip` tels qu'indiqués dans leur ensemble de champs.
 - `$disabled` est absent de `flex`, `grid`, `panel`, `tabs`, `table` et `pagination`. Les nœuds de superposition ne prennent pas les jetons de taille/espacement ; ils exposent à la place des champs propres aux superpositions.
-- Les éléments `basic` acceptent uniquement `$model` et les groupes DOM ; `icon` accepte uniquement les marges, `$style` et les `$attrs` `data-hx-*`.
+- Les éléments `basic` acceptent uniquement `$model` et les groupes DOM ; `icon` accepte uniquement les marges, `$style` et les `$attrs` `data-*`.
 - La propagation de `$model` passe par `flex`, `grid`, `box`, `panel`, `tabs` et `basic`. Un `$model` enfant explicite remplace celui hérité. Les modèles de superposition reçoivent le modèle transmis à `context.overlay.show(id, model)`.
 
 ### Formes d'état réactif

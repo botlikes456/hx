@@ -126,7 +126,7 @@ Applicability notes:
 - `HxStdProps` components add `$visible` + `$change`; `HxEditProps` adds `$disabled`; read-only fields add `$readonly`; single-field form components add `$model`/`$field` with `$field` required.
 - `HxCommonProps` adds the size, spacing, border and cell-placement props; nodes may also accept the DOM groups and `$tooltip` as listed on their field set.
 - `$disabled` is absent on `flex`, `grid`, `panel`, `tabs`, `table` and `pagination`. Overlay nodes do not take size/spacing tokens; they expose overlay-specific fields instead.
-- `basic` elements accept only `$model` and the DOM groups; `icon` accepts margins, `$style` and `data-hx-*` `$attrs` only.
+- `basic` elements accept only `$model` and the DOM groups; `icon` accepts margins, `$style` and `data-*` `$attrs` only.
 - `$model` propagation passes through `flex`, `grid`, `box`, `panel`, `tabs` and `basic`. An explicit child `$model` overrides the inherited one. Overlay templates receive the model passed to `context.overlay.show(id, model)`.
 
 ### Reactive state forms

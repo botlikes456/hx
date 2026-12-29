@@ -90,4 +90,27 @@ describe('Icons', () => {
 		expect(svg.getAttribute('data-hx-color')).toBe('primary');
 		expect(svg.style.opacity).toBe('0.5');
 	});
+
+	it('forwards arbitrary data-* and ordinary DOM attributes', () => {
+		const {container} = renderWithProvider(
+			<Icons.Info
+				id="info-icon"
+				className="custom-icon"
+				role="img"
+				aria-label="Information"
+				data-testid="icon"
+				data-custom-count={2}
+				marginT={1}
+			/>
+		);
+		const svg = container.querySelector('svg')!;
+		expect(svg.id).toBe('info-icon');
+		expect(svg.getAttribute('class')).toBe('custom-icon');
+		expect(svg.getAttribute('role')).toBe('img');
+		expect(svg.getAttribute('aria-label')).toBe('Information');
+		expect(svg.getAttribute('data-testid')).toBe('icon');
+		expect(svg.getAttribute('data-custom-count')).toBe('2');
+		expect(svg.getAttribute('data-hx-margin-t')).toBe('1');
+		expect(svg.hasAttribute('marginT')).toBe(false);
+	});
 });

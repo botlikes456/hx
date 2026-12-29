@@ -126,7 +126,7 @@ Toepasbaarheidsopmerkingen:
 - `HxStdProps`-componenten voegen `$visible` + `$change` toe; `HxEditProps` voegt `$disabled` toe; alleen-lezen-velden voegen `$readonly` toe; enkelveldsformuliercomponenten voegen `$model`/`$field` toe met `$field` vereist.
 - `HxCommonProps` voegt de grootte-, ruimte-, rand- en celplaatsingsprops toe; nodes mogen ook de DOM-groepen en `$tooltip` accepteren zoals vermeld in hun veldset.
 - `$disabled` ontbreekt op `flex`, `grid`, `panel`, `tabs`, `table` en `pagination`. Overlaynodes nemen geen grootte-/ruimtetokens; ze leggen overlay-specifieke velden bloot.
-- `basic`-elementen accepteren alleen `$model` en de DOM-groepen; `icon` accepteert alleen marges, `$style` en `data-hx-*`-`$attrs`.
+- `basic`-elementen accepteren alleen `$model` en de DOM-groepen; `icon` accepteert alleen marges, `$style` en `data-*`-`$attrs`.
 - `$model`-doorgifte loopt door `flex`, `grid`, `box`, `panel`, `tabs` en `basic`. Een expliciete child-`$model` overschrijft de geërfde. Overlaysjablonen ontvangen het model dat aan `context.overlay.show(id, model)` is meegegeven.
 
 ### Reactieve statusvormen

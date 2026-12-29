@@ -436,12 +436,16 @@ describe('icon node', () => {
 				$attrs: {
 					emptyValued: ['data-hx-test-flag'],
 					'data-hx-test-id': 'icon',
-					'data-hx-size': 15
+					'data-testid': 'icon-attrs',
+					'data-hx-size': 15,
+					className: 'custom-icon'
 				}
 			})
 		])));
 		const svg = document.querySelector('[data-hx-test-id="icon"]') as HTMLElement;
 		expect(svg).toBeTruthy();
+		expect(svg.getAttribute('data-testid')).toBe('icon-attrs');
+		expect(svg.getAttribute('class')).toBe('custom-icon');
 		expect(svg.hasAttribute('data-hx-test-flag')).toBe(true);
 		expect(svg.getAttribute('data-hx-test-flag')).toBe('');
 		expect(svg.getAttribute('data-hx-margin-t')).toBe('1');
@@ -453,13 +457,9 @@ describe('icon node', () => {
 		expect(svg.querySelector('path')).toBeTruthy();
 	});
 
-	it('rejects non-data attributes on $attrs and unknown icon names', () => {
-		const badAttrs = validatePage(icon('info', {$attrs: {className: 'x'} as never})).result();
-		expect(badAttrs.valid).toBe(false);
-		expect(badAttrs.errors[0].message).toContain('$attrs.className');
-		const badEmptyValued = validatePage(icon('info', {$attrs: {emptyValued: ['data-hx-ok', 'class']} as never})).result();
-		expect(badEmptyValued.valid).toBe(false);
-		expect(badEmptyValued.errors[0].message).toContain('$attrs.emptyValued[1]');
+	it('accepts data-* and ordinary attributes on $attrs and rejects unknown icon names', () => {
+		const valid = validatePage(icon('info', {$attrs: {'data-testid': 'icon', className: 'x', emptyValued: ['data-hx-ok']} as never})).result();
+		expect(valid.valid).toBe(true);
 		const badName = validatePage({$nodeType: '$hx-icon', name: 'missing'}).result();
 		expect(badName.valid).toBe(false);
 		expect(badName.errors[0].message).toContain('name');

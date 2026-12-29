@@ -1,40 +1,7 @@
-import type {IconProps, SvgIconDataAttributeKey, SvgIconDefaultProps} from './types';
+import type {IconProps, SvgIconDefaultProps} from './types';
 
 export const computeSvgIconDefaults = (props: IconProps): SvgIconDefaultProps => {
-	const dataAttrs = Object.keys(props).reduce((acc, key) => {
-		if (key.startsWith('data-hx-')) {
-			// @ts-expect-error ignore check
-			acc[key] = props[key];
-		} else {
-			switch (key) {
-				case 'marginT': {
-					// @ts-expect-error ignore check
-					acc['data-hx-margin-t'] = props[key];
-					break;
-				}
-				case 'marginR': {
-					// @ts-expect-error ignore check
-					acc['data-hx-margin-r'] = props[key];
-					break;
-				}
-				case 'marginB': {
-					// @ts-expect-error ignore check
-					acc['data-hx-margin-b'] = props[key];
-					break;
-				}
-				case 'marginL': {
-					// @ts-expect-error ignore check
-					acc['data-hx-margin-l'] = props[key];
-					break;
-				}
-				default: {
-					// do nothing
-				}
-			}
-		}
-		return acc;
-	}, {} as Record<SvgIconDataAttributeKey, string | bigint | number | boolean>);
-
+	const {marginT, marginR, marginB, marginL, ...rest} = props;
 	return {
 		width: 15,
 		height: 15,
@@ -42,7 +9,10 @@ export const computeSvgIconDefaults = (props: IconProps): SvgIconDefaultProps =>
 		fill: 'none',
 		xmlns: 'http://www.w3.org/2000/svg',
 		'data-hx-svg-icon': '',
-		style: props.style,
-		...dataAttrs
+		...rest,
+		...(marginT === (void 0) ? {} : {'data-hx-margin-t': marginT}),
+		...(marginR === (void 0) ? {} : {'data-hx-margin-r': marginR}),
+		...(marginB === (void 0) ? {} : {'data-hx-margin-b': marginB}),
+		...(marginL === (void 0) ? {} : {'data-hx-margin-l': marginL})
 	};
 };

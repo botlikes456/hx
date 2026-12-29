@@ -9,7 +9,7 @@ export const FIELDS: NodeFields = {
 		field('marginB', 'number', 'Bottom margin in pixels, applied as data-hx-margin-b.'),
 		field('marginL', 'number', 'Left margin in pixels, applied as data-hx-margin-l.'),
 		field('$style', 'CSSProperties', 'Inline CSS of the svg element.'),
-		field('$attrs', '{[data-hx-*]: string | number | boolean | bigint}', 'Pass-through data-hx-* attributes of the svg element; icon components ignore other attributes.')
+		field('$attrs', 'PageContentNodeAttrs', 'Pass-through DOM attributes of the svg element, including data-*; supports the object form with emptyValued and the string-array flag shorthand.')
 	],
 	common: [],
 	base: 'SvgIconProps'

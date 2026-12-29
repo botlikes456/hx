@@ -1083,7 +1083,7 @@ BASES['TextareaHTMLAttributes<HTMLTextAreaElement>'] = {
 	events: HTML_DIV_BASE.events
 };
 BASES['SvgIconProps'] = {
-	attrs: ['data-hx-*'],
+	attrs: HTML_DIV_BASE.attrs,
 	events: []
 };
 

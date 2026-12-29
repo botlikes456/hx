@@ -320,7 +320,7 @@ export const API_PACKAGES: readonly ApiPackage[] = [
 				"summary": "Named React SVG icon components exported by @hxbl/components.",
 				"when": "Rendering an HX icon directly in React code or picking a valid icon name for the page icon(name) node.",
 				"rules": [
-					"Icon exports are React SVG components with a 15x15 viewBox and currentColor fill; size and color come from style/className or the page icon node props. ICON_NAMES in @hxbl/page lists every valid icon name; $hx-icon $attrs accepts only data-hx-* attributes."
+					"Icon exports are React SVG components with a 15x15 viewBox and currentColor fill; size and color come from style/className or the page icon node props. ICON_NAMES in @hxbl/page lists every valid icon name; $hx-icon $attrs accepts any data-* or ordinary DOM attributes."
 				],
 				"examples": [
 					"import {ArrowDown} from '@hxbl/components';\nconst iconView = <ArrowDown style={{color: 'var(--hx-color-primary)'}} />;"

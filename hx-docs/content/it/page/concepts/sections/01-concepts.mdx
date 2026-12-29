@@ -126,7 +126,7 @@ Note di applicabilità:
 - I componenti `HxStdProps` aggiungono `$visible` + `$change`; `HxEditProps` aggiunge `$disabled`; i campi di sola lettura aggiungono `$readonly`; i componenti di form a campo singolo aggiungono `$model`/`$field` con `$field` obbligatorio.
 - `HxCommonProps` aggiunge le prop di dimensioni, spaziatura, bordo e posizionamento nella cella; i nodi possono anche accettare i gruppi DOM e `$tooltip` come elencato nel loro insieme di campi.
 - `$disabled` è assente su `flex`, `grid`, `panel`, `tabs`, `table` e `pagination`. I nodi overlay non accettano token di dimensione/spaziatura; espongono invece campi specifici degli overlay.
-- Gli elementi `basic` accettano solo `$model` e i gruppi DOM; `icon` accetta solo margini, `$style` e `$attrs` `data-hx-*`.
+- Gli elementi `basic` accettano solo `$model` e i gruppi DOM; `icon` accetta solo margini, `$style` e `$attrs` `data-*`.
 - La propagazione di `$model` passa attraverso `flex`, `grid`, `box`, `panel`, `tabs` e `basic`. Un `$model` esplicito sul figlio sovrascrive quello ereditato. I modelli di overlay ricevono il modello passato a `context.overlay.show(id, model)`.
 
 ### Forme di stato reattivo

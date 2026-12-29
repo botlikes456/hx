@@ -126,7 +126,7 @@ $tooltip: {content: label('Rich tooltip content'), position: 'top-left', showDel
 - `HxStdProps` 组件添加 `$visible` + `$change`；`HxEditProps` 添加 `$disabled`；只读字段添加 `$readonly`；单字段表单组件添加 `$model`/`$field`，其中 `$field` 为必填。
 - `HxCommonProps` 添加尺寸、间距、边框和单元格放置属性；节点还可能根据其字段集所列接受 DOM 分组和 `$tooltip`。
 - `flex`、`grid`、`panel`、`tabs`、`table` 和 `pagination` 上不存在 `$disabled`。浮层节点不接受尺寸/间距令牌；它们暴露浮层专用字段。
-- `basic` 元素只接受 `$model` 和 DOM 分组；`icon` 只接受外边距、`$style` 和 `data-hx-*` 的 `$attrs`。
+- `basic` 元素只接受 `$model` 和 DOM 分组；`icon` 只接受外边距、`$style` 和 `data-*` 的 `$attrs`。
 - `$model` 传播流经 `flex`、`grid`、`box`、`panel`、`tabs` 和 `basic`。显式的子节点 `$model` 会覆盖继承的模型。浮层模板接收传给 `context.overlay.show(id, model)` 的模型。
 
 ### 响应式状态形式

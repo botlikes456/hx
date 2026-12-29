@@ -126,7 +126,7 @@ Notas de aplicabilidad:
 - Los componentes `HxStdProps` añaden `$visible` + `$change`; `HxEditProps` añade `$disabled`; los campos de solo lectura añaden `$readonly`; los componentes de formulario de campo único añaden `$model`/`$field` con `$field` obligatorio.
 - `HxCommonProps` añade las props de tamaño, espaciado, borde y ubicación de celda; los nodos también pueden aceptar los grupos DOM y `$tooltip` según se listan en su conjunto de campos.
 - `$disabled` está ausente en `flex`, `grid`, `panel`, `tabs`, `table` y `pagination`. Los nodos de superposición no toman tokens de tamaño/espaciado; en su lugar exponen campos específicos de superposición.
-- Los elementos `basic` aceptan solo `$model` y los grupos DOM; `icon` acepta solo márgenes, `$style` y `$attrs` de `data-hx-*`.
+- Los elementos `basic` aceptan solo `$model` y los grupos DOM; `icon` acepta solo márgenes, `$style` y `$attrs` de `data-*`.
 - La propagación de `$model` pasa por `flex`, `grid`, `box`, `panel`, `tabs` y `basic`. Un `$model` explícito del hijo anula el heredado. Las plantillas de superposición reciben el modelo pasado a `context.overlay.show(id, model)`.
 
 ### Formas del estado reactivo

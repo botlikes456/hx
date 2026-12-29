@@ -663,8 +663,8 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 					],
 					"rules": [
 						"name is one of the 62 ICON_NAMES presets (also exported as ICON_NAMES from @hxbl/page); invalid names fail validation listing the allowed names.",
-						"Accepts only marginT/marginR/marginB/marginL in pixels, $style on the svg and data-hx-* $attrs; no HxCommonProps, $visible/$disabled, $tooltip or event handlers.",
-						"Only data-hx-* attributes in $attrs are honored; other attributes are ignored. Use icons as content inside buttons, labels, callouts or actions, not as layout nodes."
+						"Accepts only marginT/marginR/marginB/marginL in pixels, $style on the svg and $attrs (any data-* or ordinary DOM attributes); no HxCommonProps, $visible/$disabled, $tooltip or event handlers.",
+						"Use icons as content inside buttons, labels, callouts or actions, not as layout nodes."
 					]
 				},
 				{
@@ -1321,7 +1321,7 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 						"$model propagates through flex, grid, box, panel, tabs and basic; overlay templates receive show() model.",
 						"With-label fields ($label/$labelTooltip/$labelBox) exist on label/badge and supported form nodes; with-check fields ($check/alwaysKeepMessageDOM/$checkBox/$checkMsg) exist on supported form nodes (upload omits $checkBox).",
 						"Overlay nodes do not inherit HxCommonProps size/spacing tokens; expose width/maxHeight/zIndex etc. plus $model/DOM groups/tooltip where rendered content accepts.",
-						"Basic elements accept only DOM groups and optional $model; icons accept marginT/R/B/L, $style and data-hx-* $attrs only (other data attrs ignored)."
+						"Basic elements accept only DOM groups and optional $model; icons accept marginT/R/B/L, $style and $attrs (DOM attributes including data-*)."
 					]
 				},
 				{
@@ -1432,7 +1432,7 @@ export const REFERENCE: readonly ReferenceTopic[] = [
 					"name": "known-nuances",
 					"summary": "Special component implementation details.",
 					"rules": [
-						"$hx-icon only honors data-hx-* attributes in $attrs.",
+						"$hx-icon accepts any DOM attributes in $attrs, including data-*.",
 						"HxUpload accepts $check/$checkMsg but not $checkBox.",
 						"$hx-table composes with-check through HxWithCheckWithSupplyOn because no pre-built HxWithCheckTable export exists.",
 						"HxTable minWidth/maxWidth fields are in types but not applied by layout; HxFormatInput has no range validation; HxDateTimePicker popup width is independent from trigger."
