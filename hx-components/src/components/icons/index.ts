@@ -44,6 +44,8 @@ export * from './check';
 export * from './clear';
 export * from './expand';
 export * from './collapse';
+export * from './expand-v';
+export * from './collapse-v';
 export * from './upload';
 export * from './download';
 export * from './plus';

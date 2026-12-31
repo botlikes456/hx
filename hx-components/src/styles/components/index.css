@@ -4,6 +4,7 @@
 @import "format-input/index.css";
 @import "textarea/index.css";
 @import "checkbox/index.css";
+@import "triphase-checkbox/index.css";
 @import "m-checkbox/index.css";
 @import "radio/index.css";
 @import "m-radio/index.css";

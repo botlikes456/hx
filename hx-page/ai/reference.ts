@@ -223,10 +223,6 @@ export const COMPOSITION: readonly CompositionEntry[] = [
 	{
 		"name": "Table/tabs/panel/upload providers",
 		"description": "Represented by their owning nodes."
-	},
-	{
-		"name": "tree",
-		"description": "TODO with no implementation in @hxbl/components."
 	}
 ];
 

@@ -6,6 +6,7 @@ export * from './input';
 export * from './format-input';
 export * from './textarea';
 export * from './checkbox';
+export * from './triphase-checkbox';
 export * from './m-checkbox';
 export * from './radio';
 export * from './m-radio';
@@ -27,7 +28,6 @@ export * from './panel';
 export * from './button-bar';
 export * from './tabs';
 export * from './table';
-export * from './tree';
 
 export * from './pagination';
 

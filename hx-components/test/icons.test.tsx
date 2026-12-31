@@ -37,6 +37,8 @@ const ICONS: Array<[string, string]> = [
 	['Clear', 'clear'],
 	['Expand', 'expand'],
 	['Collapse', 'collapse'],
+	['ExpandV', 'expand-v'],
+	['CollapseV', 'collapse-v'],
 	['Upload', 'upload'],
 	['Download', 'download'],
 	['Plus', 'plus'],

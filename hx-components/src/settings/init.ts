@@ -25,6 +25,7 @@ import {
 	configHxTable,
 	configHxTabs,
 	configHxTextarea,
+	configHxTriphaseCheckbox,
 	configHxUpload,
 	configHxWithCheck,
 	configHxWithPopup,
@@ -54,6 +55,7 @@ import {
 	type HxTableSettings,
 	type HxTabsSettings,
 	type HxTextareaSettings,
+	type HxTriphaseCheckboxSettings,
 	type HxUploadSettings,
 	type HxWithCheckSettings,
 	type HxWithPopupSettings
@@ -76,6 +78,7 @@ export interface HxSettingsAll {
 	formatInput?: HxFormatInputSettings;
 	textarea?: HxTextareaSettings;
 	checkbox?: HxCheckboxSettings;
+	triphaseCheckbox?: HxTriphaseCheckboxSettings;
 	mCheckbox?: HxMCheckboxSettings;
 	radio?: HxRadioSettings;
 	mRadio?: HxMRadioSettings;
@@ -147,6 +150,11 @@ export class HxSettings {
 
 	static checkbox(settings: HxCheckboxSettings): typeof HxSettings {
 		configHxCheckbox(settings);
+		return HxSettings;
+	}
+
+	static triphaseCheckbox(settings: HxTriphaseCheckboxSettings): typeof HxSettings {
+		configHxTriphaseCheckbox(settings);
 		return HxSettings;
 	}
 

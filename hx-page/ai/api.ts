@@ -424,6 +424,10 @@ export const API_PACKAGES: readonly ApiPackage[] = [
 						"kind": "component"
 					},
 					{
+						"name": "CollapseV",
+						"kind": "component"
+					},
+					{
 						"name": "Cross1",
 						"kind": "component"
 					},
@@ -465,6 +469,10 @@ export const API_PACKAGES: readonly ApiPackage[] = [
 					},
 					{
 						"name": "Expand",
+						"kind": "component"
+					},
+					{
+						"name": "ExpandV",
 						"kind": "component"
 					},
 					{
@@ -1087,7 +1095,7 @@ export const API_PACKAGES: readonly ApiPackage[] = [
 				"summary": "HxSettings fluent/setup API, configHx* functions and exported default constants.",
 				"when": "Configuring project-wide component defaults, root language/theme/value-format defaults or validation dispatch defaults.",
 				"rules": [
-					"HxSettings (exported from @hxbl/components) has fluent methods HxSettings.<group>(settings) returning HxSettings, and HxSettings.setup({<group>: settings, ...}) dispatching each non-null group to the matching configHx* function. Groups: root, label, badge, input, formatInput, textarea, checkbox, mCheckbox, radio, mRadio, select, mSelect, optionsLabel, datetimePicker, upload, button, actions, separator, callout, box, flex, grid, panel, buttonBar, tabs, table, pagination, overlay, tooltip, withCheck, withPopup, withCheckContext. configHxWithPopup controls popup zIndex/gapToEdge/showAnimationTime/closeAnimationTime; configHxWithCheckContext controls check dispatch defaults.",
+					"HxSettings (exported from @hxbl/components) has fluent methods HxSettings.<group>(settings) returning HxSettings, and HxSettings.setup({<group>: settings, ...}) dispatching each non-null group to the matching configHx* function. Groups: root, label, badge, input, formatInput, textarea, checkbox, triphaseCheckbox, mCheckbox, radio, mRadio, select, mSelect, optionsLabel, datetimePicker, upload, button, actions, separator, callout, box, flex, grid, panel, buttonBar, tabs, table, pagination, overlay, tooltip, withCheck, withPopup, withCheckContext. configHxWithPopup controls popup zIndex/gapToEdge/showAnimationTime/closeAnimationTime; configHxWithCheckContext controls check dispatch defaults.",
 					"Each component module also exports its configHx<Name>(settings) directly (configHxButton, configHxFlex, configHxGrid, configHxTable, configHxOverlay, configHxDateTimePicker, configHxWithCheck, configHxWithPopup, configHxTooltip, configHxWithCheckContext, ...). Component-level defaults are read at render time, so calling configHx* later affects subsequent renders; explicit node props always win.",
 					"configHxRoot(settings) covers only app-level defaults: resetHtmlStyles, resetBodyStyles, themeCode, languageCode, datetimeValueFormat, dateValueFormat, timeValueFormat. root defaults are captured when HxRoot/HxLanguageProvider/HxThemeProvider initialize (and HX-LANGUAGE/HX-THEME localStorage takes precedence for language/theme), so call configHxRoot before mounting HxRoot; changing it later does not update an initialized root. Constants exported: HxDefaultLanguageCode='en', HxDefaultThemeCode='light', HxModelDateFormat='y/m/d', HxModelTimeFormat='h:n:s', HxModelDateTimeFormat='y/m/dTh:n:s'.",
 					"Generated node field metadata carries default/defaultConfig per field: scan the host app for both configHx* and HxSettings calls (and HxSettings.setup) to know effective defaults and omit props equal to them. Component configHx* functions generally ignore empty strings and trim string values; number/boolean settings use nullish coalescing.",
@@ -1230,6 +1238,11 @@ export const API_PACKAGES: readonly ApiPackage[] = [
 					{
 						"name": "configHxTooltip",
 						"kind": "function"
+					},
+					{
+						"name": "configHxTriphaseCheckbox",
+						"kind": "function",
+						"summary": "Configure global default settings for all HxTriphaseCheckbox instances"
 					},
 					{
 						"name": "configHxUpload",
@@ -1553,7 +1566,12 @@ export const API_PACKAGES: readonly ApiPackage[] = [
 					{
 						"name": "HxTextarea",
 						"kind": "constant",
-						"summary": "Reactive textarea component with two-way data binding to hx-data models. Supports both immediate debounced updates and blur-only update modes."
+						"summary": "Reactive textarea component with two-way data binding to hx-data models. Supports both immediate debounced update and blur-only update modes."
+					},
+					{
+						"name": "HxTriphaseCheckbox",
+						"kind": "constant",
+						"summary": "Triphase checkbox styled consistently with HxCheckbox; binds to a reactive model field ($model/$field) with a values triple defaulting to [1, 0.5, 0] for checked, intermediate (the ARIA mixed state) and unchecked. Use it for tree and table checkboxes."
 					},
 					{
 						"name": "HxUpload",
