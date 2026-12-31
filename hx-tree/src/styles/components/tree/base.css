@@ -1,0 +1,48 @@
+div[data-hx-root] div[data-hx-tree],
+div[data-hx-portal-root] div[data-hx-tree] {
+    --hx-tree-indent: 20px;
+    --hx-tree-row-padding-x: var(--hx-padding-x-8);
+    --hx-tree-node-color: var(--hx-text-color);
+    --hx-tree-node-hover-bg-color: var(--hx-bg-color-hover);
+    --hx-tree-node-disabled-color: var(--hx-text-color-disabled);
+    --hx-tree-node-icon-color: var(--hx-text-color-assistant);
+    /* The tree box matches the select popup: focus-colored 1px border, atomic radius, surface background. */
+    --hx-tree-border-color: var(--hx-border-color-focus);
+    --hx-tree-separator-color: var(--hx-border-color-light);
+
+    --hx-width-this-default: 100%;
+    --hx-height-this-default: auto;
+    --hx-bg-color-this-default: var(--hx-bg-color);
+    --hx-border-width-this-default: var(--hx-border-width-0);
+    --hx-border-style-this-default: solid;
+    --hx-border-color-this-default: var(--hx-tree-border-color);
+    --hx-border-radius-this-default: var(--hx-border-radius-atomic);
+
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-width: 0;
+    overflow: hidden;
+    outline: none;
+}
+
+div[data-hx-root] div[data-hx-tree] > div[data-hx-tree-viewport],
+div[data-hx-portal-root] div[data-hx-tree] > div[data-hx-tree-viewport] {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+}
+
+div[data-hx-root] div[data-hx-tree] > div[data-hx-tree-viewport] > div[data-hx-tree-nodes],
+div[data-hx-portal-root] div[data-hx-tree] > div[data-hx-tree-viewport] > div[data-hx-tree-nodes] {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    min-width: 100%;
+    width: max-content;
+}

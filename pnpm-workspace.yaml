@@ -2,6 +2,7 @@ packages:
   - hx-data
   - hx-components
   - hx-page
+  - hx-tree
   - hx-docs
   - hx-site
 allowBuilds:

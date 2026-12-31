@@ -1,0 +1,76 @@
+div[data-hx-root] div[data-hx-tree] > div[data-hx-tree-viewport] > div[data-hx-tree-nodes] > div[data-hx-tree-node],
+div[data-hx-portal-root] div[data-hx-tree] > div[data-hx-tree-viewport] > div[data-hx-tree-nodes] > div[data-hx-tree-node] {
+    --hx-color-this-default: var(--hx-tree-node-color);
+    --hx-bg-color-this-default: transparent;
+
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--hx-height-100);
+    padding-block: var(--hx-padding-y-text-no-border);
+    padding-inline-end: var(--hx-tree-row-padding-x);
+    padding-inline-start: calc(var(--hx-tree-row-padding-x) + var(--hx-tree-indent) * (var(--hx-tree-node-level, 1) - 1));
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    transition: var(--hx-transition-bg-color);
+
+    &:not([data-hx-tree-node-disabled]):hover {
+        --hx-bg-color-this-default: var(--hx-tree-node-hover-bg-color);
+    }
+
+    /* Keyboard focus uses the same subtle hover surface as HxLabel instead of an outline. */
+    &[data-hx-tree-node-focus] {
+        --hx-bg-color-this-default: var(--hx-tree-node-hover-bg-color);
+    }
+
+    &[data-hx-tree-node-disabled] {
+        --hx-color-this-default: var(--hx-tree-node-disabled-color);
+        cursor: not-allowed;
+
+        &:hover {
+            --hx-bg-color-this-default: transparent;
+        }
+
+    }
+
+    > span[data-hx-tree-switcher] {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: var(--hx-font-size-sm);
+        height: var(--hx-font-size-sm);
+        margin-inline-end: var(--hx-padding-x-8);
+        color: var(--hx-tree-node-icon-color);
+        cursor: pointer;
+
+        > svg[data-hx-tree-switcher-icon] {
+            width: 100%;
+            height: 100%;
+            transition: transform var(--hx-transition-time) var(--hx-transition-timing-function);
+        }
+
+        &[data-hx-tree-switcher-expanded] > svg[data-hx-tree-switcher-icon] {
+            transform: rotate(90deg);
+        }
+
+        > svg[data-hx-svg-icon-animation] {
+            width: var(--hx-font-size-xxs);
+            height: var(--hx-font-size-xxs);
+        }
+    }
+
+    > span[data-hx-tree-node-content] {
+        display: block;
+        min-width: 0;
+        color: inherit;
+        line-height: var(--hx-line-height-100);
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}

@@ -3,6 +3,7 @@
 [![npm @hxbl/components](https://img.shields.io/npm/v/@hxbl/components.svg?label=components)](https://www.npmjs.com/package/@hxbl/components)
 [![npm @hxbl/data](https://img.shields.io/npm/v/@hxbl/data.svg?label=data)](https://www.npmjs.com/package/@hxbl/data)
 [![npm @hxbl/page](https://img.shields.io/npm/v/@hxbl/page.svg?label=page)](https://www.npmjs.com/package/@hxbl/page)
+[![npm @hxbl/tree](https://img.shields.io/npm/v/@hxbl/tree.svg?label=tree)](https://www.npmjs.com/package/@hxbl/tree)
 [![site](https://img.shields.io/badge/site-live-brightgreen)](https://hxbl.vercel.app/)
 [![docs](https://img.shields.io/badge/docs-online-blue)](https://botlikes456.github.io/hx/)
 [![Storybook](https://img.shields.io/badge/Storybook-live-orange)](https://hxbl-storybook.vercel.app/)
@@ -17,6 +18,7 @@ Lightweight, design-system driven React component library for enterprise applica
 | [@hxbl/data](./hx-data) | Proxy-based reactive data model with path-addressed change events and no runtime dependencies |
 | [@hxbl/components](./hx-components) | React component library: form controls, layout, overlays, table, tabs, upload, and a multi-calendar date-time picker |
 | [@hxbl/page](./hx-page) | Readable, tree-shaped page DSL for building HX pages from plain data |
+| [@hxbl/tree](./hx-tree) | Enterprise tree component and page DSL node: expand/collapse, checkboxes, lazy loading, search, keyboard navigation |
 
 ## For AI agents
 
@@ -28,6 +30,7 @@ Each package ships an `AGENTS.md` with package-specific rules:
   Read `bootstrap.md` first; run `npx hx-page-ai --help` for the CLI.
 - `hx-data/AGENTS.md` for the reactive model and path API.
 - `hx-components/AGENTS.md` for the React component library.
+- `hx-tree/AGENTS.md` for the tree component (`@hxbl/tree`) and its `$hx-tree` page node (`@hxbl/tree/page`).
 
 Build the AI assets in this monorepo with `vp run build:page`; strict
 unknown-field validation is enabled outside production and the `[hx-page]`

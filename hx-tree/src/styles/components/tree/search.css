@@ -1,0 +1,8 @@
+div[data-hx-root] div[data-hx-tree] > div[data-hx-tree-header] > div[data-hx-input-box],
+div[data-hx-portal-root] div[data-hx-tree] > div[data-hx-tree-header] > div[data-hx-input-box] {
+    --hx-border-width-this-default: var(--hx-border-width-0);
+    --hx-bg-color-this-default: transparent;
+
+    flex: 1 1 auto;
+    min-width: 0;
+}

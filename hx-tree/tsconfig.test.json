@@ -1,0 +1,9 @@
+{
+	"extends": "./tsconfig.json",
+	"include": [
+		"stories",
+		".storybook/**/*.ts",
+		".storybook/**/*.tsx",
+		"test"
+	]
+}

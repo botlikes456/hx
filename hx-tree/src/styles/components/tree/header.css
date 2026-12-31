@@ -1,0 +1,37 @@
+div[data-hx-root] div[data-hx-tree] > div[data-hx-tree-header],
+div[data-hx-portal-root] div[data-hx-tree] > div[data-hx-tree-header] {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--hx-padding-x-4);
+    box-sizing: border-box;
+    min-height: var(--hx-height-100);
+    padding: var(--hx-padding-y-4) var(--hx-padding-x-4);
+    border-bottom: var(--hx-border-width-1) solid var(--hx-tree-separator-color);
+
+    > button[data-hx-tree-header-button] {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: var(--hx-height-075);
+        height: var(--hx-height-075);
+        padding: 0;
+        border: none;
+        border-radius: var(--hx-border-radius-atomic);
+        background: transparent;
+        color: var(--hx-tree-node-icon-color);
+        cursor: pointer;
+
+        > svg {
+            width: var(--hx-font-size-sm);
+            height: var(--hx-font-size-sm);
+        }
+
+        &:hover {
+            background-color: var(--hx-bg-color-hover);
+            color: var(--hx-tree-node-color);
+        }
+    }
+}

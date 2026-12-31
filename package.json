@@ -17,6 +17,9 @@
 		"build:page": "vp run --filter @hxbl/page build",
 		"storybook:page": "vp run --filter @hxbl/page storybook",
 		"test:page": "vp run --filter @hxbl/page test",
+		"build:tree": "vp run --filter @hxbl/tree build",
+		"storybook:tree": "vp run --filter @hxbl/tree storybook",
+		"test:tree": "vp run --filter @hxbl/tree test",
 		"docs": "vp run --filter @hxbl/docs dev",
 		"build:docs": "vp run --filter @hxbl/docs build",
 		"build:storybook:components": "vp run --filter @hxbl/data build && vp run --filter @hxbl/components build-storybook",
@@ -24,8 +27,8 @@
 		"build:storybook-site": "vp run --filter @hxbl/data build && vp run --filter @hxbl/components build-storybook && vp run --filter @hxbl/components build && vp run --filter @hxbl/page build-storybook && node scripts/assemble-storybook-site.mjs",
 		"dev:site": "vp run --filter @hxbl/site dev",
 		"build:site": "vp run --filter @hxbl/data build && vp run --filter @hxbl/components build && vp run --filter @hxbl/page build && vp run --filter @hxbl/site build",
-		"build:all": "vp run build:data && vp run build:components && vp run build:page",
-		"test:all": "vp run test:data && vp run test:components && vp run test:page"
+		"build:all": "vp run build:data && vp run build:components && vp run build:page && vp run build:tree",
+		"test:all": "vp run test:data && vp run test:components && vp run test:page && vp run test:tree"
 	},
 	"devDependencies": {
 		"vite-plus": "catalog:"

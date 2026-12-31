@@ -3,7 +3,7 @@ div[data-hx-portal-root] div[data-hx-input-box] {
     > input[data-hx-input-inbox] {
         --hx-flex-cell-grow-this-default: 1;
         --hx-height-this-default: 100%;
-        --hx-border-width-this-default: 0;
+        --hx-border-width-this-default: var(--hx-border-width-0);
 
         &:not([value=""]) {
             + span[data-hx-label-input-placeholder] {

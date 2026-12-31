@@ -1,0 +1,10 @@
+/* HxTriphaseCheckbox spacing inside a tree row; the checkbox keeps its own component styles. */
+div[data-hx-root] div[data-hx-tree] > div[data-hx-tree-viewport] > div[data-hx-tree-nodes] > div[data-hx-tree-node] > div[data-hx-triphase-checkbox],
+div[data-hx-portal-root] div[data-hx-tree] > div[data-hx-tree-viewport] > div[data-hx-tree-nodes] > div[data-hx-tree-node] > div[data-hx-triphase-checkbox] {
+    --hx-padding-y-this-default: 0;
+    --hx-padding-r-this-default: 0;
+    --hx-height-this-default: auto;
+
+    flex: 0 0 auto;
+    margin-inline-end: var(--hx-padding-x-10);
+}

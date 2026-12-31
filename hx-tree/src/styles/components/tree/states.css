@@ -1,0 +1,11 @@
+div[data-hx-root] div[data-hx-tree] > div[data-hx-tree-viewport] > div[data-hx-tree-empty],
+div[data-hx-portal-root] div[data-hx-tree] > div[data-hx-tree-viewport] > div[data-hx-tree-empty] {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: var(--hx-height-header-100);
+    padding-inline: var(--hx-tree-row-padding-x);
+    background-color: var(--hx-bg-color);
+}
+
